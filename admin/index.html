@@ -212,6 +212,8 @@
     .fwide { margin-top:0.9rem; }
     /* A two-column grid after a full-width field (the customer picker, say) had no gap,
        so the field sat on the next row's labels. Same spacing as between grid rows. */
+    .inv-when { margin-top:0.9rem; }
+    .inv-when > [hidden] { display:none; }
     .fwide + .fgrid, .custpick + .fgrid, .dz-file + .fgrid { margin-top:0.9rem; }
     /* Every field one height, so a date box lines up with the text box beside it, and
        the date picker's calendar icon drawn light on the dark field. */
@@ -860,7 +862,7 @@
       .li-wrap .li-atc { margin-left:0; }
     }
     /* A dialog that waits for an answer: duplicates, replacing a PDF, editing details. */
-    dialog.adlg { width:min(640px, calc(100vw - 32px)); max-height:calc(100vh - 48px); overflow:auto; box-sizing:border-box;
+    dialog.adlg { margin:auto; width:min(640px, calc(100vw - 32px)); max-height:calc(100vh - 48px); overflow:auto; box-sizing:border-box;
       padding:1.3rem 1.4rem 1.1rem; border:1px solid rgba(74,172,101,0.35); border-radius:14px; background:#112018;
       color:var(--text); box-shadow:0 24px 60px rgba(0,0,0,0.55); }
     dialog.adlg::backdrop { background:rgba(4,10,6,0.72); backdrop-filter:blur(2px); }
@@ -949,6 +951,15 @@
     .adlg h3.adlg-sub { font-family:"Montserrat",sans-serif; font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin:1.1rem 0 0.6rem; padding-top:0.9rem; border-top:1px solid var(--line); }
     @media (max-width:520px) { .cvt-opts, .adlg-form { grid-template-columns:1fr; } }
     .adlg-form .wide { grid-column:1 / -1; }
+    /* A monthly series: one block per invoice, each with all of its own fields. */
+    dialog.adlg.ser { width:min(860px, calc(100vw - 32px)); }
+    .ser-row { border:1px solid var(--line); border-radius:10px; padding:0.8rem 0.85rem 0.9rem; margin-top:0.8rem; }
+    .ser-row h3 { font-family:"Montserrat",sans-serif; font-size:0.8rem; margin:0 0 0.6rem; color:var(--text); }
+    .ser-row .adlg-form { grid-template-columns:repeat(4, 1fr); }
+    .ser-row .half { grid-column:span 2; }
+    .ser-row.bad { border-color:#e08a68; }
+    @media (max-width:720px) { .ser-row .adlg-form { grid-template-columns:1fr 1fr; } }
+    @media (max-width:420px) { .ser-row .adlg-form { grid-template-columns:1fr; } .ser-row .half { grid-column:auto; } }
     .adlg-form label { display:block; font-family:"Montserrat",sans-serif; font-size:0.62rem; font-weight:700; text-transform:uppercase;
       letter-spacing:0.05em; color:var(--muted); margin-bottom:0.3rem; }
     .adlg-form input { width:100%; box-sizing:border-box; height:40px; padding:0 0.65rem; border-radius:8px; border:1px solid var(--line);
@@ -2916,8 +2927,35 @@
           <input type="text" id="invDesc" name="description" placeholder="Optional line-item summary">
         </div>
         <div id="invItems"></div>
+        <!-- When the customer gets to see it. Open now is what Create always did. -->
+        <div class="fgrid inv-when">
+          <div>
+            <label for="invMode">When the customer sees it</label>
+            <select id="invMode">
+              <option value="open">Open now</option>
+              <option value="draft">Draft: only staff, until I act</option>
+              <option value="scheduled">Scheduled: only staff, until a release date</option>
+            </select>
+          </div>
+          <div data-when="scheduled" hidden>
+            <label for="invRelease">Release date</label>
+            <input id="invRelease" type="date">
+          </div>
+          <div data-when="scheduled" hidden>
+            <label for="invAction">On that date</label>
+            <select id="invAction">
+              <option value="remind">Remind me, and wait for Send</option>
+              <option value="send">Send it automatically (9 AM)</option>
+            </select>
+          </div>
+          <div data-when="scheduled draft" hidden>
+            <label for="invRemind">Remind me before the invoice date (days)</label>
+            <input id="invRemind" type="number" min="1" max="60" step="1" placeholder="No early reminder">
+          </div>
+        </div>
         <div class="inv-actions">
           <button type="submit" class="prim" id="invCreate">Create &amp; get pay link</button>
+          <button type="button" id="invSeries">Create a monthly series&hellip;</button>
           <button type="button" id="invClear">Clear</button>
         </div>
         <div class="paylink" id="invPayLink" hidden></div>
@@ -2929,6 +2967,7 @@
     <div class="filters" id="invFilters">
       <button type="button" class="fpill on" data-view="open">Open</button>
       <button type="button" class="fpill" data-view="overdue">Overdue</button>
+      <button type="button" class="fpill" data-view="drafts" id="invDraftPill">Drafts &amp; scheduled</button>
       <button type="button" class="fpill" data-view="closed">Closed</button>
       <button type="button" class="fpill" data-view="archived">Archived</button>
       <button type="button" class="fpill" data-view="all">All</button>
@@ -4588,7 +4627,7 @@
     var invCustList = document.getElementById('invCustList');
     var invCustSel = document.getElementById('invCustSel');
     var invQEl = document.getElementById('invQ');
-    var STATUS_COLOR = { open: '#f59e0b', pending: '#c89830', paid: '#22c55e', void: '#6a8ba8' };
+    var STATUS_COLOR = { open: '#f59e0b', pending: '#c89830', paid: '#22c55e', void: '#6a8ba8', draft: '#a78bfa' };
 
     // The list's current view and search, and the two things the form is holding
     // that are not in an input: the PDF waiting to be attached, and the customer
@@ -5663,6 +5702,7 @@
       invPayLink.hidden = true;
       invCreated.hidden = true;
       invCreated.textContent = '';
+      syncWhen();
     }
     document.getElementById('invClear').addEventListener('click', resetInvoiceForm);
 
@@ -5681,10 +5721,16 @@
     // the button reports what happened rather than assuming.
     function sendInvoiceMail(v, btn, done) {
       if (!v.has_pdf && !confirm('No PDF is attached to ' + v.number + '. Send the pay link on its own?')) return;
+      if (v.status === 'draft' && !confirm('Email ' + v.number + ' to ' + v.email + ' now? It opens for them as soon as the email is accepted.' + pastDueNote(v))) return;
       btn.disabled = true;
       api('/admin/invoices/' + v.id + '/send', { method: 'POST', body: {} }).then(function (r) {
         btn.disabled = false;
-        if (!r.ok) return toast(SEND_ERROR[r.error] || 'Could not send (' + (r.error || 'unknown') + ')');
+        if (!r.ok) {
+          toast(r.message || SEND_ERROR[r.error] || 'Could not send (' + (r.error || 'unknown') + ')');
+          // A draft keeps the reason on its row, so show it there.
+          if (v.status === 'draft') loadInvoices();
+          return;
+        }
         toast((r.resend ? 'Reminder sent to ' : 'Sent to ') + r.to + (r.attached ? ' with the PDF' : ', no PDF'));
         if (done) done(r);
       });
@@ -5742,9 +5788,298 @@
       return b;
     }
 
+    // ---- drafts and scheduled invoices ----
+    // Hidden from the customer until sent or published. The rules are the Worker's
+    // (tes-portal src/invoice_drafts.js); this only asks and shows.
+    var DRAFT_SEND_ERROR = {
+      send_failed: 'The last email was not accepted, so it is still hidden.',
+      no_pdf: 'It was not sent: there is no PDF on it.',
+      pdf_unreadable: 'It was not sent: the PDF on file could not be read. Attach it again.',
+      declined_by_customer: 'It was not sent: this customer switched invoice email off.',
+      interrupted: 'The last send stopped partway. Check whether the customer got the email before sending again.',
+      no_email: 'It was not sent: there is no email address on it.',
+      mail_unconfigured: 'It was not sent: email is not configured on the Worker.',
+      paylink_failed: 'It was not sent: the pay link could not be signed.',
+    };
+    function todayYmd() { return ymd(new Date()); }
+    // A YYYY-MM-DD release day as a person reads it.
+    function dayLabel(d) { return fmtDate(dayToTs(d)); }
+    function draftLabel(v) { return v.release_on ? 'scheduled' : 'draft'; }
+    function draftWhen(v) {
+      if (!v.release_on) return 'Draft, no release date';
+      return (v.release_action === 'send' ? 'Sends itself ' : 'Reminds you ') + dayLabel(v.release_on);
+    }
+    // An invoice opened after its due date is overdue at once, and gets chased as such.
+    function pastDueNote(v) {
+      return v.due_at && tsDay(v.due_at) < todayYmd() ? '\n\nIts due date, ' + fmtDate(v.due_at) + ', has already passed, so past-due reminders would start right away. Edit the date first if that is wrong.' : '';
+    }
+
+    function publishInvoice(v) {
+      if (!confirm('Open ' + v.number + ' to ' + v.email + ' without emailing it?\n\nIt shows in their portal as owed from now on.' + pastDueNote(v))) return;
+      api('/admin/invoices/' + v.id + '/publish', { method: 'POST', body: {} }).then(function (r) {
+        toast(r.ok ? v.number + ' is open. No email was sent.' : (r.message || 'Could not publish it'));
+        loadInvoices();
+      });
+    }
+
+    function backToDraft(v) {
+      if (!confirm('Move ' + v.number + ' back to draft?\n\nThe customer stops seeing it, and any pay link you already copied for it stops working until it is open again.')) return;
+      api('/admin/invoices/' + v.id + '/draft', { method: 'POST', body: {} }).then(function (r) {
+        toast(!r.ok ? (r.message || 'Could not move it back')
+          : v.number + ' is a draft again' + (r.link_shared ? '. A pay link for it was copied earlier; that link is off for now.' : ''));
+        loadInvoices();
+      });
+    }
+
+    function deleteInvoiceAsk(v) {
+      var typed = prompt('Delete ' + v.number + ' permanently?\n\n' +
+        'This cannot be undone. Line items and the PDF go with it' + (v.status === 'draft' ? '.' : '; a parts purchase filed ' +
+        'against it is kept and goes back to being unrecovered.') + '\n\n' +
+        'Type the invoice number to confirm:');
+      if (typed === null) return;
+      api('/admin/invoices/' + v.id, { method: 'DELETE', body: { confirm: typed } })
+        .then(function (r) {
+          if (!r || !r.ok) return alert((r && r.message) || 'Could not delete it.');
+          var n = r.detached && r.detached.parts;
+          toast('Deleted ' + r.number + (n ? ' \u00b7 ' + n + ' parts purchase unlinked' : ''));
+          loadInvoices();
+        });
+    }
+
+    // One labelled control for a dialog. type 'select' takes options as [value, text].
+    function dlgField(form, id, label, type, value, o) {
+      o = o || {};
+      var wrap = el('div', o.cls || null);
+      var lab = el('label', null, label);
+      lab.htmlFor = id;
+      var inp = document.createElement(type === 'select' ? 'select' : 'input');
+      inp.id = id;
+      if (type === 'select') (o.options || []).forEach(function (x) { var op = el('option', null, x[1]); op.value = x[0]; inp.appendChild(op); });
+      else inp.type = type;
+      if (type !== 'file') inp.value = value == null ? '' : value;
+      Object.keys(o.attrs || {}).forEach(function (k) { inp.setAttribute(k, o.attrs[k]); });
+      wrap.appendChild(lab);
+      wrap.appendChild(inp);
+      form.appendChild(wrap);
+      inp.wrap = wrap;
+      return inp;
+    }
+    var RELEASE_OPTIONS = [['remind', 'Remind me, and wait for Send'], ['send', 'Send it automatically (9 AM)']];
+
+    function rescheduleInvoice(v) {
+      var form = el('div', 'adlg-form');
+      var mode = dlgField(form, 'schMode', 'Status', 'select', 'scheduled', { cls: 'wide',
+        options: [['scheduled', 'Scheduled, with a release date'], ['draft', 'Draft, until I act']] });
+      var on = dlgField(form, 'schOn', 'Release date', 'date', v.release_on || (tsDay(v.issued_at) > todayYmd() ? tsDay(v.issued_at) : ''), { attrs: { min: todayYmd() } });
+      var action = dlgField(form, 'schAct', 'On that date', 'select', v.release_action || 'remind', { options: RELEASE_OPTIONS });
+      var days = dlgField(form, 'schDays', 'Remind me before the invoice date (days)', 'number', v.release_on || v.remind_days ? v.remind_days : 3,
+        { cls: 'wide', attrs: { min: 1, max: 60, placeholder: 'No early reminder' } });
+      function sync() { on.wrap.hidden = action.wrap.hidden = mode.value !== 'scheduled'; }
+      mode.addEventListener('change', sync);
+      sync();
+      return askDialog({
+        title: (v.release_on ? 'Reschedule ' : 'Schedule ') + v.number,
+        lead: 'The customer cannot see it until it is sent or published. The invoice date and due date do not change here.',
+        body: form,
+        buttons: [{ label: 'Cancel', value: null }, { label: 'Save', value: 'saved', cls: 'prim', act: function () {
+          if (mode.value === 'scheduled' && !on.value) return { error: 'Pick a release date.' };
+          var b = { mode: mode.value, remind_days: days.value === '' ? null : Number(days.value) };
+          if (mode.value === 'scheduled') { b.release_on = on.value; b.release_action = action.value; }
+          return api('/admin/invoices/' + v.id + '/schedule', { method: 'PATCH', body: b }).then(function (r) {
+            if (!r.ok) return { error: r.message || 'Could not save (' + (r.error || 'unknown') + ')' };
+            toast(r.release_on ? v.number + ' is scheduled for ' + dayLabel(r.release_on) : v.number + ' is a draft with no release date');
+            loadInvoices();
+            return null;
+          });
+        } }],
+      });
+    }
+
+    // The same day k months on, clamped to the end of a short month (31 Jan, 28 Feb, 31 Mar).
+    function addMonths(day, k) {
+      if (!day) return '';
+      var p = day.split('-').map(Number);
+      var last = new Date(p[0], p[1] - 1 + k + 1, 0).getDate();
+      return ymd(new Date(p[0], p[1] - 1 + k, Math.min(p[2], last)));
+    }
+    // TES-INV-2027-009 then -010: the last run of digits counts up and keeps its width.
+    function bumpNumber(num, k) {
+      return String(num || '').replace(/(\d+)(?!.*\d)/, function (d) { return String(Number(d) + k).padStart(d.length, '0'); });
+    }
+    // "Managed IT - January 2027" moves on with the months; other wording is left alone.
+    // Names in full only, so "may" and "march" in lower case stay words.
+    var MONTH_FULL = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+    function bumpMonths(text, k) {
+      return String(text || '').replace(/\b(January|February|March|April|May|June|July|August|September|October|November|December)\b(\s+(\d{4}))?/g, function (all, m, tail, yr) {
+        var i = MONTH_FULL.indexOf(m) + k;
+        return MONTH_FULL[i % 12] + (yr ? tail.replace(yr, String(Number(yr) + Math.floor(i / 12))) : '');
+      });
+    }
+
+    // N monthly invoices in one step. Who it is for comes from the form; each invoice
+    // then has every field of its own, filled in from the first and open to change.
+    function invoiceSeries() {
+      var first = {};
+      new FormData(invForm).forEach(function (val, k) { first[k] = String(val).trim(); });
+      if (!first.email || !first.number || !(parseFloat(first.amount) > 0)) {
+        return toast('Fill in the first invoice above first: at least its number, email and amount.');
+      }
+      if (invItems && invItems.get().length) return toast('A series has no line items. Clear them here and add them to each invoice afterwards.');
+      if (!first.issued) first.issued = todayYmd();
+      var body = el('div');
+      var top = el('div', 'adlg-form');
+      var count = dlgField(top, 'serN', 'How many', 'select', '3', { options: Array.from({ length: 11 }, function (_, i) { return [String(i + 2), (i + 2) + ' invoices']; }) });
+      count.value = '3';
+      var mode = dlgField(top, 'serMode', 'Status', 'select', 'scheduled', { options: [['scheduled', 'Scheduled, each on its release date'], ['draft', 'Drafts, until I act']] });
+      var action = dlgField(top, 'serAct', 'On the release date', 'select', 'remind', { options: RELEASE_OPTIONS });
+      var days = dlgField(top, 'serDays', 'Remind me before each invoice date (days)', 'number', '3', { attrs: { min: 1, max: 60, placeholder: 'No early reminder' } });
+      body.appendChild(top);
+      var holder = el('div');
+      body.appendChild(holder);
+      var rows = [];
+
+      function addRow(k) {
+        var box = el('div', 'ser-row');
+        box.appendChild(el('h3', null, 'Invoice ' + (k + 1)));
+        var form = el('div', 'adlg-form');
+        box.appendChild(form);
+        var id = 'ser' + k + '_';
+        var R = { box: box, pdf: null };
+        R.number = dlgField(form, id + 'no', 'Number', 'text', bumpNumber(first.number, k), { cls: 'half' });
+        R.amount = dlgField(form, id + 'amt', 'Amount (USD)', 'number', parseFloat(first.amount).toFixed(2), { attrs: { step: '0.01', min: '0.01' } });
+        var issued = addMonths(first.issued, k);
+        R.release = dlgField(form, id + 'rel', 'Release date', 'date', issued < todayYmd() ? todayYmd() : issued, { attrs: { min: todayYmd() } });
+        R.issued = dlgField(form, id + 'iss', 'Invoice date', 'date', issued);
+        R.due = dlgField(form, id + 'due', 'Due date', 'date', addMonths(first.due, k));
+        R.service = dlgField(form, id + 'svc', 'Service', 'text', bumpMonths(first.service, k), { cls: 'half' });
+        R.desc = dlgField(form, id + 'dsc', 'Description', 'text', bumpMonths(first.description, k), { cls: 'half' });
+        var file = dlgField(form, id + 'pdf', 'PDF', 'file', null, { cls: 'half', attrs: { accept: 'application/pdf,.pdf' } });
+        var note = el('div', 'hint');
+        note.hidden = true;
+        file.wrap.appendChild(note);
+        // The first invoice brings the PDF already dropped on the form.
+        if (k === 0 && invPending) {
+          R.pdf = { filename: invPending.filename, data: invPending.data, sha: invPending.bundle && invPending.bundle.sha };
+          note.textContent = 'Using ' + invPending.filename + '. Choose a file to replace it.';
+          note.hidden = false;
+        }
+        file.addEventListener('change', function () {
+          var picked = file.files[0];
+          R.pdf = null;
+          note.hidden = true;
+          if (!picked) return;
+          R.reading = true;
+          readPdfBundle(picked).then(function (b) {
+            if (file.files[0] !== picked) return;
+            R.pdf = { filename: b.name, data: b.data, sha: b.sha };
+            // The wrong month's PDF is the easy mistake here, so say what does not match.
+            var q = b.parsed || { number: b.name.replace(/\.pdf$/i, '') }, off = [];
+            if (q.number && q.number.toLowerCase() !== R.number.value.trim().toLowerCase()) off.push('is named ' + q.number);
+            if (q.amount != null && Math.round(q.amount * 100) !== Math.round(parseFloat(R.amount.value) * 100)) off.push('totals ' + money(Math.round(q.amount * 100)));
+            if (q.issued && q.issued !== R.issued.value) off.push('is dated ' + q.issued);
+            if (off.length) { note.textContent = 'Check this one: the PDF ' + off.join(', ') + '.'; note.hidden = false; }
+          }).catch(function () { note.textContent = 'That file could not be read.'; note.hidden = false; })
+            .then(function () { if (file.files[0] === picked) R.reading = false; });
+        });
+        holder.appendChild(box);
+        return R;
+      }
+      function sync() {
+        var n = Number(count.value);
+        while (rows.length < n) rows.push(addRow(rows.length));
+        rows.forEach(function (R, i) { R.box.hidden = i >= n; R.release.wrap.hidden = mode.value !== 'scheduled'; });
+        action.wrap.hidden = mode.value !== 'scheduled';
+      }
+      count.addEventListener('change', sync);
+      mode.addEventListener('change', sync);
+      sync();
+
+      return askDialog({
+        cls: 'ser',
+        title: 'Monthly series for ' + (first.company || first.contact_name || first.email),
+        lead: 'Each one stays hidden from ' + first.email + ' until it is sent or published. Everything is checked first: all of them are created, or none.',
+        body: body,
+        buttons: [{ label: 'Cancel', value: null }, { label: 'Create the series', value: 'made', cls: 'prim', act: function () {
+          var use = rows.slice(0, Number(count.value));
+          rows.forEach(function (R) { R.box.classList.remove('bad'); });
+          var bad = function (i, msg) { use[i].box.classList.add('bad'); use[i].box.scrollIntoView({ block: 'nearest' }); return { error: 'Invoice ' + (i + 1) + ': ' + msg }; };
+          var seen = {};
+          for (var i = 0; i < use.length; i++) {
+            var R = use[i];
+            if (R.reading) return bad(i, 'its PDF is still being read. Try again in a moment.');
+            if (!R.number.value.trim()) return bad(i, 'it needs a number.');
+            if (!(parseFloat(R.amount.value) > 0)) return bad(i, 'the amount is not valid.');
+            if (!R.issued.value) return bad(i, 'it needs an invoice date.');
+            if (mode.value === 'scheduled' && !R.release.value) return bad(i, 'it needs a release date.');
+            if (R.pdf && R.pdf.sha) {
+              if (seen[R.pdf.sha]) return bad(i, 'it has the same PDF as invoice ' + seen[R.pdf.sha] + '.');
+              seen[R.pdf.sha] = i + 1;
+            }
+          }
+          var bare = use.filter(function (R) { return !R.pdf; }).length;
+          if (bare && mode.value === 'scheduled' && action.value === 'send' &&
+              !confirm(bare + ' of these ' + (bare === 1 ? 'has' : 'have') + ' no PDF. An automatic send is held, and you are told, until one is attached. Create them anyway?')) return { error: 'Attach the missing PDFs, then create the series.' };
+          // PDFs already on another invoice are found before anything is created.
+          return Promise.all(use.map(function (R) {
+            return R.pdf && R.pdf.sha ? api('/admin/invoices/check?sha256=' + R.pdf.sha) : Promise.resolve({});
+          })).then(function (hits) {
+            for (var i = 0; i < hits.length; i++) if (hits[i] && hits[i].match) return bad(i, 'its PDF is already on invoice ' + hits[i].match.number + '.');
+            return api('/admin/invoices/series', { method: 'POST', body: {
+              email: first.email, company: first.company, contact_name: first.contact_name,
+              mode: mode.value, release_action: action.value, remind_days: days.value === '' ? null : Number(days.value),
+              invoices: use.map(function (R) {
+                return { number: R.number.value.trim(), amount_cents: Math.round(parseFloat(R.amount.value) * 100), service: R.service.value, description: R.desc.value,
+                  issued_at: dayToTs(R.issued.value), due_at: dayToTs(R.due.value), release_on: mode.value === 'scheduled' ? R.release.value : null };
+              }),
+            } }).then(function (r) {
+              if (!r.ok) return r.row ? bad(r.row - 1, String(r.message || r.error).replace(/^Invoice \d+: /, '')) : { error: r.message || 'Could not create them (' + (r.error || 'unknown') + ')' };
+              // One PDF at a time: a year of them in one request is more than the Worker holds.
+              var failed = [];
+              return use.reduce(function (chain, R, i) {
+                return chain.then(function () {
+                  if (!R.pdf) return null;
+                  return api('/admin/invoices/' + r.invoices[i].id + '/pdf', { method: 'POST', body: { filename: R.pdf.filename, data: R.pdf.data } })
+                    .then(function (a) { if (!a.ok) failed.push(r.invoices[i].number); }, function () { failed.push(r.invoices[i].number); });
+                });
+              }, Promise.resolve()).then(function () {
+                resetInvoiceForm();
+                showInvoicesView('drafts');
+                if (failed.length) alert('All ' + use.length + ' invoices were created, but the PDF did not attach to ' + failed.join(', ') + '. Attach it from the invoice.');
+                else toast(use.length + ' invoices created. The customer cannot see them yet.');
+                return null;
+              });
+            });
+          });
+        } }],
+      });
+    }
+    document.getElementById('invSeries').addEventListener('click', invoiceSeries);
+
+    // The "when" fields on the form, shown for the choice that uses them.
+    var invMode = document.getElementById('invMode');
+    function syncWhen() {
+      var m = invMode.value;
+      Array.prototype.forEach.call(document.querySelectorAll('.inv-when [data-when]'), function (x) {
+        x.hidden = x.getAttribute('data-when').split(' ').indexOf(m) < 0;
+      });
+      var rel = document.getElementById('invRelease');
+      rel.min = todayYmd();
+      rel.required = m === 'scheduled';
+      if (m === 'scheduled' && !rel.value) {
+        var iss = document.getElementById('invIssued').value;
+        if (iss >= todayYmd()) rel.value = iss;
+      }
+      document.getElementById('invCreate').textContent = m === 'open' ? 'Create & get pay link' : m === 'draft' ? 'Save as draft' : 'Schedule invoice';
+    }
+    invMode.addEventListener('change', function () {
+      // Three days ahead is the default for a schedule; a plain draft starts with none.
+      document.getElementById('invRemind').value = invMode.value === 'scheduled' ? '3' : '';
+      syncWhen();
+    });
+
     function copyPayLink(v) {
       api('/admin/invoices/' + v.id + '/paylink', { method: 'POST', body: {} }).then(function (r) {
-        if (!r.ok) return toast('Could not mint a link');
+        if (!r.ok) return toast(r.message || 'Could not mint a link');
         navigator.clipboard.writeText(r.pay_url).then(
           function () { toast('Pay link copied'); },
           function () { invPayLink.hidden = false; invPayLink.textContent = r.pay_url; }
@@ -5826,7 +6161,7 @@
     function askDialog(o) {
       return new Promise(function (resolve) {
         var dlg = document.createElement('dialog');
-        dlg.className = 'adlg';
+        dlg.className = 'adlg' + (o.cls ? ' ' + o.cls : '');
         var h = el('h2', null, o.title);
         h.id = 'adlgT' + Date.now();
         dlg.setAttribute('aria-labelledby', h.id);
@@ -6228,22 +6563,26 @@
     function showCreated(r, payload) {
       invCreated.hidden = false;
       invCreated.textContent = '';
-      invCreated.appendChild(el('h3', null, 'Invoice ' + payload.number + ' created'));
-      var v = { id: r.id, number: payload.number, has_pdf: !!r.pdf, email: payload.email };
+      var hidden = r.status === 'draft';
+      invCreated.appendChild(el('h3', null, 'Invoice ' + payload.number + (!hidden ? ' created' : r.release_on ? ' scheduled for ' + dayLabel(r.release_on) : ' saved as a draft')));
+      var v = { id: r.id, number: payload.number, has_pdf: !!r.pdf, email: payload.email, status: r.status, due_at: payload.due_at };
       var p = el('p');
       p.textContent = money(payload.amount_cents) + ' to ' + payload.email +
         (r.pdf ? ', PDF attached (' + r.pdf.filename + ').' :
          r.pdf_error ? '. The PDF was NOT attached (' + (r.pdf_error === 'not_pdf' ? 'not a PDF' : r.pdf_error) + ') -- attach it from the card below.' :
-         ', no PDF attached.');
+         ', no PDF attached.') +
+        (hidden ? ' The customer cannot see it until you send or publish it' + (r.release_on && payload.release_action === 'send' ? ', or until it sends itself that day.' : '.') : '');
       invCreated.appendChild(p);
       var acts = el('div', 'inv-actions');
-      var send = el('button', 'prim', 'Email invoice to customer');
+      var send = el('button', hidden ? null : 'prim', hidden ? 'Send it now' : 'Email invoice to customer');
       send.type = 'button';
-      // Enabled only once a pay link exists: the email is built around it.
-      send.disabled = !r.pay_url;
+      // Enabled only once a pay link exists: the email is built around it. A draft gets
+      // its link as it is sent.
+      send.disabled = !r.pay_url && !hidden;
       send.addEventListener('click', function () {
         sendInvoiceMail(v, send, function (res) {
           send.textContent = 'Sent ✓ (send again)';
+          v.status = 'open';
           loadInvoices();
         });
       });
@@ -6256,7 +6595,7 @@
           function () { toast('Pay link copied'); },
           function () { invPayLink.hidden = false; invPayLink.textContent = r.pay_url; });
       });
-      acts.appendChild(copy);
+      if (!hidden) acts.appendChild(copy);
       if (r.pdf) {
         var a = el('a', 'pill', 'Open PDF');
         a.href = pdfHref(v); a.target = '_blank'; a.rel = 'noopener';
@@ -6284,6 +6623,15 @@
       // The lines ride along with the create: one action, one request. A line with no
       // description is dropped rather than stored blank.
       if (invItems && invItems.get().length) payload.items = invItems.get();
+      if (invMode.value !== 'open') {
+        payload.mode = invMode.value;
+        var ahead = document.getElementById('invRemind').value;
+        payload.remind_days = ahead === '' ? null : Number(ahead);
+        if (payload.mode === 'scheduled') {
+          payload.release_on = document.getElementById('invRelease').value;
+          payload.release_action = document.getElementById('invAction').value;
+        }
+      }
 
       var btn = document.getElementById('invCreate');
       btn.disabled = true;
@@ -6298,14 +6646,16 @@
           }
           toast(r.error === 'duplicate_number' ? 'That invoice number already exists'
               : r.error === 'invalid_amount' ? 'The amount is not valid'
+              : r.message ? r.message
               : 'Could not create (' + (r.error || 'unknown') + ')');
           return;
         }
         if (r.pay_url && navigator.clipboard) navigator.clipboard.writeText(r.pay_url).then(function () {}, function () {});
-        toast('Invoice created' + (r.pay_url ? ', pay link copied' : ''));
+        toast(r.status === 'draft' ? (r.release_on ? 'Invoice scheduled' : 'Draft saved') : 'Invoice created' + (r.pay_url ? ', pay link copied' : ''));
         // The form clears for the next one; the created box keeps this one's
         // buttons until the next PDF lands or Clear is pressed.
         invForm.reset();
+        syncWhen();
         clearPdf();
         invSelected = null;
         invCustSel.hidden = true;
@@ -6322,7 +6672,7 @@
       var right = el('span');
       if (v.overdue) { right.appendChild(badge('overdue', '#ef4444')); right.appendChild(document.createTextNode(' ')); }
       if (v.archived) { right.appendChild(badge('archived', '#6a8ba8')); right.appendChild(document.createTextNode(' ')); }
-      right.appendChild(badge(v.status, STATUS_COLOR[v.status] || '#8aa48d'));
+      right.appendChild(badge(v.status === 'draft' ? draftLabel(v) : v.status, STATUS_COLOR[v.status] || '#8aa48d'));
       right.appendChild(document.createTextNode(' '));
       right.appendChild(el('span', 'inv-amt', money(v.amount_cents)));
       top.appendChild(right);
@@ -6335,6 +6685,12 @@
       if (v.due_at) when.push((v.overdue ? 'Was due ' : 'Due ') + fmtDate(v.due_at));
       if (v.paid_at) when.push('Paid ' + fmtDate(v.paid_at));
       if (when.length) d.appendChild(el('div', 'inv-meta', when.join(' · ')));
+      if (v.status === 'draft') {
+        d.appendChild(el('div', 'inv-meta pending-line', 'Hidden from the customer · ' + draftWhen(v) +
+          (v.remind_days ? ' · early reminder ' + v.remind_days + (v.remind_days === 1 ? ' day' : ' days') + ' before the invoice date' : '')));
+        if (v.sending) d.appendChild(el('div', 'inv-meta', 'Being sent right now.'));
+        else if (v.send_error) { var se = el('div', 'inv-meta'); se.appendChild(el('span', 'nopdf', DRAFT_SEND_ERROR[v.send_error] || v.send_error)); d.appendChild(se); }
+      }
 
       var st = el('div', 'inv-meta');
       if (v.sent_at) st.appendChild(el('span', 'sent', 'Emailed ' + fmt(v.sent_at)));
@@ -6471,6 +6827,13 @@
           sendInvoiceMail(v, send, function () { loadInvoices(); });
         });
       }
+      if (v.status === 'draft') {
+        var sendDraftBtn = act('Send', 'prim', function () {
+          sendInvoiceMail(v, sendDraftBtn, function () { loadInvoices(); });
+        });
+        act('Publish without emailing', null, function () { publishInvoice(v); });
+        act(v.release_on ? 'Reschedule' : 'Schedule', null, function () { rescheduleInvoice(v); });
+      }
       if (v.status === 'open' || v.status === 'paid') {
         var paidInv = v.status === 'paid';
         smsAction(acts, paidInv ? 'Text receipt' : 'Text invoice', 'invoice=' + v.id, function () {
@@ -6516,6 +6879,9 @@
           editInvoiceDetails(v, function () { loadInvoices(); });
         });
       }
+      if (v.status === 'draft') act('Delete', 'danger', function () { deleteInvoiceAsk(v); });
+      // Only one that never went out. The Worker checks the rest: texts, reminders, payments.
+      if (v.status === 'open' && !v.sent_at && !v.reminder_stage) act('Move to draft', null, function () { backToDraft(v); });
       if (v.status === 'open' || v.status === 'pending') {
         act(v.status === 'pending' ? 'Confirm received' : 'Mark paid', v.status === 'pending' ? 'prim' : null, function () {
           api('/admin/invoices/' + v.id, { method: 'PATCH', body: { status: 'paid' } })
@@ -6540,23 +6906,10 @@
             api('/admin/invoices/' + v.id, { method: 'PATCH', body: { status: 'open' } })
               .then(function (r) { toast(r.ok ? 'Reopened' : 'Failed'); loadInvoices(); });
           });
-          // Only offered on a voided invoice, which is the only kind the Worker will
-          // delete. The number is typed back because this is the one action here that
+          // Offered on a voided invoice, and on a draft above: the only kinds the Worker
+          // will delete. The number is typed back because this is the one action here that
           // cannot be undone.
-          act('Delete', 'danger', function () {
-            var typed = prompt('Delete ' + v.number + ' permanently?\n\n' +
-              'This cannot be undone. Line items and the PDF go with it; a parts purchase filed ' +
-              'against it is kept and goes back to being unrecovered.\n\n' +
-              'Type the invoice number to confirm:');
-            if (typed === null) return;
-            api('/admin/invoices/' + v.id, { method: 'DELETE', body: { confirm: typed } })
-              .then(function (r) {
-                if (!r || !r.ok) return alert((r && r.message) || 'Could not delete it.');
-                var n = r.detached && r.detached.parts;
-                toast('Deleted ' + r.number + (n ? ' · ' + n + ' parts purchase unlinked' : ''));
-                loadInvoices();
-              });
-          });
+          act('Delete', 'danger', function () { deleteInvoiceAsk(v); });
         }
       }
       d.appendChild(acts);
@@ -6573,9 +6926,11 @@
           return;
         }
         var list = r.invoices || [];
+        document.getElementById('invDraftPill').textContent = 'Drafts & scheduled' + (r.drafts ? ' (' + r.drafts + ')' : '');
         if (!list.length) {
           invListEl.appendChild(el('div', 'state',
-            invSearch ? 'Nothing matches "' + invSearch + '" in ' + invView + '.'
+            invSearch ? 'Nothing matches "' + invSearch + '" in ' + (invView === 'drafts' ? 'drafts & scheduled' : invView) + '.'
+            : invView === 'drafts' ? 'No drafts or scheduled invoices.'
             : invView === 'open' ? 'Nothing open. Create one above.'
             : 'Nothing in ' + invView + '.'));
           return;
@@ -6703,8 +7058,10 @@
       var badges = [];
       if (v.overdue) badges.push(badge('overdue', '#ef4444'));
       if (v.archived) badges.push(badge('archived', '#6a8ba8'));
-      badges.push(badge(v.status, STATUS_COLOR[v.status] || '#8aa48d'));
+      if (v.status === 'draft' && v.send_error) badges.push(badge('not sent', '#ef4444'));
+      badges.push(badge(v.status === 'draft' ? draftLabel(v) : v.status, STATUS_COLOR[v.status] || '#8aa48d'));
       var when = [];
+      if (v.status === 'draft') when.push(draftWhen(v));
       if (v.issued_at) when.push('Issued ' + fmtDate(v.issued_at));
       if (v.due_at && v.status !== 'paid') when.push((v.overdue ? 'Was due ' : 'Due ') + fmtDate(v.due_at));
       if (v.paid_at) when.push('Paid ' + fmtDate(v.paid_at));
@@ -12615,8 +12972,9 @@
           right.appendChild(badge('overdue', '#ef4444'));
           right.appendChild(document.createTextNode(' '));
         }
-        right.appendChild(badge(i.status, STATUS_COLOR[i.status] || '#8aa48d'));
+        right.appendChild(badge(i.status === 'draft' ? draftLabel(i) : i.status, STATUS_COLOR[i.status] || '#8aa48d'));
         var sub = [
+          i.status === 'draft' ? 'hidden from the customer' + (i.release_on ? ' until ' + dayLabel(i.release_on) : '') : '',
           i.issued_at ? 'Issued ' + fmtDate(i.issued_at) : '',
           i.due_at ? 'due ' + fmtDate(i.due_at) : '',
           i.paid_at ? 'paid ' + fmtDate(i.paid_at) : '',
@@ -16819,10 +17177,10 @@
     }
 
     // Invoices a deposit could have paid: open and reported ones first, then the rest,
-    // newest first. Voided invoices are never offered.
+    // newest first. Voided invoices and drafts are never offered.
     function lgInvoiceChoices() {
       return api('/admin/invoices?view=all').then(function (r) {
-        var list = ((r && r.invoices) || []).filter(function (v) { return v.status !== 'void'; });
+        var list = ((r && r.invoices) || []).filter(function (v) { return v.status !== 'void' && v.status !== 'draft'; });
         var rank = { pending: 0, open: 1, paid: 2 };
         list.sort(function (x, y) {
           return (rank[x.status] - rank[y.status]) || ((y.issued_at || y.created_at || 0) - (x.issued_at || x.created_at || 0));
