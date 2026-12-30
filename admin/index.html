@@ -2188,8 +2188,85 @@
     .mks-blocked { margin-top:0.6rem; padding:0.6rem 0.75rem; border:1px solid var(--gold); border-radius:8px; font-size:0.8rem; line-height:1.5; }
     .mks-blocked b { display:block; margin-bottom:0.2rem; }
     .mk-chips { display:flex; flex-wrap:wrap; gap:0.3rem; margin:0.6rem 0 0.8rem; }
-    .mk-stagebox { display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; }
-    .mk-stagebox select { min-height:40px; }
+    /* The lead card: who, the stage track, actions, four facts, then the timeline. --lc is the stage's color. */
+    .ct-panel.lc { position:relative; overflow:hidden; padding:0; }
+    .lc > *:not(.lc-hero) { margin-left:1.2rem; margin-right:1.2rem; }
+    .lc > .pane { padding-bottom:1.2rem; }
+    .lc-hero { padding:0.9rem 1.2rem 1.1rem; background:radial-gradient(120% 160% at 0% 0%, color-mix(in srgb,var(--lc) 20%,transparent), transparent 62%); border-top:3px solid var(--lc); }
+    .lc-top { display:flex; align-items:center; justify-content:space-between; gap:0.7rem; margin-bottom:0.9rem; }
+    .lc-meta { font-size:0.76rem; color:var(--muted); text-align:right; }
+    .lc-id { display:flex; align-items:center; gap:1rem; }
+    .lc-av { flex:0 0 64px; height:64px; border-radius:18px; display:grid; place-items:center; font:800 1.35rem "Montserrat",sans-serif; color:var(--lc); background:color-mix(in srgb,var(--lc) 16%,var(--bg)); border:1px solid color-mix(in srgb,var(--lc) 55%,transparent); }
+    .lc-main { min-width:0; }
+    .lc-main h2 { font:800 1.45rem/1.2 "Montserrat",sans-serif; margin:0 0 0.3rem; overflow-wrap:anywhere; }
+    .lc-reach { display:flex; flex-wrap:wrap; gap:0.25rem 1.1rem; font-size:0.86rem; }
+    .lc-reach span { display:inline-flex; align-items:center; gap:0.4rem; min-width:0; overflow-wrap:anywhere; }
+    .lc-reach i { color:var(--muted); font-size:0.78rem; }
+    .lc-reach a, .lc-copy { color:var(--text); text-decoration:none; background:none; border:0; padding:0.2rem 0; font:inherit; text-align:left; cursor:pointer; overflow-wrap:anywhere; }
+    .lc-reach a:hover, .lc-copy:hover { color:var(--gold); text-decoration:underline; }
+    .lc-tags { display:flex; flex-wrap:wrap; gap:0.3rem; margin-top:0.45rem; }
+    .lc-stage { display:flex; align-items:flex-start; gap:1rem; margin-top:1rem; }
+    .lc-track { flex:1 1 auto; min-width:0; position:relative; display:flex; list-style:none; margin:0; padding:0.4rem 0 0; overflow-x:auto; scrollbar-width:none; }
+    .lc-track::-webkit-scrollbar { display:none; }
+    .lc-track li { flex:1 0 4.6rem; position:relative; }
+    .lc-track li + li::before { content:""; position:absolute; top:12px; left:calc(-50% + 13px); right:calc(50% + 13px); height:2px; background:var(--line); }
+    .lc-track li.done + li::before { background:var(--gold); }
+    .lc-step { width:100%; min-height:48px; display:flex; flex-direction:column; align-items:center; gap:0.4rem; background:none; border:0; padding:0; color:var(--muted); font:600 0.68rem/1.2 "Inter",sans-serif; cursor:pointer; }
+    .lc-dot { width:26px; height:26px; border-radius:50%; display:grid; place-items:center; border:2px solid var(--line); background:var(--card); font-size:0.66rem; color:#0d1710; }
+    .lc-step:hover .lc-dot { border-color:var(--text); } .lc-step:hover { color:var(--text); }
+    .lc-step:focus-visible { outline:2px solid var(--gold); outline-offset:2px; border-radius:8px; }
+    .lc-track .done .lc-dot { background:var(--gold); border-color:var(--gold); }
+    .lc-track .now .lc-dot { border-color:var(--lc); background:var(--lc); box-shadow:0 0 0 4px color-mix(in srgb,var(--lc) 28%,transparent); }
+    .lc-track .now .lc-step { color:var(--text); font-weight:800; cursor:default; }
+    .lc-track.off { opacity:0.55; }
+    .lc-off { flex:0 0 auto; display:flex; flex-direction:column; gap:0.3rem; padding-left:1rem; border-left:1px solid var(--line); }
+    .lc-offbtn { min-height:28px; padding:0.15rem 0.7rem; border-radius:999px; border:1px solid var(--line); background:none; color:var(--muted); font:600 0.7rem "Inter",sans-serif; cursor:pointer; }
+    .lc-offbtn:hover { color:var(--text); border-color:var(--text); }
+    .lc-offbtn.on.parked { background:#6b7280; border-color:#6b7280; color:#fff; } .lc-offbtn.on.lost { background:#b91c1c; border-color:#b91c1c; color:#fff; }
+    .lc-acts { display:flex; flex-wrap:wrap; gap:0.45rem; margin-top:1.1rem; }
+    .lc-acts .ct-btn { display:inline-flex; align-items:center; gap:0.45rem; min-height:40px; padding:0.45rem 0.95rem; }
+    .lc-acts .ct-btn.on { color:var(--gold); border-color:var(--gold); }
+    .lc-gap { flex:1 1 auto; }
+    .lc-facts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin-top:1.1rem; margin-bottom:1.1rem; border:1px solid var(--line); border-radius:12px; background:var(--bg); }
+    .lc-fact { padding:0.65rem 0.9rem; min-width:0; } .lc-fact + .lc-fact { border-left:1px solid var(--line); }
+    .lc-fact s { display:block; text-decoration:none; font-size:0.72rem; color:var(--muted); }
+    .lc-fact b { display:block; font:700 0.98rem/1.35 "Montserrat",sans-serif; overflow-wrap:anywhere; }
+    .lc-fact span { font-size:0.74rem; color:var(--muted); }
+    .lc-fact.good b { color:#22c55e; } .lc-fact.late b, .lc-fact.late span { color:#f87171; }
+    .lc-tl { position:relative; padding-left:3rem; }
+    .lc-tl::before { content:""; position:absolute; left:17px; top:0.6rem; bottom:0.6rem; width:2px; background:var(--line); }
+    .lc-day { position:relative; display:flex; align-items:baseline; gap:0.6rem; font:700 0.82rem "Montserrat",sans-serif; margin:1.1rem 0 0.6rem; }
+    .lc-day:first-child { margin-top:0; }
+    .lc-day::before { content:""; position:absolute; left:calc(-3rem + 13px); top:0.35rem; width:10px; height:10px; border-radius:50%; background:var(--muted); box-shadow:0 0 0 4px var(--card); }
+    .lc-day s { text-decoration:none; font:400 0.76rem "Inter",sans-serif; color:var(--muted); }
+    .lc-ev { position:relative; margin-bottom:0.6rem; --ev:var(--muted); } .lc-ev.out { --ev:var(--gold); } .lc-ev.in { --ev:#22c55e; }
+    .lc-node { position:absolute; left:-3rem; top:0.35rem; width:36px; height:36px; border-radius:50%; display:grid; place-items:center; font-size:0.8rem; color:var(--ev); background:color-mix(in srgb,var(--ev) 14%,var(--card)); border:1px solid var(--ev); box-shadow:0 0 0 4px var(--card); }
+    .lc-ev.sys .lc-node { left:calc(-3rem + 7px); top:0; width:22px; height:22px; font-size:0.58rem; border-color:var(--line); background:var(--card); }
+    .lc-sys { display:block; font-size:0.8rem; color:var(--muted); padding:0.05rem 0; overflow-wrap:anywhere; }
+    .lc-card { border:1px solid var(--line); border-radius:12px; background:var(--card-2); padding:0.6rem 0.85rem 0.7rem; }
+    .lc-ev.in .lc-card { background:rgba(34,197,94,0.08); border-color:rgba(34,197,94,0.35); }
+    .lc-ev.note .lc-card { background:none; border-style:dashed; }
+    .lc-evh { display:flex; align-items:center; gap:0 0.6rem; } .lc-evh b { font-size:0.86rem; color:var(--ev); white-space:nowrap; } .lc-ev.note .lc-evh b { color:var(--text); }
+    .lc-evh span { font-size:0.76rem; color:var(--muted); }
+    .lc-rm { margin:-0.35rem -0.5rem -0.35rem auto; width:36px; height:36px; background:none; border:0; border-radius:8px; color:var(--muted); cursor:pointer; opacity:0.6; }
+    .lc-rm:hover, .lc-rm:focus-visible { opacity:1; color:#f87171; }
+    .lc-subj { font-weight:600; font-size:0.92rem; margin-top:0.1rem; overflow-wrap:anywhere; }
+    .lc-note, .lc-text { font-size:0.87rem; line-height:1.55; white-space:pre-wrap; overflow-wrap:anywhere; margin-top:0.2rem; }
+    .lc-text { color:#b9cbbb; } .lc-text.open { color:var(--text); max-height:30rem; overflow:auto; }
+    .lc-more { background:none; border:0; padding:0.35rem 0 0; font:600 0.8rem "Inter",sans-serif; color:var(--green); cursor:pointer; }
+    .lc-more:hover { text-decoration:underline; }
+    .lc-pick { display:flex; flex-wrap:wrap; gap:0.35rem; }
+    .lc-pick button { display:inline-flex; align-items:center; gap:0.4rem; min-height:38px; padding:0.3rem 0.8rem; border:1px solid var(--line); border-radius:9px; background:var(--bg); color:var(--muted); font:600 0.8rem "Inter",sans-serif; cursor:pointer; }
+    .lc-pick button.on { color:var(--gold); border-color:var(--gold); background:rgba(200,152,48,0.12); }
+    .lc-dlg textarea { width:100%; padding:0.6rem 0.7rem; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:8px; font:inherit; font-size:0.9rem; resize:vertical; }
+    @media (max-width:640px) {
+      .lc > *:not(.lc-hero) { margin-left:0.8rem; margin-right:0.8rem; } .lc-hero { padding:0.8rem 0.8rem 0.9rem; }
+      .lc-av { flex-basis:48px; height:48px; border-radius:14px; font-size:1.05rem; } .lc-id { gap:0.75rem; align-items:flex-start; } .lc-main h2 { font-size:1.15rem; }
+      .lc-stage { flex-direction:column; gap:0.6rem; } .lc-track { align-self:stretch; } .lc-off { flex-direction:row; padding-left:0; border-left:0; }
+      .lc-acts { display:grid; grid-template-columns:1fr 1fr; } .lc-acts .ct-btn { justify-content:center; } .lc-acts .prim { grid-column:1 / -1; } .lc-gap { display:none; }
+      .lc-facts { grid-template-columns:1fr 1fr; } .lc-fact:nth-child(3) { border-left:0; } .lc-fact:nth-child(n+3) { border-top:1px solid var(--line); }
+      .lc-tl { padding-left:2.6rem; } .lc-node { left:-2.6rem; } .lc-ev.sys .lc-node { left:calc(-2.6rem + 7px); } .lc-day::before { left:calc(-2.6rem + 13px); }
+    }
     .mk-notes { margin-top:0.9rem; }
     .mk-notes textarea { width:100%; box-sizing:border-box; }
     .mk-check { display:flex; align-items:center; gap:0.45rem; margin-top:0.7rem; font-size:0.85rem; }
@@ -26368,49 +26445,9 @@
       var host = document.getElementById('mkOne');
       document.getElementById('mkList').hidden = true;
       host.hidden = false; host.textContent = '';
-      var panel = el('div', 'ct-panel');
-      var back = el('button', 'ct-btn sm', '‹ All leads'); back.type = 'button';
-      back.addEventListener('click', function () { mkClose(); loadMarketing(); });
-      panel.appendChild(back);
-
-      var head = el('div', 'ct-head');
-      var hl = el('div');
-      hl.appendChild(el('div', 'sub', [l.number, l.source, l.vertical, l.city].filter(Boolean).join(' · ')));
-      hl.appendChild(el('h2', null, mkName(l)));
-      var who = el('div', 'sub');
-      if (l.domain) {
-        var site = el('a', null, l.domain); site.href = 'https://' + l.domain; site.target = '_blank'; site.rel = 'noopener noreferrer'; site.style.color = 'inherit';
-        who.appendChild(site);
-      }
-      var bits = [l.contact_name, l.email, fmtPhone(l.phone)].filter(Boolean).join(' · ');
-      if (bits) who.appendChild(document.createTextNode((l.domain ? ' · ' : '') + bits));
-      if (l.account_id) {
-        who.appendChild(document.createTextNode(' · '));
-        var ca = el('a', null, 'Customer file'); ca.href = l.org_id ? '#o=' + l.org_id : '#c=' + l.account_id; ca.style.color = 'inherit';
-        who.appendChild(ca);
-      }
-      hl.appendChild(who);
-      head.appendChild(hl);
-
-      // Stage. Won is reached through Convert, not picked here.
-      var stageBox = el('div', 'mk-stagebox');
-      var st = ctSelect((mkVocab ? mkVocab.stages : [l.stage]).filter(function (s) { return s !== 'won' || l.stage === 'won'; })
-        .map(function (s) { return [s, mkStageLabel(s)]; }), l.stage);
-      st.setAttribute('aria-label', 'Stage');
-      st.addEventListener('change', function () {
-        var to = st.value, note = '';
-        if (to === 'lost') { note = window.prompt('Why was it lost? (optional)') ; if (note === null) { st.value = l.stage; return; } }
-        mkApi('/stage', 'POST', { stage: to, note: note || '' }, 'Moved to ' + mkStageLabel(to));
-      });
-      stageBox.appendChild(st);
-      if (l.stage !== 'won' && !l.account_id && !l.archived_at) {
-        stageBox.appendChild(licAction(l.flagged_at ? 'Kept for later' : 'Keep for later', 'ct-btn', function () { mkFlagAsk([l]).then(function (v) { if (v) mkOpen(l.id, true); }); }));
-        stageBox.appendChild(licAction('Archive', 'ct-btn', function () {
-          api('/admin/leads/' + l.id + '/archive', { method: 'POST' }).then(function (r) { if (!r.ok) return toast(mkErr(r)); toast('Archived'); mkClose(); loadMarketing(); });
-        }));
-      }
-      head.appendChild(stageBox);
-      panel.appendChild(head);
+      var panel = el('div', 'ct-panel lc');
+      panel.style.setProperty('--lc', MK_STAGE_COLOR[l.stage] || '#8aa48d');
+      panel.appendChild(mkHero(d));
 
       if (l.archived_at) {
         var an = el('div', 'mk-archnote');
@@ -26418,18 +26455,11 @@
         an.appendChild(licAction('Restore to the list', 'ct-btn prim', function () { mkApi('/restore', 'POST', {}, 'Back on the list'); }));
         panel.appendChild(an);
       }
-      var chips = el('div', 'chips mk-chips');
-      chips.appendChild(badge(mkStageLabel(l.stage), MK_STAGE_COLOR[l.stage] || '#8aa48d'));
-      if (l.verdict) chips.appendChild(el('span', 'ct-chip gold', l.verdict));
-      if (l.engine_priority) chips.appendChild(el('span', 'ct-chip', 'Scan ' + l.engine_priority));
-      if (l.grade) chips.appendChild(el('span', 'ct-chip', 'Grade ' + l.grade + (l.score != null ? ' (' + l.score + ')' : '')));
-      if (l.archetype) chips.appendChild(el('span', 'ct-chip', l.archetype));
-      if (l.next_due) chips.appendChild(el('span', 'ct-chip ' + (l.next_due <= Date.now() / 1000 ? 'red' : ''), (l.next_action || 'Follow up') + ' · ' + fmtDate(l.next_due)));
-      if (l.flagged_at) chips.appendChild(el('span', 'ct-chip gold', 'Kept for later' + (l.flag_note && !l.flag_until ? ': ' + l.flag_note : '')));
-      if (l.replied_at) chips.appendChild(el('span', 'ct-chip green', 'Replied ' + fmtDate(l.replied_at)));
-      panel.appendChild(chips);
+      panel.appendChild(mkTrack(d));
+      panel.appendChild(mkActions(d));
+      panel.appendChild(mkFacts(d));
 
-      var tabs = paneTabs(panel, ['Overview', 'Contact log', 'Report card', 'Emails', 'Quotes', 'Appointments'], 'lead');
+      var tabs = paneTabs(panel, ['Timeline', 'Details', 'Report card', 'Emails', 'Quotes', 'Appointments'], 'lead');
       tabs.count('Appointments', (d.appointments || []).length);
       (function () {
         var host = tabs.pane('Appointments');
@@ -26440,16 +26470,193 @@
         else host.appendChild(el('div', 'row-sub', 'Add an email to this lead to book an appointment with them.'));
         apptHistoryRows(host, d.appointments || []);
       })();
-      tabs.count('Contact log', d.events.filter(function (e) { return ['touch', 'reply', 'note'].indexOf(e.kind) >= 0; }).length);
+      tabs.count('Timeline', d.events.filter(function (e) { return ['touch', 'reply', 'note'].indexOf(e.kind) >= 0; }).length);
       tabs.count('Report card', d.audits.length);
       tabs.count('Emails', d.drafts.length);
       tabs.count('Quotes', d.quotes.length);
-      mkOverview(tabs.pane('Overview'), d);
-      mkLog(tabs.pane('Contact log'), d);
+      mkTimeline(tabs.pane('Timeline'), d);
+      mkOverview(tabs.pane('Details'), d);
       mkAudits(tabs.pane('Report card'), d);
       mkEmails(tabs.pane('Emails'), d);
       mkQuotes(tabs.pane('Quotes'), d);
       host.appendChild(panel);
+      // On a phone the stage track scrolls: start it at the stage they are in.
+      var tr = panel.querySelector('.lc-track'), now = tr && tr.querySelector('.now');
+      if (now && tr.scrollWidth > tr.clientWidth) tr.scrollLeft = now.offsetLeft - tr.clientWidth / 2 + now.offsetWidth / 2;
+    }
+
+    // ---- the lead card ----
+    function mkIcon(name) { var i = el('i', 'fa-solid ' + name); i.setAttribute('aria-hidden', 'true'); return i; }
+    function mkIconBtn(icon, label, cls, fn) {
+      var b = licAction('', 'ct-btn' + (cls ? ' ' + cls : ''), fn);
+      b.appendChild(mkIcon(icon)); b.appendChild(document.createTextNode(label));
+      return b;
+    }
+
+    // Who they are: name, how to reach them, and the few tags worth seeing first.
+    function mkHero(d) {
+      var l = d.lead, hero = el('div', 'lc-hero');
+      var top = el('div', 'lc-top');
+      top.appendChild(licAction('‹ All leads', 'ct-btn sm', function () { mkClose(); loadMarketing(); }));
+      top.appendChild(el('span', 'lc-meta', [l.number, l.source, l.vertical, l.city].filter(Boolean).join(' · ')));
+      hero.appendChild(top);
+      var id = el('div', 'lc-id');
+      var w = String(l.company || l.contact_name || l.domain || l.email || '?').replace(/@.*/, '').split(/[\s._-]+/).filter(Boolean);
+      var av = el('div', 'lc-av', ((w[0] || '?')[0] + (w.length > 1 ? w[w.length - 1][0] : '')).toUpperCase());
+      av.setAttribute('aria-hidden', 'true');
+      id.appendChild(av);
+      var main = el('div', 'lc-main');
+      main.appendChild(el('h2', null, mkName(l)));
+      var reach = el('div', 'lc-reach');
+      var bit = function (icon, node) { var x = el('span'); x.appendChild(mkIcon(icon)); x.appendChild(node); reach.appendChild(x); };
+      if (l.contact_name && l.contact_name !== mkName(l)) bit('fa-user', document.createTextNode(l.contact_name));
+      if (l.email) {
+        var copy = licAction(l.email, 'lc-copy', function () {
+          if (navigator.clipboard) navigator.clipboard.writeText(l.email).then(function () { toast('Email address copied'); }, function () { toast('Could not copy it'); });
+        });
+        copy.title = 'Copy the address';
+        bit('fa-envelope', copy);
+      }
+      if (l.phone) { var ph = el('a', null, fmtPhone(l.phone)); ph.href = 'tel:' + String(l.phone).replace(/[^\d+]/g, ''); bit('fa-phone', ph); }
+      if (l.domain) { var site = el('a', null, l.domain); site.href = 'https://' + l.domain; site.target = '_blank'; site.rel = 'noopener noreferrer'; bit('fa-globe', site); }
+      if (l.account_id) { var ca = el('a', null, 'Customer file'); ca.href = l.org_id ? '#o=' + l.org_id : '#c=' + l.account_id; bit('fa-address-card', ca); }
+      main.appendChild(reach);
+      var tags = el('div', 'lc-tags');
+      if (l.verdict) tags.appendChild(el('span', 'ct-chip gold', l.verdict));
+      if (l.engine_priority) tags.appendChild(el('span', 'ct-chip', 'Scan ' + l.engine_priority));
+      if (l.archetype) tags.appendChild(el('span', 'ct-chip', l.archetype));
+      if (l.flagged_at) tags.appendChild(el('span', 'ct-chip gold', 'Kept for later' + (l.flag_note && !l.flag_until ? ': ' + l.flag_note : '')));
+      if (tags.childNodes.length) main.appendChild(tags);
+      id.appendChild(main);
+      hero.appendChild(id);
+      return hero;
+    }
+
+    // The pipeline as a track. A step moves the lead there. Won is reached through
+    // Convert, so that step opens Details instead; Lost and Parked sit off the track.
+    var MK_TRACK = ['new', 'researching', 'ready', 'contacted', 'replied', 'meeting', 'quoted', 'won'];
+    function mkSetStage(l, to) {
+      if (to === l.stage) return;
+      var note = '';
+      if (to === 'lost') { note = window.prompt('Why was it lost? (optional)'); if (note === null) return; }
+      mkApi('/stage', 'POST', { stage: to, note: note }, 'Moved to ' + mkStageLabel(to));
+    }
+    function mkTrack(d) {
+      var l = d.lead, at = MK_TRACK.indexOf(l.stage);
+      var wrap = el('div', 'lc-stage');
+      var ol = el('ol', 'lc-track' + (at < 0 ? ' off' : ''));
+      ol.setAttribute('aria-label', 'Stage');
+      MK_TRACK.forEach(function (s, i) {
+        var li = el('li', i < at ? 'done' : i === at ? 'now' : '');
+        var b = licAction('', 'lc-step', function () {
+          if (s !== 'won') return mkSetStage(l, s);
+          if (l.account_id) return;
+          mkGoTab('Details');
+          var c = document.querySelector('#mkOne .lc-convert'); if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+        if (i === at) b.setAttribute('aria-current', 'step');
+        b.title = i === at ? 'They are here' : s === 'won' ? 'Convert them to a customer' : 'Move to ' + mkStageLabel(s);
+        var dot = el('span', 'lc-dot'); if (i < at || (i === at && s === 'won')) dot.appendChild(mkIcon('fa-check'));
+        b.appendChild(dot); b.appendChild(el('span', 'lc-lab', mkStageLabel(s)));
+        li.appendChild(b); ol.appendChild(li);
+      });
+      wrap.appendChild(ol);
+      if (l.stage !== 'won') {
+        var off = el('div', 'lc-off');
+        ['parked', 'lost'].forEach(function (s) {
+          var b = licAction(mkStageLabel(s), 'lc-offbtn' + (l.stage === s ? ' on ' + s : ''), function () { mkSetStage(l, s); });
+          b.setAttribute('aria-pressed', l.stage === s ? 'true' : 'false');
+          off.appendChild(b);
+        });
+        wrap.appendChild(off);
+      }
+      return wrap;
+    }
+    function mkGoTab(name) {
+      Array.prototype.forEach.call(document.querySelectorAll('#mkOne .ptab'), function (b) { if (b.textContent.indexOf(name) === 0) b.click(); });
+    }
+
+    function mkActions(d) {
+      var l = d.lead, bar = el('div', 'lc-acts');
+      bar.appendChild(mkIconBtn('fa-comment-dots', 'Log a contact', 'prim', function () { mkLogAsk(l); }));
+      bar.appendChild(mkIconBtn('fa-note-sticky', 'Add note', '', function () { mkNoteAsk(l); }));
+      if (l.email) bar.appendChild(mkIconBtn('fa-calendar-plus', 'Appointment', '', function () {
+        startApptFor({ email: l.email, account_id: l.account_id || null, lead_id: l.id, name: l.contact_name || '', company: l.company || '' });
+      }));
+      if (l.stage !== 'won' && !l.account_id && !l.archived_at) {
+        bar.appendChild(el('span', 'lc-gap'));
+        bar.appendChild(mkIconBtn('fa-bookmark', l.flagged_at ? 'Kept for later' : 'Keep for later', l.flagged_at ? 'on' : '', function () { mkFlagAsk([l]).then(function (v) { if (v) mkOpen(l.id, true); }); }));
+        bar.appendChild(mkIconBtn('fa-box-archive', 'Archive', '', function () {
+          api('/admin/leads/' + l.id + '/archive', { method: 'POST' }).then(function (r) { if (!r.ok) return toast(mkErr(r)); toast('Archived'); mkClose(); loadMarketing(); });
+        }));
+      }
+      return bar;
+    }
+
+    function mkAgo(ts) {
+      var day = function (t) { var x = new Date(t); return Date.UTC(x.getFullYear(), x.getMonth(), x.getDate()) / 86400000; };
+      var n = day(Date.now()) - day(ts * 1000);
+      return n === 0 ? 'Today' : n === 1 ? 'Yesterday' : n === -1 ? 'Tomorrow' : n < 0 ? 'In ' + -n + ' days' : n < 60 ? n + ' days ago' : Math.round(n / 30) + ' months ago';
+    }
+    // Where it stands, in four facts.
+    function mkFacts(d) {
+      var l = d.lead, box = el('div', 'lc-facts');
+      var fact = function (k, v, sub, cls) {
+        var f = el('div', 'lc-fact' + (cls ? ' ' + cls : ''));
+        f.appendChild(el('s', null, k)); f.appendChild(el('b', null, v)); f.appendChild(el('span', null, sub || '\u00a0'));
+        box.appendChild(f);
+      };
+      var last = function (kinds) { return d.events.filter(function (e) { return kinds.indexOf(e.kind) >= 0; })[0]; };
+      var out = last(['touch', 'sent']), back = last(['reply']);
+      fact('You last reached out', out ? mkAgo(out.at) : 'Not yet', out ? [MK_CHANNEL_LABEL[out.channel] || out.channel, fmtDate(out.at)].filter(Boolean).join(' · ') : '');
+      fact('They last replied', back ? mkAgo(back.at) : 'Not yet', back ? fmtDate(back.at) : '', back ? 'good' : '');
+      var late = l.next_due && l.next_due <= Date.now() / 1000;
+      fact('Next step', l.next_action || (l.next_due ? 'Follow up' : 'None set'), l.next_due ? mkAgo(l.next_due) + ' · ' + fmtDate(l.next_due) : '', late ? 'late' : '');
+      fact('Report card', l.grade ? 'Grade ' + l.grade : 'None', l.grade && l.score != null ? 'Score ' + l.score : l.domain ? 'Not run yet' : l.grade ? '' : 'No website on file');
+      return box;
+    }
+
+    // Record a call, a text, an email or their reply.
+    function mkLogAsk(l) {
+      var box = el('div', 'mk-keep'), reply = false, ch = 'email';
+      var pick = function (label, opts, val, set) {
+        var g = el('div', 'lc-pick'); g.setAttribute('role', 'group'); g.setAttribute('aria-label', label);
+        opts.forEach(function (o) {
+          var b = licAction('', o[0] === val ? 'on' : '', function () {
+            Array.prototype.forEach.call(g.children, function (x) { x.classList.toggle('on', x === b); x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+            set(o[0]);
+          });
+          b.appendChild(mkIcon(o[2])); b.appendChild(document.createTextNode(o[1]));
+          b.setAttribute('aria-pressed', o[0] === val ? 'true' : 'false');
+          g.appendChild(b);
+        });
+        box.appendChild(g);
+      };
+      pick('What happened', [[false, 'I reached out', 'fa-arrow-up-right-from-square'], [true, 'They replied', 'fa-reply']], false, function (v) { reply = v; });
+      pick('How', ((mkVocab && mkVocab.channels) || ['email']).map(function (c) { return [c, MK_CHANNEL_LABEL[c] || c, MK_CH_ICON[c] || 'fa-comment']; }), 'email', function (v) { ch = v; });
+      var day = ctField(box, 'When', ctInput('date', mkDay(Date.now() / 1000)));
+      var subj = ctField(box, 'Subject (optional)', ctInput('text', ''));
+      var note = document.createElement('textarea'); note.rows = 3; note.maxLength = 1000;
+      ctField(box, 'Note (optional)', note);
+      askDialog({ title: 'Log a contact with ' + mkName(l), cls: 'lc-dlg', body: box,
+        lead: 'This keeps the follow-up dates right: a call or text on day 4, an email on day 14, then every 90 days until they reply. Proton email is logged by the sync.',
+        buttons: [{ label: 'Log it', value: 'ok', cls: 'prim', act: function () {
+          return api('/admin/leads/' + l.id + '/touch', { method: 'POST', body: { channel: ch, reply: reply, at: dayToTs(day.value), subject: subj.value.trim(), note: note.value.trim() } })
+            .then(function (r) { if (!r.ok) return { error: mkErr(r) }; });
+        } }, { label: 'Cancel', value: null }] })
+        .then(function (v) { if (v) { toast(reply ? 'Reply logged' : 'Contact logged'); mkOpen(l.id, true); } });
+    }
+    function mkNoteAsk(l) {
+      var box = el('div', 'mk-keep');
+      var t = document.createElement('textarea'); t.rows = 5; t.maxLength = 4000;
+      ctField(box, 'Note', t);
+      askDialog({ title: 'Add a note on ' + mkName(l), cls: 'lc-dlg', body: box,
+        buttons: [{ label: 'Add note', value: 'ok', cls: 'prim', act: function () {
+          if (!t.value.trim()) return { error: 'Write something first.' };
+          return api('/admin/leads/' + l.id + '/note', { method: 'POST', body: { note: t.value.trim() } }).then(function (r) { if (!r.ok) return { error: mkErr(r) }; });
+        } }, { label: 'Cancel', value: null }] })
+        .then(function (v) { if (v) { toast('Note added'); mkOpen(l.id, true); } });
+      t.focus();
     }
 
     function mkOverview(p, d) {
@@ -26501,7 +26708,7 @@
       p.appendChild(sec);
 
       // Convert. Manual, deliberate, and the only way a lead becomes a customer.
-      var cs = el('section', 'cust-sec');
+      var cs = el('section', 'cust-sec lc-convert');
       cs.appendChild(el('h3', null, 'Customer'));
       if (l.account_id) {
         cs.appendChild(el('div', 'row-sub', 'Converted ' + fmtDate(l.converted_at) + '. Their tickets, invoices and quotes live on the customer file now.'));
@@ -26546,76 +26753,72 @@
       p.appendChild(cs);
     }
 
-    function mkLog(p, d) {
-      var l = d.lead;
-      var sec = el('section', 'cust-sec');
-      sec.appendChild(el('h3', null, 'Log a contact'));
-      sec.appendChild(el('div', 'row-sub', 'Sending stays in Proton. Record what went out, or what came back, so the follow-up clock is right: a call or text on day 4, an email nudge on day 14, then every 90 days until they reply.'));
-      var f = el('form'); f.autocomplete = 'off';
-      var g = el('div', 'fgrid');
-      var dir = ctField(g, 'What happened', ctSelect([['out', 'I reached out'], ['reply', 'They replied']], 'out'));
-      var ch = ctField(g, 'How', ctSelect(((mkVocab && mkVocab.channels) || ['email']).map(function (c) { return [c, MK_CHANNEL_LABEL[c] || c]; }), 'email'));
-      var day = ctField(g, 'When', ctInput('date', new Date(Date.now() - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 10)));
-      var subj = ctField(g, 'Subject (optional)', ctInput('text', ''));
-      f.appendChild(g);
-      var note = document.createElement('textarea'); note.rows = 2; note.maxLength = 1000;
-      ctField(f, 'Note (optional)', note, 'mk-notes');
-      var rr = el('div', 'reply-row');
-      var b = el('button', 'prim', 'Log it'); b.type = 'submit';
-      rr.appendChild(b); f.appendChild(rr);
-      f.addEventListener('submit', function (e) {
-        e.preventDefault();
-        b.disabled = true;
-        mkApi('/touch', 'POST', { channel: ch.value, reply: dir.value === 'reply', at: dayToTs(day.value), subject: subj.value.trim(), note: note.value.trim() },
-          dir.value === 'reply' ? 'Reply logged' : 'Contact logged').then(function () { b.disabled = false; });
-      });
-      sec.appendChild(f);
-      p.appendChild(sec);
+    var MK_CH_ICON = { email: 'fa-envelope', text: 'fa-comment-sms', call: 'fa-phone', form: 'fa-rectangle-list', letter: 'fa-envelope-open-text', linkedin: 'fa-user-group', 'in-person': 'fa-handshake' };
+    var MK_EV_ICON = { stage: 'fa-flag', audit: 'fa-magnifying-glass-chart', draft: 'fa-pen', converted: 'fa-trophy', created: 'fa-plus', imported: 'fa-download' };
 
-      var ns = el('section', 'cust-sec');
-      ns.appendChild(el('h3', null, 'Add a note'));
-      var nf = el('form');
-      var nt = document.createElement('textarea'); nt.rows = 3; nt.maxLength = 4000; nt.setAttribute('aria-label', 'Note');
-      nf.appendChild(nt);
-      var nrr = el('div', 'reply-row');
-      var nb = el('button', null, 'Add note'); nb.type = 'submit';
-      nrr.appendChild(nb); nf.appendChild(nrr);
-      nf.addEventListener('submit', function (e) {
-        e.preventDefault();
-        if (!nt.value.trim()) return;
-        mkApi('/note', 'POST', { note: nt.value.trim() }, 'Note added');
-      });
-      ns.appendChild(nf);
-      p.appendChild(ns);
-
-      var hs = el('section', 'cust-sec');
-      hs.appendChild(el('h3', null, 'History'));
-      if (!d.events.length) hs.appendChild(el('div', 'row-sub', 'Nothing yet.'));
+    // Newest first, under a heading per day. What was said gets a card (theirs green,
+    // yours gold, notes plain); what the portal did to the lead is a single quiet line.
+    function mkTimeline(p, d) {
+      if (!d.events.length) { p.appendChild(el('div', 'row-sub', 'Nothing yet. Log a contact to start it.')); return; }
+      var tl = el('div', 'lc-tl'), dayOn = '';
       d.events.forEach(function (e) {
-        var main = e.kind === 'touch' ? (MK_CHANNEL_LABEL[e.channel] || e.channel || 'Contact') + (e.subject ? ': ' + e.subject : '')
-          : e.kind === 'reply' ? 'They replied' + (e.channel ? ' (' + (MK_CHANNEL_LABEL[e.channel] || e.channel) + ')' : '')
-          : e.kind === 'note' ? 'Note' : e.kind.charAt(0).toUpperCase() + e.kind.slice(1);
-        var sub = [fmtDate(e.at), e.note, e.actor && e.actor !== 'system' ? e.actor : ''].filter(Boolean).join(' · ');
-        var right = null;
-        if (['touch', 'reply', 'note'].indexOf(e.kind) >= 0) {
-          right = el('button', 'ct-btn sm', 'Remove'); right.type = 'button';
-          right.addEventListener('click', function () {
-            if (!window.confirm('Remove this ' + (e.kind === 'note' ? 'note' : 'entry') + '? The follow-up dates are recalculated from what is left.')) return;
+        var day = fmtDate(e.at);
+        if (day !== dayOn) {
+          dayOn = day;
+          var h = el('h3', 'lc-day'); h.appendChild(el('span', null, day)); h.appendChild(el('s', null, mkAgo(e.at)));
+          tl.appendChild(h);
+        }
+        var out = e.kind === 'touch' || e.kind === 'sent', back = e.kind === 'reply', note = e.kind === 'note';
+        var how = MK_CHANNEL_LABEL[e.channel] || '';
+        var it = el('div', 'lc-ev ' + (out ? 'out' : back ? 'in' : note ? 'note' : 'sys'));
+        var node = el('span', 'lc-node');
+        node.appendChild(mkIcon(note ? 'fa-note-sticky' : back ? 'fa-reply' : out ? MK_CH_ICON[e.channel] || 'fa-paper-plane' : MK_EV_ICON[e.kind] || 'fa-circle-info'));
+        it.appendChild(node);
+        if (!out && !back && !note) {
+          it.appendChild(el('span', 'lc-sys', e.note || e.kind.charAt(0).toUpperCase() + e.kind.slice(1)));
+          tl.appendChild(it); return;
+        }
+        var card = el('div', 'lc-card');
+        var head = el('div', 'lc-evh');
+        head.appendChild(el('b', null, note ? 'Note' : back ? 'They replied' : 'You reached out'));
+        // Entries typed by hand carry a day, not a time.
+        var real = /^mail:/.test(e.ext_ref || '');
+        var meta = [how, real ? new Date(e.at * 1000).toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' }) : ''].filter(Boolean).join(' · ');
+        if (meta) head.appendChild(el('span', null, meta));
+        if (e.kind !== 'sent') {
+          var rm = licAction('', 'lc-rm', function () {
+            if (!window.confirm('Remove this ' + (note ? 'note' : 'entry') + '? The follow-up dates are recalculated from what is left.')) return;
             mkApi('/events/' + e.id, 'DELETE', {}, 'Removed');
           });
+          rm.title = 'Remove'; rm.setAttribute('aria-label', 'Remove this ' + (note ? 'note' : 'entry')); rm.appendChild(mkIcon('fa-xmark'));
+          head.appendChild(rm);
         }
-        var r = row(main, sub, right);
-        if (e.kind === 'reply') r.classList.add('mk-reply');
-        hs.appendChild(r);
-        // The text of an email (from the Proton sync, or recorded with Mark as sent).
+        card.appendChild(head);
+        if (e.subject) card.appendChild(el('div', 'lc-subj', e.subject));
+        // "Reply (from Proton)" only repeats the heading when the email itself is here.
+        if (e.note && !(e.body && /\(from Proton\)$/.test(e.note))) card.appendChild(el('div', 'lc-note', e.note));
         if (e.body) {
-          var det = el('details', 'mk-body');
-          det.appendChild(el('summary', null, e.kind === 'touch' ? 'Email as sent' : /bounced/i.test(e.note || '') ? 'The bounce message' : 'Their email'));
-          det.appendChild(el('pre', 'mk-email', e.body));
-          hs.appendChild(det);
+          var flat = e.body.replace(/\s+/g, ' ').trim();
+          var body = el('div', 'lc-text');
+          var long = flat.length > 220 || (e.body.trim().match(/\n/g) || []).length > 3;
+          body.textContent = long ? flat.slice(0, 220).replace(/\s+\S*$/, '') + '…' : e.body.trim();
+          card.appendChild(body);
+          if (long) {
+            var open = false;
+            var more = licAction('Read the email', 'lc-more', function () {
+              open = !open;
+              body.textContent = open ? e.body.trim() : flat.slice(0, 220).replace(/\s+\S*$/, '') + '…';
+              body.classList.toggle('open', open);
+              more.textContent = open ? 'Show less' : 'Read the email';
+              more.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+            more.setAttribute('aria-expanded', 'false');
+            card.appendChild(more);
+          }
         }
+        it.appendChild(card); tl.appendChild(it);
       });
-      p.appendChild(hs);
+      p.appendChild(tl);
     }
 
     var MK_VERIFY = { A: 'Safe to state', B: 'Verify first', C: 'Needs a receipt' };
@@ -26692,7 +26895,7 @@
         sec.appendChild(scanWait);
         showScan();
       } else {
-        sec.appendChild(el('div', 'row-sub', 'No website on file. Add one under Overview to scan it.'));
+        sec.appendChild(el('div', 'row-sub', 'No website on file. Add one under Details to scan it.'));
       }
       if (!d.audits.length) sec.appendChild(el('div', 'row-sub', 'No report card yet.'));
       d.audits.forEach(function (a, i) {
