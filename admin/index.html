@@ -241,7 +241,7 @@
     .lic-manage button { font-family:"Montserrat",sans-serif; font-size:0.68rem; font-weight:700; text-transform:uppercase; letter-spacing:0.03em; padding:0.4rem 0.7rem; border-radius:999px; border:1px solid var(--line); background:var(--bg); color:var(--text); cursor:pointer; }
     .lic-manage button.prim { background:linear-gradient(135deg,var(--gold),#e0b840); color:#0d1710; border-color:transparent; }
     /* ---- Subscriptions panel ---- */
-    .sb-hero { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:0.75rem; margin:0.4rem 0 1rem; }
+    .sb-hero { margin:0.4rem 0 1rem; }
     .sb-mrr { border:1px solid rgba(74,172,101,0.3); border-radius:16px; padding:1.1rem 1.25rem; background:linear-gradient(135deg, rgba(74,172,101,0.12), rgba(74,172,101,0) 60%), var(--bg); display:flex; flex-direction:column; justify-content:center; }
     .sb-k { font-size:0.66rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--muted); }
     .sb-big { font-family:"Montserrat",sans-serif; font-weight:800; font-size:2.1rem; line-height:1.1; color:#fff; margin-top:0.2rem; font-variant-numeric:tabular-nums; }
@@ -252,12 +252,6 @@
     .sb-legend span { display:inline-flex; align-items:center; gap:0.4rem; }
     .sb-legend i { width:8px; height:8px; border-radius:2px; display:inline-block; }
     .sb-legend b { color:var(--text); font-weight:600; font-variant-numeric:tabular-nums; }
-    .sb-kpis { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; }
-    .sb-kpi { border:1px solid var(--line); border-radius:14px; padding:0.8rem 0.95rem; background:var(--bg); display:flex; flex-direction:column; justify-content:center; }
-    .sb-kpi b { font-family:"Montserrat",sans-serif; font-weight:800; font-size:1.35rem; color:#fff; margin-top:0.15rem; font-variant-numeric:tabular-nums; }
-    .sb-kpi small { font-size:0.74rem; color:var(--muted); }
-    .sb-kpi.warn { border-color:rgba(200,152,48,0.4); }
-    .sb-kpi.warn b { color:var(--gold); }
     .sb-prods { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:0.75rem; margin-bottom:1.1rem; }
     .sb-prod { display:flex; align-items:center; gap:0.85rem; border:1px solid var(--line); border-radius:14px; padding:0.85rem 1rem; background:var(--bg); }
     .sb-ico { flex:none; width:40px; height:40px; border-radius:12px; display:grid; place-items:center; color:#7fd497; background:rgba(74,172,101,0.12); border:1px solid rgba(74,172,101,0.28); }
@@ -340,7 +334,6 @@
     .sb-when b.bad { color:#f0a58f; }
     .sb-empty { text-align:center; padding:1.6rem 1rem; color:var(--muted); font-size:0.88rem; border:1px dashed var(--line); border-radius:14px; }
     @media (max-width:760px) {
-      .sb-hero { grid-template-columns:1fr; }
       .sb-listhead { display:none; }
       .sb-row { grid-template-columns:minmax(0,1fr) auto; grid-template-areas:"who who" "plan pill" "when acts"; row-gap:0.6rem; }
       .sb-prod { flex-wrap:wrap; }
@@ -500,9 +493,6 @@
     .ptab.on { color:#0d1710; background:linear-gradient(135deg,var(--gold),#e0b840); border-color:transparent; }
     .ptab:hover:not(.on) { border-color:var(--green); color:var(--text); }
     .pane[hidden] { display:none; }
-    .btiles { grid-template-columns:repeat(auto-fit,minmax(170px,1fr)); }
-    .tile .sub { font-size:0.68rem; color:var(--muted); margin-top:0.25rem; line-height:1.45; }
-    .tile .sub .warn { color:var(--gold); font-weight:700; }
     .notes-ed textarea { width:100%; min-height:9rem; padding:0.6rem 0.7rem; border-radius:10px; border:1px solid var(--line); background:var(--bg); color:var(--text); font-family:inherit; font-size:0.88rem; line-height:1.5; resize:vertical; }
     .notes-ed textarea:focus { outline:none; border-color:var(--green); }
     .notes-ed .reply-row { margin-top:0.5rem; }
@@ -776,13 +766,71 @@
     .cust-badges { display:flex; flex-wrap:wrap; align-items:center; gap:0.35rem; margin-top:0.5rem; }
     .cust-src { font-size:0.7rem; color:var(--muted); margin-top:0.5rem; }
 
-    .tiles { display:grid; grid-template-columns:repeat(auto-fit,minmax(120px,1fr)); gap:0.5rem; margin-bottom:0.9rem; }
-    .tile { border:1px solid var(--line); border-radius:12px; background:var(--bg); padding:0.65rem 0.75rem; }
-    .tile.pick { cursor:pointer; }
-    .tile.pick:hover { border-color:rgba(74,172,101,.45); }
-    .tile s { display:block; text-decoration:none; font-size:0.64rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); font-weight:700; }
-    .tile b { display:block; font-family:"Montserrat",sans-serif; font-size:1.05rem; margin-top:0.15rem; }
-    .tile .warn { color:var(--gold); }
+    .say { margin:0.2rem 0 1.1rem; font-size:1rem; line-height:1.65; color:var(--muted); max-width:62rem; }
+    .say.sm { font-size:0.88rem; margin:0.2rem 0 0.8rem; }
+    .say b, .fact b, .barr-t b { color:var(--text); font-weight:600; font-variant-numeric:tabular-nums; }
+    .say button, .fact button { all:unset; cursor:pointer; color:var(--text); font-weight:600; border-bottom:1px solid var(--muted); }
+    .say button:hover, .fact button:hover { border-bottom-color:currentColor; }
+    .say button:focus-visible, .fact button:focus-visible { outline:2px solid var(--gold); outline-offset:3px; border-radius:2px; }
+    .say .warn, .fact .warn, .barr-t .warn { color:#e6bd62; }
+    .say .bad, .fact .bad, .barr-t .bad { color:#f0907a; }
+    .fact { display:grid; grid-template-columns:7.5rem minmax(0,1fr); gap:0.2rem 1rem; padding:0.6rem 0; border-top:1px solid var(--line); font-size:0.95rem; line-height:1.6; }
+    .fact:first-child { border-top:0; padding-top:0; }
+    .fact p { margin:0; color:var(--muted); }
+    .fact-k { font-weight:600; }
+    .facts { margin:0.2rem 0 1.4rem; max-width:62rem; }
+    .mst { min-width:0; }
+    .stmt-cols .mst { border:1px solid var(--line); border-radius:10px; padding:0.9rem 1rem 0.5rem; background:var(--card); }
+    .chart-panel > .mst { max-width:34rem; margin-bottom:1rem; }
+    .mst h3 { font-family:"Montserrat",sans-serif; font-size:0.95rem; font-weight:700; margin:0 0 0.35rem; }
+    .stmt-r { all:unset; box-sizing:border-box; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0.8rem; align-items:baseline; width:100%; padding:0.5rem 0; font-size:0.92rem; border-top:1px solid rgba(44,66,50,0.6); }
+    .mst h3 + .stmt-r, .stmt-r:first-child { border-top:0; }
+    .stmt-k small { display:block; font-size:0.76rem; line-height:1.45; color:var(--muted); }
+    .stmt-k a { color:inherit; text-decoration:underline; text-decoration-color:var(--muted); text-underline-offset:3px; }
+    .stmt-k a i { font-size:0.68em; margin-left:0.35rem; color:var(--muted); }
+    .stmt-r > b { font-weight:600; font-variant-numeric:tabular-nums; white-space:nowrap; }
+    .stmt-r > b.neg { color:#ef4444; } .stmt-r > b.warn { color:var(--gold); }
+    .stmt-r.total { border-top:2px solid var(--muted); font-weight:700; }
+    .stmt-r.total > b { font-family:"Montserrat",sans-serif; font-weight:800; font-size:1.2rem; }
+    .stmt-r.total small { font-weight:400; }
+    button.stmt-r { cursor:pointer; } button.stmt-r:hover .stmt-k { color:#e6bd62; }
+    button.stmt-r:focus-visible, .stmt-f:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+    .stmt-f { width:30px; height:30px; margin:-6px 0 -6px 0.3rem; padding:0; border:0; border-radius:6px; background:none; color:var(--muted); font-size:0.78rem; cursor:pointer; }
+    .stmt-f:hover { color:var(--text); }
+    .stmt-cols { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0.8rem; margin:0.4rem 0 0.8rem; }
+    .stmt-cols > div > .mst + .mst { margin-top:0.8rem; }
+    .splitb { margin:0.3rem 0 1rem; }
+    .splitb-bar { display:flex; gap:2px; height:14px; border-radius:4px; overflow:hidden; }
+    .splitb-bar i { display:block; flex:1 1 0; min-width:3px; }
+    .splitb-key { display:flex; flex-wrap:wrap; gap:0.4rem 1.6rem; margin-top:0.55rem; font-size:0.84rem; color:var(--muted); }
+    .splitb-key > span { display:flex; gap:0.45rem; } .splitb-key > span > i { flex:0 0 auto; width:10px; height:10px; border-radius:2px; margin-top:0.35em; }
+    .splitb-key b { color:var(--text); font-weight:600; font-variant-numeric:tabular-nums; }
+    .splitb-key small { display:block; font-size:0.74rem; }
+    .barr { display:grid; grid-template-columns:7.5rem minmax(60px,14rem) minmax(0,1fr); gap:0.3rem 0.9rem; align-items:center; padding:0.35rem 0; font-size:0.88rem; }
+    .barr-b { display:flex; height:10px; border-radius:3px; overflow:hidden; background:var(--line); }
+    .barr-b i { display:block; height:100%; }
+    .barr-t { color:var(--muted); line-height:1.45; }
+    .barrs { margin:0.2rem 0 1rem; }
+    .funl { display:grid; grid-auto-flow:column; grid-auto-columns:minmax(0,1fr); gap:0.4rem; margin:0.2rem 0 1.1rem; }
+    .funl-s { all:unset; box-sizing:border-box; display:flex; flex-direction:column; justify-content:flex-start; min-width:0; padding:0 0.1rem 0.35rem; border-bottom:2px solid transparent; font-size:0.78rem; line-height:1.3; }
+    .funl-t { display:flex; align-items:flex-end; height:56px; border-bottom:2px solid var(--line); margin-bottom:0.35rem; }
+    .funl-t i { display:block; width:100%; background:var(--green); border-radius:3px 3px 0 0; }
+    .funl-s b { display:block; font-family:"Montserrat",sans-serif; font-size:1.05rem; font-weight:700; font-variant-numeric:tabular-nums; }
+    .funl-k { color:var(--muted); } .funl-s small { display:block; color:var(--muted); font-size:0.72rem; }
+    .funl-s.zero b { color:var(--muted); font-weight:500; }
+    button.funl-s { cursor:pointer; } button.funl-s:hover .funl-k { color:var(--text); }
+    button.funl-s:focus-visible { outline:2px solid var(--gold); outline-offset:2px; }
+    .funl-s.on { border-bottom-color:var(--gold); } .funl-s.on .funl-t i { background:var(--gold); } .funl-s.on .funl-k { color:var(--text); }
+    .funl.few { max-width:34rem; }
+    .ruler { position:relative; height:12px; margin:1.7rem 0 0.9rem; border-radius:3px; background:var(--line); max-width:40rem; }
+    .ruler i { position:absolute; top:0; bottom:0; min-width:4px; border-radius:3px; background:var(--green); }
+    .ruler.over i { background:var(--gold); }
+    .ruler u { position:absolute; top:-6px; bottom:-6px; width:2px; background:var(--text); }
+    .ruler span { position:absolute; bottom:calc(100% + 7px); transform:translateX(-50%); font-size:0.74rem; color:var(--muted); white-space:nowrap; }
+    .acct-h { display:flex; flex-wrap:wrap; align-items:center; gap:0.2rem 0.7rem; margin:0.2rem 0 1rem; }
+    .acct-h > b { font-family:"Montserrat",sans-serif; font-size:1.6rem; font-weight:800; font-variant-numeric:tabular-nums; }
+    .acct-h small { font-size:0.8rem; color:var(--muted); }
+    @media (max-width:700px) { .stmt-cols { grid-template-columns:minmax(0,1fr); } .fact { grid-template-columns:minmax(0,1fr); } .barr { grid-template-columns:minmax(0,1fr) minmax(0,1.4fr); } .barr-t { grid-column:1 / -1; } .funl.ten { grid-auto-flow:row; grid-template-columns:repeat(5,minmax(0,1fr)); gap:0.8rem 0.4rem; } .funl.ten .funl-t { height:40px; } .funl.ten .funl-k { font-size:0.7rem; letter-spacing:-0.01em; } }
 
     .cust-sec { margin-bottom:0.9rem; }
     /* The company line on a person's file. Dashed while the company is only a string
@@ -1287,9 +1335,6 @@
     @media (max-width:520px) {
       .fin-bar .fin-export, .fin-bar .fin-export select { width:100%; }
     }
-    .fin-tiles { grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); }
-    .tile b.neg { color:#ef4444; }
-    .tile b.warn { color:var(--gold); }
     .delta { font-weight:700; }
     .delta.good { color:#6dc882; }
     .delta.bad { color:#e08a68; }
@@ -1470,29 +1515,10 @@
     .bk-tabs button:hover { color:var(--text); background:rgba(74,172,101,.08); }
     .bk-tabs button.on { color:var(--gold); background:rgba(200,152,48,.12); }
     .bk-tabs button .nbadge { margin-left:0.35rem; }
-    /* A balance tile opens the bank's website. The link is stretched over the tile so
-       the whole tile is the target, and the refresh button sits above it. */
-    .tile.bank { position:relative; cursor:pointer; }
-    .tile.bank:hover { border-color:rgba(74,172,101,.45); }
-    .tile.bank .tile-link { color:inherit; text-decoration:none; }
-    .tile.bank .tile-link::after { content:""; position:absolute; inset:0; }
-    .tile.bank .tile-link:focus-visible { outline:none; }
-    .tile.bank:focus-within { outline:2px solid var(--gold); outline-offset:2px; }
-    .tile.bank .tile-go { font-size:0.7em; color:var(--muted); margin-left:0.3rem; }
-    .tile.bank .tile-refresh { position:absolute; top:0.5rem; right:0.5rem; z-index:1; width:30px; height:30px; padding:0;
-      border:1px solid var(--line); background:var(--bg); color:var(--muted); cursor:pointer; }
-    .tile.bank .tile-refresh:hover { color:var(--text); border-color:rgba(74,172,101,.45); }
-    .tile.bank s { padding-right:2rem; }
-    /* A bank tab's balance: gold edge and figure, set apart from the period tiles. */
-    .tile.acct-bal { position:relative; border-color:rgba(200,152,48,.45); background:linear-gradient(135deg, rgba(200,152,48,.12), rgba(200,152,48,.02) 60%), var(--bg); box-shadow:inset 3px 0 0 var(--gold); }
-    .tile.acct-bal s { color:var(--gold); padding-right:2rem; display:flex; align-items:center; gap:0.5rem; }
-    .tile.acct-bal b { color:#f0d58a; font-size:1.25rem; }
     .acct-live { display:inline-flex; align-items:center; gap:0.3rem; font-size:0.58rem; letter-spacing:0.06em; color:var(--green); }
     .acct-live i { width:6px; height:6px; border-radius:50%; background:var(--green); box-shadow:0 0 0 0 rgba(74,172,101,.6); animation:acctPulse 2s ease-out infinite; }
     @keyframes acctPulse { 0% { box-shadow:0 0 0 0 rgba(74,172,101,.6); } 70% { box-shadow:0 0 0 6px rgba(74,172,101,0); } 100% { box-shadow:0 0 0 0 rgba(74,172,101,0); } }
     @media (prefers-reduced-motion: reduce) { .acct-live i { animation:none; } }
-    .tile.acct-bal .tile-refresh { position:absolute; top:0.5rem; right:0.5rem; width:30px; height:30px; padding:0; border:1px solid var(--line); background:var(--bg); color:var(--muted); cursor:pointer; }
-    .tile.acct-bal .tile-refresh:hover { color:var(--text); border-color:rgba(200,152,48,.6); }
     .bk-open { display:inline-flex; align-items:center; font-size:0.78rem; color:var(--green); text-decoration:none; min-height:36px; }
     .bk-open:hover { text-decoration:underline; }
     /* A split deposit lists its parts under it. */
@@ -1532,11 +1558,12 @@
       .fin-print-head { display:block; margin-bottom:0.8rem; padding-bottom:0.5rem; border-bottom:2px solid #111; }
       .fin-print-head b { display:block; font-family:"Montserrat",sans-serif; font-size:1.1rem; }
       .fin-print-head span { font-size:0.72rem; color:#444; }
-      .tile, .chart-panel, .row { background:#fff !important; border-color:#bbb !important; color:#111 !important; break-inside:avoid; }
-      .tile s, .tile .sub, .chart-panel h3, .row-sub, .legend-i, .hbar-top, .fin-note, .ax-lbl, .tl-lbl, .fin-table th { color:#444 !important; fill:#444 !important; }
-      .tile b, .legend-i b, .hbar-top b, .row-main, .fin-table td, .donut-mid, .fin-label { color:#111 !important; fill:#111 !important; }
-      .tile .warn, .tile b.warn, .fin-table td.warn { color:#8a6300 !important; }
-      .tile b.neg { color:#b00020 !important; }
+      #viewFinance button.stmt-r { display:grid !important; }
+      .chart-panel, .stmt-cols .mst, .row { background:#fff !important; border-color:#bbb !important; color:#111 !important; break-inside:avoid; }
+      .say, .fact p, .stmt-k small, .barr-t, .splitb-key, .funl-k, .chart-panel h3, .row-sub, .legend-i, .hbar-top, .fin-note, .ax-lbl, .tl-lbl, .fin-table th { color:#444 !important; fill:#444 !important; }
+      .stmt-r, .stmt-r > b, .say b, .fact b, .barr b, .splitb b, .funl-s b, .acct-h b, .legend-i b, .hbar-top b, .row-main, .fin-table td, .donut-mid, .fin-label { color:#111 !important; fill:#111 !important; }
+      .say .warn, .fact .warn, .stmt-r > b.warn, .fin-table td.warn { color:#8a6300 !important; }
+      .stmt-r > b.neg { color:#b00020 !important; }
       .delta.good { color:#1d6b35 !important; } .delta.bad { color:#b00020 !important; }
       .ax-grid { stroke:#ddd !important; }
       .hbar-track, .stack-track { background:#eee !important; }
@@ -1563,8 +1590,6 @@
     .home-hello { display:flex; flex-wrap:wrap; align-items:baseline; gap:0.4rem 1rem; margin:0.4rem 0 0.9rem; }
     .home-hello h2 { font-family:"Montserrat",sans-serif; font-size:1.25rem; }
     .home-hello .date { color:var(--muted); font-size:0.82rem; }
-    .home-nums { display:grid; grid-template-columns:repeat(3,1fr); gap:0.5rem; margin-bottom:1rem; }
-    @media (max-width:480px) { .home-nums { grid-template-columns:1fr 1fr 1fr; gap:0.35rem; } .home-nums .tile { padding:0.55rem 0.6rem; } .home-nums .tile b { font-size:0.95rem; } }
     .home-grid { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:0.6rem; align-items:start; }
     @media (max-width:860px) { .home-grid { grid-template-columns:1fr; } }
     .home-col > .chart-panel { margin-bottom:0.6rem; }
@@ -2111,7 +2136,6 @@
     .ct-btn.danger { border-color:#7f2c2c; color:#e08585; }
     .ct-btn.sm { min-height:32px; padding:0.3rem 0.6rem; font-size:0.62rem; }
     .ct-btn:disabled { opacity:0.5; cursor:default; }
-    .ct-tiles .tile b.bad { color:#ef4444; }
     /* New businesses: status buttons, then one row of filters under them, then sort and the two hides. */
     .mks-filterbar { display:flex; flex-direction:column; gap:0.55rem; margin-bottom:0.7rem; }
     .mks-filterbar .ct-filters { flex:none; }
@@ -2210,18 +2234,7 @@
     /* The workspace for one bid. */
     .ct-panel { border:1px solid var(--line); border-radius:14px; background:var(--card); padding:1rem; margin-bottom:1rem; }
     /* Marketing */
-    .mk-stages { grid-template-columns:repeat(auto-fit,minmax(92px,1fr)); }
-    .mk-stages .tile { font:inherit; color:inherit; text-align:left; }
-    .mk-stages .tile.on { border-color:var(--gold); }
     #quoteNewBtn[hidden] { display:none; }
-    /* On a phone the ten stages are one scrolling strip of chips, not five rows of tiles. */
-    @media (max-width:600px) {
-      .mk-stages { display:flex; gap:0.4rem; overflow-x:auto; scrollbar-width:none; overscroll-behavior-x:contain; padding-bottom:0.1rem; }
-      .mk-stages::-webkit-scrollbar { display:none; }
-      .mk-stages .tile { flex:0 0 auto; display:flex; align-items:baseline; gap:0.4rem; padding:0.45rem 0.7rem; border-radius:999px; min-height:36px; box-sizing:border-box; }
-      .mk-stages .tile s { font-size:0.62rem; }
-      .mk-stages .tile b { margin-top:0; font-size:0.9rem; }
-    }
     #viewMarketing .ct-tools { flex-wrap:wrap; }
     #viewMarketing .ct-tools select { max-width:11rem; }
     /* An open lead replaces the list, so the list's stage tiles and filters go with it;
@@ -2490,12 +2503,6 @@
     .mks-up-note { margin-top:0.4rem; font-size:0.76rem; color:var(--muted); min-height:1em; }
     .mks-up-note.warn { color:var(--gold); }
     .mks-up-note.done { color:var(--green); }
-    .mks-tiles { display:grid; grid-template-columns:repeat(auto-fill, minmax(7.2rem, 1fr)); gap:0.45rem; margin-bottom:0.65rem; }
-    .mks-tile { border:1px solid rgba(138,164,141,0.22); border-radius:8px; padding:0.4rem 0.55rem; }
-    .mks-tile b { display:block; font-family:"Montserrat",sans-serif; font-size:1.05rem; color:var(--text); }
-    .mks-tile span, .mks-tile small { display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .mks-tile span { font-size:0.74rem; color:var(--text); }
-    .mks-tile small { font-size:0.66rem; color:var(--muted); }
     .mks-meter { display:grid; grid-template-columns:minmax(7.5rem, 9rem) 1fr auto; align-items:center; gap:0.6rem; font-size:0.8rem; padding:0.2rem 0; }
     .mks-meter .mks-state { text-align:right; }
     @media (max-width:560px) { .mks-file, .mks-meter { grid-template-columns:1fr auto; } .mks-file .mks-bar, .mks-meter .mks-bar { grid-column:1 / -1; order:3; } }
@@ -2629,7 +2636,6 @@
     .ct-lines tr.off td { opacity:0.45; }
     .ct-lines tr.be td.m { color:#ef4444; font-weight:700; }
     .ct-lines tr.tot td { font-weight:700; background:var(--bg); }
-    .ct-econ { display:grid; grid-template-columns:repeat(auto-fit,minmax(130px,1fr)); gap:0.45rem; margin:0.6rem 0; }
     /* Sourcing research: a card per product, its price spread, offers and capital. */
     .sr-list { display:flex; flex-direction:column; gap:0.6rem; margin:0.6rem 0; }
     .sr-card { border:1px solid var(--line); border-left:3px solid var(--line); border-radius:10px; background:var(--bg); padding:0.65rem 0.8rem; min-width:0; }
@@ -2858,8 +2864,6 @@
     .ai-meter span { display:block; height:100%; border-radius:4px; background:var(--green); }
     .ai-hero.is-warn .ai-meter span { background:var(--gold); }
     .ai-hero.is-low .ai-meter span { background:#e46a66; }
-    .ai-nums { display:grid; grid-template-columns:1fr 1fr; gap:0.5rem; margin-bottom:0.6rem; }
-    .ai-nums .tile b { display:block; font-family:"Montserrat",sans-serif; font-size:1.1rem; font-weight:800; margin:0.1rem 0; }
     .ai-sparkwrap { margin-bottom:0.6rem; }
     .ai-spark { display:block; width:100%; height:44px; }
     .ai-spark rect { fill:var(--green); opacity:0.85; }
@@ -2938,7 +2942,7 @@
       <h2 id="homeHello">Good morning</h2>
       <span class="date" id="homeDate"></span>
     </div>
-    <div class="home-nums" id="homeNums"></div>
+    <div id="homeNums"></div>
     <div class="home-grid">
       <div class="home-col" id="homeAttention"><div class="state">Loading&hellip;</div></div>
       <div class="home-col">
@@ -3571,7 +3575,7 @@
       <button type="button" class="mk-mode" data-smode="filament" role="tab" aria-selected="false">3D printing</button>
     </div>
     <div id="invtEquip">
-    <div class="tiles" id="invtTiles"></div>
+    <div id="invtTiles"></div>
     <div class="charts" id="invtCharts"></div>
 
     <div class="cu-top invt-top">
@@ -3869,7 +3873,7 @@
       <div class="ct-sites-h"><h2>Where to look</h2><span class="row-sub">The queue below reads the City of Cleveland on its own (and SAM.gov once it has a key). The rest need you: Open marks a site checked today.</span></div>
       <div class="ct-site-list" id="ctSites"></div>
     </section>
-    <div class="tiles ct-tiles" id="ctTiles"></div>
+    <div id="ctTiles"></div>
     <section class="ct-home" id="ctHome" hidden aria-label="What needs doing"></section>
     <section class="ct-queue" id="ctQueue" aria-labelledby="ctqTitle">
       <div class="ct-q-head">
@@ -4137,7 +4141,7 @@
         <section id="clDetail" aria-live="polite"></section>
       </div>
     </div>
-    <div class="tiles mk-stages" id="mkStages"></div>
+    <div id="mkStages"></div>
     <div class="ct-bar">
       <div class="filters ct-filters" id="mkFilters">
         <button type="button" class="fpill on" data-view="open">Open</button>
@@ -4924,6 +4928,74 @@
     var invSearchTimer = null;
     var invPending = null;   // { filename, data (base64), size }
     var invSelected = null;  // a row from /admin/customers, or null
+
+    // Summaries, without rows of stat boxes. Counts to act on are a sentence (sayLine), money
+    // that adds up is a statement (stmtBox), parts of a whole are one split bar (splitBar),
+    // progress is a labeled bar (barRow), and steps that narrow are a funnel (funnelRow).
+    function nOf(n, one, many) { return n + ' ' + (n === 1 ? one : many || one + 's'); }
+    // parts: 'plain', ['strong'], {t:'linked', go:fn}, {t:'warning', warn:true}; empty ones are skipped.
+    function sayInto(p, parts) {
+      parts.forEach(function (x) {
+        if (!x) return;
+        if (typeof x === 'string') return p.appendChild(document.createTextNode(x));
+        if (Array.isArray(x)) return p.appendChild(el('b', null, x[0]));
+        if (!x.go) return p.appendChild(el('b', x.bad ? 'bad' : x.warn ? 'warn' : null, x.t));
+        var b = el('button', x.bad ? 'bad' : x.warn ? 'warn' : null, x.t); b.type = 'button'; b.addEventListener('click', x.go); p.appendChild(b);
+      });
+      return p;
+    }
+    function sayLine(parent, parts, cls) { var p = sayInto(el('p', 'say' + (cls ? ' ' + cls : '')), parts); parent.appendChild(p); return p; }
+    function factRow(parent, label, parts) { var r = el('div', 'fact'); r.appendChild(el('span', 'fact-k', label)); r.appendChild(sayInto(el('p'), parts)); parent.appendChild(r); return r; }
+    // A short statement: label and note on the left, the amount on the right, totals ruled off.
+    function stmtBox(parent, title) {
+      var box = el('div', 'mst'); if (title) box.appendChild(el('h3', null, title)); parent.appendChild(box);
+      return function (o) {
+        var row = el(o.go ? 'button' : 'div', 'stmt-r' + (o.cls ? ' ' + o.cls : '')), k = el('span', 'stmt-k');
+        if (o.go) { row.type = 'button'; row.addEventListener('click', o.go); }
+        if (o.href) {
+          var a = el('a', null, o.label); a.href = o.href; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.title = 'Open ' + o.label + ' online banking';
+          var ic = el('i', 'fa-solid fa-arrow-up-right-from-square'); ic.setAttribute('aria-hidden', 'true'); a.appendChild(ic); k.appendChild(a);
+        } else k.appendChild(document.createTextNode(o.label));
+        if (o.refresh) {
+          var f = el('button', 'stmt-f'); f.type = 'button'; f.title = 'Refresh'; f.setAttribute('aria-label', 'Refresh the ' + o.label + ' balance');
+          f.appendChild(el('i', 'fa-solid fa-rotate')); f.addEventListener('click', function () { o.refresh(f); }); k.appendChild(f);
+        }
+        if (o.note || o.delta) { var n = el('small'); if (o.delta) n.appendChild(o.delta); if (o.note) n.appendChild(document.createTextNode((o.delta ? ' · ' : '') + o.note)); k.appendChild(n); }
+        row.appendChild(k); row.appendChild(el('b', o.tone || null, o.value)); box.appendChild(row); return row;
+      };
+    }
+    // Parts of one whole. The amounts are written out under the bar, so color is never the only key.
+    function splitBar(parent, segs, o) {
+      segs = segs.filter(function (x) { return x.value > 0; });
+      var sum = segs.reduce(function (n, x) { return n + x.value; }, 0); if (!sum) return null;
+      var box = el('div', 'splitb'), bar = el('div', 'splitb-bar'), key = el('div', 'splitb-key');
+      bar.setAttribute('aria-hidden', 'true');
+      segs.forEach(function (x) {
+        var g = el('i'); g.style.flexGrow = String(x.value / sum); g.style.background = x.color; bar.appendChild(g);
+        var k = el('span'), sw = el('i'); sw.style.background = x.color; k.appendChild(sw);
+        var t = el('span'); t.appendChild(el('b', null, o.fmt(x.value))); t.appendChild(document.createTextNode(' ' + x.label)); if (x.note) t.appendChild(el('small', null, x.note)); k.appendChild(t); key.appendChild(k);
+      });
+      box.appendChild(bar); box.appendChild(key); parent.appendChild(box); return box;
+    }
+    // One labeled bar. segs are percentages of the track: [[pct, color], ...].
+    function barRow(parent, label, segs, parts) {
+      var row = el('div', 'barr'), bar = el('span', 'barr-b'); bar.setAttribute('aria-hidden', 'true');
+      row.appendChild(el('span', 'barr-k', label));
+      segs.forEach(function (g) { var i = el('i'); i.style.width = Math.max(0, Math.min(100, g[0] || 0)) + '%'; i.style.background = g[1]; bar.appendChild(i); });
+      row.appendChild(bar); row.appendChild(sayInto(el('span', 'barr-t'), parts)); parent.appendChild(row); return row;
+    }
+    // steps: {label, n, note, go, on}. Bars share one scale, so the drop between steps is real.
+    function funnelRow(parent, steps, cls) {
+      var box = el('div', 'funl' + (cls ? ' ' + cls : '')), max = steps.reduce(function (m, x) { return Math.max(m, x.n || 0); }, 0);
+      steps.forEach(function (x) {
+        var c = el(x.go ? 'button' : 'div', 'funl-s' + (x.on ? ' on' : '') + (x.n ? '' : ' zero')), tr = el('span', 'funl-t'), b = el('i');
+        if (x.go) { c.type = 'button'; c.setAttribute('aria-pressed', x.on ? 'true' : 'false'); c.addEventListener('click', x.go); }
+        b.style.height = (max && x.n ? Math.max(4, x.n / max * 100) : 0) + '%'; tr.setAttribute('aria-hidden', 'true'); tr.appendChild(b); c.appendChild(tr);
+        c.appendChild(el('b', null, String(x.n || 0))); c.appendChild(el('span', 'funl-k', x.label)); if (x.note) c.appendChild(el('small', null, x.note));
+        box.appendChild(c);
+      });
+      parent.appendChild(box); return box;
+    }
 
     function money(cents) {
       return (Number(cents) / 100).toLocaleString('en-US', { style: 'currency', currency: 'USD' });
@@ -10814,19 +10886,10 @@
         mrr.appendChild(legend);
         hero.appendChild(mrr);
 
-        var kpis = el('div', 'sb-kpis');
-        var kpi = function (label, value, sub, warn) {
-          var k = el('div', 'sb-kpi' + (warn ? ' warn' : ''));
-          k.appendChild(el('div', 'sb-k', label));
-          k.appendChild(el('b', null, value));
-          if (sub) k.appendChild(el('small', null, sub));
-          kpis.appendChild(k);
-        };
-        kpi('Live subscriptions', String(c.active), c.pending ? c.pending + ' awaiting approval' : 'memberships');
-        kpi('New this month', String(c.started_this_month), 'started');
-        kpi('Churn this month', c.churn_percent == null ? '–' : c.churn_percent + '%', c.canceled_this_month + ' canceled', c.canceled_this_month > 0);
-        kpi('Payment failed', String(c.past_due), c.past_due ? 'PayPal is retrying' : 'all current', c.past_due > 0);
-        hero.appendChild(kpis);
+        sayLine(mrr, [[nOf(c.active, 'live subscription')], c.pending ? ', ' + c.pending + ' awaiting approval. ' : '. ',
+          c.started_this_month ? c.started_this_month + ' started this month. ' : 'None started this month. ',
+          c.canceled_this_month ? { t: c.canceled_this_month + ' canceled', warn: true } : 'None canceled', c.churn_percent == null ? '. ' : ' (' + c.churn_percent + '% churn). ',
+          c.past_due ? { t: nOf(c.past_due, 'payment') + ' failed', warn: true } : '', c.past_due ? ', and PayPal is retrying.' : 'Every payment is current.'], 'sm').style.margin = '1rem 0 0';
         subBody.appendChild(hero);
 
         // What is on sale.
@@ -13290,26 +13353,14 @@
     // Billed / collected / outstanding for this month, this quarter, the year, and
     // all time. Every figure is summed on the server from the invoices themselves.
     function billingTiles(b) {
-      var tiles = el('div', 'tiles btiles');
-      if (!b) return tiles;
-      [['month', 'This month'], ['quarter', 'This quarter'], ['ytd', 'Year to date'], ['all', 'All time']]
-        .forEach(function (pair) {
-          var p = b[pair[0]] || {};
-          var t = el('div', 'tile');
-          t.appendChild(el('s', null, pair[1]));
-          t.appendChild(el('b', null, money(p.billed_cents || 0)));
-          var sub = el('div', 'sub');
-          sub.appendChild(document.createTextNode(
-            (p.count || 0) + (p.count === 1 ? ' invoice' : ' invoices') +
-            ' · ' + money(p.collected_cents || 0) + ' collected'));
-          if (p.outstanding_cents) {
-            sub.appendChild(document.createTextNode(' · '));
-            sub.appendChild(el('span', 'warn', money(p.outstanding_cents) + ' owed'));
-          }
-          t.appendChild(sub);
-          tiles.appendChild(t);
-        });
-      return tiles;
+      var box = el('div', 'barrs');
+      if (!b) return box;
+      [['month', 'This month'], ['quarter', 'This quarter'], ['ytd', 'Year to date'], ['all', 'All time']].forEach(function (pair) {
+        var p = b[pair[0]] || {}, billed = p.billed_cents || 0, got = p.collected_cents || 0, owed = p.outstanding_cents || 0, of = Math.max(billed, got + owed, 1);
+        barRow(box, pair[1], [[got / of * 100, 'var(--green)'], [owed / of * 100, 'var(--gold)']], !p.count && !got ? ['nothing billed']
+          : [[money(billed)], ' on ' + nOf(p.count || 0, 'invoice') + ', ', money(got) + ' collected', owed ? ', ' : '', owed ? { t: money(owed) + ' owed', warn: true } : '']);
+      });
+      return box;
     }
 
     // One row per invoice; each opens the Invoices tab on that number, where the
@@ -13605,35 +13656,14 @@
       wrap.appendChild(watchSection({ account_id: c.account.id, site: c.profile.website || cuSite(c.account.email), hasEmail: !!c.account.email }));
 
       // ---- the numbers ----
-      var tiles = el('div', 'tiles');
-      var tile = function (label, value, warn) {
-        var t = el('div', 'tile');
-        t.appendChild(el('s', null, label));
-        t.appendChild(el('b', warn ? 'warn' : null, value));
-        return t;
-      };
-      tiles.appendChild(tile('Open tickets', String(c.open_tickets), c.open_tickets > 0));
-      tiles.appendChild(tile('Balance due', money(c.balance_cents), c.balance_cents > 0));
       var owed = c.unbilled || { amount_cents: 0, duration: '0m', entries: [] };
-      if (owed.amount_cents) {
-        tiles.appendChild(tile('Unbilled work', owed.duration + ' · ' + money(owed.amount_cents), true));
-      }
-      // Same reasoning as the badges: "Keys 0" and an untouched trial allowance are
-      // not facts about an IT customer, they are the software schema showing through.
-      if (hasSoftware) tiles.appendChild(tile('Keys', String(c.licenses.length)));
-      if (c.usage && hasSoftware) {
-        var u = el('div', 'tile');
-        u.appendChild(el('s', null, c.usage.period_label));
-        u.appendChild(el('b', c.usage.pct >= 80 ? 'warn' : null,
-          c.usage.used + ' / ' + c.usage.limit));
-        var m = el('div', 'meter');
-        var fill = el('i', c.usage.pct >= 80 ? 'hot' : null);
-        fill.style.width = c.usage.pct + '%';
-        m.appendChild(fill);
-        u.appendChild(m);
-        tiles.appendChild(u);
-      }
-      wrap.appendChild(tiles);
+      sayLine(wrap, [
+        c.balance_cents > 0 ? { t: money(c.balance_cents) + ' is due', warn: true } : 'Nothing is due', c.open_tickets ? ', and ' : ', with no open tickets. ',
+        c.open_tickets ? { t: nOf(c.open_tickets, 'ticket') + (c.open_tickets === 1 ? ' is' : ' are') + ' open', warn: true } : '', c.open_tickets ? '. ' : '',
+        owed.amount_cents ? { t: owed.duration + ' of work', warn: true } : '', owed.amount_cents ? ' (' + money(owed.amount_cents) + ') is not billed yet. ' : '',
+        // "0 keys" is not a fact about an IT customer; it is the software schema showing through.
+        hasSoftware ? nOf(c.licenses.length, 'product key') + '.' : '']);
+      if (c.usage && hasSoftware) barRow(wrap, c.usage.period_label, [[c.usage.pct, c.usage.pct >= 80 ? 'var(--gold)' : 'var(--green)']], [c.usage.pct >= 80 ? { t: c.usage.used + ' of ' + c.usage.limit, warn: true } : [c.usage.used + ' of ' + c.usage.limit], ' used']);
 
       // The file is tabbed: what needs attention first, then the money, the work,
       // the paperwork, and what you want to remember about them.
@@ -15368,19 +15398,12 @@
       var t = document.getElementById('invtTiles');
       t.textContent = '';
       if (!s) return;
-      var mk = function (label, val, sub, warn) {
-        var d = el('div', 'tile');
-        d.appendChild(el('s', null, label));
-        d.appendChild(el('b', warn ? 'warn' : null, val));
-        if (sub) d.appendChild(el('div', 'sub', sub));
-        t.appendChild(d);
-      };
-      mk('In service', String(s.items), s.equipment + ' equipment · ' + s.subscriptions + (s.subscriptions === 1 ? ' subscription' : ' subscriptions'));
-      mk('Purchases', money(s.purchases_cents), 'TES-paid equipment, all time');
-      mk('Book value', money(s.book_value_cents), 'straight-line, items with a useful life');
-      mk('Monthly recurring', money(s.monthly_recurring_cents), 'TES-paid subscriptions');
-      mk('Renewals in 30 days', String(s.renewals_30d), s.renewals_30d ? money(s.renewals_30d_cents) + ' due' : 'nothing due', s.renewals_30d > 0);
-      mk('Awaiting confirmation', String(s.unconfirmed), s.assigned + ' assigned to customers', s.unconfirmed > 0);
+      sayLine(t, [[nOf(s.items, 'item')], ' in service: ' + s.equipment + ' equipment and ' + nOf(s.subscriptions, 'subscription') + (s.assigned ? ', with ' + s.assigned + ' assigned to customers. ' : '. '),
+        s.purchases_cents ? 'TES has spent ' : '', s.purchases_cents ? [money(s.purchases_cents)] : '', s.purchases_cents ? ' on equipment, now worth ' + money(s.book_value_cents) + ' on the books. ' : '',
+        s.monthly_recurring_cents ? 'Subscriptions cost ' : '', s.monthly_recurring_cents ? [money(s.monthly_recurring_cents)] : '', s.monthly_recurring_cents ? ' a month. ' : '',
+        s.renewals_30d ? { t: nOf(s.renewals_30d, 'renewal') + ' in the next 30 days', warn: true, go: function () { document.querySelector('#invtFilters [data-view="renewals"]').click(); } } : 'Nothing renews in the next 30 days',
+        s.renewals_30d ? ', ' + money(s.renewals_30d_cents) + ' due. ' : '. ',
+        s.unconfirmed ? { t: s.unconfirmed + (s.unconfirmed === 1 ? ' is' : ' are') + ' awaiting confirmation', warn: true, go: function () { document.querySelector('#invtFilters [data-view="unconfirmed"]').click(); } } : '', s.unconfirmed ? '.' : '']).title = 'Book value is straight-line, for items with a useful life.';
     }
 
     function invtCharts(items) {
@@ -16846,23 +16869,12 @@
       });
     }
 
-    function finTile(parent, label, value, sub, delta, invert) {
-      var t = el('div', 'tile');
-      t.appendChild(el('s', null, label));
-      t.appendChild(el('b', null, value));
-      var s = el('div', 'sub');
-      if (delta && delta.prev != null && delta.prev !== 0 && delta.now != null) {
-        var pct = Math.round((delta.now - delta.prev) / Math.abs(delta.prev) * 100);
-        var up = delta.now >= delta.prev;
-        var good = invert ? !up : up;
-        var prevLabel = finStatement.previous ? finStatement.previous.label.replace(/^(\w{3})\w+ (\d{4})$/, '$1') : 'last';
-        var d = el('span', 'delta ' + (pct === 0 ? '' : good ? 'good' : 'bad'), (pct === 0 ? '= ' : (up ? '▲ ' : '▼ ')) + Math.abs(pct) + '% vs ' + prevLabel);
-        s.appendChild(d);
-        if (sub) s.appendChild(document.createTextNode(' · ' + sub));
-      } else if (sub) s.appendChild(document.createTextNode(sub));
-      if (s.childNodes.length) t.appendChild(s);
-      parent.appendChild(t);
-      return t;
+    // The change from the period before, or null when there is nothing to compare.
+    function finDelta(delta, invert) {
+      if (!delta || delta.prev == null || delta.prev === 0 || delta.now == null) return null;
+      var pct = Math.round((delta.now - delta.prev) / Math.abs(delta.prev) * 100), up = delta.now >= delta.prev, good = invert ? !up : up;
+      var prevLabel = finStatement.previous ? finStatement.previous.label.replace(/^(\w{3})\w+ (\d{4})$/, '$1') : 'last';
+      return el('span', 'delta ' + (pct === 0 ? '' : good ? 'good' : 'bad'), (pct === 0 ? '= ' : (up ? '▲ ' : '▼ ')) + Math.abs(pct) + '% vs ' + prevLabel);
     }
 
     function finPanel(title, sub) {
@@ -16887,28 +16899,22 @@
       printHead.appendChild(el('span', null, 'Cash basis. Generated ' + new Date(st.now * 1000).toLocaleString('en-US') + '. Collected is by payment date; expenses are TES-paid purchases, subscription charges and PayPal purchases; PayPal rows count only once classified as business.'));
       finBody.appendChild(printHead);
 
-      // ---- headline tiles ----
-      var tiles = el('div', 'tiles fin-tiles');
-      // Live, and labeled as such. Everything beside it is summed from rows we hold,
-      // so a deposit made this morning would be missing from all of them; this asks
-      // PayPal. Tap to re-ask.
-      // The bank balances, each opening that bank's website. PayPal is live (the
-      // refresh button re-asks it); EFCU is the last statement imported and says as of
-      // when, because a figure that looks live and is three weeks old gets trusted.
+      // ---- what came in and went out, and where it is ----
+      var cols = el('div', 'stmt-cols'), left = el('div'), right = el('div'), inOut = stmtBox(left, 'In and out'), at = stmtBox(right, 'Where it is');
+      cols.appendChild(left); cols.appendChild(right);
+      // The bank balances, each opening that bank's website. PayPal is live (the refresh button
+      // re-asks it); EFCU is the last statement imported and says as of when, because a figure
+      // that looks live and is three weeks old gets trusted.
       var bal = ppBalance;
-      bankTile(tiles, 'PayPal balance',
-        bal && bal.ok && bal.total_cents != null ? money(bal.total_cents) : bal && !bal.ok ? '—' : '…',
-        !bal ? 'asking PayPal…'
+      at({ label: 'PayPal', value: bal && bal.ok && bal.total_cents != null ? money(bal.total_cents) : bal && !bal.ok ? '—' : '…',
+        note: !bal ? 'asking PayPal…'
           : !bal.ok ? (bal.error === 'paypal_reporting_disabled' ? 'Transaction Search is off' : 'PayPal did not answer')
-          : bal.stale ? 'last known, ' + ago(bal.age_sec || 0) + ' ago — PayPal did not answer'
+          : bal.stale ? 'last known, ' + ago(bal.age_sec || 0) + ' ago; PayPal did not answer'
           : bal.withheld_cents ? money(bal.available_cents) + ' available · ' + money(bal.withheld_cents) + ' on hold'
           : 'live',
-        PAYPAL_LOGIN, function (b) {
-          b.textContent = '…';
-          loadPpBalance(true).then(function () { renderFinance(st); });
-        });
+        href: PAYPAL_LOGIN, refresh: function (b) { b.disabled = true; loadPpBalance(true).then(function () { renderFinance(st); }); } });
       var banks = (st.accounts || []).filter(function (a) { return a.url; });
-      // One tile per bank, not per account: EFCU Checking and Savings share a login, so
+      // One line per bank, not per account: EFCU Checking and Savings share a login, so
       // they are added together here and broken out on their Banking tabs.
       var byBank = [];
       banks.forEach(function (a) {
@@ -16921,60 +16927,46 @@
         var name = bankShort(g.accts[0]).replace(/ (Checking|Savings)$/, '');
         var days = had.map(function (a) { return a.statement_day; }).filter(Boolean).sort();
         var parts = g.accts.length > 1 ? g.accts.map(function (a) { return bankShort(a).replace(name + ' ', '') + ' ' + (a.count ? money(a.cents) : '—'); }).join(' · ') + ' · ' : '';
-        bankTile(tiles, name + ' balance', had.length ? money(had.reduce(function (n, a) { return n + a.cents; }, 0)) : '—',
-          !had.length ? 'no statement imported yet'
+        at({ label: name, value: had.length ? money(had.reduce(function (n, a) { return n + a.cents; }, 0)) : '—',
+          note: !had.length ? 'no statement imported yet'
             : parts + (days.length ? 'as of ' + fmtDayStr(days[days.length - 1]) : 'sum of imported rows') + ' · not live',
-          g.url, null);
+          href: g.url });
       });
       // What the business holds in the bank. Not income, and not in Net: Net is what
       // was earned in the period, this is where the money sits today.
       if (bal && bal.ok && bal.total_cents != null && banks.some(function (a) { return a.count; })) {
         var held = bal.total_cents + banks.reduce(function (n, a) { return n + (a.count ? a.cents : 0); }, 0);
-        finTile(tiles, 'Cash in the bank', money(held), 'PayPal + ' + byBank.map(function (g) { return bankShort(g.accts[0]).replace(/ (Checking|Savings)$/, ''); }).join(' + ') + ' · not income');
+        at({ label: 'Cash in the bank', value: money(held), cls: 'total', note: 'today, whatever the period' });
       }
-      finTile(tiles, 'Invoiced', money(st.revenue.issued_cents), st.revenue.count + (st.revenue.count === 1 ? ' invoice' : ' invoices'), st.deltas.issued_cents);
-      finTile(tiles, 'Collected', money(st.revenue.collected_cents), st.revenue.pass_through_cents ? st.revenue.paid_count + ' paid · ' + money(st.revenue.pass_through_cents) + ' of it passed through' : st.revenue.paid_count + ' paid', st.deltas.collected_cents);
-      finTile(tiles, 'Outstanding', money(st.revenue.outstanding_cents), 'issued this period, still owed', st.deltas.outstanding_cents, true);
-      finTile(tiles, 'Expenses', money(st.expenses.total_cents), st.expenses.count + (st.expenses.count === 1 ? ' item' : ' items'), st.deltas.expenses_cents, true);
-      var netT = finTile(tiles, 'Net cash', money(st.net_cents), 'collected − expenses − parts − fees');
-      if (st.net_cents < 0) netT.querySelector('b').classList.add('neg');
-      // Tax-time figures (Phase 7). The set-aside is a reminder at the rate you chose,
-      // not a tax calculation.
-      if (st.sales_tax) {
-        var stx = st.sales_tax;
-        finTile(tiles, 'Sales tax collected', money(stx.collected_cents),
-          stx.unitemized_paid ? stx.unitemized_paid + ' paid invoice' + (stx.unitemized_paid === 1 ? '' : 's') + ' with no line items (tax unknown)' : 'on invoices paid this period');
-      }
-      if (st.set_aside) {
-        var sa = finTile(tiles, 'Set aside for tax', money(st.set_aside.cents),
-          st.set_aside.pct + '% of net' + (st.set_aside.next_due ? ' · next estimate usually due ' + st.set_aside.next_due.key : '') + ' · tap to change');
-        sa.classList.add('pick');
-        sa.addEventListener('click', finTaxSettings);
-      }
-      // Equity, not income, so it sits beside the P&L figures rather than inside one.
-      // Across every account — PayPal, the card, cash — because a figure covering one
-      // of them would read as the whole picture. Always shown so the grid keeps its shape.
+      // What is owed on the business card, from the last statement imported.
+      var cards = (st.accounts || []).filter(function (a) { return a.kind === 'card'; }), card = cards[0];
+      at({ label: 'Owed on the card', value: money(cards.reduce(function (n, a) { return n + (a.owed_cents || 0); }, 0)),
+        note: !cards.length ? 'no card statement imported yet'
+          : (cards.length > 1 ? cards.map(function (a) { return a.label + ' ' + money(a.owed_cents); }).join(' · ') : card.label) + ' · as of ' + (card.last_at ? fmtDate(card.last_at) : 'the last import') + ' · not live',
+        href: card && CARD_SITES[card.account] });
+
+      // Every line that makes up net cash, in the order it is worked out on the server.
+      inOut({ label: 'Collected', value: money(st.revenue.collected_cents), delta: finDelta(st.deltas.collected_cents), note: st.revenue.paid_count + ' paid' + (st.revenue.pass_through_cents ? ' · ' + money(st.revenue.pass_through_cents) + ' of it passed through' : '') });
+      if (st.other_income && st.other_income.cents) inOut({ label: 'Other income', value: money(st.other_income.cents), note: 'not on an invoice' });
+      inOut({ label: 'Expenses', value: '\u2212' + money(st.expenses.total_cents), delta: finDelta(st.deltas.expenses_cents, true), note: nOf(st.expenses.count, 'item') });
+      inOut({ label: 'Parts for customers', value: '\u2212' + money(st.parts_float.spent_cents), note: st.parts_float.outstanding_cents ? money(st.parts_float.outstanding_cents) + ' not back yet' : 'all recovered' });
+      if (st.paypal.fee_cents) inOut({ label: 'PayPal fees', value: '\u2212' + money(st.paypal.fee_cents) });
+      inOut({ label: 'Net cash', value: money(st.net_cents), cls: 'total', tone: st.net_cents < 0 ? 'neg' : null });
+
+      var billed = stmtBox(left, 'Billed');
+      billed({ label: 'Invoiced', value: money(st.revenue.issued_cents), delta: finDelta(st.deltas.issued_cents), note: nOf(st.revenue.count, 'invoice') });
+      billed({ label: 'Still owed', value: money(st.revenue.outstanding_cents), tone: st.revenue.outstanding_cents ? 'warn' : null, delta: finDelta(st.deltas.outstanding_cents, true), note: 'on invoices issued this period' });
+
+      var aside = stmtBox(right, 'Not yours to spend, or not income');
+      // The set-aside is a reminder at the rate you chose, not a tax calculation.
+      if (st.set_aside) aside({ label: 'Set aside for tax', value: money(st.set_aside.cents), note: st.set_aside.pct + '% of net' + (st.set_aside.next_due ? ' · next estimate usually due ' + st.set_aside.next_due.key : '') + ' · change', go: finTaxSettings });
+      if (st.sales_tax) aside({ label: 'Sales tax collected', value: money(st.sales_tax.collected_cents), note: st.sales_tax.unitemized_paid ? nOf(st.sales_tax.unitemized_paid, 'paid invoice') + ' with no line items (tax unknown)' : 'on invoices paid this period' });
+      // Equity, not income. Across every account, because one of them would read as the whole picture.
       var own = st.owner_funding || { count: 0, by_account: [] };
-      finTile(tiles, 'Owner funding', money(own.in_cents || 0),
-        !own.count ? 'none this period'
-          : own.out_cents
-            ? money(own.out_cents) + ' drawn back out · net ' + money(own.net_cents)
-            : own.by_account.length > 1
-              ? own.by_account.map(function (a) { return a.label + ' ' + money(a.cents); }).join(' · ')
-              : 'your own money in · not revenue');
-      finTile(tiles, 'Billable hours', hoursOf(st.hours.billable_minutes), st.hours.effective_rate_cents != null ? money(st.hours.effective_rate_cents) + ' per billed hour' : st.hours.invoiced_labor_minutes ? 'from invoice line items, not the work log' : 'nothing billed yet', st.deltas.billable_minutes);
-      // What is owed on the business card, from the last statement imported. PayPal
-      // fees are still on the Banking pane's PayPal tab.
-      var cards = (st.accounts || []).filter(function (a) { return a.kind === 'card'; });
-      var owed = cards.reduce(function (n, a) { return n + (a.owed_cents || 0); }, 0);
-      var card = cards[0];
-      var credSub = !cards.length ? 'no card statement imported yet'
-        : (cards.length > 1 ? cards.map(function (a) { return a.label + ' ' + money(a.owed_cents); }).join(' · ')
-          : card.label) + ' · owed, as of ' + (card.last_at ? fmtDate(card.last_at) : 'the last import') + ' · not live';
-      if (card && CARD_SITES[card.account]) bankTile(tiles, 'Credit balance', money(owed), credSub, CARD_SITES[card.account], null);
-      else finTile(tiles, 'Credit balance', money(owed), credSub);
-      finTile(tiles, 'Parts for customers', money(st.parts_float.spent_cents), st.parts_float.outstanding_cents ? money(st.parts_float.outstanding_cents) + ' not back yet' : 'all recovered', null, true);
-      finBody.appendChild(tiles);
+      aside({ label: 'Owner funding', value: money(own.in_cents || 0), note: !own.count ? 'none this period'
+        : own.out_cents ? money(own.out_cents) + ' drawn back out · net ' + money(own.net_cents)
+        : own.by_account.length > 1 ? own.by_account.map(function (a) { return a.label + ' ' + money(a.cents); }).join(' · ') : 'your own money in' });
+      finBody.appendChild(cols);
 
       var grid = el('div', 'charts fin-grid');
 
@@ -17099,15 +17091,16 @@
       var hs = finPanel('Hours', hoursOf(st.hours.total_minutes) + ' logged across ' + st.hours.entries + (st.hours.entries === 1 ? ' entry' : ' entries'));
       // Full width: Expenses below it is full width now, so it has no partner to share a row with.
       hs.classList.add('wide');
-      var ht = el('div', 'tiles');
-      finTile(ht, 'Billable', hoursOf(st.hours.billable_minutes), hoursOf(st.hours.total_minutes - st.hours.billable_minutes) + ' non-billable');
-      finTile(ht, 'Covered by agreements', hoursOf(st.hours.covered_minutes), 'inside a plan allowance');
-      finTile(ht, 'Billed', hoursOf(st.hours.billed_minutes), money(st.hours.billed_cents) + ' invoiced');
-      var ub = finTile(ht, 'Unbilled', hoursOf(st.hours.unbilled_minutes), money(st.hours.unbilled_cents) + ' not yet invoiced');
-      if (st.hours.unbilled_minutes) ub.querySelector('b').classList.add('warn');
-      hs.appendChild(ht);
+      var hr0 = st.hours, hd = finDelta(st.deltas.billable_minutes);
+      var hl = sayLine(hs, [[hoursOf(hr0.billable_minutes)], ' billable', hr0.effective_rate_cents != null ? ', at ' + money(hr0.effective_rate_cents) + ' per billed hour. ' : hr0.invoiced_labor_minutes ? '; labor billed came from invoice lines, not the work log. ' : ', nothing billed yet. '], 'sm');
+      if (hd) hl.appendChild(hd);
+      splitBar(hs, [
+        { label: 'billed', value: hr0.billed_minutes, color: 'var(--green)', note: money(hr0.billed_cents) + ' invoiced' },
+        { label: 'covered by agreements', value: hr0.covered_minutes, color: '#7fb8e0', note: 'inside a plan allowance' },
+        { label: 'not billed yet', value: hr0.unbilled_minutes, color: 'var(--gold)', note: money(hr0.unbilled_cents) + ' to invoice' },
+        { label: 'non-billable', value: hr0.total_minutes - hr0.billable_minutes, color: '#5d7463' }], { fmt: hoursOf });
       if (st.hours.unbilled_minutes) {
-        hs.appendChild(licAction('Customers with unbilled work', null, function () { showView('customers'); custMode = 'people'; syncMode(); loadCustomers(''); }));
+        var hAct = el('div', 'inv-actions'); hAct.appendChild(licAction('Customers with unbilled work', null, function () { showView('customers'); custMode = 'people'; syncMode(); loadCustomers(''); })); hs.appendChild(hAct);
       }
       grid.appendChild(hs);
 
@@ -17306,16 +17299,9 @@
         return p;
       }
 
-      var t = el('div', 'tiles');
-      finTile(t, 'Profit', money(j.totals.profit_cents),
-        'revenue minus anything spent and not billed back');
-      finTile(t, 'Of that, collected', money(j.totals.collected_profit_cents), 'on invoices that have been paid');
-      finTile(t, 'Spent on parts', money(j.totals.parts_spent_cents),
-        j.totals.billed_back_cents ? money(j.totals.billed_back_cents) + ' billed back' : 'none billed back yet');
-      if (j.totals.shortfall_cents) {
-        finTile(t, 'Absorbed', money(j.totals.shortfall_cents), 'spent on jobs and not billed back', null, true);
-      }
-      p.appendChild(t);
+      sayLine(p, [[money(j.totals.profit_cents)], ' profit, ' + money(j.totals.collected_profit_cents) + ' of it on invoices that have been paid. ',
+        'Parts cost ' + money(j.totals.parts_spent_cents) + ', ' + (j.totals.billed_back_cents ? money(j.totals.billed_back_cents) + ' billed back. ' : 'none billed back yet. '),
+        j.totals.shortfall_cents ? { t: money(j.totals.shortfall_cents) + ' was absorbed', warn: true } : '', j.totals.shortfall_cents ? ', spent on jobs and not billed back.' : ''], 'sm');
 
       var wrap = el('div', 'fin-table-wrap');
       var tbl = el('table', 'fin-table jobs-table');
@@ -17542,16 +17528,10 @@
         p.appendChild(el('p', 'fin-note', 'Balances are the sum of everything imported, so they are as current as the last statement you brought in \u2014 not live from the bank.'));
       }
 
-      var t = el('div', 'tiles');
-      finTile(t, 'Fronted for customers', money(fl.outstanding_cents),
-        fl.outstanding_cents
-          ? (fl.by_account.map(function (a) { return a.label + ' ' + money(a.cents); }).join(' · ') +
-             (fl.unlinked ? ' · ' + fl.unlinked + ' not linked to an invoice yet' : ''))
-          : 'nothing out of pocket');
-      finTile(t, 'Paid back', money(fl.recovered_cents), 'parts on invoices that have been paid');
-      finTile(t, 'Spent on parts', money(fl.spent_cents), 'this period');
-      if (fl.written_off_cents) finTile(t, 'Written off', money(fl.written_off_cents), 'on voided invoices');
-      p.appendChild(t);
+      sayLine(p, [fl.outstanding_cents ? { t: money(fl.outstanding_cents) + ' is still out', warn: true } : 'Nothing is out of pocket for customers. ',
+        fl.outstanding_cents ? ', fronted for customers (' + fl.by_account.map(function (a) { return a.label + ' ' + money(a.cents); }).join(', ') + (fl.unlinked ? '; ' + fl.unlinked + ' not linked to an invoice yet' : '') + '). ' : '',
+        'Parts cost ' + money(fl.spent_cents) + ' this period, and ' + money(fl.recovered_cents) + ' has come back on paid invoices. ',
+        fl.written_off_cents ? money(fl.written_off_cents) + ' was written off on voided invoices.' : ''], 'sm');
 
       var bar = el('div', 'inv-actions');
       var impBox = el('div', 'lg-box');
@@ -17950,57 +17930,19 @@
       return names[a.account] || String(a.label || a.account).replace(/ business.*$/i, '');
     }
 
-    // A tile whose label is a link to the bank, stretched over the whole tile. The
-    // optional refresh button sits above the link so it can be pressed on its own.
-    function bankTile(parent, label, value, sub, url, onRefresh) {
-      var t = el('div', 'tile bank');
-      var s = el('s');
-      var a = el('a', 'tile-link', label);
-      a.href = url;
-      a.target = '_blank';
-      a.rel = 'noopener noreferrer';
-      a.title = 'Open ' + label.replace(/ balance$/, '') + ' online banking';
-      a.appendChild(el('i', 'fa-solid fa-arrow-up-right-from-square tile-go'));
-      s.appendChild(a);
-      t.appendChild(s);
-      t.appendChild(el('b', null, value));
-      if (sub) t.appendChild(el('div', 'sub', sub));
-      if (onRefresh) {
-        var r = el('button', 'tile-refresh');
-        r.type = 'button';
-        r.setAttribute('aria-label', 'Refresh the ' + label);
-        r.title = 'Refresh';
-        r.appendChild(el('i', 'fa-solid fa-rotate'));
-        r.addEventListener('click', function (ev) { ev.stopPropagation(); onRefresh(r); });
-        t.appendChild(r);
-      }
-      parent.appendChild(t);
-      return t;
-    }
-
     var bankTabKey = (function () { try { return localStorage.getItem('tes_bank_tab') || 'paypal'; } catch (x) { return 'paypal'; } })();
 
-    // The balance tile at the head of a bank tab. "live" adds a pulsing dot (PayPal is
-    // asked directly); an imported balance says as of when instead.
-    function acctBalTile(parent, value, sub, live, onRefresh) {
-      var t = el('div', 'tile acct-bal');
-      var lab = el('s');
-      lab.appendChild(document.createTextNode('Balance'));
-      if (live) { var dot = el('span', 'acct-live'); dot.appendChild(el('i')); dot.appendChild(document.createTextNode('live')); lab.appendChild(dot); }
-      t.appendChild(lab);
-      t.appendChild(el('b', null, value));
-      if (sub) t.appendChild(el('div', 'sub', sub));
+    // The balance at the head of a bank tab. "live" adds a pulsing dot (PayPal is asked
+    // directly); an imported balance says as of when instead.
+    function acctHead(parent, value, sub, live, onRefresh) {
+      var t = el('div', 'acct-h'); t.appendChild(el('b', null, value));
+      if (live) { var dot = el('span', 'acct-live'); dot.appendChild(el('i')); dot.appendChild(document.createTextNode('live')); t.appendChild(dot); }
+      if (sub) t.appendChild(el('small', null, sub));
       if (onRefresh) {
-        var r = el('button', 'tile-refresh');
-        r.type = 'button';
-        r.setAttribute('aria-label', 'Refresh the balance');
-        r.title = 'Refresh';
-        r.appendChild(el('i', 'fa-solid fa-rotate'));
-        r.addEventListener('click', function () { onRefresh(r); });
-        t.appendChild(r);
+        var r = el('button', 'stmt-f'); r.type = 'button'; r.title = 'Refresh'; r.setAttribute('aria-label', 'Refresh the balance');
+        r.appendChild(el('i', 'fa-solid fa-rotate')); r.addEventListener('click', function () { onRefresh(r); }); t.appendChild(r);
       }
       parent.appendChild(t);
-      return t;
     }
 
     function bankingPanel(st) {
@@ -18057,14 +17999,11 @@
     var bankView = {};
 
     function bankTab(st, a, body, tabBadge) {
-      var t = el('div', 'tiles');
-      var tBal = acctBalTile(t, a.count ? money(a.cents) : '—',
+      acctHead(body, a.count ? money(a.cents) : '—',
         !a.count ? 'no statement imported yet'
           : a.source === 'statement' ? 'as the bank printed it on ' + fmtDayStr(a.statement_day) : 'sum of imported rows',
         false, null);
-      var tIn = finTile(t, 'Money in', '…', st.label);
-      var tOut = finTile(t, 'Money out', '…', st.label);
-      body.appendChild(t);
+      var flow = el('div', 'barrs'); flow.appendChild(el('div', 'row-sub', 'Adding up ' + st.label + '…')); body.appendChild(flow);
       // In and out for the period, from the bank rows themselves (a split deposit is
       // counted once, as the bank printed it).
       api('/admin/ledger?view=all&limit=500&account=' + encodeURIComponent(a.account)).then(function (r) {
@@ -18074,11 +18013,10 @@
           n++;
           if (e.amount_cents > 0) inC += e.amount_cents; else outC += -e.amount_cents;
         });
-        tIn.querySelector('b').textContent = money(inC);
-        tOut.querySelector('b').textContent = money(outC);
-        tIn.querySelector('.sub').textContent = n + (n === 1 ? ' transaction' : ' transactions') + ' in ' + st.label;
+        var top = Math.max(inC, outC, 1); flow.textContent = '';
+        barRow(flow, 'Money in', [[inC / top * 100, 'var(--green)']], [[money(inC)], ' over ' + nOf(n, 'transaction') + ' in ' + st.label]);
+        barRow(flow, 'Money out', [[outC / top * 100, '#e08a68']], [[money(outC)]]);
       });
-      void tBal;
 
       var acts = el('div', 'inv-actions');
       var impBox = el('div', 'lg-box');
@@ -18682,24 +18620,22 @@
       } else if (pp.last_error) {
         p.appendChild(el('p', 'fin-note warn', 'The last sync failed: ' + pp.last_error));
       }
-      var t = el('div', 'tiles');
-      // The account's balance leads the row, set apart from the period figures beside it:
-      // it is where the money stands now, not what moved in "this period".
+      // The account's balance leads, set apart from the period figures under it: it is where the money stands now, not what moved in "this period".
       var bal = ppBalance;
       var live = bal && bal.ok && !bal.stale;
-      acctBalTile(t, bal && bal.ok && bal.total_cents != null ? money(bal.total_cents) : bal && !bal.ok ? '—' : '…',
+      acctHead(p, bal && bal.ok && bal.total_cents != null ? money(bal.total_cents) : bal && !bal.ok ? '—' : '…',
         !bal ? 'asking PayPal…'
           : !bal.ok ? (bal.error === 'paypal_reporting_disabled' ? 'Transaction Search is off' : 'PayPal did not answer')
           : bal.stale ? 'last known, ' + ago(bal.age_sec || 0) + ' ago'
           : bal.withheld_cents ? money(bal.available_cents) + ' available · ' + money(bal.withheld_cents) + ' on hold'
           : 'available now',
         live, function (b) { b.disabled = true; loadPpBalance(true).then(function () { renderFinance(st); }); });
-      finTile(t, 'Gross received', money(pp.gross_cents), pp.off_invoice_cents ? money(pp.off_invoice_cents) + ' without an invoice' : 'all against invoices');
-      finTile(t, 'Fees', money(pp.fee_cents), pp.gross_cents ? (pp.fee_cents / pp.gross_cents * 100).toFixed(1) + '% of gross' : '');
-      finTile(t, 'Net', money(pp.net_cents), 'after fees and refunds');
-      finTile(t, 'Refunds', money(pp.refund_cents), '');
-      finTile(t, 'Purchases', money(pp.purchases_cents), pp.purchase_count + ' marked as expense');
-      p.appendChild(t);
+      var ps = stmtBox(p, st.label);
+      ps({ label: 'Gross received', value: money(pp.gross_cents), note: pp.off_invoice_cents ? money(pp.off_invoice_cents) + ' without an invoice' : 'all against invoices' });
+      ps({ label: 'Fees', value: '\u2212' + money(pp.fee_cents), note: pp.gross_cents ? (pp.fee_cents / pp.gross_cents * 100).toFixed(1) + '% of gross' : '' });
+      if (pp.refund_cents) ps({ label: 'Refunds', value: '\u2212' + money(Math.abs(pp.refund_cents)) });
+      ps({ label: 'Net', value: money(pp.net_cents), cls: 'total', note: 'after fees and refunds' });
+      ps({ label: 'Purchases', value: money(pp.purchases_cents), note: pp.purchase_count + ' marked as expense' });
 
       var bar = el('div', 'inv-actions');
       var syncBtn = licAction('Sync now', 'prim', function () {
@@ -19085,16 +19021,6 @@
       });
     }
 
-    function rptTile(parent, label, value, sub, warn) {
-      var t = el('div', 'tile');
-      t.appendChild(el('s', null, label));
-      var b = el('b', warn ? 'warn' : null, value);
-      t.appendChild(b);
-      if (sub) t.appendChild(el('div', 'sub', sub));
-      parent.appendChild(t);
-      return t;
-    }
-
     function minsWords(m) {
       if (m == null) return '—';
       if (m < 90) return m + ' min';
@@ -19116,29 +19042,18 @@
       rptBody.appendChild(printHead);
 
       // ---- the numbers ----
-      var tiles = el('div', 'tiles fin-tiles');
-      var answeredSub = rp.sla.promised
-        ? rp.sla.answered + ' of ' + rp.sla.promised + ' answered'
-        : 'No agreements promised a response';
-      rptTile(tiles, 'Response promises met', rp.sla.promised ? rp.sla.met_percent + '%' : '—', answeredSub,
-        rp.sla.promised > 0 && rp.sla.met_percent < 90);
-      rptTile(tiles, 'Missed', String(rp.sla.missed + rp.sla.open_late),
-        rp.sla.open_late ? rp.sla.open_late + ' still unanswered' : (rp.sla.missed ? 'all answered, late' : 'none'),
-        rp.sla.missed + rp.sla.open_late > 0);
-      rptTile(tiles, 'Median response', minsWords(rp.sla.median_response_minutes), 'half were faster than this');
-      rptTile(tiles, 'Hours logged', rp.hours.logged_hours + ' h',
-        rp.hours.billable_hours + ' h billable · ' + rp.hours.internal_hours + ' h internal');
-      rptTile(tiles, 'Billable share', rp.hours.billable_percent + '%',
-        rp.hours.covered_hours ? rp.hours.covered_hours + ' h covered by a plan' : 'nothing covered by a plan');
-      rptTile(tiles, 'Hours per working day', String(rp.hours.hours_per_working_day), rp.hours.working_days + ' working days so far');
-      rptTile(tiles, 'Rating', rp.ratings.average == null ? '—' : rp.ratings.average + ' / 5',
-        rp.ratings.count ? 'from ' + rp.ratings.count + (rp.ratings.count === 1 ? ' rating' : ' ratings') : 'nobody rated a ticket');
-      rptTile(tiles, 'Appointments', String(rp.appointments.total),
-        rp.appointments.total ? rp.appointments.done + ' done · ' + rp.appointments.no_show + ' no-show' : 'nothing on the calendar');
-      rptBody.appendChild(tiles);
+      var facts = el('div', 'facts'), sl = rp.sla, hh = rp.hours, late = sl.missed + sl.open_late;
+      factRow(facts, 'Response', !sl.promised ? ['No service agreement promised a response in this period.', sl.median_response_minutes != null ? ' The median first response was ' + minsWords(sl.median_response_minutes) + '.' : '']
+        : [{ t: sl.met_percent + '% of promises met', warn: sl.met_percent < 90 }, ', with ' + sl.answered + ' of ' + sl.promised + ' answered. ',
+          sl.median_response_minutes != null ? 'Half were answered within ' + minsWords(sl.median_response_minutes) + '. ' : '',
+          late ? { t: late + ' missed', bad: true } : 'None missed.', late ? (sl.open_late ? ', ' + sl.open_late + ' still unanswered.' : ', all answered late.') : '']);
+      factRow(facts, 'Time', !hh.logged_hours ? ['No hours logged.'] : [[hh.logged_hours + ' h logged'], ', about ' + hh.hours_per_working_day + ' h for each of ' + nOf(hh.working_days, 'working day') + '. ',
+        [hh.billable_percent + '% billable'], ': ' + hh.billable_hours + ' h billable and ' + hh.internal_hours + ' h internal' + (hh.covered_hours ? ', with ' + hh.covered_hours + ' h covered by a plan.' : '.')]);
+      factRow(facts, 'Customers', [rp.ratings.average == null ? 'Nobody rated a ticket. ' : [rp.ratings.average + ' out of 5'], rp.ratings.average == null ? '' : ' from ' + nOf(rp.ratings.count, 'rating') + '. ',
+        rp.appointments.total ? nOf(rp.appointments.total, 'appointment') + ': ' + rp.appointments.done + ' done, ' + rp.appointments.no_show + ' no-show.' : 'No appointments.']);
+      rptBody.appendChild(facts);
 
-      var grid = el('div', 'tiles fin-grid');
-      grid.style.gridTemplateColumns = '';
+      var grid = el('div', 'charts fin-grid');
 
       // ---- trend: hours ----
       var trendH = finPanel('Hours', 'logged against billable, by period');
@@ -19401,17 +19316,11 @@
 
       var nums = document.getElementById('homeNums');
       nums.textContent = '';
-      var tile = function (label, val, sub, warn, go) {
-        var t = el('div', 'tile' + (go ? ' pick' : ''));
-        t.appendChild(el('s', null, label));
-        t.appendChild(el('b', warn ? 'warn' : null, val));
-        if (sub) t.appendChild(el('div', 'sub', sub));
-        if (go) { t.style.cursor = 'pointer'; t.addEventListener('click', go); }
-        nums.appendChild(t);
-      };
-      tile('Overdue', money(a.money.overdue_cents), a.money.overdue.length + (a.money.overdue.length === 1 ? ' invoice' : ' invoices'), a.money.overdue.length > 0, function () { showInvoicesView('overdue', ''); });
-      tile('Unanswered', String(a.tickets.unanswered.length), a.tickets.sla_risk.length ? a.tickets.sla_risk.length + ' on the clock' : 'tickets', a.tickets.unanswered.length > 0, function () { showView('tickets'); });
-      tile('Unbilled', money(a.money.unbilled_cents), a.money.unbilled.length + (a.money.unbilled.length === 1 ? ' customer' : ' customers'), a.money.unbilled.length > 0, function () { showView('customers'); });
+      var hm = a.money, un = a.tickets.unanswered.length, risk = a.tickets.sla_risk.length;
+      sayLine(nums, !hm.overdue.length && !un && !risk && !hm.unbilled.length ? ['Nothing is overdue, unanswered or unbilled.'] : [
+        hm.overdue.length ? { t: money(hm.overdue_cents) + ' is overdue', warn: true, go: function () { showInvoicesView('overdue', ''); } } : '', hm.overdue.length ? ' on ' + nOf(hm.overdue.length, 'invoice') + '. ' : '',
+        un || risk ? { t: un ? nOf(un, 'ticket') + (un === 1 ? ' needs' : ' need') + ' an answer' : nOf(risk, 'ticket') + (risk === 1 ? ' is' : ' are') + ' on the clock', warn: true, go: function () { showView('tickets'); } } : '', un && risk ? ', ' + risk + ' on the clock. ' : un || risk ? '. ' : '',
+        hm.unbilled.length ? { t: money(hm.unbilled_cents) + ' of work', warn: true, go: function () { showView('customers'); } } : '', hm.unbilled.length ? ' for ' + nOf(hm.unbilled.length, 'customer') + ' is not billed yet.' : '']);
 
       homeAttentionEl.textContent = '';
       var any = false;
@@ -20653,22 +20562,12 @@
       body.appendChild(hero);
 
       // Month and today.
-      var nums = el('div', 'ai-nums');
       // The bill runs a few minutes behind and its days are UTC, so it can read lower than
       // what the Worker has already logged; never show less than that.
       var monthC = b.ok ? Math.max(b.month_cents, w.month_cents) : w.month_cents;
       var todayC = b.ok ? Math.max(b.today_cents, w.today_cents) : w.today_cents;
-      var t1 = el('div', 'tile');
-      t1.appendChild(el('span', 'ai-lbl', 'This month'));
-      t1.appendChild(el('b', null, money(monthC)));
-      t1.appendChild(el('span', 'row-sub', b.ok ? 'billed' + (b.stale ? ', ' + ago(b.age_sec) + ' old' : '') : 'estimated'));
-      nums.appendChild(t1);
-      var t2 = el('div', 'tile');
-      t2.appendChild(el('span', 'ai-lbl', 'Today'));
-      t2.appendChild(el('b', null, money(todayC)));
-      t2.appendChild(el('span', 'row-sub', w.calls + (w.calls === 1 ? ' call' : ' calls') + (w.crash_reports ? ' and ' + w.crash_reports + (w.crash_reports === 1 ? ' crash report' : ' crash reports') : '') + ' this month' + (w.failures ? ', ' + w.failures + ' failed' : '')));
-      nums.appendChild(t2);
-      body.appendChild(nums);
+      sayLine(body, [[money(monthC)], ' this month (' + (b.ok ? 'billed' + (b.stale ? ', ' + ago(b.age_sec) + ' old' : '') : 'estimated') + ') and ', [money(todayC)], ' today. ',
+        nOf(w.calls, 'call') + (w.crash_reports ? ' and ' + nOf(w.crash_reports, 'crash report') : '') + ' this month', w.failures ? ', ' : '', w.failures ? { t: w.failures + ' failed', warn: true } : '', '.'], 'sm');
 
       // 30 days, one bar a day.
       var days = (b.ok && b.days && b.days.length ? b.days : w.days).slice(-30);
@@ -21364,22 +21263,14 @@
     function renderCtTiles(p) {
       var w = document.getElementById('ctTiles');
       w.textContent = '';
-      var t = function (label, val, sub, cls, go) {
-        var d = el('div', 'tile' + (go ? ' pick' : ''));
-        d.appendChild(el('s', null, label));
-        d.appendChild(el('b', cls || null, val));
-        if (sub) d.appendChild(el('div', 'sub', sub));
-        if (go) d.addEventListener('click', go);
-        w.appendChild(d);
-      };
-      t('Working', String(p.open), !p.open ? 'nothing open' : p.open_priced == null ? money(p.open_value_cents) + ' being priced' : !p.open_priced ? 'none priced yet' : money(p.open_value_cents) + ' across ' + p.open_priced + (p.open_priced === p.open ? '' : ' of ' + p.open) + ' priced', null, function () { ctSetView('pre_submit'); });
-      t('Responded', String(p.submitted), money(p.submitted_value_cents) + ' awaiting a decision', null, function () { ctSetView('submitted'); });
-      t('Cash exposure', money(p.exposure_cents), 'if everything out were awarded', p.exposure_cents > ((ctRef && ctRef.vocab.cash_ceiling_cents) || 500000) ? 'warn' : null);
-      t('Win rate', p.win_rate == null ? '—' : p.win_rate + '%', p.wins + ' of ' + p.decided + ' decided', null, function () { ctSetView('won'); });
-      if (p.next_deadline) {
-        var nd = p.next_deadline;
-        t('Next deadline', nd.days <= 0 ? 'today' : 'in ' + ctDays(nd.days), nd.number + ' · ' + nd.title, nd.days <= 2 ? 'bad' : nd.days <= 7 ? 'warn' : null, function () { openBid(nd.id); });
-      } else t('Next deadline', '—', 'nothing open');
+      var nd = p.next_deadline, over = p.exposure_cents > ((ctRef && ctRef.vocab.cash_ceiling_cents) || 500000);
+      sayLine(w, [
+        nd ? { t: nd.number + ' is due ' + (nd.days <= 0 ? 'today' : 'in ' + ctDays(nd.days)), bad: nd.days <= 2, warn: nd.days <= 7, go: function () { openBid(nd.id); } } : '', nd ? ' (' + nd.title + '). ' : '',
+        p.open ? { t: nOf(p.open, 'bid') + ' in progress', go: function () { ctSetView('pre_submit'); } } : 'No bids in progress. ',
+        !p.open ? '' : p.open_priced == null ? ', ' + money(p.open_value_cents) + ' being priced. ' : !p.open_priced ? ', none priced yet. ' : ', ' + money(p.open_value_cents) + ' across ' + p.open_priced + (p.open_priced === p.open ? '' : ' of ' + p.open) + ' priced. ',
+        p.submitted ? { t: p.submitted + ' submitted', go: function () { ctSetView('submitted'); } } : '', p.submitted ? ', ' + money(p.submitted_value_cents) + ' awaiting a decision. ' : '',
+        p.exposure_cents ? 'If everything out were awarded, you would front ' : '', p.exposure_cents ? { t: money(p.exposure_cents), warn: over } : '', p.exposure_cents ? (over ? ', over your cash ceiling. ' : '. ') : '',
+        p.decided ? { t: p.wins + ' of ' + p.decided + ' decided bids won', go: function () { ctSetView('won'); } } : '', p.decided && p.win_rate != null ? ' (' + p.win_rate + '%).' : p.decided ? '.' : '']);
     }
 
     var ctListTok = 0, ctOpenTok = 0;
@@ -22901,13 +22792,17 @@
       }
 
       var e = d.economics;
-      var econ = el('div', 'ct-econ');
-      var et = function (label, val, sub, cls) { var t = el('div', 'tile'); t.appendChild(el('s', null, label)); t.appendChild(el('b', cls || null, val)); if (sub) t.appendChild(el('div', 'sub', sub)); econ.appendChild(t); };
-      et(e.rate_card ? 'Bid at listed qty' : 'Total bid', ctMoney(e.total_bid_cents), e.rate_card && e.nte_cents ? 'NTE cap ' + money(e.nte_cents) : e.freight_quoted_cents ? money(e.freight_quoted_cents) + ' freight line' : null);
-      et('Landed cost', ctMoney(e.total_landed_cents), e.freight_cost_cents ? 'incl. ' + money(e.freight_cost_cents) + ' freight' : null);
-      et('Gross margin', ctMoney(e.gross_cents), e.gross_pct == null ? null : e.gross_pct + '%', e.gross_cents < 0 ? 'bad' : e.gross_pct != null && e.gross_pct < 10 ? 'warn' : null);
-      et('Cash fronted', ctMoney(e.cash_fronted_cents), 'out until net-30 after acceptance', e.cash_fronted_cents > ((ctRef && ctRef.vocab.cash_ceiling_cents) || 500000) ? 'warn' : null);
-      panel.appendChild(econ);
+      var overCash = e.cash_fronted_cents > ((ctRef && ctRef.vocab.cash_ceiling_cents) || 500000);
+      var priced = !!e.total_bid_cents, made = priced && e.gross_cents != null;
+      sayLine(panel, [
+        !priced ? 'Nothing is priced yet. ' : e.rate_card ? 'The bid at the listed quantities is ' : 'The bid is ', priced ? [money(e.total_bid_cents)] : '',
+        !priced ? (e.total_landed_cents ? 'The goods cost ' + money(e.total_landed_cents) + ' landed. ' : '') : e.rate_card && e.nte_cents ? ', under a not-to-exceed cap of ' + money(e.nte_cents) + '. ' : e.freight_quoted_cents ? ', with ' + money(e.freight_quoted_cents) + ' of it a freight line. ' : '. ',
+        !made ? '' : e.gross_cents < 0 ? { t: 'It loses ' + money(-e.gross_cents), bad: true } : 'It makes ', !made || e.gross_cents < 0 ? '' : { t: money(e.gross_cents), warn: e.gross_pct != null && e.gross_pct < 10 },
+        !made ? '' : (e.gross_pct == null ? '' : ' (' + e.gross_pct + '%)') + (e.total_landed_cents == null ? '. ' : ' on a landed cost of ' + money(e.total_landed_cents) + '. '),
+        e.cash_fronted_cents ? 'You would front ' : '', e.cash_fronted_cents ? { t: money(e.cash_fronted_cents), warn: overCash } : '', e.cash_fronted_cents ? (overCash ? ', over your cash ceiling,' : '') + ' until net-30 after acceptance.' : '']);
+      if (made && e.gross_cents >= 0 && e.total_landed_cents) splitBar(panel, [
+        { label: 'goods', value: e.total_landed_cents - (e.freight_cost_cents || 0), color: '#7fb8e0' }, { label: 'freight', value: e.freight_cost_cents || 0, color: '#5d7463' },
+        { label: 'margin', value: e.gross_cents, color: 'var(--green)' }], { fmt: money });
       panel.appendChild(el('p', 'ct-note', e.payment_note));
 
       var tabs = paneTabs(panel, CT_TABS.map(function (t) { return t[0]; }), 'bid');
@@ -24174,14 +24069,18 @@
       if (!rep) { pane.appendChild(top); return; }
 
       // The money, worked out on the server from the prices found.
-      var econ = el('div', 'ct-econ');
-      var tile = function (label, val, sub, cls) { var t = el('div', 'tile'); t.appendChild(el('s', null, label)); t.appendChild(el('b', cls || null, val)); if (sub) t.appendChild(el('div', 'sub', sub)); econ.appendChild(t); };
-      var ol = CT_SRC_OUTLOOK[rep.outlook] || CT_SRC_OUTLOOK.unknown;
-      tile('Capital to front', ctMoney(rep.capital_low_cents), 'at the lowest prices found', rep.capital_low_cents > rep.cash_ceiling_cents ? 'warn' : null);
-      tile('At typical prices', ctMoney(rep.capital_typical_cents), rep.over_ceiling ? 'over your ' + money(rep.cash_ceiling_cents) + ' cash ceiling' : 'under your ' + money(rep.cash_ceiling_cents) + ' ceiling', rep.over_ceiling ? 'bad' : null);
-      tile('Priced', rep.priced + ' of ' + (rep.priced + rep.unpriced), rep.unpriced ? rep.unpriced + ' with no price found' : 'every product has a price');
-      tile('Outlook', ol[1], rep.searches + ' searches · ' + fmtDate(rep.researched_at), ol[0] === 'red' ? 'bad' : ol[0] === 'gold' ? 'warn' : null);
-      pane.appendChild(econ);
+      var ol = CT_SRC_OUTLOOK[rep.outlook] || CT_SRC_OUTLOOK.unknown, lo = rep.priced ? rep.capital_low_cents : null, ty = rep.priced ? rep.capital_typical_cents : null, ceil = rep.cash_ceiling_cents;
+      sayLine(pane, [lo == null && ty == null ? 'No capital figure yet. ' : 'You would front ', lo == null ? '' : { t: money(lo), warn: lo > ceil }, lo == null ? '' : ' at the lowest prices found', lo != null && ty != null ? ', or ' : '',
+        ty == null ? '' : { t: money(ty), bad: rep.over_ceiling }, ty == null ? '' : ' at typical prices, ' + (rep.over_ceiling ? 'over' : 'under') + ' your ' + money(ceil) + ' cash ceiling', lo == null && ty == null ? '' : '. ',
+        rep.unpriced ? { t: rep.unpriced + ' of ' + nOf(rep.priced + rep.unpriced, 'product') + ' had no price', warn: true } : 'Every product has a price', '. Outlook: ', { t: ol[1], bad: ol[0] === 'red', warn: ol[0] === 'gold' }, '. ',
+        nOf(rep.searches, 'search', 'searches') + ', ' + fmtDate(rep.researched_at) + '.']);
+      if (lo != null && ty != null && ceil) {
+        // Low to typical as a band on one scale, with the ceiling marked.
+        var top$ = Math.max(ty, lo, ceil) * 1.12, rul = el('div', 'ruler' + (rep.over_ceiling ? ' over' : '')), band = el('i'), tick = el('u'), cap$ = el('span', null, 'cash ceiling ' + money(ceil));
+        rul.setAttribute('aria-hidden', 'true');
+        band.style.left = Math.min(lo, ty) / top$ * 100 + '%'; band.style.width = Math.abs(ty - lo) / top$ * 100 + '%'; tick.style.left = ceil / top$ * 100 + '%'; cap$.style.left = Math.max(18, Math.min(82, ceil / top$ * 100)) + '%';
+        rul.appendChild(band); rul.appendChild(tick); rul.appendChild(cap$); pane.appendChild(rul);
+      }
       if (rep.summary) pane.appendChild(ctClaudeNote('Claude', rep.summary));
       if (rep.paused) pane.appendChild(el('p', 'ct-note', 'The search hit its limit before finishing, so some lines may be thin. Research again to fill them in.'));
       var terr = Object.keys(rep.tool_errors || {});
@@ -26124,14 +26023,13 @@
       head.appendChild(st);
       panel.appendChild(head);
 
-      var econ = el('div', 'ct-econ');
-      var et = function (label, val, sub, cls) { var t = el('div', 'tile'); t.appendChild(el('s', null, label)); t.appendChild(el('b', cls || null, val)); if (sub) t.appendChild(el('div', 'sub', sub)); econ.appendChild(t); };
-      et('Progress', ro.milestones ? ro.milestones_done + ' of ' + ro.milestones : '—', ro.overdue_milestones ? ro.overdue_milestones + ' overdue' : ro.days_to_target != null ? (ro.days_to_target < 0 ? 'past target' : 'target in ' + ctDays(ro.days_to_target)) : 'milestones', ro.overdue_milestones ? 'bad' : null);
-      et('Invoiced', money(ro.invoiced_cents), ro.budget_cents ? ro.budget_used_pct + '% of ' + money(ro.budget_cents) : money(ro.collected_cents) + ' collected', ro.budget_used_pct > 100 ? 'bad' : null);
-      et('Goods', money(ro.goods_received_cost_cents), 'received, of ' + money(ro.goods_cost_cents) + ' ordered');
-      et('Margin', money(ro.margin_cents), 'invoiced less goods received', ro.margin_cents < 0 ? 'bad' : null);
-      et('Time', (Math.round(ro.minutes / 6) / 10) + 'h', (Math.round(ro.billable_minutes / 6) / 10) + 'h billable' + (ro.unbilled_cents ? ', ' + money(ro.unbilled_cents) + ' unbilled' : ''));
-      panel.appendChild(econ);
+      var pb = el('div', 'barrs'), when = ro.days_to_target == null ? '' : ro.days_to_target < 0 ? { t: 'past target', bad: true } : 'target in ' + ctDays(ro.days_to_target);
+      barRow(pb, 'Milestones', [[ro.milestones ? ro.milestones_done / ro.milestones * 100 : 0, 'var(--green)']], [ro.milestones ? [ro.milestones_done + ' of ' + ro.milestones] : 'none set', ro.overdue_milestones ? ', ' : '', ro.overdue_milestones ? { t: ro.overdue_milestones + ' overdue', bad: true } : '', when ? ', ' : '', when]);
+      if (ro.budget_cents) barRow(pb, 'Budget', [[ro.budget_used_pct, ro.budget_used_pct > 100 ? '#e08a68' : 'var(--green)']], [ro.budget_used_pct > 100 ? { t: ro.budget_used_pct + '%', bad: true } : [ro.budget_used_pct + '%'], ' of ' + money(ro.budget_cents) + ' invoiced']);
+      if (ro.goods_cost_cents) barRow(pb, 'Goods', [[ro.goods_received_cost_cents / ro.goods_cost_cents * 100, '#7fb8e0']], [[money(ro.goods_received_cost_cents)], ' received, of ' + money(ro.goods_cost_cents) + ' ordered']);
+      panel.appendChild(pb);
+      sayLine(panel, [[money(ro.invoiced_cents)], ' invoiced and ' + money(ro.collected_cents) + ' collected. ', ro.margin_cents < 0 ? { t: money(ro.margin_cents) + ' margin', bad: true } : [money(ro.margin_cents) + ' margin'], ' after goods received. ',
+        ro.minutes ? hoursOf(ro.minutes) + ' logged, ' + hoursOf(ro.billable_minutes) + ' billable' : 'No time logged', ro.unbilled_cents ? ', ' : '', ro.unbilled_cents ? { t: money(ro.unbilled_cents) + ' not billed yet', warn: true } : '', '.'], 'sm');
 
       var tabs = paneTabs(panel, ['Overview', 'Milestones', 'Procurement', 'Work', 'Money', 'Linked', 'History'], 'project');
       tabs.count('Milestones', d.milestones.length);
@@ -26904,20 +26802,13 @@
     function mkSummary(s) {
       var t = document.getElementById('mkStages');
       t.textContent = '';
-      (mkVocab.stages || []).forEach(function (st) {
-        var n = s.by_stage[st] || 0;
-        var b = el('button', 'tile pick' + (mkStageFilter === st ? ' on' : ''));
-        b.type = 'button';
-        b.appendChild(el('s', null, mkStageLabel(st)));
-        b.appendChild(el('b', null, String(n)));
-        b.setAttribute('aria-pressed', mkStageFilter === st ? 'true' : 'false');
-        b.addEventListener('click', function () {
+      funnelRow(t, (mkVocab.stages || []).map(function (st) {
+        return { label: mkStageLabel(st), n: s.by_stage[st] || 0, on: mkStageFilter === st, go: function () {
           mkStageFilter = mkStageFilter === st ? '' : st;
           if (mkStageFilter) mkSetView('all', true);
           mkClose(); loadMarketing();
-        });
-        t.appendChild(b);
-      });
+        } };
+      }), 'ten');
       var due = document.getElementById('mkDueN');
       due.hidden = !s.due; due.textContent = String(s.due || '');
       [['mkFlagN', s.flagged], ['mkArchN', s.archived]].forEach(function (x) { var c = document.getElementById(x[0]); c.hidden = !x[1]; c.textContent = String(x[1] || ''); });
@@ -29333,10 +29224,7 @@
         var form = mcForm(null); form.hidden = true;
         w.appendChild(form);
         var t = r.totals;
-        var tiles = el('div', 'tiles');
-        [['Spent', money(t.spend_cents)], ['Leads', String(t.leads)], ['Won', String(t.won)], ['Cost per lead', t.cost_per_lead_cents != null ? money(t.cost_per_lead_cents) : '-'], ['Revenue from wins', money(t.revenue_cents)]]
-          .forEach(function (x) { var d = el('div', 'tile'); d.appendChild(el('s', null, x[0])); d.appendChild(el('b', null, x[1])); tiles.appendChild(d); });
-        w.appendChild(tiles);
+        if (r.campaigns.length) sayLine(w, [[money(t.spend_cents)], ' spent, for ', [nOf(t.leads, 'lead')], t.cost_per_lead_cents != null ? ' at ' + money(t.cost_per_lead_cents) + ' each. ' : '. ', [t.won + ' won'], t.revenue_cents ? ', bringing in ' + money(t.revenue_cents) + '.' : '.']);
         if (!r.campaigns.length) { w.appendChild(el('div', 'state', 'No campaigns yet.')); return; }
         r.campaigns.forEach(function (c) {
           var card = el('button', 'ct-card'); card.type = 'button';
@@ -29412,13 +29300,9 @@
         hl.appendChild(el('h2', null, c.name));
         head.appendChild(hl);
         panel.appendChild(head);
-        var tiles = el('div', 'tiles');
-        [['Spent', money(c.spend_cents) + (c.budget_cents ? ' of ' + money(c.budget_cents) : '')], ['Leads', String(c.leads)], ['Contacted', String(c.contacted)],
-          ['Replied', c.replied + (c.reply_rate != null ? ' (' + c.reply_rate + '%)' : '')], ['Won', String(c.won)],
-          ['Cost per lead', c.cost_per_lead_cents != null ? money(c.cost_per_lead_cents) : '-'], ['Cost per win', c.cost_per_win_cents != null ? money(c.cost_per_win_cents) : '-'],
-          ['Revenue from wins', money(c.revenue_cents) + (c.return_pct != null ? ' (' + (c.return_pct > 0 ? '+' : '') + c.return_pct + '%)' : '')]]
-          .forEach(function (x) { var d = el('div', 'tile'); d.appendChild(el('s', null, x[0])); d.appendChild(el('b', null, x[1])); tiles.appendChild(d); });
-        panel.appendChild(tiles);
+        funnelRow(panel, [{ label: 'Leads', n: c.leads }, { label: 'Contacted', n: c.contacted }, { label: 'Replied', n: c.replied, note: c.reply_rate != null ? c.reply_rate + '% of contacted' : '' }, { label: 'Won', n: c.won }], 'few');
+        sayLine(panel, [[money(c.spend_cents)], c.budget_cents ? ' spent of ' + money(c.budget_cents) : ' spent', c.cost_per_lead_cents != null ? ', ' + money(c.cost_per_lead_cents) + ' a lead' : '', c.cost_per_win_cents != null ? ' and ' + money(c.cost_per_win_cents) + ' a win' : '', '. ',
+          c.revenue_cents ? 'Wins brought in ' : 'No revenue from wins yet.', c.revenue_cents ? [money(c.revenue_cents)] : '', c.revenue_cents ? (c.return_pct != null ? ' (' + (c.return_pct > 0 ? '+' : '') + c.return_pct + '%).' : '.') : ''], 'sm');
         if (c.days) {
           panel.appendChild(mcBar(Math.round(c.elapsed_days / c.days * 100), 'Day ' + c.elapsed_days + ' of ' + c.days));
           panel.appendChild(el('div', 'row-sub', 'Day ' + Math.min(c.elapsed_days, c.days) + ' of ' + c.days));
@@ -29532,11 +29416,8 @@
         w.appendChild(bar);
 
         var o = t.overall;
-        var tiles = el('div', 'tiles');
-        [['Leads', String(o.leads)], ['Contacted', String(o.contacted)], ['Reply rate', o.reply_rate != null ? o.reply_rate + '%' : '-'], ['Won', String(o.won)],
-          ['Median days to reply', o.median_days_to_reply != null ? String(o.median_days_to_reply) : '-'], ['Average grade', o.avg_grade != null ? mtGrade(o.avg_grade) : '-']]
-          .forEach(function (x) { var d = el('div', 'tile'); d.appendChild(el('s', null, x[0])); d.appendChild(el('b', null, x[1])); tiles.appendChild(d); });
-        w.appendChild(tiles);
+        funnelRow(w, [{ label: 'Leads', n: o.leads }, { label: 'Contacted', n: o.contacted }, { label: 'Replied', n: o.replied, note: o.reply_rate != null ? o.reply_rate + '% of contacted' : '' }, { label: 'Won', n: o.won }], 'few');
+        if (o.median_days_to_reply != null || o.avg_grade != null) sayLine(w, [o.median_days_to_reply != null ? 'Half of the replies came within ' + ctDays(o.median_days_to_reply) + '. ' : '', o.avg_grade != null ? 'The average lead grade is ' : '', o.avg_grade != null ? [mtGrade(o.avg_grade)] : '', o.avg_grade != null ? '.' : ''], 'sm');
         w.appendChild(el('div', 'row-sub mt-note', 'Rates only count what is logged: a lead is contacted once a send is recorded, and replied once a reply is. Leads imported without their history count as not contacted.'));
 
         var sec = el('section', 'cust-sec');
@@ -29694,16 +29575,8 @@
       ll.textContent = '';
       if (!lk.configured) { ll.appendChild(el('div', 'mks-problem', 'Off until a Brave Search key is set on the Worker.')); }
       else {
-        var tiles = el('div', 'mks-tiles');
-        [[lk.found, 'sites found', (lk.with_email || 0) + ' with an email'], [lk.none, 'no site'], [lk.waiting, 'to look up'], [lk.skipped || 0, 'skipped', 'holdings, finance, realty'], [lk.unclassified || 0, 'unclassified', 'not searched']]
-          .forEach(function (t) {
-            var d = el('div', 'mks-tile');
-            d.appendChild(el('b', null, String(t[0] || 0)));
-            d.appendChild(el('span', null, t[1]));
-            if (t[2]) { var n = el('small', null, t[2]); n.title = t[2]; d.appendChild(n); }
-            tiles.appendChild(d);
-          });
-        ll.appendChild(tiles);
+        splitBar(ll, [{ label: 'sites found', value: lk.found, color: 'var(--green)', note: (lk.with_email || 0) + ' with an email' }, { label: 'no site', value: lk.none, color: '#7fb8e0' }, { label: 'to look up', value: lk.waiting, color: 'var(--gold)' },
+          { label: 'skipped', value: lk.skipped, color: '#5d7463', note: 'holdings, finance, realty' }, { label: 'unclassified', value: lk.unclassified, color: '#8a6f5a', note: 'not searched' }], { fmt: String });
         var meter = function (label, used, cap, note, warn) {
           var m = el('div', 'mks-meter');
           m.appendChild(el('span', null, label));
