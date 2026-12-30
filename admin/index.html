@@ -1199,6 +1199,14 @@
     .fl-slot { display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:0.6rem; align-items:center; padding:0.25rem 0; font-size:0.84rem; }
     .fl-pickb { display:flex; align-items:center; gap:0.6rem; width:100%; min-width:0; min-height:40px; box-sizing:border-box; padding:0 0.7rem; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); font:inherit; font-size:0.82rem; text-align:left; cursor:pointer; }
     .fl-pickb:hover { border-color:var(--green); }
+    .fl-pickb.set { cursor:default; background:none; border-color:transparent; padding-left:0; }
+    .fl-pickb.set > span:nth-child(2) { white-space:normal; line-height:1.3; }
+    .fl-chk { grid-column:2; display:flex; align-items:flex-start; gap:0.4rem; margin-top:-0.35rem; font-size:0.74rem; line-height:1.4; color:var(--muted); }
+    .fl-chk .fl-sw { width:11px; height:11px; margin-top:0.17em; }
+    .fl-chk.warn { color:#e6bd62; } .fl-chk.bad { color:#f0907a; }
+    .fl-pc-f { margin-top:0.7rem; }
+    .fl-in { flex:1 1 12rem; color:var(--muted); font-size:0.76rem; line-height:1.4; }
+    .fl-pk.fl-pks { height:auto; max-height:52vh; }
     .fl-pickb:focus-visible { outline:2px solid var(--gold); outline-offset:1px; }
     .fl-pickb:disabled { opacity:0.55; cursor:wait; }
     .fl-pickb > span:nth-child(2) { flex:1; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
@@ -16127,13 +16135,63 @@
         if (n < 0) q.focus(); else if (bs[n]) bs[n].focus();
       });
       draw(); body.appendChild(q); body.appendChild(list);
-      return askDialog({ title: o.title, body: body, cls: 'fl-pkd', buttons: [{ label: 'Cancel', value: null, ref: function (b) { shut = b; } }] }).then(function () { return picked; });
+      return askDialog({ title: o.title, lead: o.lead, body: body, cls: 'fl-pkd', buttons: [{ label: 'Cancel', value: null, ref: function (b) { shut = b; } }] }).then(function () { return picked; });
     }
 
     // What each printer is doing, and which spool is in which slot. Finished prints come off
     // the spool named here. The status comes from the watcher on Tyler's PC (tes-print-sync).
     var FL_STATE = { RUNNING: ['Printing', 'busy'], PREPARE: ['Preparing', 'busy'], SLICING: ['Preparing', 'busy'], PAUSE: ['Paused', 'warn'], FAILED: ['Stopped', 'warn'], FINISH: ['Idle', ''], IDLE: ['Idle', ''] };
     function flLeft(m) { return m < 1 ? 'under a minute left' : m < 60 ? m + ' min left' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min left'; }
+    // The material group behind a printer's name for it: PLA+, LW-PLA and PLA-CF are all PLA
+    // here, since the printer is told the nearest type and the rest is print settings.
+    function flGroup(t) {
+      t = String(t || '').toUpperCase();
+      if (/^(PLA|PA|ABS)-S$|^(PVA|BVOH|HIPS)|SUPPORT/.test(t)) return 'SUPPORT';
+      return /^PLA/.test(t) ? 'PLA' : /^(PETG|PCTG)/.test(t) ? 'PETG' : /^PET/.test(t) ? 'PET' : /^(PA|NYLON)/.test(t) ? 'NYLON' : (t.match(/^[A-Z]+/) || [''])[0];
+    }
+    // How far apart two colors look (CIE76): shades of one color stay under about 50.
+    function flApart(a, b) {
+      function lab(h) {
+        var c = [1, 3, 5].map(function (n) { var v = parseInt(h.substr(n, 2), 16) / 255; return v > 0.04045 ? Math.pow((v + 0.055) / 1.055, 2.4) : v / 12.92; });
+        var f = [(0.4124 * c[0] + 0.3576 * c[1] + 0.1805 * c[2]) / 0.95047, 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2], (0.0193 * c[0] + 0.1192 * c[1] + 0.9505 * c[2]) / 1.08883].map(function (v) { return v > 0.008856 ? Math.cbrt(v) : 7.787 * v + 16 / 116; });
+        return [116 * f[1] - 16, 500 * (f[0] - f[1]), 200 * (f[1] - f[2])];
+      }
+      var x = lab(a), y = lab(b); return Math.sqrt(x.reduce(function (n, v, i) { return n + (v - y[i]) * (v - y[i]); }, 0));
+    }
+    // The spool set here against what the printer has for that AMS slot. It only knows the type
+    // and color set on it, so a wrong type is a warning and a different color a nudge.
+    function flCheck(cur, told, sl) {
+      if (!told) return null;
+      var d = el('small', 'fl-chk'), sw = told.color ? el('span', 'fl-sw') : null; if (sw) sw.style.background = told.color;
+      function put(cls, text) { d.className = 'fl-chk' + (cls ? ' ' + cls : ''); if (sw && told.type) d.appendChild(sw); d.appendChild(el('span', null, text)); return d; }
+      if (!told.type) return cur ? put('bad', 'The printer reports slot ' + sl + ' as empty.') : null;
+      if (!cur) return put('warn', 'The printer has ' + told.type + ' here. Choose its spool so prints come off it.');
+      if (flGroup(told.type) !== flGroup(cur.i.family)) return put('bad', 'The printer has ' + told.type + ' here, not ' + cur.i.family + '. Check the spool.');
+      if (told.color && cur.i.look !== 'clear' && Math.min.apply(null, [cur.i.hex, cur.i.hex2].filter(Boolean).map(function (h) { return flApart(h, told.color); })) > 60) return put('warn', told.type + ' matches, but the printer has another color.');
+      return put('ok', 'Matches the printer: ' + told.type);
+    }
+    // Which slot to change, on a printer with more than one set.
+    function flPickSlot(n, set) {
+      var list = el('div', 'fl-pk fl-pks'), got = null, shut;
+      set.forEach(function (m) {
+        var b = el('button'), t = el('span', null, m.k.split(':')[1] === 'ext' ? 'External' : 'AMS slot ' + m.k.split(':')[1]); b.type = 'button';
+        t.appendChild(el('small', null, flName(m.cur.i) + (m.use ? ' \u00b7 printing from it now' : '')));
+        b.appendChild(flSwatch(m.cur.i)); b.appendChild(t); b.appendChild(el('b', null, m.cur.s.pct + '%'));
+        b.addEventListener('click', function () { got = m; shut.click(); }); list.appendChild(b);
+      });
+      return askDialog({ title: 'Change filament on the ' + n, lead: 'Which one are you changing?', body: list, cls: 'fl-pkd', buttons: [{ label: 'Cancel', value: null, ref: function (b) { shut = b; } }] }).then(function () { return got; });
+    }
+    // Picks the spool for a slot. One that is set somewhere else is only moved after asking.
+    function flSetSlot(k, cur, back, use) {
+      var focus = function () { var n = document.getElementById(back) || document.getElementById('flSlot-change-' + k.split(':')[0]); if (n) n.focus(); };
+      return flPick({ title: cur ? 'Replace ' + flName(cur.i) : flSlotName(k), lead: cur ? flSlotName(k) + '. ' + (use ? 'It is printing now: the whole print will come off the spool you choose.' : 'Choose what is in it now.') : '', slot: k, chosen: cur && cur.s.id, none: cur ? 'Nothing, the slot is empty' : null }).then(function (id) {
+        if (id == null || id === (cur ? cur.s.id : 0)) return focus();
+        var from = null; flItems.forEach(function (i) { i.spools.forEach(function (s) { if (s.id === id && s.loaded_in && s.loaded_in !== k) from = s.loaded_in; }); });
+        return (from ? askDialog({ title: 'Move that spool?', lead: 'It is set in ' + flSlotName(from) + '. Moving it leaves that slot not set.', buttons: [{ label: 'Cancel', value: false }, { label: 'Move it', value: true, cls: 'prim' }] }) : Promise.resolve(true)).then(function (ok) {
+          return ok ? flSend('/spools/' + (id || cur.s.id) + '/load', { slot: id ? k : null }).then(focus) : focus();
+        });
+      });
+    }
     function flRenderPrinters(live) {
       var box = document.getElementById('flPrinters'), a = flPrints.alive; box.textContent = '';
       var here = a && Date.now() / 1000 - a.at < 900;
@@ -16158,6 +16216,7 @@
           if (st.job) j.appendChild(el('small', null, 'Last: ' + st.job));
         } else j.appendChild(el('small', null, here ? 'Switched off, or not on the network.' : 'No news from the PC, so the status is not known.'));
 
+        var mine = [];
         flSlots.forEach(function (k) {
           if (k.split(':')[0] !== n) return;
           var sl = k.split(':')[1], cur = spools.filter(function (x) { return x.s.loaded_in === k; })[0];
@@ -16165,21 +16224,27 @@
           if (sl !== 'ext' && st && st.ams === false && !cur) return;
           var use = on && st.active === sl, r = el('div', 'fl-slot' + (use ? ' use' : ''));
           var t = el('span', null, sl === 'ext' ? 'External' : 'AMS slot ' + sl); if (use) t.appendChild(el('small', null, 'in use')); r.appendChild(t);
-          var b = flPickButton(cur, 'Empty or not set'); b.id = 'flSlot-' + k.replace(':', '-');
-          b.setAttribute('aria-label', flSlotName(k) + ': ' + (cur ? flName(cur.i) + ', ' + cur.s.pct + '%' : 'empty or not set') + '. Change');
-          b.addEventListener('click', function () {
-            flPick({ title: flSlotName(k), slot: k, chosen: cur && cur.s.id, none: 'Empty or not set' }).then(function (id) {
-              if (id == null || id === (cur ? cur.s.id : 0)) return;
-              b.disabled = true;
-              flSend('/spools/' + (id || cur.s.id) + '/load', { slot: id ? k : null }).then(function () { var n = document.getElementById(b.id); if (n) n.focus(); });
-            });
-          });
-          r.appendChild(b); c.appendChild(r);
-          var told = st && st.ams && (st.slots || []).filter(function (x) { return x.slot === sl; })[0];
-          if (told && !told.type && cur) c.appendChild(el('div', 'row-sub', 'The printer reports slot ' + sl + ' as empty.'));
-          if (told && told.type && !cur) c.appendChild(el('div', 'row-sub', 'The printer reports ' + told.type + ' in slot ' + sl + '. Pick its spool so prints come off it.'));
+          mine.push({ k: k, cur: cur, use: use });
+          // A slot that is set is only shown. Changing it goes through Change Filament.
+          var b = cur ? el('div', 'fl-pickb set') : flPickButton(null, 'Empty or not set'), chk = flCheck(cur, st && st.ams && (st.slots || []).filter(function (x) { return x.slot === sl; })[0], sl);
+          if (cur) { b.appendChild(flSwatch(cur.i)); b.appendChild(el('span', null, flName(cur.i))); b.appendChild(el('small', null, cur.s.pct + '%')); }
+          else {
+            b.id = 'flSlot-' + k.replace(':', '-');
+            b.setAttribute('aria-label', flSlotName(k) + ': empty or not set. Choose');
+            b.addEventListener('click', function () { flSetSlot(k, null, b.id); });
+          }
+          r.appendChild(b); if (chk) r.appendChild(chk); c.appendChild(r);
         });
         if (st && st.ams === false) c.appendChild(el('div', 'row-sub', 'No AMS connected.'));
+        if (mine.some(function (m) { return m.cur; })) {
+          var act = el('div', 'fl-pc-f'), cb = el('button', 'fl-btn', 'Change Filament'); cb.type = 'button'; cb.id = 'flSlot-change-' + n;
+          cb.setAttribute('aria-label', 'Change filament on the ' + n);
+          cb.addEventListener('click', function () {
+            var set = mine.filter(function (m) { return m.cur; });
+            (set.length === 1 ? Promise.resolve(set[0]) : flPickSlot(n, set)).then(function (m) { if (m) flSetSlot(m.k, m.cur, cb.id, m.use); });
+          });
+          act.appendChild(cb); c.appendChild(act);
+        }
         box.appendChild(c);
       });
     }
@@ -16526,11 +16591,12 @@
             if (p.value === '' || !(Number(p.value) >= 0 && Number(p.value) <= 100)) return toast('Enter a percentage from 0 to 100.');
             flSend('/spools/' + s.id + '/set', { pct: Number(p.value) }).then(draw);
           }));
-          if (!i.archived_at) {
+          // Set in a printer: the lock under Printer Status is the one way to change it.
+          if (!i.archived_at && s.loaded_in) r.appendChild(el('small', 'fl-in', 'In ' + flSlotName(s.loaded_in) + '. To change it, use Change Filament under Printer Status.'));
+          else if (!i.archived_at) {
             var sel = document.createElement('select'); sel.setAttribute('aria-label', 'Where the spool is');
             var sh = el('option', null, 'On the shelf'); sh.value = ''; sel.appendChild(sh);
-            flSlots.forEach(function (k) { var o = el('option', null, flSlotName(k)); o.value = k; sel.appendChild(o); });
-            sel.value = s.loaded_in || '';
+            flSlots.forEach(function (k) { var o = el('option', null, flSlotName(k)); o.value = k; if (flItems.some(function (x) { return x.spools.some(function (y) { return y.loaded_in === k; }); })) { o.disabled = true; o.textContent += ' (taken)'; } sel.appendChild(o); });
             sel.addEventListener('change', function () { flSend('/spools/' + s.id + '/load', { slot: sel.value || null }).then(draw); });
             r.appendChild(sel);
           }
