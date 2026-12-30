@@ -14,7 +14,7 @@
  * One unit is 100 mm. three-lite.min.js is a tree-shaken three.js; print/README.md says how
  * to rebuild it.
  */
-import * as T from './three-lite.min.js';
+import * as T from './three-lite.min.js?v=2';
 import { wordRaster } from './print-text.js';
 
 const LAYER = 0.038, WIDTH = 0.05, NOZZLE_Y = 2.9, BED = 1.28;
@@ -98,6 +98,26 @@ const MODELS = {
       if (z > 0.24 && ax < 0.26 && y > 0.72 && y < 1.02) return y > 0.82 && y < 0.92 && ax < 0.18 ? 3 : 0;
       if (y < 0.24 || ax > 0.6 || (ax > 0.41 && y > 1.4) || y < 0.5) return 1;
       return 2;
+    },
+  },
+  // Downtown Cleveland, left to right: Key Tower, 200 Public Square, Terminal Tower. Only a picture (engineering page).
+  skyline: {
+    name: 'Cleveland', height: 2.3, fine: true,
+    d(x, y, z) {
+      // Floors, not solids: each is flat on top, so its last layer still gets filled in.
+      const at = (y0, y1, d) => (y < y0 || y > y1 ? 9 : d), b = (cx, cz, w, d, y0, y1) => at(y0, y1, max(abs(x - cx) - w, abs(z - cz) - d)), sq = (cx, cz) => max(abs(x - cx), abs(z - cz)), o = (cx, cz) => hypot(x - cx, z - cz);
+      let d = at(0, 0.14, box(x, 0, z, 0, 0, 0, 1.2, 1, 0.46, 0.06));
+      const k = -0.66, kz = -0.04; d = min(d, b(k, kz, 0.23, 0.23, 0.1, 1.5), b(k, kz, 0.19, 0.19, 1.4, 1.66), at(1.62, 2.02, sq(k, kz) - 0.19 * clamp((2.02 - y) / 0.36)), at(1.6, 2.28, o(k, kz) - 0.045));
+      const p = 0.02, pz = -0.1; d = min(d, b(p, pz, 0.25, 0.2, 0.1, 1.2), b(p + 0.03, pz, 0.2, 0.17, 1.1, 1.36), b(p + 0.06, pz, 0.14, 0.13, 1.3, 1.48));
+      const t = 0.68, tz = 0; d = min(d, b(t, tz, 0.4, 0.26, 0.1, 0.46), b(t, tz, 0.17, 0.17, 0.4, 1.12), b(t, tz, 0.135, 0.135, 1.05, 1.32), at(1.25, 1.5, o(t, tz) - 0.11), at(1.48, 1.76, o(t, tz) - 0.03 - 0.1 * clamp((1.76 - y) / 0.27)), at(1.6, 1.98, o(t, tz) - 0.045));
+      return min(d, b(-1.02, 0.02, 0.12, 0.2, 0.1, 0.5), b(-0.3, 0.2, 0.12, 0.13, 0.1, 0.42), b(0.32, 0.24, 0.1, 0.12, 0.1, 0.58), b(-0.98, 0.3, 0.13, 0.1, 0.1, 0.3), b(0.02, 0.3, 0.13, 0.08, 0.1, 0.27));
+    },
+    c(x, y, z) {
+      if (y < 0.14) return 3;
+      if (x < -0.42 && x > -0.9 && z < 0.2) return y > 1.66 ? 2 : y > 1.48 ? 0 : 1;
+      if (abs(x - 0.02) < 0.27 && z < 0.11) return y > 1.2 ? 0 : (y / 0.152) % 1 < 0.5 ? 0 : 3;
+      if (x > 0.26 && z < 0.28) return y > 1.24 ? (y > 1.48 ? 1 : 0) : 2;
+      return z > 0.05 && x < -0.5 ? 2 : 0;
     },
   },
   gear: {
