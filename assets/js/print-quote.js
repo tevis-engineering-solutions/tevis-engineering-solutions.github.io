@@ -207,9 +207,7 @@
     var body = Object.assign({}, v, { id: draft.id, token: draft.token });
     var r = await post('submit', body);
     if (r.error === 'network') { await wait(2000); r = await post('submit', body); }
-    var key = JSON.stringify(v);
-    if (r.ok) r.old = !!r.already && !!draft.tried && draft.tried !== key;   // an earlier version is what arrived
-    else if (!r.field) { draft.tried = draft.tried || key; if (r.error === 'network') r.error = 'unsure'; }
+    if (r.error === 'network') r.error = 'unsure';
     return r;
   }
 
@@ -228,7 +226,7 @@
     if (r.ok) {
       track('generate_lead');
       form.reset(); items = []; draft = null; draw();
-      form.hidden = true; $('pqIntro').hidden = true; $('pqOld').hidden = !r.old;
+      form.hidden = true; $('pqIntro').hidden = true; $('pqOld').hidden = !r.changed;   // an earlier version is what arrived
       $('pqDone').hidden = false; $('pqDone').focus();
       return;
     }
