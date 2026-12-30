@@ -154,69 +154,6 @@
   .hero h1 { font-family:var(--font-display); text-transform:uppercase; letter-spacing:0.02em; font-size:clamp(1.95rem,7vw,3.4rem); font-weight:700; line-height:1.1; margin:0 0 0.5rem; text-shadow:0 4px 18px rgba(0,0,0,0.5); }
   .hero-sub { font-size:clamp(1.05rem,3.5vw,1.4rem); color:#a0c4ff; margin-bottom:2rem; }
   .hero-cta { display:flex; gap:0.9rem; justify-content:center; flex-wrap:wrap; align-items:center; }
-  /* ---------- Hero dock: three launch tiles on a circuit bus ---------- */
-  @property --hd-a { syntax:'<angle>'; inherits:false; initial-value:0deg; }
-  .hero-dock { position:relative; z-index:5; max-width:1080px; margin:0.6rem auto 0; display:grid; grid-template-columns:repeat(3,1fr); gap:1.3rem; text-align:left; }
-  .hd-bus { position:absolute; left:-3%; width:106%; top:50%; height:60px; transform:translateY(-50%); z-index:0; pointer-events:none; overflow:visible; }
-  .hd-bus path { fill:none; stroke-linecap:round; }
-  .hd-bus .hd-rail { stroke:rgba(200,152,48,0.3); stroke-width:1.5; }
-  .hd-bus .hd-run { stroke:var(--tes-gold-300); stroke-width:2.5; stroke-dasharray:46 420; filter:drop-shadow(0 0 5px rgba(224,184,64,0.9)); animation:hdRun 3.6s linear infinite; }
-  .hd-bus .hd-run.r2 { stroke:var(--tes-green-300); stroke-dasharray:28 438; animation-duration:5.2s; animation-delay:-2s; filter:drop-shadow(0 0 5px rgba(143,214,163,0.9)); }
-  @keyframes hdRun { from { stroke-dashoffset:466; } to { stroke-dashoffset:0; } }
-  .hd-tile { --mx:50%; --my:50%; position:relative; z-index:1; display:flex; align-items:center; gap:1rem; padding:1.15rem 1.2rem; min-height:96px;
-    text-decoration:none; color:#fff; border-radius:18px; isolation:isolate;
-    background:linear-gradient(160deg,rgba(23,40,30,0.84),rgba(9,18,12,0.88)); border:1px solid rgba(255,255,255,0.13);
-    backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); box-shadow:0 14px 34px rgba(0,0,0,0.42);
-    opacity:0; transform:translateY(22px); animation:hdIn .75s var(--ease-out) forwards;
-    transition:transform .3s var(--ease-out),box-shadow .3s,border-color .3s; }
-  .hd-tile:nth-of-type(2) { animation-delay:.12s; }
-  .hd-tile:nth-of-type(3) { animation-delay:.24s; }
-  @keyframes hdIn { to { opacity:1; transform:none; } }
-  /* rotating gold edge: on hover, always on for the featured tile */
-  .hd-tile::before { content:''; position:absolute; inset:-1px; border-radius:inherit; padding:1.5px; z-index:-1;
-    background:conic-gradient(from var(--hd-a),transparent 0 55%,var(--tes-gold-300) 72%,var(--tes-green-300) 86%,transparent 100%);
-    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude;
-    opacity:0; transition:opacity .35s; animation:hdSpin 4s linear infinite; }
-  @keyframes hdSpin { to { --hd-a:360deg; } }
-  /* glow that follows the pointer */
-  .hd-tile::after { content:''; position:absolute; inset:0; border-radius:inherit; z-index:-1; pointer-events:none; opacity:0; transition:opacity .3s;
-    background:radial-gradient(240px circle at var(--mx) var(--my),rgba(224,184,64,0.2),transparent 60%); }
-  .hd-tile:hover, .hd-tile:focus-visible { transform:translateY(-5px); border-color:rgba(224,184,64,0.35); box-shadow:0 22px 46px rgba(0,0,0,0.5),0 0 34px rgba(200,152,48,0.18); }
-  .hd-tile:hover::before, .hd-tile:focus-visible::before, .hd-tile:hover::after { opacity:1; }
-  .hd-tile:focus-visible { outline:2px solid var(--tes-gold-300); outline-offset:3px; }
-  .hd-ic { position:relative; flex-shrink:0; width:54px; height:54px; border-radius:14px; display:flex; align-items:center; justify-content:center; font-size:1.35rem;
-    color:var(--tes-green-300); background:rgba(74,172,101,0.12); border:1px solid rgba(74,172,101,0.35); transition:background .3s,color .3s,transform .3s; }
-  .hd-ic::after { content:''; position:absolute; inset:-5px; border-radius:17px; border:1px solid rgba(74,172,101,0.4); opacity:0; animation:hdPing 2.8s ease-out infinite; }
-  .hd-tile:nth-of-type(2) .hd-ic::after { animation-delay:.9s; }
-  .hd-tile:nth-of-type(3) .hd-ic::after { animation-delay:1.8s; }
-  @keyframes hdPing { 0% { opacity:0.8; transform:scale(0.92); } 70%,100% { opacity:0; transform:scale(1.18); } }
-  .hd-tile:hover .hd-ic { background:var(--tes-green-500); color:#0d1710; transform:rotate(-6deg) scale(1.05); }
-  .hd-txt { display:flex; flex-direction:column; gap:3px; min-width:0; flex:1; }
-  .hd-k { font-family:var(--font-display); font-size:0.66rem; font-weight:800; letter-spacing:0.16em; text-transform:uppercase; color:var(--tes-gold-300); }
-  .hd-t { font-family:var(--font-display); font-weight:800; font-size:1.08rem; text-transform:uppercase; letter-spacing:0.03em; line-height:1.15; }
-  .hd-d { font-size:0.82rem; color:#b9cdbb; line-height:1.35; }
-  .hd-go { flex-shrink:0; width:34px; height:34px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:0.85rem;
-    color:var(--tes-gold-300); border:1px solid rgba(224,184,64,0.35); transition:transform .3s var(--ease-out),background .3s,color .3s; }
-  .hd-tile:hover .hd-go { transform:translateX(4px); background:var(--tes-gold-300); color:#0d1710; }
-  /* featured: Engineering */
-  .hd-tile--feat { background:radial-gradient(120% 140% at 0% 0%,rgba(200,152,48,0.24),transparent 55%),linear-gradient(160deg,rgba(38,46,24,0.9),rgba(14,22,12,0.92)); border-color:rgba(224,184,64,0.35); }
-  .hd-tile--feat::before { opacity:0.85; }
-  .hd-tile--feat .hd-ic { color:var(--tes-gold-300); background:rgba(200,152,48,0.14); border-color:rgba(224,184,64,0.45); }
-  .hd-tile--feat .hd-ic::after { border-color:rgba(224,184,64,0.5); }
-  .hd-tile--feat:hover .hd-ic { background:linear-gradient(135deg,var(--tes-gold-500),var(--tes-gold-300)); color:#0d1710; }
-  .hd-tile--feat .hd-go { background:linear-gradient(135deg,var(--tes-gold-500),var(--tes-gold-300)); color:#0d1710; border-color:transparent; }
-  @media (max-width:900px) {
-    .hero-dock { grid-template-columns:1fr; max-width:520px; gap:0.85rem; margin-top:0.2rem; }
-    .hd-bus { display:none; }
-    .hd-tile { min-height:84px; padding:1rem; }
-  }
-  @media (max-width:420px) { .hd-d { display:none; } .hd-ic { width:46px; height:46px; font-size:1.15rem; } }
-  @media (prefers-reduced-motion:reduce) {
-    .hd-tile { opacity:1; transform:none; animation:none; }
-    .hd-tile::before { animation:none; }
-    .hd-ic::after, .hd-bus .hd-run { display:none; }
-  }
-
   /* ---------- Trust strip ---------- */
   .trust-strip { background:var(--surface-well); border-bottom:1px solid var(--border-default); padding:1.1rem 5%; }
   .trust-strip-inner { max-width:1000px; margin:0 auto; display:flex; flex-wrap:wrap; justify-content:center; gap:0.8rem 1.2rem; }
@@ -239,148 +176,151 @@
   .mh-cl-node { fill:var(--tes-gold-300); transform-box:fill-box; transform-origin:center; filter:drop-shadow(0 0 5px rgba(224,184,64,0.85)); animation:clPulse 3s ease-in-out infinite; }
   @keyframes clPulse { 0%,100% { opacity:0.4; transform:scale(0.7); } 50% { opacity:1; transform:scale(1.25); } }
 
-  /* ---------- SERVICES — software showcase + core services ---------- */
-  .hx-kicker { display:inline-flex; align-items:center; gap:0.5rem; font-family:var(--font-display); font-size:0.72rem; font-weight:800;
-    text-transform:uppercase; letter-spacing:0.14em; color:var(--brand-accent); margin:0 0 0.65rem; }
-  .hx-h { font-family:var(--font-display); font-weight:800; text-transform:uppercase; letter-spacing:0.015em;
-    font-size:1.95rem; line-height:1.12; color:#fff; margin:0; }
-  .hx-grad { display:block; background:linear-gradient(100deg,var(--tes-green-300),var(--tes-gold-300)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  /* ---------- Shared by the software, services and engineering sections ---------- */
+  .big-h { font-family:var(--font-display); font-weight:800; text-transform:uppercase; letter-spacing:-0.01em; font-size:clamp(1.9rem,4vw,3.15rem); line-height:1.04; color:#fff; margin:0; text-wrap:balance; }
+  .big-h span { display:block; color:var(--tes-gold-300); }
+  .more-link { display:inline-flex; align-items:center; gap:.6rem; min-height:44px; font-family:var(--font-display); font-weight:700; font-size:1rem; color:var(--tes-gold-300); text-decoration:none; }
+  .more-link i { font-size:.85em; transition:transform .25s var(--ease-out); }
+  a.more-link:hover { text-decoration:underline; text-underline-offset:5px; }
+  a.more-link:hover i, .co:hover .more-link i { transform:translateX(5px); }
 
-  /* Software showcase shell */
-  .hx-soft { position:relative; overflow:hidden; border:1px solid var(--wash-gold-border); border-radius:26px; padding:2.5rem;
-    background:radial-gradient(115% 140% at 92% -12%,rgba(200,152,48,0.17),transparent 54%),
-               radial-gradient(105% 125% at -5% 108%,rgba(74,172,101,0.14),transparent 55%),
-               linear-gradient(162deg,#17281e,#0e1b13); }
-  .hx-soft > * { position:relative; z-index:2; }
-  .hx-soft-traces { position:absolute; inset:0; z-index:1; opacity:0.09; pointer-events:none;
-    background:repeating-linear-gradient(90deg,transparent 0 52px,var(--tes-gold-500) 52px 53px),
-               repeating-linear-gradient(0deg,transparent 0 52px,var(--tes-gold-500) 52px 53px);
-    -webkit-mask-image:radial-gradient(120% 90% at 50% 0%,#000 30%,transparent 78%);
-    mask-image:radial-gradient(120% 90% at 50% 0%,#000 30%,transparent 78%); }
-  .hx-soft-head { display:flex; align-items:flex-end; justify-content:space-between; gap:1.75rem; flex-wrap:wrap; margin-bottom:2rem; }
-  .hx-soft-head > div { flex:1 1 460px; min-width:0; }
-  .hx-sub { color:var(--text-body); font-size:0.98rem; line-height:1.7; margin:0.85rem 0 0; max-width:620px; }
-  .hx-head-cta { flex-shrink:0; }
+  @media (min-width:1441px) { .tnav-inner { padding-inline:72px; } }
 
-  /* Product grid: every product visible at once, no scrolling */
-  .hx-rail-k { font-family:var(--font-display); font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.16em; color:var(--brand-accent); margin:0.4rem 0 0.9rem; }
-  .hx-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
-  .hx-tile { position:relative; display:block; min-height:300px; border-radius:20px; overflow:hidden; text-decoration:none; isolation:isolate;
-    background:var(--surface-well); border:1px solid var(--border-default); box-shadow:0 14px 34px rgba(0,0,0,0.35);
-    transition:transform var(--dur-base) var(--ease-out),border-color var(--dur-base),box-shadow var(--dur-base); }
-  .hx-tile--wide { grid-column:span 2; }
-  .hx-tile:hover, .hx-tile:focus-visible { transform:translateY(-6px); border-color:var(--wash-gold-border); box-shadow:0 22px 46px rgba(0,0,0,0.5),0 0 40px rgba(200,152,48,0.14); }
-  .hx-tile img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:top center; z-index:-2; transition:transform 0.6s var(--ease-out); }
-  .hx-tile:hover img { transform:scale(1.07); }
-  .hx-tile::after { content:''; position:absolute; inset:0; z-index:-1;
-    background:linear-gradient(to top,rgba(6,12,8,0.98) 0%,rgba(6,12,8,0.9) 38%,rgba(6,12,8,0.35) 68%,rgba(6,12,8,0.05) 100%); }
-  .hx-tile-tag { position:absolute; top:0.9rem; left:0.9rem; display:inline-flex; align-items:center; gap:0.4rem; font-family:var(--font-display); font-size:0.6rem; font-weight:800;
-    text-transform:uppercase; letter-spacing:0.1em; color:var(--text-on-accent); background:linear-gradient(135deg,var(--tes-gold-500),var(--tes-gold-300)); padding:5px 11px;
-    border-radius:999px; box-shadow:var(--shadow-gold); }
-  .hx-tile-body { position:absolute; left:0; right:0; bottom:0; padding:1.15rem 1.2rem 1.2rem; display:flex; flex-direction:column; gap:0.35rem; }
-  .hx-tile-who { font-size:0.7rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:var(--brand-primary); }
-  .hx-tile strong { font-family:var(--font-display); font-size:1.12rem; font-weight:800; line-height:1.2; color:#fff; }
-  .hx-tile--wide strong { font-size:1.4rem; }
-  .hx-tile-line { font-size:0.84rem; line-height:1.5; color:#cfe0d2; max-width:30rem; }
-  .hx-tile-go { display:inline-flex; align-items:center; gap:0.4rem; margin-top:0.35rem; font-family:var(--font-display); font-size:0.7rem; font-weight:800;
-    text-transform:uppercase; letter-spacing:0.06em; color:var(--brand-accent); }
-  .hx-tile-go i { transition:transform var(--dur-base) var(--ease-out); }
-  .hx-tile:hover .hx-tile-go i { transform:translateX(4px); }
+  /* ---------- Hero dock: three objects standing on one bar ---------- */
+  .dock { position:relative; z-index:5; max-width:1180px; margin:clamp(3.2rem,6vw,4.6rem) auto 0; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); text-align:left;
+    background:rgba(9,20,13,.93); border-top:3px solid var(--tes-gold-300); border-radius:4px 4px 20px 20px; box-shadow:0 30px 60px rgba(0,0,0,.45); }
+  .dk { position:relative; min-height:204px; padding:1.5rem 1.4rem 1.2rem; transition:background .25s; }
+  .dk + .dk { border-left:1px solid rgba(255,255,255,.12); }
+  .dk:hover { background:rgba(74,172,101,.11); }
+  .dk:first-child { border-bottom-left-radius:20px; } .dk:last-child { border-bottom-right-radius:20px; }
+  .dk-t { display:flex; flex-direction:column; align-items:flex-start; width:52%; min-height:166px; }
+  .dk-a { font-family:var(--font-display); font-weight:800; font-size:1.32rem; line-height:1.12; color:#fff; text-decoration:none; }
+  .dk-a::after { content:''; position:absolute; inset:0; z-index:1; }
+  .dk-a:focus-visible { outline:none; } .dk-a:focus-visible::after { outline:3px solid var(--tes-gold-300); outline-offset:-3px; border-radius:4px; }
+  .dk-t p { font-size:.92rem; line-height:1.45; color:#d3e0d5; margin:.55rem 0 .7rem; }
+  .dk-go { margin-top:auto; font-family:var(--font-display); font-weight:700; font-size:.9rem; color:var(--tes-gold-300); white-space:nowrap; }
+  .dk-go i { font-size:.85em; margin-left:.25rem; transition:transform .25s var(--ease-out); display:inline-block; } .dk:hover .dk-go i { transform:translateX(5px); }
+  .dk-links { position:relative; z-index:2; margin-top:auto; display:flex; flex-direction:column; }
+  .dk-links a { font-family:var(--font-display); font-weight:700; font-size:.95rem; line-height:1.3; padding:.42rem 0; color:var(--tes-gold-300); text-decoration:none; white-space:nowrap; } .dk-links a:hover { text-decoration:underline; text-underline-offset:4px; }
+  .dk-obj { position:absolute; pointer-events:none; transition:transform .5s var(--ease-out); }
+  img.dk-obj { width:min(56%,232px); height:auto; right:-3%; bottom:88px; filter:drop-shadow(0 16px 14px rgba(0,0,0,.5)); }
+  .dk:hover img.dk-obj { transform:translateY(-8px) rotate(-3deg); }
+  .dk-phone { right:1.5rem; bottom:0; width:128px; height:234px; padding:7px 7px 0; border-radius:24px 24px 0 0; background:#262d29; box-shadow:0 -1px 0 1px #59645d,0 -14px 30px rgba(0,0,0,.35); }
+  .dk-scr { display:flex; flex-direction:column; align-items:center; height:100%; border-radius:18px 18px 0 0; padding-top:24px; text-align:center; color:#fff; background:linear-gradient(#1f5236,#0c2416); }
+  .dk-scr img { border-radius:12px; } .dk-scr b { font:700 .8rem/1.2 var(--font-display); margin-top:.7rem; max-width:6rem; } .dk-scr small { font-size:.7rem; color:#cfe3d4; margin-top:.2rem; }
+  .dk-scr i { margin-top:auto; margin-bottom:18px; width:42px; height:42px; border-radius:50%; display:grid; place-items:center; background:#4aac65; color:#06120a; }
+  .dk:hover .dk-phone { transform:translateY(-8px); } .dk-call { clip-path:inset(-80px 0 0 0); }
+  .dk-sheet { right:1.1rem; bottom:-6px; width:150px; height:222px; padding:.95rem .85rem 0; background:#f7f3e8; color:#17231b; transform:rotate(3deg); transform-origin:100% 100%; box-shadow:0 -10px 30px rgba(0,0,0,.35); }
+  .dk-cat { clip-path:inset(-80px -40px 0 0); }
+  .dk:hover .dk-sheet { transform:translateY(-8px) rotate(1deg); }
+  .dk-sheet b { display:block; font:800 .84rem/1.2 var(--font-display); padding-bottom:.5rem; border-bottom:3px solid #2d6a3f; }
+  .dk-sheet span { display:flex; justify-content:space-between; gap:.4rem; font-size:.74rem; line-height:1.2; padding:.5rem 0; border-bottom:1px solid #d5cfbd; } .dk-sheet i { font-style:normal; font-weight:700; }
+  @media (max-width:1159px) {
+    .dock { grid-template-columns:1fr; max-width:560px; margin-top:1.4rem; border-radius:4px 4px 18px 18px; }
+    .dk { min-height:148px; padding:1.15rem 1.1rem 1rem; clip-path:none; } .dk-call, .dk-cat { overflow:hidden; } .dk + .dk { border-left:0; border-top:1px solid rgba(255,255,255,.14); }
+    .dk:first-child { border-radius:0; } .dk:last-child { border-radius:0 0 18px 18px; }
+    .dk-t { width:60%; min-height:112px; } .dk-a { font-size:1.2rem; } .dk-t p { font-size:.9rem; margin:.35rem 0 .5rem; } .dk-links a { padding:.72rem 0; }
+    img.dk-obj { width:min(45%,210px); right:-3%; bottom:22px; }
+    .dk-phone { width:108px; height:150px; right:1.3rem; } .dk-scr { padding-top:14px; } .dk-scr img { width:32px; height:32px; } .dk-scr b { margin-top:.35rem; } .dk-scr small { display:none; } .dk-scr i { flex:none; width:34px; height:34px; margin-bottom:9px; font-size:.85rem; }
+    .dk-sheet span:nth-of-type(n+4) { display:none; } .dk-sheet { width:132px; height:118px; right:.8rem; padding:.7rem .7rem 0; } .dk-sheet span { font-size:.68rem; padding:.34rem 0; } .dk-sheet b { font-size:.74rem; padding-bottom:.35rem; }
+  }
 
-  /* Coming soon: the bid management software */
-  .hx-soon { display:flex; align-items:center; gap:1.25rem; margin-top:1rem; padding:0.9rem 1.4rem 0.9rem 0.9rem; text-decoration:none; border-radius:18px;
-    border:1px dashed var(--wash-gold-border); background:linear-gradient(100deg,rgba(200,152,48,0.1),rgba(8,16,11,0.55) 60%);
-    transition:background var(--dur-base),border-color var(--dur-base); }
-  .hx-soon:hover { border-color:var(--tes-gold-500); background:linear-gradient(100deg,rgba(200,152,48,0.17),rgba(8,16,11,0.55) 60%); }
-  .hx-soon-img { flex:0 0 150px; height:94px; border-radius:12px; overflow:hidden; border:1px solid var(--border-default); }
-  .hx-soon-img img { display:block; width:100%; height:100%; object-fit:cover; object-position:top left; filter:saturate(0.6) brightness(0.85); transition:filter var(--dur-base); }
-  .hx-soon:hover .hx-soon-img img { filter:none; }
-  .hx-soon-t { flex:1; min-width:0; display:flex; flex-direction:column; gap:0.3rem; }
-  .hx-soon-badge { align-self:flex-start; display:inline-flex; align-items:center; gap:0.4rem; font-family:var(--font-display); font-size:0.6rem; font-weight:800;
-    text-transform:uppercase; letter-spacing:0.12em; color:var(--brand-accent); border:1px solid var(--wash-gold-border); background:rgba(200,152,48,0.08); padding:4px 10px; border-radius:999px; }
-  .hx-soon-badge i { animation:hxSoon 2.4s ease-in-out infinite; }
-  @keyframes hxSoon { 0%,100% { opacity:0.55; } 50% { opacity:1; } }
-  .hx-soon-t strong { font-family:var(--font-display); font-size:1.05rem; font-weight:800; color:var(--text-strong); }
-  .hx-soon-t > span:last-child { font-size:0.86rem; color:var(--text-muted); line-height:1.5; }
-  .hx-soon-go { flex-shrink:0; display:inline-flex; align-items:center; gap:0.45rem; font-family:var(--font-display); font-size:0.74rem;
-    font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--brand-accent); white-space:nowrap; }
-  .hx-soon-go i { transition:transform var(--dur-base) var(--ease-out); }
-  .hx-soon:hover .hx-soon-go i { transform:translateX(4px); }
+  @media (max-width:350px) { .dk-phone { width:92px; right:.9rem; } .dk-sheet { width:108px; right:.6rem; } .dk-sheet span { font-size:.62rem; } }
 
-  /* Flagship spotlight: the AI Receptionist */
-  .hx-spot { display:grid; grid-template-columns:1.05fr 1fr; gap:2rem; align-items:center; margin-bottom:1.4rem; padding:1.7rem;
-    border-radius:20px; border:1px solid transparent;
-    background:linear-gradient(160deg,rgba(30,52,38,0.94),rgba(9,18,12,0.96)) padding-box,
-               linear-gradient(130deg,var(--tes-gold-300),rgba(74,172,101,0.55) 45%,rgba(200,152,48,0.25)) border-box;
-    box-shadow:0 26px 60px rgba(0,0,0,0.45),0 0 70px rgba(200,152,48,0.12); }
-  .hx-spot-badges { display:flex; gap:0.45rem; flex-wrap:wrap; margin-bottom:0.85rem; }
-  .hx-new { display:inline-flex; align-items:center; gap:0.4rem; font-family:var(--font-display); font-size:0.62rem; font-weight:800; text-transform:uppercase; letter-spacing:0.1em;
-    color:var(--text-on-accent); background:linear-gradient(135deg,var(--tes-gold-500),var(--tes-gold-300)); padding:5px 11px; border-radius:999px; box-shadow:var(--shadow-gold); }
-  .hx-flag { display:inline-flex; align-items:center; font-family:var(--font-display); font-size:0.62rem; font-weight:800; text-transform:uppercase; letter-spacing:0.12em;
-    color:var(--brand-accent); border:1px solid var(--wash-gold-border); padding:4px 11px; border-radius:999px; }
-  .hx-spot h4 { font-family:var(--font-display); font-weight:800; text-transform:uppercase; letter-spacing:0.01em; font-size:2rem; line-height:1.04; color:#fff; margin:0 0 0.45rem; }
-  .hx-spot-desc { color:var(--text-body); font-size:0.97rem; line-height:1.65; margin:0 0 1rem; max-width:34rem; }
-  .hx-spot-feats { list-style:none; display:flex; flex-wrap:wrap; gap:0.4rem; margin:0 0 1.3rem; padding:0; }
-  .hx-spot-feats li { font-size:0.74rem; font-weight:700; color:#cdeed6; border:1px solid rgba(74,172,101,0.4); background:rgba(74,172,101,0.1); border-radius:999px; padding:0.25rem 0.65rem; }
-  .hx-spot > * { min-width:0; }
-  .hx-spot-cta { display:flex; gap:0.7rem; flex-wrap:wrap; }
-  .hx-spot-cta .btn { padding:12px 22px; font-size:0.8rem; }
-  .hx-spot-vis { border-radius:16px; padding:1.1rem 1.1rem 0.9rem; background:rgba(5,11,7,0.9); border:1px solid #213a2a; box-shadow:0 18px 40px rgba(0,0,0,0.4); }
-  .hx-spot-top { display:flex; justify-content:space-between; align-items:center; gap:0.6rem; flex-wrap:wrap; font-family:var(--font-display); font-size:0.66rem; font-weight:800;
-    text-transform:uppercase; letter-spacing:0.12em; color:#cdeed6; margin-bottom:0.9rem; }
-  .hx-spot-top i { color:var(--brand-accent); }
-  .hx-spot-tag { color:#e8cf8f; border:1px solid var(--wash-gold-border); border-radius:999px; padding:2px 9px; font-size:0.6rem; }
-  .hx-spot-bub { max-width:88%; padding:0.6rem 0.8rem; border-radius:14px; font-size:0.86rem; line-height:1.45; margin:0 0 0.55rem; }
-  .hx-spot-bub.c { background:rgba(255,255,255,0.07); color:#dfeadf; border-bottom-left-radius:4px; }
-  .hx-spot-bub.a { margin-left:auto; background:linear-gradient(135deg,var(--tes-gold-500),var(--tes-gold-300)); color:#14100a; border-bottom-right-radius:4px; }
-  .hx-spot-note { margin:0.55rem 0 0; font-size:0.72rem; color:var(--text-muted); text-align:center; }
-  .spot-play { display:flex; align-items:center; gap:0.75rem; width:100%; margin-top:0.85rem; padding:0.55rem 0.75rem; border-radius:12px; cursor:pointer;
-    border:1px solid var(--wash-gold-border); background:rgba(200,152,48,0.08); color:var(--text-strong); font:inherit; min-height:52px; }
-  .spot-play:hover { background:rgba(200,152,48,0.15); }
-  .spot-play .pb { width:38px; height:38px; flex:0 0 auto; border-radius:50%; display:flex; align-items:center; justify-content:center;
-    background:linear-gradient(135deg,var(--tes-gold-500),var(--tes-gold-300)); color:#0d1710; font-size:0.85rem; }
-  .spot-play .lbl { font-family:var(--font-display); font-size:0.72rem; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; white-space:nowrap; }
-  .spot-play .bar { flex:1; min-width:30px; height:4px; border-radius:4px; background:rgba(255,255,255,0.12); overflow:hidden; }
-  .spot-play .bar i { display:block; height:100%; width:0; background:linear-gradient(90deg,var(--tes-gold-500),var(--tes-gold-300)); }
-  .spot-play .t { font-size:0.76rem; color:var(--text-muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  /* ---------- Software showcase ---------- */
+  #services { padding-bottom:3rem; } #services .lead { margin-bottom:0; }
+  .sw { position:relative; background:#06100a; border-block:1px solid var(--border-default); }
+  .sw-in { max-width:var(--container-wide); margin:0 auto; padding:clamp(3.5rem,7vw,6.5rem) min(5vw,72px) clamp(3rem,6vw,5rem); }
+  .sw-head, .en-head { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:1.4rem clamp(2rem,6vw,5rem); align-items:end; }
+  .sw-head p, .en-head p, .core-head p { font-size:1.08rem; line-height:1.6; color:#d3e0d5; margin:0; } .sw-head .more-link { margin-top:.4rem; }
 
-  /* Build-to-spec call */
-  .hx-build { display:flex; align-items:center; gap:1.25rem; margin-top:1.1rem; padding:1.25rem 1.4rem; text-decoration:none;
-    border:1px dashed var(--wash-gold-border); border-radius:16px; background:rgba(200,152,48,0.05);
-    transition:background var(--dur-base),border-color var(--dur-base); }
-  .hx-build:hover { background:rgba(200,152,48,0.11); border-color:var(--tes-gold-500); }
-  .hx-build-ic { width:46px; height:46px; flex-shrink:0; border-radius:var(--radius-md); display:flex; align-items:center; justify-content:center;
-    font-size:1.2rem; color:var(--brand-accent); background:var(--wash-gold); border:1px solid var(--wash-gold-border); }
-  .hx-build-t { flex:1; min-width:0; }
-  .hx-build-t strong { display:block; font-family:var(--font-display); font-size:1rem; font-weight:700; color:var(--text-strong); margin-bottom:0.2rem; }
-  .hx-build-t span { display:block; font-size:0.86rem; color:var(--text-muted); line-height:1.55; }
-  .hx-build-go { flex-shrink:0; display:inline-flex; align-items:center; gap:0.45rem; font-family:var(--font-display); font-size:0.74rem;
-    font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--brand-accent); white-space:nowrap; }
-  .hx-build-go i { transition:transform var(--dur-base) var(--ease-out); }
-  .hx-build:hover .hx-build-go i { transform:translateX(4px); }
+  .call { margin-top:clamp(2.6rem,5vw,4.2rem); padding-top:clamp(1.8rem,3vw,2.6rem); border-top:3px solid var(--tes-gold-300); }
+  .call-top { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:1rem clamp(2rem,6vw,5rem); align-items:start; }
+  .call h4 { font-family:var(--font-display); font-weight:800; font-size:clamp(1.7rem,3.2vw,2.5rem); letter-spacing:-0.02em; line-height:1.05; color:#fff; margin:0; }
+  .call-who { font-weight:600; color:var(--tes-green-300); margin:.6rem 0 0; } .call-desc { font-size:1.05rem; line-height:1.6; color:#d3e0d5; margin:0; }
+  .call-wave { --p:0%; display:grid; grid-template-columns:1fr 1fr; gap:.9rem 2rem; margin-top:clamp(2rem,4vw,3rem); }
+  .cap { font-size:clamp(1.05rem,1.5vw,1.25rem); line-height:1.42; font-weight:500; color:#fff; margin:0; transition:opacity .3s; } .cap b { display:block; font:700 .85rem var(--font-display); margin-bottom:.25rem; }
+  .cap-1, .cap-3 { max-width:20rem; align-self:end; } .cap-1 b, .cap-3 b { color:var(--tes-green-300); } .cap-3 { justify-self:end; text-align:right; }
+  .cap-1, .cap-3 { grid-row:1; } .cap-1 { grid-column:1; } .cap-3 { grid-column:2; } .cap-2 { grid-row:3; grid-column:1 / -1; width:59%; margin-left:25%; color:#f8ecca; } .cap-2 b { color:var(--tes-gold-300); }
+  .wave { position:relative; grid-row:2; grid-column:1 / -1; height:clamp(96px,13vw,168px); } .wave svg { position:absolute; inset:0; width:100%; height:100%; }
+  .wave path { fill:none; stroke-width:3.4; stroke-linecap:butt; vector-effect:none; } .w-c { stroke:var(--tes-green-300); } .w-a { stroke:var(--tes-gold-300); }
+  .w-over { clip-path:inset(0 calc(100% - var(--p)) 0 0); } .w-head { position:absolute; top:0; bottom:0; left:var(--p); width:2px; background:#fff; opacity:0; }
+  .is-on .wave svg:first-child { opacity:.32; } .is-on .w-head { opacity:1; } .is-on .cap { opacity:.6; } .is-on .cap.now { opacity:1; }
+  .w-seek { position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer; } .wave:has(.w-seek:focus-visible) { outline:3px solid var(--tes-gold-300); outline-offset:6px; }
+  .call-cta { display:flex; flex-wrap:wrap; align-items:center; gap:.9rem 1.4rem; margin-top:clamp(1.6rem,3vw,2.4rem); } .call-cta .btn { min-height:48px; } .spot-play .t { font-variant-numeric:tabular-nums; } .call-cta small { font-size:.88rem; color:#a9bdac; margin-left:auto; }
 
-  /* Core services */
-  .hx-core-head { text-align:center; margin:3.75rem 0 1.9rem; }
-  .hx-core-head .hx-h { font-size:1.75rem; }
-  .hx-core-head p.hx-sub { margin:0.7rem auto 0; text-align:center; }
-  .hx-core { display:grid; grid-template-columns:repeat(3,1fr); gap:1.25rem; }
-  .hx-core .rv { display:flex; }
-  .hx-svc { position:relative; display:flex; flex-direction:column; width:100%; overflow:hidden; text-decoration:none;
-    background:var(--surface-card); border:1px solid var(--border-default); border-radius:var(--radius-xl); padding:1.9rem 1.65rem 1.5rem;
-    transition:transform var(--dur-base) var(--ease-out),border-color var(--dur-base),box-shadow var(--dur-base),background var(--dur-base); }
-  .hx-svc::before { content:''; position:absolute; top:0; left:0; right:0; height:3px;
-    background:linear-gradient(90deg,var(--tes-green-500),var(--tes-gold-300));
-    transform:scaleX(0); transform-origin:left; transition:transform 0.35s var(--ease-out); }
-  .hx-svc:hover { transform:translateY(-5px); background:var(--surface-raised); border-color:var(--wash-gold-border); box-shadow:var(--shadow-md); }
-  .hx-svc:hover::before { transform:scaleX(1); }
-  .hx-svc-ic { width:54px; height:54px; border-radius:14px; display:inline-flex; align-items:center; justify-content:center; font-size:1.4rem;
-    color:var(--brand-accent); background:var(--wash-green); border:1px solid var(--wash-green-border); margin-bottom:1.2rem; }
-  .hx-svc h4 { font-family:var(--font-display); font-weight:700; font-size:1.22rem; line-height:1.25; color:var(--text-strong); margin:0 0 0.6rem; }
-  .hx-svc > p { font-size:0.95rem; color:var(--text-body); line-height:1.7; margin:0 0 1.35rem; flex:1; }
-  .hx-svc-go { display:inline-flex; align-items:center; gap:0.45rem; padding-top:0.9rem; border-top:1px solid var(--border-default);
-    font-family:var(--font-display); font-size:0.76rem; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--brand-accent); }
-  .hx-svc-go i { transition:transform var(--dur-base) var(--ease-out); }
-  .hx-svc:hover .hx-svc-go i { transform:translateX(4px); }
+  .show { position:relative; list-style:none; margin:clamp(3rem,6vw,5rem) 0 0; padding:0; }
+  .show a { display:block; color:inherit; text-decoration:none; } .show a:focus-visible { outline:3px solid var(--tes-gold-300); outline-offset:3px; }
+  .sh-img { display:block; overflow:hidden; background:#0c1a11; } .sh-img img { display:block; width:100%; height:100%; object-fit:cover; object-position:0 0; }
+  .sh-n { display:block; font-family:var(--font-display); font-weight:800; letter-spacing:-0.015em; line-height:1.15; color:#fff; } .sh-tag { font-weight:600; font-size:.9rem; color:var(--tes-gold-300); } .sh-x { color:#d3e0d5; line-height:1.5; }
+  @media (min-width:1200px) and (hover:hover) {
+    .show { aspect-ratio:2.42; box-sizing:border-box; padding-right:calc(66% + 2.6rem); display:flex; flex-direction:column; justify-content:space-between; }
+    .show li { border-top:1px solid rgba(255,255,255,.17); } .show li:last-child { border-bottom:1px solid rgba(255,255,255,.17); }
+    .show a { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:baseline; gap:0 1rem; padding:.8rem 0; }
+    .sh-n { font-size:clamp(1.08rem,1.55vw,1.35rem); color:#c3d3c6; transition:color .25s; } .on .sh-n { color:var(--tes-gold-300); } .sh-tag { color:#a9bdac; white-space:nowrap; }
+    .sh-x { grid-column:1 / -1; display:grid; grid-template-rows:0fr; transition:grid-template-rows .4s var(--ease-out); } .sh-x > span { overflow:hidden; } .on .sh-x { grid-template-rows:1fr; } .on .sh-x > span { padding-top:.4rem; min-height:3.4rem; }
+    .sh-img { position:absolute; top:0; right:0; width:66%; height:100%; border-radius:14px; box-shadow:0 0 0 1px rgba(255,255,255,.16),0 34px 70px rgba(0,0,0,.6); opacity:0; visibility:hidden; transition:opacity .45s,visibility 0s .45s; }
+    .on .sh-img { opacity:1; visibility:visible; z-index:1; transition:opacity .45s; }
+  }
+  @media (max-width:1199.98px), (hover:none) {
+    .show { display:flex; gap:1.1rem; overflow-x:auto; scroll-snap-type:x mandatory; margin-inline:max(-5vw,-64px); padding:4px min(5vw,64px) 1.2rem; scroll-padding-inline:min(5vw,64px); scrollbar-width:thin; scrollbar-color:var(--tes-gold-500) transparent; }
+    .show li { flex:0 0 min(80vw,440px); scroll-snap-align:start; } .sh-img { aspect-ratio:16/10; border-radius:12px; box-shadow:0 0 0 1px rgba(255,255,255,.16); margin-bottom:1rem; }
+    .sh-n { font-size:1.25rem; } .sh-tag { display:block; margin:.15rem 0 .3rem; } .sh-x { display:block; }
+  }
+  .sw-ask { margin:clamp(2.6rem,5vw,4rem) 0 0; font-family:var(--font-display); font-weight:700; font-size:clamp(1.15rem,2vw,1.55rem); line-height:1.35; letter-spacing:-0.01em; color:#fff; } .sw-ask a { color:var(--tes-gold-300); text-decoration-thickness:2px; text-underline-offset:6px; } .sw-ask i { font-size:.75em; }
+
+  /* ---------- Core services ---------- */
+  .core { max-width:var(--container-wide); padding-inline:min(5vw,72px); padding-top:clamp(4rem,8vw,7rem); }
+  .core-head { max-width:44rem; } .core-head p { margin-top:1.1rem; }
+  .core-g { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); gap:1.25rem; margin-top:clamp(2rem,4vw,3.2rem); }
+  .co { position:relative; overflow:hidden; display:flex; flex-direction:column; border-radius:22px; background:#173224; } .co-web { grid-row:span 2; background:linear-gradient(170deg,#1c4a31,#0f2618 75%); } .co-auto { background:#12281b; } .co-sup { background:#0f2219; }
+  .co-t { padding:clamp(1.4rem,2.4vw,2.2rem); } .co h4 { font-family:var(--font-display); font-weight:800; font-size:clamp(1.45rem,2.3vw,2rem); letter-spacing:-0.02em; line-height:1.1; margin:0; }
+  .co h4 a { color:#fff; text-decoration:none; } .co h4 a::after { content:''; position:absolute; inset:0; z-index:3; } .co h4 a:focus-visible { outline:none; } .co h4 a:focus-visible::after { outline:3px solid var(--tes-gold-300); outline-offset:-4px; border-radius:22px; }
+  .co p { font-size:1.02rem; line-height:1.6; color:#d3e0d5; margin:.7rem 0 .5rem; }
+  .co-web .co-art { position:relative; flex:1; min-height:380px; } .co-portal, .co-mail { position:absolute; height:auto; transition:transform .6s var(--ease-out); }
+  .co-portal { left:clamp(1.4rem,2.4vw,2.2rem); top:.4rem; width:104%; max-width:none; border-radius:12px; box-shadow:0 0 0 1px rgba(255,255,255,.14),0 26px 50px rgba(0,0,0,.5); }
+  .co-note { display:block; font-size:.88rem; color:#b7cabb; margin-top:.2rem; }
+  .co-mail { left:44%; top:clamp(150px,17vw,250px); width:50%; border-radius:10px; transform:rotate(-3deg); box-shadow:0 24px 44px rgba(0,0,0,.55); } .co-web:hover .co-mail { transform:rotate(-1deg) translateY(-14px); } .co-web:hover .co-portal { transform:translateX(-10px); }
+  .co-auto .co-art, .co-sup .co-art { padding:clamp(1.3rem,2.2vw,2rem) clamp(1.4rem,2.4vw,2.2rem) 0; } .co-auto .co-t, .co-sup .co-t { padding-top:1.1rem; margin-top:auto; }
+  .wk { position:relative; display:grid; grid-template-columns:repeat(5,1fr); height:142px; border-top:1px solid rgba(255,255,255,.2); background:repeating-linear-gradient(transparent 0 35px,rgba(255,255,255,.1) 35px 36px) 0 34px; } .wk span { font:700 .85rem var(--font-display); color:#c3d3c6; padding:.45rem 0 0 .5rem; border-left:1px solid rgba(255,255,255,.1); }
+  .wk i { position:absolute; left:3px; width:calc(20% - 6px); font:600 .8rem/1.25 var(--font-body); border-radius:6px; padding:.45rem .5rem; }
+  .wk-old { top:36px; height:104px; color:#fff; background:repeating-linear-gradient(135deg,#59665d 0 9px,#4d5951 9px 18px); opacity:0; } .wk-free { top:74px; height:64px; display:grid; place-content:center; text-align:center; color:var(--tes-green-300); border:2px dashed #4f8f63; } .wk-new { top:36px; min-height:34px; color:#17130a; background:var(--tes-gold-300); white-space:nowrap; } .wk-new b { margin-right:.2rem; }
+  .is-wait .wk-new, .is-wait .wk-free, .is-wait .sp-bad, .is-wait .sp-good { opacity:0; } .is-wait .wk-old { opacity:1; }
+  .is-go .wk-old { animation:wkOld 2.6s 0s both var(--ease-out); } .is-go .wk-new, .is-go .wk-free { animation:wkNew .6s 2.2s both var(--ease-out); } .is-go .wk-free { animation-delay:2.6s; }
+  @keyframes wkOld { 0%,60% { opacity:1; clip-path:inset(0); } 100% { opacity:1; clip-path:inset(0 0 100% 0); } } @keyframes wkNew { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+  .co-sup svg { display:block; width:100%; height:auto; overflow:visible; } .co-sup path { fill:none; stroke-linejoin:round; stroke-linecap:round; } .sp-bad { stroke:#8b9a8f; stroke-width:2.5; } .sp-good { stroke:var(--tes-gold-300); stroke-width:6; } .co-sup text { font:600 15px var(--font-body); fill:#c3d3c6; } .co-sup .sp-l2 { fill:#fff; font-weight:700; }
+  .is-go .sp-bad { stroke-dasharray:1; animation:spDraw 1.6s both ease-in-out; } .is-go .sp-good { stroke-dasharray:1; animation:spDraw 1.1s 1.2s both var(--ease-out); } @keyframes spDraw { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
+
+  /* ---------- Engineering ---------- */
+  .en { background:var(--surface-card); border-top:1px solid var(--border-default); }
+  .en-head, .en-foot { max-width:var(--container-wide); margin:0 auto; padding:clamp(4rem,7vw,6.5rem) min(5vw,72px) clamp(2.2rem,4vw,3.4rem); }
+  .en-cta { display:flex; flex-wrap:wrap; align-items:center; gap:.8rem 1.6rem; margin-top:1.3rem; }
+  .en-strip { display:flex; height:clamp(380px,38vw,540px); }
+  .ep { position:relative; flex:1 1 0; min-width:0; overflow:hidden; color:#fff; text-decoration:none; transition:flex-grow .7s var(--ease-out); } .ep:hover, .ep:focus-visible { flex-grow:1.12; } .ep:focus-visible { outline:4px solid var(--tes-gold-300); outline-offset:-6px; }
+  .ep-t { position:absolute; left:0; right:0; bottom:0; padding:5rem clamp(1.2rem,2.4vw,2.4rem) clamp(1.2rem,2vw,2rem); } .ep-t b { display:block; font-family:var(--font-display); font-weight:800; font-size:clamp(1.45rem,2.5vw,2.3rem); letter-spacing:-0.03em; line-height:1.1; white-space:nowrap; } .ep-t span { font-size:1.02rem; color:#e4ede5; }
+  .ep img { position:absolute; transition:transform .7s var(--ease-out); } .ep:hover img { transform:scale(1.04); }
+  .ep-pcb { background:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px) 0 0/28px 28px,linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px) 0 0/28px 28px,#071a12; } .ep-pcb img { left:50%; top:11%; width:min(88%,500px); height:auto; translate:-50% 0; }
+  .ep-print { background:#1d6b45; } .ep-print img { left:50%; bottom:23%; height:70%; width:auto; translate:-50% 0; } .ep-ai { background:#0c2b2d; } .ep-ai img { inset:0; width:100%; height:100%; object-fit:cover; object-position:80% 50%; } .ep-ai .ep-t { background:linear-gradient(transparent,rgba(3,14,17,.88) 62%); }
+  .en-foot { padding-top:clamp(2rem,3.5vw,3rem); padding-bottom:clamp(3.5rem,6vw,5.5rem); }
+  .en-also { list-style:none; margin:0; padding:0; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:0 clamp(1.5rem,3vw,2.6rem); } .en-also a { display:grid; grid-template-columns:1fr auto; align-items:center; gap:.1rem 1rem; padding:1.4rem 0; border-top:1px solid rgba(255,255,255,.2); color:#fff; text-decoration:none; transition:border-color .25s; }
+  .en-also b { font:800 1.2rem/1.2 var(--font-display); letter-spacing:-0.01em; } .en-also span { grid-row:2; font-size:.98rem; color:#c3d3c6; } .en-also i { grid-row:1 / span 2; grid-column:2; color:var(--tes-gold-300); transition:transform .25s var(--ease-out); } .en-also a:hover { border-color:var(--tes-gold-300); } .en-also a:hover i { transform:translateX(5px); } .en-also a:focus-visible { outline:3px solid var(--tes-gold-300); outline-offset:4px; }
+  .en-note { max-width:46rem; margin:1.7rem 0 0; font-size:1rem; line-height:1.6; color:#c3d3c6; }
+
+  @media (max-width:860px) {
+    .sw-head, .en-head, .call-top { grid-template-columns:minmax(0,1fr); }
+    .call-wave { grid-template-columns:minmax(0,1fr); gap:1rem; } .wave { order:-1; height:104px; } .call-wave > .cap, .call-wave > .wave { grid-row:auto; } .cap-1, .cap-2, .cap-3 { grid-column:auto; width:auto; max-width:none; margin:0; text-align:left; justify-self:stretch; } .cap-1 { order:1; } .cap-2 { order:2; } .cap-3 { order:3; }
+    .call-cta small { margin-left:0; width:100%; }
+    .core-g { grid-template-columns:minmax(0,1fr); } .co-web .co-art { min-height:min(76vw,520px); } .co-mail { top:34vw; }
+    .en-strip { flex-direction:column; height:auto; } .ep { flex:none; height:min(74vw,400px); } .ep-ai img { object-position:50% 40%; } .ep-pcb img { width:min(72vw,420px); top:5%; }
+    .en-also { grid-template-columns:minmax(0,1fr); } .en-also a { padding:1.1rem 0; }
+  }
+  @media (min-width:861px) and (max-width:1199px) { .en-also { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  @media (max-width:460px) { .wk i { font-size:.7rem; padding-inline:.4rem .3rem; } }
+  @media (max-width:560px) { .call-cta .btn { width:100%; } }
+  @media (prefers-reduced-motion:reduce) {
+    .dock *, .show *, .co *, .ep, .ep img, .more-link i, .en-also i { transition:none !important; animation:none !important; }
+  }
+
   .hx-foot { text-align:center; color:var(--text-muted); font-size:0.9rem; margin-top:1.9rem; }
   .hx-foot a { color:var(--brand-accent); font-weight:600; }
 
@@ -399,114 +339,15 @@
   .hx-cat-arrow { color:var(--brand-accent); font-size:0.85rem; transition:transform var(--dur-base) var(--ease-out); }
   .hx-cat-link:hover .hx-cat-arrow { transform:translateX(4px); }
 
-  @media (max-width:980px) {
-    .hx-spot { grid-template-columns:minmax(0,1fr); }
-    .hx-core { grid-template-columns:1fr 1fr; }
-    .hx-core > :nth-child(3) { grid-column:1 / -1; }
-    .hx-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
-  }
-  @media (max-width:720px) {
-    /* Phones: the products become a compact list, thumbnail on the left */
-    .hx-grid { grid-template-columns:minmax(0,1fr); gap:0.7rem; }
-    .hx-tile, .hx-tile--wide { grid-column:auto; display:grid; grid-template-columns:96px minmax(0,1fr); gap:0.9rem; align-items:center;
-      min-height:0; padding:0.7rem; border-radius:16px; box-shadow:none; background:rgba(8,16,11,0.7); }
-    .hx-tile:hover, .hx-tile:focus-visible { transform:none; }
-    .hx-tile img { position:static; z-index:auto; width:96px; height:96px; border-radius:11px; object-position:top left; }
-    .hx-tile:hover img { transform:none; }
-    .hx-tile::after, .hx-tile-tag { display:none; }
-    .hx-tile-body { position:static; padding:0; gap:0.2rem; }
-    .hx-tile-who { font-size:0.62rem; }
-    .hx-tile strong, .hx-tile--wide strong { font-size:1rem; }
-    .hx-tile-line { font-size:0.8rem; line-height:1.45; }
-    .hx-tile-go { display:none; }
-    .hx-soon { flex-wrap:wrap; padding:0.9rem; gap:0.9rem; }
-    .hx-soon-img { flex-basis:100%; height:120px; }
-    .hx-soon-go { width:100%; justify-content:center; padding-top:0.2rem; }
-    .hx-soft { padding:1.6rem; border-radius:20px; }
-    .hx-spot { padding:1.1rem; gap:1.4rem; }
-    .hx-spot h4 { font-size:1.55rem; }
-    .hx-spot-cta .btn { width:100%; }
-    .hx-spot-vis { padding:0.9rem 0.8rem 0.8rem; }
-    .spot-play .lbl { display:none; }
-    .hx-h { font-size:1.55rem; }
-    .hx-core-head .hx-h { font-size:1.45rem; }
-    .hx-core-head { margin-top:2.75rem; }
-    .hx-core { grid-template-columns:1fr; }
-    .hx-core > :nth-child(3) { grid-column:auto; }
-    .hx-head-cta { width:100%; }
-    .hx-build { flex-wrap:wrap; gap:0.9rem; }
-    .hx-build-go { width:100%; justify-content:center; padding-top:0.4rem; }
-    .hx-cat { flex-direction:column; gap:0.9rem; margin-top:2.5rem; }
-    .hx-cat-rule { width:100%; flex:0 0 1px; }
-    .hx-cat-link { width:100%; justify-content:center; }
-  }
+  @media (max-width:720px) { .hx-cat { flex-direction:column; gap:.9rem; margin-top:2.5rem; } .hx-cat-rule { width:100%; flex:0 0 1px; } .hx-cat-link { width:100%; justify-content:center; } }
 
   /* ---------- About ---------- */
   .about { max-width:840px; margin:0 auto; padding:2rem 5% 3rem; text-align:center; }
   .about p.a1 { color:var(--text-body); font-size:1.12rem; line-height:1.8; margin:0 auto 1.25rem; }
   .about p.a2 { color:var(--text-muted); font-size:1.05rem; line-height:1.8; margin-bottom:1.75rem; }
 
-  /* ---------- Engineering ad ---------- */
-  .eng-sec { max-width:var(--container); margin:0 auto; padding:4rem 5% 4.5rem; }
-  @property --eng-a { syntax:'<angle>'; inherits:false; initial-value:0deg; }
-  .eng-ad { position:relative; overflow:hidden; isolation:isolate; border:1px solid rgba(200,152,48,0.18); border-radius:26px;
-    background:radial-gradient(70% 90% at 92% 0%,rgba(200,152,48,0.20),transparent 60%),radial-gradient(70% 90% at 0% 100%,rgba(74,172,101,0.18),transparent 60%),linear-gradient(160deg,#142a1d,#0a150e 70%);
-    padding:2.8rem; display:grid; grid-template-columns:1.05fr 0.95fr; gap:2.4rem; align-items:center;
-    box-shadow:0 30px 60px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.04); }
-  .eng-ad::before { content:''; position:absolute; inset:0; border-radius:inherit; padding:1.5px; z-index:3; pointer-events:none;
-    background:conic-gradient(from var(--eng-a), transparent 0 62%, rgba(74,172,101,0.9) 72%, #f3d27a 80%, rgba(224,184,64,0.9) 84%, transparent 92%);
-    -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude;
-    animation:engSpin 7s linear infinite; }
-  @keyframes engSpin { to { --eng-a:360deg; } }
-  .eng-traces { position:absolute; inset:0; opacity:0.55; pointer-events:none; z-index:0;
-    background-image:linear-gradient(rgba(200,152,48,0.07) 1px,transparent 1px),linear-gradient(90deg,rgba(200,152,48,0.07) 1px,transparent 1px); background-size:40px 40px;
-    -webkit-mask-image:radial-gradient(90% 90% at 50% 50%,#000 35%,transparent 85%); mask-image:radial-gradient(90% 90% at 50% 50%,#000 35%,transparent 85%); }
-  .eng-circuit { position:absolute; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
-  .eng-circuit .t { fill:none; stroke:rgba(200,152,48,0.22); stroke-width:1.5; stroke-linejoin:round; }
-  .eng-circuit .n { fill:rgba(224,184,64,0.5); }
-  .eng-circuit .p { fill:none; stroke:#ffe39a; stroke-width:2.5; stroke-linecap:round; stroke-dasharray:6 94; stroke-dashoffset:100; filter:drop-shadow(0 0 4px #ffcf6b); animation:engFlow 4.2s linear infinite; }
-  .eng-circuit .p2 { animation-delay:1.1s; } .eng-circuit .p3 { animation-delay:2.2s; } .eng-circuit .p4 { animation-delay:3.1s; }
-  @keyframes engFlow { to { stroke-dashoffset:0; } }
-  .eng-scan { position:absolute; left:0; right:0; top:0; height:140px; z-index:1; pointer-events:none; background:linear-gradient(180deg,transparent,rgba(74,172,101,0.07),transparent); animation:engScan 6s linear infinite; }
-  @keyframes engScan { from { transform:translateY(-140px); } to { transform:translateY(720px); } }
-  .eng-l { position:relative; z-index:2; }
-  .eng-eyebrow { display:inline-flex; align-items:center; gap:0.55rem; font-family:var(--font-display); font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.16em; color:var(--brand-accent); margin:0 0 0.9rem; padding:5px 12px 5px 10px; border:1px solid rgba(200,152,48,0.3); border-radius:999px; background:rgba(200,152,48,0.07); }
-  .eng-live { width:8px; height:8px; border-radius:50%; background:#6dd28a; box-shadow:0 0 0 0 rgba(109,210,138,0.6); animation:engLive 2s ease-out infinite; }
-  @keyframes engLive { 0% { box-shadow:0 0 0 0 rgba(109,210,138,0.6); } 80%, 100% { box-shadow:0 0 0 8px rgba(109,210,138,0); } }
-  .eng-h { font-family:var(--font-display); text-transform:uppercase; letter-spacing:0.02em; font-weight:800; font-size:2.1rem; line-height:1.08; color:#fff; margin:0 0 1rem; }
-  .eng-h span { background:linear-gradient(90deg,#f6e6bf,#e0b840 45%,#6dd28a); -webkit-background-clip:text; background-clip:text; color:transparent; }
-  .eng-p { color:var(--text-body); font-size:1rem; line-height:1.7; margin:0 0 1.2rem; max-width:34rem; }
-  .eng-specs { display:grid; grid-template-columns:repeat(3,1fr); gap:0.55rem; margin:0 0 1.1rem; max-width:34rem; }
-  .eng-spec { position:relative; padding:0.6rem 0.75rem 0.65rem; border:1px solid rgba(74,172,101,0.22); border-radius:12px; background:rgba(8,16,11,0.55); }
-  .eng-spec::before { content:''; position:absolute; left:0; top:22%; bottom:22%; width:2px; border-radius:2px; background:linear-gradient(#e0b840,#4aac65); }
-  .eng-spec b { display:block; font-family:var(--font-display); font-size:0.62rem; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:#8aa48d; margin-bottom:0.2rem; }
-  .eng-spec span { display:block; font-family:var(--font-display); font-size:0.95rem; font-weight:800; color:#f3d27a; letter-spacing:0.02em; }
-  .eng-note { color:var(--text-muted); font-size:0.84rem; line-height:1.55; margin:0 0 1.5rem; max-width:34rem; }
-  .eng-note strong { color:var(--text-strong); }
-  .eng-cta { display:flex; gap:0.7rem; flex-wrap:wrap; }
-  .eng-cta .btn i.fa-arrow-right { transition:transform .2s; }
-  .eng-cta .btn:hover i.fa-arrow-right { transform:translateX(4px); }
-  .eng-r { position:relative; z-index:2; background:linear-gradient(180deg,rgba(14,27,19,0.82),rgba(8,16,11,0.82)); border:1px solid rgba(74,172,101,0.22); border-radius:20px; padding:1.4rem; backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); box-shadow:0 20px 40px rgba(0,0,0,0.35); }
-  .eng-r::before, .eng-r::after { content:''; position:absolute; width:18px; height:18px; border:2px solid #e0b840; pointer-events:none; opacity:0.8; }
-  .eng-r::before { top:-1px; left:-1px; border-right:0; border-bottom:0; border-radius:20px 0 0 0; }
-  .eng-r::after { bottom:-1px; right:-1px; border-left:0; border-top:0; border-radius:0 0 20px 0; }
-  .eng-r-head { display:flex; justify-content:space-between; align-items:center; font-family:var(--font-display); font-size:0.66rem; font-weight:800; text-transform:uppercase; letter-spacing:0.14em; color:var(--brand-accent); margin:0 0 1rem; }
-  .eng-r-head small { font-size:0.62rem; letter-spacing:0.14em; color:#6f8f74; }
-  .eng-chips { display:grid; grid-template-columns:1fr; gap:0.5rem; }
-  .eng-chip { position:relative; overflow:hidden; display:flex; align-items:center; gap:0.7rem; min-height:54px; padding:0.55rem 0.8rem; background:rgba(20,32,25,0.75); border:1px solid rgba(74,172,101,0.18); border-radius:13px; text-decoration:none; color:inherit; transition:border-color .2s, transform .2s, box-shadow .2s, background .2s; }
-  .eng-chip::after { content:''; position:absolute; top:0; bottom:0; left:-60%; width:50%; background:linear-gradient(100deg,transparent,rgba(255,255,255,0.07),transparent); transform:skewX(-18deg); transition:left .5s ease; }
-  .eng-chip:hover { border-color:rgba(224,184,64,0.55); transform:translateY(-2px); background:rgba(28,46,34,0.9); box-shadow:0 10px 24px rgba(0,0,0,0.35), 0 0 0 1px rgba(224,184,64,0.15), 0 0 18px rgba(224,184,64,0.12); }
-  .eng-chip:hover::after { left:120%; }
-  .eng-chip:focus-visible { outline:2px solid #e0b840; outline-offset:2px; }
-  .eng-ic { flex:0 0 34px; height:34px; display:flex; align-items:center; justify-content:center; border-radius:10px; background:linear-gradient(145deg,rgba(74,172,101,0.28),rgba(200,152,48,0.18)); border:1px solid rgba(224,184,64,0.25); color:#f3d27a; font-size:0.92rem; }
-  .eng-txt { display:flex; flex-direction:column; min-width:0; flex:1; }
-  .eng-txt b { font-size:0.9rem; font-weight:700; color:#eef5ef; line-height:1.25; }
-  .eng-txt small { font-size:0.72rem; color:#8aa48d; line-height:1.3; margin-top:1px; }
-  .eng-go { color:#e0b840; font-size:0.75rem; opacity:0; transform:translateX(-6px); transition:opacity .2s, transform .2s; }
-  .eng-chip:hover .eng-go, .eng-chip:focus-visible .eng-go { opacity:1; transform:none; }
   .area-links a { color:var(--brand-accent); font-weight:600; text-decoration:none; }
   .area-links a:hover { text-decoration:underline; }
-  @media (max-width:880px) { .eng-ad { grid-template-columns:1fr; padding:2rem; } .eng-p, .eng-specs, .eng-note { max-width:none; } }
 
   /* ---------- Google Reviews (native Google look on dark bg) ---------- */
   .greviews { padding:3.5rem 5% 3.75rem; }
@@ -634,23 +475,10 @@
     .section { padding:3.25rem 5% 1rem; }
     .mh-cl { max-width:240px; }
     .sh h2 { font-size:2rem; }
-    .eng-ad { padding:1.5rem; }
-    .eng-h { font-size:1.55rem; }
-    .eng-specs { grid-template-columns:1fr 1fr 1fr; gap:0.4rem; }
-    .eng-spec { padding:0.5rem 0.55rem; }
-    .eng-spec span { font-size:0.74rem; white-space:nowrap; letter-spacing:0; }
-    .eng-spec b { font-size:0.56rem; letter-spacing:0.08em; }
-    .eng-circuit { display:none; }
-    .eng-chips { grid-template-columns:1fr; }
-    .eng-go { opacity:1; transform:none; }
   }
   @media (prefers-reduced-motion:reduce) {
-    .eng-ad::before, .eng-circuit .p, .eng-scan, .eng-live { animation:none; }
-    .eng-circuit .p, .eng-scan { display:none; }
     .rv, .rv.is-in { opacity:1; transform:none; animation:none; }
     .mh-cl-trace, .mh-cl-node { animation:none; }
-    .hx-tile, .hx-tile img, .hx-svc, .hx-cat-link { transition:none; }
-    .hx-soon-badge i { animation:none; }
     html { scroll-behavior:auto; }
   }
   </style>
@@ -721,28 +549,21 @@
       <h1>Cleveland IT Support &amp; Custom Engineering</h1>
       <p class="hero-sub">Military-Grade Reliability for Small Businesses and Individuals</p>
     </div>
-    <nav class="hero-dock" aria-label="Get started">
-      <svg class="hd-bus" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true">
-        <path class="hd-rail" d="M0,30 H120 L140,14 H420 L440,30 H760 L780,46 H1060 L1080,30 H1200"/>
-        <path class="hd-run" d="M0,30 H120 L140,14 H420 L440,30 H760 L780,46 H1060 L1080,30 H1200"/>
-        <path class="hd-run r2" d="M0,30 H120 L140,14 H420 L440,30 H760 L780,46 H1060 L1080,30 H1200"/>
-      </svg>
-      <a class="hd-tile hd-tile--feat" href="engineering-services-cleveland.html">
-        <span class="hd-ic"><i class="fa-solid fa-microchip" aria-hidden="true"></i></span>
-        <span class="hd-txt"><span class="hd-k">Build something</span><span class="hd-t">Engineering Services</span><span class="hd-d">Hardware, software &amp; mechanical design</span></span>
-        <span class="hd-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
-      </a>
-      <a class="hd-tile" href="contact.html">
-        <span class="hd-ic"><i class="fa-solid fa-comments" aria-hidden="true"></i></span>
-        <span class="hd-txt"><span class="hd-k">Talk to us</span><span class="hd-t">Contact TES</span><span class="hd-d">Call, email, or book a free consult</span></span>
-        <span class="hd-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
-      </a>
-      <a class="hd-tile" href="service_catalog.html">
-        <span class="hd-ic"><i class="fa-solid fa-rectangle-list" aria-hidden="true"></i></span>
-        <span class="hd-txt"><span class="hd-k">See what we do</span><span class="hd-t">Services Catalog</span><span class="hd-d">Every service, with starting prices</span></span>
-        <span class="hd-go" aria-hidden="true"><i class="fa-solid fa-arrow-right"></i></span>
-      </a>
+    <nav class="dock" aria-label="Get started">
+      <div class="dk dk-board">
+        <div class="dk-t"><a class="dk-a" href="engineering-services-cleveland.html">Engineering Services</a><p>Circuit boards, 3D printing, software and mechanical design.</p><span class="dk-go" aria-hidden="true">Build something <i class="fa-solid fa-arrow-right"></i></span></div>
+        <img class="dk-obj" fetchpriority="low" src="assets/home/board-440.webp" srcset="assets/home/board-440.webp 440w, assets/home/board.webp 720w" sizes="232px" width="720" height="487" alt="">
+      </div>
+      <div class="dk dk-call">
+        <div class="dk-t"><a class="dk-a" href="contact.html">Contact TES</a><p>Talk to the engineer who does the work.</p><span class="dk-links"><a href="tel:+12163028486">(216)&nbsp;302&#8209;8486</a><a href="book.html">Book a free call</a></span></div>
+        <div class="dk-obj dk-phone" aria-hidden="true"><span class="dk-scr"><img src="assets/logo-mark-88.webp" width="44" height="44" alt=""><b>Tevis Engineering</b><small>Cleveland, Ohio</small><i class="fa-solid fa-phone"></i></span></div>
+      </div>
+      <div class="dk dk-cat">
+        <div class="dk-t"><a class="dk-a" href="service_catalog.html">Services Catalog</a><p>Every service, with starting prices.</p><span class="dk-go" aria-hidden="true">See what we do <i class="fa-solid fa-arrow-right"></i></span></div>
+        <div class="dk-obj dk-sheet" aria-hidden="true"><b>Starting prices</b><span>Quick fix<i>$80/hr</i></span><span>Wi-Fi fix<i>$100</i></span><span>PC tune-up<i>$160</i></span><span>Data backup<i>$200</i></span><span>Automation<i>$200</i></span></div>
+      </div>
     </nav>
+
   </header>
 
   <!-- ============ TRUST STRIP ============
@@ -761,144 +582,101 @@
     <div class="mh-cl"><svg viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path class="mh-cl-trace" d="M0,20 H150 L180,8 H470 L500,32 H760 L790,12 H1020 L1050,20 H1200"/><circle cx="180" cy="8" r="4" class="mh-cl-node" style="animation-delay:0s"/><circle cx="470" cy="32" r="4" class="mh-cl-node" style="animation-delay:.5s"/><circle cx="760" cy="12" r="4" class="mh-cl-node" style="animation-delay:1s"/><circle cx="1020" cy="20" r="4" class="mh-cl-node" style="animation-delay:1.5s"/></svg></div>
     <p class="lead">We build and run our own software, and we handle the hands-on technology work that keeps a business moving. Everything is scoped and quoted before a minute is billed.</p>
 
-    <!-- ---- Software showcase ---- -->
-    <div class="hx-soft">
-      <div class="hx-soft-traces" aria-hidden="true"></div>
-      <div class="hx-soft-head">
-        <div>
-          <p class="hx-kicker"><i class="fa-solid fa-laptop-code" aria-hidden="true"></i> TES Software</p>
-          <h3 class="hx-h">Software We Build <span class="hx-grad">and Run</span></h3>
-          <p class="hx-sub">Working products we designed, host, and support. Put your name on one, or buy it outright instead of renting it forever.</p>
-        </div>
-        <a class="btn btn--primary hx-head-cta" href="software.html"><i class="fa-solid fa-boxes-stacked" aria-hidden="true"></i> Explore All Software</a>
+  </section>
+
+  <!-- ---- Software showcase ---- -->
+  <section class="sw" id="software" aria-labelledby="swH">
+    <div class="sw-in">
+      <div class="sw-head">
+        <h3 class="big-h" id="swH">Software we build <span>and run</span></h3>
+        <div><p>Working products we designed, host, and support. Put your name on one, or buy it outright instead of renting it forever.</p>
+        <a class="more-link" href="software.html">Explore all software <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
       </div>
 
-      <article class="hx-spot rv" aria-labelledby="spotTitle">
-        <div>
-          <div class="hx-spot-badges"><span class="hx-new"><i class="fa-solid fa-fire" aria-hidden="true"></i> Popular</span><span class="hx-flag">Flagship</span></div>
-          <h4 id="spotTitle">AI Receptionist</h4>
-          <p class="hx-who">For trades, offices, salons &amp; shops that miss calls</p>
-          <p class="hx-spot-desc">One receptionist, ten voices, any business. It picks up every call, books real appointments and only interrupts you for an emergency. Watch the 60-second film, then call it yourself.</p>
-          <ul class="hx-spot-feats"><li>Answers 24/7</li><li>Any business</li><li>English &amp; Spanish</li><li>10 voices</li></ul>
-          <div class="hx-spot-cta">
-            <a class="btn btn--primary" href="ai-receptionist.html#film"><i class="fa-solid fa-play" aria-hidden="true"></i> Watch the 60-second film</a>
-            <a class="btn btn--secondary" href="tel:+12162380505" data-demo-loc="home-spotlight"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call (216)&nbsp;238&#8209;0505</a>
+      <article class="call" aria-labelledby="spotTitle">
+        <div class="call-top">
+          <div>
+            <h4 id="spotTitle">AI Receptionist</h4>
+            <p class="call-who">For trades, offices, salons and shops that miss calls</p>
+          </div>
+          <p class="call-desc">It picks up every call, day or night, in English or Spanish. It books real appointments and only interrupts you for an emergency.</p>
+        </div>
+        <div class="call-wave" id="callWave">
+          <p class="cap cap-1" data-t0="0" data-t1="4.3"><b>Caller</b>When is the earliest available appointment?</p>
+          <p class="cap cap-2" data-t0="4.7" data-t1="15.9"><b>AI Receptionist</b>One moment while I check the availability. Here are the earliest available times: tomorrow, Wednesday, at 10:00 AM, or at 11:00 AM, or at 11:30 AM. Which one works best for you?</p>
+          <p class="cap cap-3" data-t0="16.1" data-t1="18.6"><b>Caller</b>I&rsquo;ll take the 10:00 AM appointment tomorrow, please.</p>
+          <div class="wave">
+            <svg viewBox="0 0 1140 120" preserveAspectRatio="none" aria-hidden="true"><path class="w-c" d="M3 58v3M9 47v26M15 12v96M21 44v32M27 58v3M33 58v4M39 19v82M45 57v6M51 50v20M57 9v102M63 28v65M69 58v3M75 58v3M81 58v3M87 58v3M93 58v3M99 58v3M105 58v3M111 58v3M117 39v41M123 11v97M129 16v88M135 36v48M141 50v19M147 30v59M153 53v13M159 14v92M165 11v97M171 10v101M177 22v75M183 33v55M189 33v55M195 10v100M201 23v74M207 24v73M213 23v74M219 54v11M225 30v60M231 49v22M237 49v22M243 54v11M249 58v3M255 58v3M261 58v3M267 58v3M969 58v3M975 58v3M981 58v3M987 33v55M993 11v97M999 44v31M1005 21v77M1011 26v68M1017 54v12M1023 14v93M1029 4v112M1035 5v110M1041 8v103M1047 44v32M1053 19v82M1059 30v60M1065 39v43M1071 33v55M1077 12v96M1083 11v97M1089 42v37M1095 28v64M1101 27v66M1107 43v34M1113 58v3M1119 58v3M1125 58v3M1131 58v3M1137 58v3"/><path class="w-a" d="M273 58v3M279 58v3M285 58v3M291 53v13M297 40v39M303 39v43M309 39v41M315 39v43M321 44v31M327 47v26M333 56v8M339 39v41M345 40v39M351 46v28M357 46v28M363 34v53M369 47v26M375 31v58M381 37v46M387 37v46M393 42v37M399 40v40M405 47v27M411 54v12M417 57v7M423 58v3M429 58v3M435 58v3M441 58v3M447 58v3M453 34v53M459 21v77M465 32v56M471 36v47M477 38v44M483 45v30M489 44v31M495 32v56M501 34v53M507 33v54M513 56v8M519 37v46M525 29v63M531 35v50M537 40v40M543 53v15M549 41v38M555 47v26M561 53v13M567 58v4M573 58v4M579 58v3M585 58v3M591 58v3M597 42v36M603 20v81M609 18v84M615 22v75M621 31v57M627 25v69M633 24v73M639 45v30M645 25v71M651 34v52M657 56v8M663 39v41M669 26v67M675 26v68M681 42v36M687 43v34M693 47v27M699 42v36M705 33v55M711 35v50M717 40v39M723 24v72M729 31v57M735 36v48M741 43v35M747 45v29M753 45v29M759 57v6M765 35v49M771 31v58M777 37v46M783 38v44M789 40v39M795 39v41M801 45v30M807 44v32M813 44v31M819 46v28M825 50v20M831 53v13M837 58v4M843 58v3M849 58v3M855 58v3M861 57v6M867 26v67M873 50v20M879 28v64M885 28v64M891 30v60M897 56v8M903 34v52M909 44v31M915 56v8M921 44v32M927 47v26M933 53v13M939 58v3M945 58v3M951 58v3M957 58v3M963 58v3"/></svg>
+            <svg class="w-over" viewBox="0 0 1140 120" preserveAspectRatio="none" aria-hidden="true"><path class="w-c" d="M3 58v3M9 47v26M15 12v96M21 44v32M27 58v3M33 58v4M39 19v82M45 57v6M51 50v20M57 9v102M63 28v65M69 58v3M75 58v3M81 58v3M87 58v3M93 58v3M99 58v3M105 58v3M111 58v3M117 39v41M123 11v97M129 16v88M135 36v48M141 50v19M147 30v59M153 53v13M159 14v92M165 11v97M171 10v101M177 22v75M183 33v55M189 33v55M195 10v100M201 23v74M207 24v73M213 23v74M219 54v11M225 30v60M231 49v22M237 49v22M243 54v11M249 58v3M255 58v3M261 58v3M267 58v3M969 58v3M975 58v3M981 58v3M987 33v55M993 11v97M999 44v31M1005 21v77M1011 26v68M1017 54v12M1023 14v93M1029 4v112M1035 5v110M1041 8v103M1047 44v32M1053 19v82M1059 30v60M1065 39v43M1071 33v55M1077 12v96M1083 11v97M1089 42v37M1095 28v64M1101 27v66M1107 43v34M1113 58v3M1119 58v3M1125 58v3M1131 58v3M1137 58v3"/><path class="w-a" d="M273 58v3M279 58v3M285 58v3M291 53v13M297 40v39M303 39v43M309 39v41M315 39v43M321 44v31M327 47v26M333 56v8M339 39v41M345 40v39M351 46v28M357 46v28M363 34v53M369 47v26M375 31v58M381 37v46M387 37v46M393 42v37M399 40v40M405 47v27M411 54v12M417 57v7M423 58v3M429 58v3M435 58v3M441 58v3M447 58v3M453 34v53M459 21v77M465 32v56M471 36v47M477 38v44M483 45v30M489 44v31M495 32v56M501 34v53M507 33v54M513 56v8M519 37v46M525 29v63M531 35v50M537 40v40M543 53v15M549 41v38M555 47v26M561 53v13M567 58v4M573 58v4M579 58v3M585 58v3M591 58v3M597 42v36M603 20v81M609 18v84M615 22v75M621 31v57M627 25v69M633 24v73M639 45v30M645 25v71M651 34v52M657 56v8M663 39v41M669 26v67M675 26v68M681 42v36M687 43v34M693 47v27M699 42v36M705 33v55M711 35v50M717 40v39M723 24v72M729 31v57M735 36v48M741 43v35M747 45v29M753 45v29M759 57v6M765 35v49M771 31v58M777 37v46M783 38v44M789 40v39M795 39v41M801 45v30M807 44v32M813 44v31M819 46v28M825 50v20M831 53v13M837 58v4M843 58v3M849 58v3M855 58v3M861 57v6M867 26v67M873 50v20M879 28v64M885 28v64M891 30v60M897 56v8M903 34v52M909 44v31M915 56v8M921 44v32M927 47v26M933 53v13M939 58v3M945 58v3M951 58v3M957 58v3M963 58v3"/></svg>
+            <span class="w-head" aria-hidden="true"></span>
+            <input class="w-seek" type="range" min="0" max="18.6" step="0.1" value="0" aria-valuetext="0:00 of 0:19" aria-label="Position in the sample call">
           </div>
         </div>
-        <div class="hx-spot-vis">
-          <div class="hx-spot-top"><span><i class="fa-solid fa-tooth" aria-hidden="true"></i> Maple Ridge Dental &middot; 10:00 AM</span><span class="hx-spot-tag">Booked</span></div>
-          <p class="hx-spot-bub c">When is the earliest available appointment?</p>
-          <p class="hx-spot-bub a">Here are the earliest available times: tomorrow, Wednesday, at 10:00 AM, or at 11:00 AM, or at 11:30 AM. Which one works best for you?</p>
-          <p class="hx-spot-bub c">I&rsquo;ll take the 10:00 AM appointment tomorrow, please.</p>
-          <button class="spot-play" type="button" data-src="assets/receptionist/reel-booking.mp3" data-seconds="19" aria-label="Play a sample call: a new patient books a dental appointment"><span class="pb"><i class="fa-solid fa-play" aria-hidden="true"></i></span><span class="lbl">Hear it answer</span><span class="bar"><i></i></span><span class="t">0:19</span></button>
-          <p class="hx-spot-note">A sample call to a fictional dental office</p>
+        <div class="call-cta">
+          <button class="btn btn--primary spot-play" type="button" data-src="assets/receptionist/reel-booking.mp3" data-seconds="19" aria-describedby="callNote"><i class="fa-solid fa-play" aria-hidden="true"></i> <span class="lbl">Play this call</span> <span class="t" aria-hidden="true">0:19</span></button>
+          <a class="btn btn--secondary" href="tel:+12162380505" data-demo-loc="home-spotlight"><i class="fa-solid fa-phone" aria-hidden="true"></i> Call it: (216)&nbsp;238&#8209;0505</a>
+          <a class="more-link" href="ai-receptionist.html#film">Watch the 60-second film <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a>
+          <small id="callNote">A sample call to a fictional dental office</small>
         </div>
       </article>
 
-      <div class="hx-grid-wrap rv">
-        <p class="hx-rail-k">More from TES Software</p>
-        <div class="hx-grid">
-          <a class="hx-tile hx-tile--wide" href="ohio-crash-report-analysis-tool.html">
-            <img src="assets/crash/lead-dashboard-640.webp" alt="The Ohio Crash List lead dashboard, showing de-duplicated injury-crash records" loading="lazy" decoding="async" width="1500" height="1208">
-            <span class="hx-tile-tag"><i class="fa-solid fa-circle-check" aria-hidden="true"></i> Free trial</span>
-            <span class="hx-tile-body">
-              <span class="hx-tile-who">Personal-injury firms</span>
-              <strong>Ohio Crash Report Analysis Tool</strong>
-              <span class="hx-tile-line">Injury-crash leads from Ohio crash reports, yours to keep.</span>
-              <span class="hx-tile-go">See it <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-            </span>
-          </a>
-          <a class="hx-tile" href="3d-shed-builder-tool.html">
-            <img src="assets/shed/card-thumb-v2-640.webp" alt="The 3D Shed Builder: a barn-red lofted barn with a charcoal gambrel roof and a wooden ramp, rendered live in 3D" loading="lazy" decoding="async" width="1200" height="750">
-            <span class="hx-tile-tag"><i class="fa-solid fa-cube" aria-hidden="true"></i> Build one now</span>
-            <span class="hx-tile-body">
-              <span class="hx-tile-who">Shed, garage &amp; outbuilding dealers</span>
-              <strong>3D Shed Builder</strong>
-              <span class="hx-tile-line">A 3D builder for sheds, garages, gazebos and more, set up for your line. Customers send you the priced lead.</span>
-              <span class="hx-tile-go">See it <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-            </span>
-          </a>
-          <a class="hx-tile" href="cleveland-geo-visualizer.html">
-            <img src="assets/geo-map/card-thumb-640.webp" alt="The Cleveland Geo Visualizer: Cleveland Heights police reports as colored clusters with license-plate camera locations over them" loading="lazy" decoding="async" width="1200" height="750">
-            <span class="hx-tile-tag"><i class="fa-solid fa-map-location-dot" aria-hidden="true"></i> Free to use</span>
-            <span class="hx-tile-body">
-              <span class="hx-tile-who">Everyone, plus custom builds</span>
-              <strong>Cleveland Geo Visualizer</strong>
-              <span class="hx-tile-line">Cleveland open data, stacked on one map.</span>
-              <span class="hx-tile-go">See it <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-            </span>
-          </a>
-          <a class="hx-tile" href="shingleai-roof-estimate-tool.html">
-            <img src="assets/shingleai/card-thumb-640.webp" alt="The ShingleAI roof estimator: an aerial view of a house with the roof outline measured and traced" loading="lazy" decoding="async" width="1200" height="750">
-            <span class="hx-tile-tag"><i class="fa-solid fa-satellite" aria-hidden="true"></i> Live demo</span>
-            <span class="hx-tile-body">
-              <span class="hx-tile-who">Roofing contractors</span>
-              <strong>ShingleAI Roof Estimator</strong>
-              <span class="hx-tile-line">An instant roof price on your website, measured from the air.</span>
-              <span class="hx-tile-go">See it <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-            </span>
-          </a>
-          <a class="hx-tile" href="website-watch.html">
-            <img src="assets/website-watch/card-thumb-640.webp" alt="Website Watch status card: a site marked up, uptime checks and a B grade" loading="lazy" decoding="async" width="1200" height="750">
-            <span class="hx-tile-tag"><i class="fa-solid fa-heart-pulse" aria-hidden="true"></i> Subscribe</span>
-            <span class="hx-tile-body">
-              <span class="hx-tile-who">Any business with a website</span>
-              <strong>Website Watch</strong>
-              <span class="hx-tile-line">Your site checked every 15 minutes, with an email the minute it goes down.</span>
-              <span class="hx-tile-go">See it <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-            </span>
-          </a>
-        </div>
+      <ul class="show" id="show" aria-label="More TES software">
+        <li class="on"><a href="3d-shed-builder-tool.html">
+          <span class="sh-img"><img src="assets/home/shed.webp" srcset="assets/home/shed-720.webp 720w, assets/home/shed.webp 1120w" sizes="(min-width:1200px) 66vw, 80vw" width="1120" height="700" loading="lazy" decoding="async" alt="The 3D Shed Builder: a barn-red lofted barn beside its live price"></span>
+          <span class="sh-n">3D Shed Builder</span><span class="sh-tag">Build one now</span>
+          <span class="sh-x"><span>For shed and garage dealers. Customers design it in 3D and you get the priced lead.</span></span></a></li>
+        <li><a href="ohio-crash-report-analysis-tool.html">
+          <span class="sh-img"><img src="assets/home/crash.webp" srcset="assets/home/crash-720.webp 720w, assets/home/crash.webp 1120w" sizes="(min-width:1200px) 66vw, 80vw" width="1120" height="700" loading="lazy" decoding="async" alt="The crash report dashboard: an Ohio county map with leads by county, by day and by injury"></span>
+          <span class="sh-n">Ohio Crash Report Analysis Tool</span><span class="sh-tag">Free trial</span>
+          <span class="sh-x"><span>Injury-crash leads from Ohio crash reports, yours to keep. For personal-injury firms.</span></span></a></li>
+        <li><a href="cleveland-geo-visualizer.html">
+          <span class="sh-img"><img src="assets/home/geo.webp" srcset="assets/home/geo-720.webp 720w, assets/home/geo.webp 1120w" sizes="(min-width:1200px) 66vw, 80vw" width="1120" height="720" loading="lazy" decoding="async" alt="The Cleveland Geo Visualizer: license plate camera locations across the Cleveland area, grouped into numbered clusters on a dark map"></span>
+          <span class="sh-n">Cleveland Geo Visualizer</span><span class="sh-tag">Free to use</span>
+          <span class="sh-x"><span>Cleveland open data, stacked on one map. Custom maps built to order.</span></span></a></li>
+        <li><a href="shingleai-roof-estimate-tool.html">
+          <span class="sh-img"><img src="assets/home/roof.webp" srcset="assets/home/roof-720.webp 720w, assets/home/roof.webp 1120w" sizes="(min-width:1200px) 66vw, 80vw" width="1120" height="700" loading="lazy" decoding="async" alt="The ShingleAI roof estimator: a house roof outlined on an aerial photo, with an estimated range of $9,000 to $12,500"></span>
+          <span class="sh-n">ShingleAI Roof Estimator</span><span class="sh-tag">Live demo</span>
+          <span class="sh-x"><span>An instant roof price on a roofer&rsquo;s website, measured from the air.</span></span></a></li>
+        <li><a href="website-watch.html">
+          <span class="sh-img"><img src="assets/website-watch/card-thumb.webp" srcset="assets/home/watch-720.webp 720w, assets/website-watch/card-thumb.webp 1200w" sizes="(min-width:1200px) 66vw, 80vw" width="1200" height="750" loading="lazy" decoding="async" alt="A sample Website Watch status card: a site marked up, uptime checks and a B grade"></span>
+          <span class="sh-n">Website Watch</span><span class="sh-tag">Subscribe</span>
+          <span class="sh-x"><span>Your site checked every 15 minutes, with an email the minute it goes down.</span></span></a></li>
+        <li class="is-soon"><a href="bid-management-software.html">
+          <span class="sh-img"><img src="assets/contracting/card-thumb.webp" srcset="assets/home/bids-720.webp 720w, assets/contracting/card-thumb.webp 1200w" sizes="(min-width:1200px) 66vw, 80vw" width="1200" height="750" loading="lazy" decoding="async" alt="The bid board with sample data: bids in finding and triage, pricing and responded columns"></span>
+          <span class="sh-n">Bid Management Software</span><span class="sh-tag">Coming soon</span>
+          <span class="sh-x"><span>Find, price and track Ohio public bids in one place. Sample data shown.</span></span></a></li>
+      </ul>
 
-        <a class="hx-soon" href="bid-management-software.html">
-          <span class="hx-soon-img"><img src="assets/contracting/card-thumb-640.webp" alt="Bid board with bids in finding, triage and pricing, each showing the agency, closing date and margin" loading="lazy" decoding="async" width="1200" height="750"></span>
-          <span class="hx-soon-t">
-            <span class="hx-soon-badge"><i class="fa-solid fa-hourglass-half" aria-hidden="true"></i> Coming soon</span>
-            <strong>Bid Management Software</strong>
-            <span>Find, price and track Ohio public bids in one place. Built for vendors bidding on Cleveland, Cuyahoga and state work.</span>
-          </span>
-          <span class="hx-soon-go">Join the waitlist <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-        </a>
-      </div>
-
-      <a class="hx-build" href="contact.html">
-        <span class="hx-build-ic" aria-hidden="true"><i class="fa-solid fa-wand-magic-sparkles"></i></span>
-        <span class="hx-build-t">
-          <strong>Need something that does not exist yet?</strong>
-          <span>Tell us about the repetitive, data-heavy job that eats your week. That is the part we turn into software.</span>
-        </span>
-        <span class="hx-build-go">Start the conversation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-      </a>
+      <p class="sw-ask">Need something that does not exist yet? <a href="contact.html">Tell us about the job that eats your week <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
     </div>
+  </section>
 
-    <!-- ---- Core services ---- -->
-    <div class="hx-core-head">
-      <p class="hx-kicker"><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i> Services</p>
-      <h3 class="hx-h">The Work That Keeps You Running</h3>
-      <p class="hx-sub">Three kinds of work make up most of what we do. Each starts with a free intro call and a written scope.</p>
+  <!-- ---- Core services ---- -->
+  <section class="section core" aria-labelledby="coreH">
+    <div class="core-head">
+      <h3 class="big-h" id="coreH">The work that keeps <span>you running</span></h3>
+      <p>Three kinds of work make up most of what we do. Each starts with a free intro call and a written scope.</p>
     </div>
-
-    <div class="hx-core">
-      <div class="rv"><a class="hx-svc" href="website_creation.html">
-        <span class="hx-svc-ic" aria-hidden="true"><i class="fa-solid fa-globe"></i></span>
-        <h4>Websites</h4>
-        <p>A fast site that brings in work, and the working parts behind it when you need them: online payment, customer logins, support requests, quote tools. Then we keep it running, month to month.</p>
-        <span class="hx-svc-go">Web &amp; App Design <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-      </a></div>
-
-      <div class="rv"><a class="hx-svc" href="contact.html">
-        <span class="hx-svc-ic" aria-hidden="true"><i class="fa-solid fa-gears"></i></span>
-        <h4>Automation</h4>
-        <p>The report that takes three hours every Monday does not have to. We find the manual work hiding in your week, script it, and hand the hours back. Start with one process.</p>
-        <span class="hx-svc-go">Scope an automation <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-      </a></div>
-
-      <div class="rv"><a class="hx-svc" href="how_support_works.html">
-        <span class="hx-svc-ic" aria-hidden="true"><i class="fa-solid fa-shield-halved"></i></span>
-        <h4>Monthly Support</h4>
-        <p>One predictable number instead of a surprise invoice after every incident. Remote and on-site across the Cleveland area, sized to your headcount, from a person who already knows your setup.</p>
-        <span class="hx-svc-go">How support works <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
-      </a></div>
+    <div class="core-g">
+      <article class="co co-web">
+        <div class="co-t"><h4><a href="website_creation.html">Websites</a></h4>
+          <p>A fast site that brings in work, and the working parts behind it when you need them: online payment, customer logins, support requests, quote tools. Then we keep it running, month to month.</p>
+          <span class="more-link" aria-hidden="true">Web &amp; app design <i class="fa-solid fa-arrow-right"></i></span>
+          <small class="co-note">Shown: our own site and customer portal, with a sample client.</small></div>
+        <div class="co-art" aria-hidden="true"><img class="co-portal" src="assets/home/site.webp" srcset="assets/home/site-720.webp 720w, assets/home/site.webp 1120w" sizes="(min-width:861px) 48vw, 90vw" width="1120" height="674" loading="lazy" decoding="async" alt=""><img class="co-mail" src="assets/home/tickets.webp" width="618" height="543" loading="lazy" decoding="async" alt=""></div>
+      </article>
+      <article class="co co-auto" data-go>
+        <div class="co-art" aria-hidden="true"><div class="wk"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><i class="wk-old">3-hour report</i><i class="wk-free">Hours back</i><i class="wk-new"><b class="fa-solid fa-check"></b> Sent</i></div></div>
+        <div class="co-t"><h4><a href="contact.html">Automation</a></h4>
+          <p>The report that takes three hours every Monday does not have to. We find the manual work hiding in your week, script it, and hand the hours back.</p>
+          <span class="more-link" aria-hidden="true">Scope an automation <i class="fa-solid fa-arrow-right"></i></span></div>
+      </article>
+      <article class="co co-sup" data-go>
+        <div class="co-art" aria-hidden="true"><svg viewBox="0 0 520 190"><path class="sp-bad" pathLength="1" d="M10 168 L222 166 L242 84 L262 166 L306 168 L326 52 L346 166 L404 164 L426 12 L448 166 L470 168 L484 100 L498 167 L510 168"/><path class="sp-good" pathLength="1" d="M10 128 H510"/><text x="406" y="22" text-anchor="end" class="sp-l1">Surprise invoices</text><text x="10" y="114" class="sp-l2">One number, every month</text></svg></div>
+        <div class="co-t"><h4><a href="how_support_works.html">Monthly Support</a></h4>
+          <p>One predictable number instead of a surprise invoice after every incident. Remote and on-site across the Cleveland area, from a person who already knows your setup.</p>
+          <span class="more-link" aria-hidden="true">How support works <i class="fa-solid fa-arrow-right"></i></span></div>
+      </article>
     </div>
 
     <p class="hx-foot">Not sure which one you need? Tell us what is slow or missing and we will tell you what would fix it. <a href="contact.html">Start there</a>.</p>
@@ -929,51 +707,29 @@
   </section>
 
   <!-- ============ ENGINEERING PROJECTS ============ -->
-  <div class="band">
-    <section class="eng-sec" id="engineering">
-      <div class="eng-ad">
-        <div class="eng-traces" aria-hidden="true"></div>
-        <svg class="eng-circuit" viewBox="0 0 1200 520" preserveAspectRatio="none" aria-hidden="true">
-          <path class="t" d="M1200 40 H1010 L970 80 H860"/>
-          <path class="t" d="M1200 505 H1010 L975 470 H840"/>
-          <path class="t" d="M0 510 H300 L325 488 H520"/>
-          <path class="t" d="M640 0 V28 L670 58 H780"/>
-          <path class="t" d="M600 520 V498 L628 472 H730"/>
-          <path class="t" d="M0 20 H120 L145 4"/>
-          <path class="p" pathLength="100" d="M1200 40 H1010 L970 80 H860"/><path class="p p2" pathLength="100" d="M0 510 H300 L325 488 H520"/>
-          <path class="p p3" pathLength="100" d="M1200 505 H1010 L975 470 H840"/><path class="p p4" pathLength="100" d="M640 0 V28 L670 58 H780"/>
-          <circle class="n" cx="860" cy="80" r="4"/><circle class="n" cx="840" cy="470" r="4"/><circle class="n" cx="520" cy="488" r="4"/><circle class="n" cx="780" cy="58" r="3"/><circle class="n" cx="730" cy="472" r="3"/>
-        </svg>
-        <div class="eng-scan" aria-hidden="true"></div>
-        <div class="eng-l">
-          <p class="eng-eyebrow"><span class="eng-live" aria-hidden="true"></span> Beyond support plans</p>
-          <h2 class="eng-h">Engineering Projects <span>&amp; Specialized Work</span></h2>
-          <p class="eng-p">Hardware, software, IT and mechanical design, from a complete product to a single replacement part. Every project is scoped in writing, with acceptance criteria agreed before we start.</p>
-          <div class="eng-specs">
-            <div class="eng-spec"><b>Pricing</b><span>Per SOW</span></div>
-            <div class="eng-spec"><b>Deposit</b><span>20%</span></div>
-            <div class="eng-spec"><b>Balance</b><span>At gates</span></div>
-          </div>
-          <p class="eng-note"><strong>Not included in support plans.</strong> Requires a separate statement of work and a technical consultation first.</p>
-          <div class="eng-cta">
-            <a class="btn btn--primary" href="engineering-services-cleveland.html#get-started"><i class="fa-solid fa-drafting-compass"></i> Scope a Project</a>
-            <a class="btn btn--secondary" href="engineering-services-cleveland.html">Engineering Services <i class="fa-solid fa-arrow-right"></i></a>
-          </div>
-        </div>
-        <div class="eng-r">
-          <p class="eng-r-head">Specialized work <small>06 services</small></p>
-          <div class="eng-chips">
-            <a class="eng-chip" href="pcb-design-cleveland.html"><span class="eng-ic"><i class="fa-solid fa-microchip"></i></span><span class="eng-txt"><b>PCB Design</b><small>Boards, firmware, enclosures</small></span><i class="fa-solid fa-arrow-right eng-go" aria-hidden="true"></i></a>
-            <a class="eng-chip" href="3d-printing-cleveland.html"><span class="eng-ic"><i class="fa-solid fa-cube"></i></span><span class="eng-txt"><b>3D Printing</b><small>Upload a file, get a quote</small></span><i class="fa-solid fa-arrow-right eng-go" aria-hidden="true"></i></a>
-            <a class="eng-chip" href="software.html"><span class="eng-ic"><i class="fa-solid fa-laptop-code"></i></span><span class="eng-txt"><b>TES Software</b><small>Cloud apps &amp; licensed software</small></span><i class="fa-solid fa-arrow-right eng-go" aria-hidden="true"></i></a>
-            <a class="eng-chip" href="website_creation.html"><span class="eng-ic"><i class="fa-solid fa-globe"></i></span><span class="eng-txt"><b>Web &amp; App Design</b><small>Sites, portals, tools</small></span><i class="fa-solid fa-arrow-right eng-go" aria-hidden="true"></i></a>
-            <a class="eng-chip" href="data_destruction.html"><span class="eng-ic"><i class="fa-solid fa-shield-halved"></i></span><span class="eng-txt"><b>Data Destruction</b><small>NIST-aligned, documented</small></span><i class="fa-solid fa-arrow-right eng-go" aria-hidden="true"></i></a>
-            <a class="eng-chip" href="ai-integration.html"><span class="eng-ic"><i class="fa-solid fa-wand-magic-sparkles"></i></span><span class="eng-txt"><b>AI Integration</b><small>Plug-and-play AI for your workflow</small></span><i class="fa-solid fa-arrow-right eng-go" aria-hidden="true"></i></a>
-          </div>
-        </div>
+  <section class="en" id="engineering" aria-labelledby="enH">
+    <div class="en-head">
+      <h2 class="big-h" id="enH">Engineering projects <span>&amp; specialized work</span></h2>
+      <div>
+        <p>Hardware, software, IT and mechanical design, from a complete product to a single replacement part. Every project is scoped in writing, with acceptance criteria agreed before we start.</p>
+        <div class="en-cta"><a class="btn btn--primary" href="engineering-services-cleveland.html#get-started">Scope a project</a><a class="more-link" href="engineering-services-cleveland.html">Engineering services <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
       </div>
-    </section>
-  </div>
+    </div>
+    <div class="en-strip">
+      <a class="ep ep-pcb" href="pcb-design-cleveland.html"><img src="assets/home/board.webp" width="720" height="487" loading="lazy" decoding="async" alt="Illustration of a finished TES circuit board"><span class="ep-t"><b>PCB Design</b><span>Boards, firmware, enclosures</span></span></a>
+      <a class="ep ep-print" href="3d-printing-cleveland.html"><img src="assets/home/skyline.webp" width="560" height="568" loading="lazy" decoding="async" alt="Illustration of a multi-color 3D print of the Cleveland skyline"><span class="ep-t"><b>3D Printing</b><span>Upload a file, get a quote</span></span></a>
+      <a class="ep ep-ai" href="ai-integration.html"><img src="assets/home/shop.webp" width="1000" height="643" loading="lazy" decoding="async" alt="Illustration of a small business lit up at night in front of the Cleveland skyline"><span class="ep-t"><b>AI Integration</b><span>Plug-and-play AI for your workflow</span></span></a>
+    </div>
+    <div class="en-foot">
+      <ul class="en-also">
+        <li><a href="software.html"><b>TES Software</b><span>Cloud apps &amp; licensed software</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
+        <li><a href="website_creation.html"><b>Web &amp; App Design</b><span>Sites, portals, tools</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
+        <li><a href="data_destruction.html"><b>Data Destruction</b><span>NIST-aligned, documented</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
+        <li><a href="portfolio.html"><b>Portfolio</b><span>Projects and case studies</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></li>
+      </ul>
+      <p class="en-note">The first call is free. Hardware and software projects then start with a $50/hr technical consultation, credited in full if you go ahead. Each project is priced in a written statement of work, with a 20% deposit and the balance at agreed milestones.</p>
+    </div>
+  </section>
 
   <!-- ============ CONTACT / BOOKING ============ -->
   <section class="booking-sec" id="contact">
@@ -1447,38 +1203,69 @@ window.addEventListener('load', function(){ setTimeout(tesLoadChat, 4000); });
   </script>
 
   <script>
-  document.querySelectorAll('.hd-tile').forEach(function (t) {
-    t.addEventListener('pointermove', function (e) {
-      var r = t.getBoundingClientRect();
-      t.style.setProperty('--mx', (e.clientX - r.left) + 'px');
-      t.style.setProperty('--my', (e.clientY - r.top) + 'px');
-    });
-  });
-  </script>
-  <script>
   (function () {
-    var b = document.querySelector('.spot-play');
-    if (!b) return;
-    var a = new Audio(), icon = b.querySelector('.pb i'), bar = b.querySelector('.bar i'), t = b.querySelector('.t');
-    var total = Number(b.getAttribute('data-seconds')) || 0;
-    a.preload = 'none';
-    function fmt(s) { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); }
-    b.addEventListener('click', function () {
-      if (!a.getAttribute('src')) a.src = b.getAttribute('data-src');
-      if (a.paused) {
-        var p = a.play();
-        if (p && p.catch) p.catch(function () {});
-        if (window.tesTrack) window.tesTrack('spotlight_play', { page: 'home' });
-      } else a.pause();
+    // --- The sample call, drawn as its own sound wave ---
+    var b = document.querySelector('.spot-play'), box = document.getElementById('callWave');
+    if (b && box) {
+      var a = new Audio(), icon = b.querySelector('i'), lbl = b.querySelector('.lbl'), t = b.querySelector('.t');
+      var seek = box.querySelector('.w-seek'), caps = box.querySelectorAll('.cap'), total = 18.6, raf = 0;
+      a.preload = 'none';
+      var fmt = function (s) { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2); };
+      var load = function () { if (!a.getAttribute('src')) a.src = b.getAttribute('data-src'); };
+      var draw = function () {
+        var s = a.currentTime;
+        box.style.setProperty('--p', Math.min(100, s / total * 100) + '%');
+        seek.value = s;
+        seek.setAttribute('aria-valuetext', fmt(s) + ' of ' + fmt(total));
+        t.textContent = s ? fmt(s) + ' / ' + fmt(total) : fmt(total);
+        caps.forEach(function (c) { c.classList.toggle('now', s >= Number(c.dataset.t0) && s <= Number(c.dataset.t1)); });
+        if (!a.paused) raf = requestAnimationFrame(draw);
+      };
+      b.addEventListener('click', function () {
+        load();
+        if (a.paused) {
+          var p = a.play();
+          if (p && p.catch) p.catch(function () {});
+          if (window.tesTrack) window.tesTrack('spotlight_play', { page: 'home' });
+        } else a.pause();
+      });
+      seek.addEventListener('input', function () {
+        load(); box.classList.add('is-on');
+        a.currentTime = Number(seek.value);
+        cancelAnimationFrame(raf); draw();
+      });
+      seek.addEventListener('keydown', function (e) {
+        var d = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[e.key];
+        if (!d) return;
+        e.preventDefault();
+        seek.value = Number(seek.value) + d; seek.dispatchEvent(new Event('input'));
+      });
+      // iPhone Safari ignores a tap on a range track, so set the position from the tap itself.
+      seek.addEventListener('click', function (e) {
+        if (!e.detail) return;
+        var r = seek.getBoundingClientRect();
+        seek.value = Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * total; seek.dispatchEvent(new Event('input'));
+      });
+      a.addEventListener('play', function () { box.classList.add('is-on'); icon.className = 'fa-solid fa-pause'; lbl.textContent = 'Pause'; cancelAnimationFrame(raf); draw(); });
+      a.addEventListener('pause', function () { icon.className = 'fa-solid fa-play'; lbl.textContent = 'Play this call'; });
+      a.addEventListener('ended', function () { a.currentTime = 0; cancelAnimationFrame(raf); draw(); box.classList.remove('is-on'); });
+    }
+
+    // --- Showroom: pointing at a product puts its screen on the stage ---
+    var items = document.querySelectorAll('#show > li');
+    items.forEach(function (li) {
+      var on = function () { items.forEach(function (o) { o.classList.toggle('on', o === li); }); };
+      li.addEventListener('mouseenter', on);
+      li.addEventListener('focusin', on);
     });
-    a.addEventListener('play', function () { icon.className = 'fa-solid fa-pause'; b.setAttribute('aria-label', 'Pause the sample call'); });
-    a.addEventListener('pause', function () { icon.className = 'fa-solid fa-play'; b.setAttribute('aria-label', 'Play a sample call: a new patient books a dental appointment'); });
-    a.addEventListener('timeupdate', function () {
-      var d = isFinite(a.duration) && a.duration > 0 ? a.duration : total;
-      bar.style.width = (d ? a.currentTime / d * 100 : 0) + '%';
-      t.textContent = fmt(a.currentTime) + ' / ' + fmt(d);
-    });
-    a.addEventListener('ended', function () { a.currentTime = 0; bar.style.width = '0%'; t.textContent = fmt(total); });
+
+    // --- Small drawings that play once, when they are in view ---
+    var go = document.querySelectorAll('[data-go]');
+    if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.remove('is-wait'); e.target.classList.add('is-go'); io.unobserve(e.target); } });
+    }, { threshold: 0.45 });
+    go.forEach(function (el) { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('is-wait'); io.observe(el); } });
   })();
   </script>
 <script src="assets/js/home-sky.js" defer></script>
