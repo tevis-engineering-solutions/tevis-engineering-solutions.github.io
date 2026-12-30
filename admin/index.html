@@ -2206,6 +2206,8 @@
     @media (max-width:480px) { .mt-right { flex-basis:8.5rem; gap:0.4rem; } .mt-right .mc-bar { flex-basis:3.5rem; width:3.5rem; } }
     .mk-modes { display:flex; gap:0.3rem; border-bottom:1px solid var(--line); margin-bottom:0.9rem; overflow-x:auto; scrollbar-width:none; }
     .mk-modes::-webkit-scrollbar { display:none; }
+    .doc-tabs .mk-mode { font-size:0.92rem; padding-left:1.1rem; padding-right:1.1rem; }
+    .doc-tabs .mk-mode i { margin-right:0.35rem; }
     .mk-mode { white-space:nowrap; flex:0 0 auto; }
     @media (max-width:480px) { .mk-mode { padding:0.55rem 0.45rem; font-size:0.78rem; } }
     .mk-mode { background:none; border:0; border-bottom:2px solid transparent; color:var(--muted); font:inherit; font-family:"Montserrat",sans-serif; font-weight:700; font-size:0.85rem; padding:0.55rem 0.8rem; cursor:pointer; min-height:44px; }
@@ -2865,7 +2867,13 @@
     </div>
   </main>
 
-  <main class="wrap" id="viewInvoices" aria-label="Invoices" hidden>
+  <main class="wrap" id="viewInvoices" aria-label="Invoices and quotes" hidden>
+    <!-- One at a time: invoices, or quotes. Each is its own address (#invoices, #quotes). -->
+    <div class="mk-modes doc-tabs" role="tablist" aria-label="Invoices and quotes">
+      <button type="button" class="mk-mode on" id="docTabInv" data-doctab="invoices" role="tab" aria-selected="true" aria-controls="invPane"><i class="fa-solid fa-file-invoice-dollar" aria-hidden="true"></i> Invoices</button>
+      <button type="button" class="mk-mode" id="docTabQuote" data-doctab="quotes" role="tab" aria-selected="false" aria-controls="quoteBox"><i class="fa-solid fa-file-signature" aria-hidden="true"></i> Quotes</button>
+    </div>
+    <div id="invPane" role="tabpanel" aria-labelledby="docTabInv">
     <section class="newinv">
       <h2>New invoice</h2>
       <form id="invForm">
@@ -2978,10 +2986,11 @@
     </div>
 
     <div id="invList"><div class="state">Loading invoices&hellip;</div></div>
+    </div>
 
-    <!-- ---- Quotes (Phase 3). The front half of the money cycle sits with the back
-         half: a quote becomes an invoice with one click, on this tab. ---- -->
-    <section class="newinv quotes" id="quoteBox">
+    <!-- ---- Quotes (Phase 3). The front half of the money cycle sits beside the back
+         half: a quote becomes an invoice with one click. ---- -->
+    <section class="newinv quotes" id="quoteBox" role="tabpanel" aria-labelledby="docTabQuote" hidden>
       <div class="qhead">
         <h2 id="quoteFormTitle">Quotes</h2>
         <span class="qhead-btns">
@@ -5581,12 +5590,35 @@
       var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
       takePdf(f);
     });
+    // The two halves of this page. The address follows the tab, unless a card is open and
+    // holds it (#inv=, #q=).
+    var docTab = 'invoices';
+    function setDocTab(which, push) {
+      docTab = which === 'quotes' ? 'quotes' : 'invoices';
+      document.getElementById('invPane').hidden = docTab !== 'invoices';
+      document.getElementById('quoteBox').hidden = docTab !== 'quotes';
+      Array.prototype.forEach.call(document.querySelectorAll('.doc-tabs .mk-mode'), function (b) {
+        var on = b.getAttribute('data-doctab') === docTab;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-selected', on ? 'true' : 'false');
+      });
+      if (/^#(invoices|quotes)$/.test(location.hash) && location.hash !== '#' + docTab) history[push ? 'pushState' : 'replaceState'](null, '', '#' + docTab);
+    }
+    document.querySelector('.doc-tabs').addEventListener('click', function (e) {
+      var b = e.target.closest('.mk-mode');
+      if (!b || b.getAttribute('data-doctab') === docTab) return;
+      setDocTab(b.getAttribute('data-doctab'), true);
+      // Fresh each time: converting a quote on one tab makes an invoice on the other.
+      if (docTab === 'quotes') loadQuotes(); else loadInvoices();
+    });
+
     // A PDF dropped anywhere on the Invoices tab lands in the form, not in a new
     // browser tab showing the PDF, which is what a missed drop does otherwise.
     document.getElementById('viewInvoices').addEventListener('dragover', function (e) { e.preventDefault(); });
     document.getElementById('viewInvoices').addEventListener('drop', function (e) {
       e.preventDefault();
-      if (!invDrop.contains(e.target)) {
+      // On Quotes the invoice form is out of sight; the quote form has its own drop box.
+      if (docTab === 'invoices' && !invDrop.contains(e.target)) {
         var f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
         if (f) takePdf(f);
       }
@@ -7108,7 +7140,7 @@
       document.body.classList.remove('cu-locked');
       docDetailEl.textContent = '';
       docOpen = null;
-      if (/^#(inv|q)=/.test(location.hash)) history.replaceState(null, '', '#invoices');
+      if (/^#(inv|q)=/.test(location.hash)) history.replaceState(null, '', '#' + docTab);
       if (!quiet && docModalFocus && docModalFocus.focus && document.contains(docModalFocus)) docModalFocus.focus();
       docModalFocus = null;
     }
@@ -8618,6 +8650,7 @@
     }
 
     function quoteFormOpen(q, c, mode) {
+      setDocTab('quotes');
       quoteForm.hidden = false;
       qtSetMode(q ? (q.source === 'pdf' ? 'pdf' : 'build') : mode);
       document.querySelector('#quoteBox .qhead-btns').hidden = true;  // one quote at a time; Cancel or Save brings them back
@@ -10125,6 +10158,7 @@
     // Deep link: open the Invoices tab on one quote, showing every view.
     function showQuote(id) {
       showView('invoices');
+      setDocTab('quotes');
       history.replaceState(null, '', '#q=' + id);
       quoteView = 'all';
       Array.prototype.forEach.call(document.querySelectorAll('#quoteFilters .fpill'), function (x) { x.classList.toggle('on', x.getAttribute('data-view') === 'all'); });
@@ -19133,6 +19167,7 @@
       else if (hash === '#customers') showView('customers');
       else if (hash === '#inventory') showView('inventory');
       else if (hash === '#invoices') showView('invoices');
+      else if (hash === '#quotes') { showView('invoices'); setDocTab('quotes'); }
       else if (hash === '#tickets') showView('tickets');
       else showView('home');
     }
@@ -28740,7 +28775,7 @@
     // second, redundant history entry.
     var HASH_OF = {
       home: /^(#home|#|)$/, inbox: /^#(inbox|m=)/, tickets: /^#(tickets|t=)/, customers: /^#(customers|c=|o=)/,
-      invoices: /^#(invoices|inv=|q=)/, calendar: /^#(cal|a=|r=)/, inventory: /^#(inventory|i=)/, finance: /^#finance/,
+      invoices: /^#(invoices|quotes|inv=|q=)/, calendar: /^#(cal|a=|r=)/, inventory: /^#(inventory|i=)/, finance: /^#finance/,
       reports: /^#reports/, keys: /^#keys/, contracting: /^#(contracting|b=)/, projects: /^#(projects|p=)/, marketing: /^#(marketing|l=|sos|campaigns|trends)/,
     };
 
@@ -28766,6 +28801,8 @@
       // A plain tab switch is a history entry, so Back returns to the tab you were on.
       // Openers (a ticket, a file) replace the hash themselves right after this.
       if (!suppressHashPush && !HASH_OF[which].test(location.hash)) history.pushState(null, '', '#' + which);
+      // Invoices is the tab this view opens on; whatever opens a quote switches after this.
+      if (which === 'invoices') setDocTab('invoices');
       var v = VIEWS[which];
       // Each list is fetched the first time its tab is opened, not on page load.
       if (v && v.load && (v.always || !loaded[which])) { loaded[which] = true; v.load(); }
