@@ -135,6 +135,7 @@
     var doneNote = document.getElementById('tesScanDoneNote');
 
     var running = false;
+    var leaving = 0;                 // the countdown to the contact page, when one is running
     var timers = [];
 
     function clearTimers() {
@@ -189,6 +190,11 @@
       setTimeout(function () {
         stage.hidden = true;
         done.hidden = false;
+        running = false;               // another address can be checked straight away
+        button.disabled = false;
+        var head = done.querySelector('h2, h3, h4, b, strong') || done;
+        head.setAttribute('tabindex', '-1'); head.style.outline = 'none';
+        head.focus({ preventScroll: true });   // read out by screen readers
 
         if (!stored) {
           // Storage is blocked (private mode, or the browser is set to refuse it).
@@ -215,6 +221,8 @@
     // a page that silently navigates away while somebody is still reading it feels broken,
     // and this one has just finished asking them to trust us.
     function handOffToContact(note) {
+      // A page with its own request form keeps the visitor: the form is right below.
+      if (document.getElementById('reqForm')) { note.textContent = 'Your report opened in a new tab.'; return; }
       var seconds = 6;
       note.textContent = '';
       note.appendChild(document.createTextNode('Your report opened in a new tab. Taking you to our contact page in '));
@@ -225,7 +233,7 @@
       stop.type = 'button';
       note.appendChild(stop);
 
-      var tick = setInterval(function () {
+      var tick = leaving = setInterval(function () {
         seconds -= 1;
         if (seconds <= 0) {
           clearInterval(tick);
@@ -252,6 +260,7 @@
         return;
       }
 
+      clearInterval(leaving);          // a new scan keeps them here
       running = true;
       errorBox.hidden = true;
       button.disabled = true;
