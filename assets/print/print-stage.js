@@ -3,8 +3,8 @@
  *
  * Two printers, drawn from scratch: a Bambu Lab X1E and a P1S, each with an AMS on top. The
  * parts are really sliced. Every model is a shape function, cut into layers, traced into
- * outlines and infill, sorted by color, and the nozzle follows that path; a color change
- * sends it to the purge spot and lights another spool. It is an illustration, not a photo or
+ * outlines and infill, sorted by color, and the nozzle follows that path. It runs as a time
+ * lapse that slows down for a color change every few seconds, so the AMS can be seen working. It is an illustration, not a photo or
  * a simulation of print times.
  *
  *   import { createStage } from './print-stage.js'
@@ -113,6 +113,18 @@ const MODELS = {
   },
 };
 
+// The three material samples: a stiff rook, a tough bracket and a rubber tire.
+MODELS.rook = { name: 'Rook', height: 2, c: () => 0, d(x, y, z) {
+  const q = hypot(x, z), wide = y < 0.22 ? 0.72 : y < 0.34 ? 0.62 : y < 1.4 ? 0.36 + 0.2 * Math.pow(1 - (y - 0.34) / 1.06, 2) : y < 1.52 ? 0.56 : 0.5;
+  let d = q - wide; if (y > 1.62) { d = max(d, 0.3 - q); const a = Math.atan2(z, x); if (y > 1.78) d = max(d, (0.32 - abs(((a / (PI / 3)) % 1 + 1) % 1 - 0.5)) * 0.5); } return d; } };
+MODELS.bracket = { name: 'Bracket', height: 1.7, c: () => 0, d(x, y, z) {
+  let d = min(box(x, y, z, 0, 0.1, 0.1, 0.75, 0.12, 0.85, 0.04), box(x, y, z, 0, 0.85, -0.68, 0.75, 0.85, 0.12, 0.04));
+  for (const q of [-0.6, 0.6]) d = min(d, max(abs(x - q) - 0.07, y - 0.9 + (z + 0.6) * 0.75, -0.6 - z, -y));
+  for (const q of [-0.33, 0.33]) d = max(d, 0.13 - hypot(x - q, z - 0.45), z < -0.4 ? 0.14 - hypot(x - q, y - 1.3) : -1); return d; } };
+MODELS.tire = { name: 'Tire', height: 0.9, c: () => 0, d(x, y, z) {
+  const q = hypot(x, z), a = Math.atan2(z, x), h = abs(y - 0.45); const tread = cos(16 * a + (y > 0.45 ? 1.6 : 0) + h * 5) > 0.45 ? 0.09 : 0;
+  return max(q - 1.08 + tread * (h < 0.36 ? 1 : 0.4) + h * h * 0.35, 0.56 - q); } };
+
 // The worn-out original beside its replacement: the same gear with a bite out of it.
 MODELS.worn = { name: 'Worn gear', height: 0.8, c: () => 0, d(x, y, z) { return max(MODELS.gear.d(x, y, z), 0.5 + 0.05 * sin(y * 23 + z * 9) - hypot(x - 0.62, z - 0.85), 0.16 - hypot(x + 0.95, z - 0.2)); } };
 
@@ -125,16 +137,19 @@ function wordModel(text) {
   const scale = min(2.25 / total, 1.25 / px);
 
   c.width = Math.ceil(total + 60); c.height = Math.ceil(px * 1.5);
-  g.font = font; g.textBaseline = 'middle'; g.fillStyle = '#fff'; g.filter = 'blur(2px)';
+  g.font = font; g.textBaseline = 'middle';
+  // How far the letters reach above and below the middle: more than a plain capital for \u00cb or Q.
+  const reach = g.measureText(text), up = max(px * 0.37, reach.actualBoundingBoxAscent - px * 0.04 + 1), dn = max(px * 0.37, reach.actualBoundingBoxDescent + px * 0.04 + 1);
+  g.fillStyle = '#fff'; g.filter = 'blur(2px)';
   let x0 = 30; const edges = [];
   [...text].forEach((ch, i) => { g.fillText(ch, x0, c.height / 2 + px * 0.04); x0 += wide[i]; edges.push(x0); });
   const data = g.getImageData(0, 0, c.width, c.height).data, w = c.width, h = c.height;
   const at = (x, z) => { const u = Math.round(x / scale + w / 2), v = Math.round(z / scale + h / 2); return u < 0 || v < 0 || u >= w || v >= h ? 0 : data[(v * w + u) * 4 + 3] / 255; };
   // Standing up, so it reads from the front: a plate, then the letters rising out of it.
-  const hw = min(1.2, total * scale / 2 + 0.07), base = 0.12, tall = max(px * 0.74 * scale, 0.72), inks = [1, 2, 3];
+  const hw = min(1.2, total * scale / 2 + 0.07), base = 0.12, tall = max((up + dn) * scale, 0.72), inks = [1, 2, 3];
   return {
     name: '\u201c' + text + '\u201d', height: base + tall + LAYER, fine: true, flat: true,
-    d(x, y, z) { return y < base ? box(x, 0, z, 0, 0, 0, hw, 9, 0.3, 0.08) : max((0.5 - at(x, (tall / 2 - (y - base)) * px * 0.74 * scale / tall) - 0.16) * 0.12, abs(z) - 0.15); },
+    d(x, y, z) { return y < base ? box(x, 0, z, 0, 0, 0, hw, 9, 0.3, 0.08) : max((0.5 - at(x, (dn - (y - base) / tall * (up + dn)) * scale) - 0.16) * 0.12, abs(z) - 0.15); },
     c(x, y) { if (y < base) return 0; const u = x / scale + w / 2; let i = 0; while (i < edges.length - 1 && u > edges[i]) i++; return inks[i % 3]; },
   };
 }
@@ -199,7 +214,7 @@ function slice(model, grid) {
   per.forEach((o, l) => {
     const order = [0, 1, 2, 3].filter((k) => o[k].length); const at = order.indexOf(last); if (at > 0) order.unshift(order.splice(at, 1)[0]);
     order.forEach((k, i) => {
-      if (l < top) for (let r = 0.15 - i * 0.045, m = 0; m < 4 && r > 0; m++) { const P = [[-1, -1], [1, -1], [1, 1], [-1, 1], [-1, -1]]; seg.push([-1.02 + P[m][0] * r, l, -1.02 + P[m][1] * r, -1.02 + P[m + 1][0] * r, -1.02 + P[m + 1][1] * r, k, 2]); }
+      if (l < top && !model.flat) for (let r = 0.15 - i * 0.045, m = 0; m < 4 && r > 0; m++) { const P = [[-1, -1], [1, -1], [1, 1], [-1, 1], [-1, -1]]; seg.push([-1.02 + P[m][0] * r, l, -1.02 + P[m][1] * r, -1.02 + P[m + 1][0] * r, -1.02 + P[m + 1][1] * r, k, 2]); }
       for (const s of o[k]) seg.push([s[0], l, s[1], s[2], s[3], k, s[4]]);
       last = k;
     });
@@ -209,7 +224,7 @@ function slice(model, grid) {
   const N = seg.length, pos = new Float32Array(N * 36), nor = new Int8Array(N * 36), slot = new Uint8Array(N), idx = new Uint32Array(N * 36), shelf = [];
   const start = new Float32Array(N), end = new Float32Array(N);
   const RX = [1, 0.62, -0.62, -1, -0.62, 0.62], RY = [0, 1, 1, 0, -1, -1], NX = [1, 0.45, -0.45, -1, -0.45, 0.45], NY = [0, 0.89, 0.89, 0, -0.89, -0.89];
-  let t = 0, prev = -1;
+  let t = 0;
   for (let i = 0; i < N; i++) {
     const [x0, l, z0, x1, z1, k, kind] = seg[i], len = hypot(x1 - x0, z1 - z0) || 1e-4, dx = (x1 - x0) / len, dz = (z1 - z0) / len, y = (l + 0.5) * LAYER, e = kind === 1 ? 0 : 0.006;
     for (let m = 0; m < 12; m++) {
@@ -220,8 +235,7 @@ function slice(model, grid) {
     for (let q = 0; q < 6; q++) { const a = i * 12 + q, b = i * 12 + (q + 1) % 6; idx.set([a, a + 6, b, b, a + 6, b + 6], i * 36 + q * 6); }
     slot[i] = k;
     if (kind !== 2) shelf.push(i);
-    if (k !== prev && prev >= 0) t += 0.5;           // the color change
-    start[i] = t; t += len / (kind === 1 ? 60 : 16); end[i] = t; prev = k;
+    start[i] = t; t += len / (kind === 1 ? 60 : 16); end[i] = t;
   }
   const g = new T.BufferGeometry();
   g.setAttribute('position', new T.BufferAttribute(pos, 3)); g.setAttribute('normal', new T.BufferAttribute(nor, 3, true));
@@ -269,7 +283,7 @@ function buildPrinter(look) {
 
   // The screen and the badge.
   const face = new T.MeshBasicMaterial({ map: label(look.name, look.badge, 74) , transparent: true });
-  const sign = add(new T.PlaneGeometry(0.78, 0.29), face, 1.32, 0.28, D / 2 + 0.106); sign.castShadow = false;
+  const sign = add(new T.PlaneGeometry(0.78, 0.29), face, 1.28, H - 0.26, D / 2 + 0.106); sign.castShadow = false;
   const screen = new T.MeshBasicMaterial({ color: 0x35e07a });
   bx(look.metal ? 0.95 : 0.8, 0.3, 0.08, black, -1.25, H - 0.27, D / 2 + 0.1);
   const bar = bx(0.5, 0.05, 0.01, screen, -1.33, H - 0.27, D / 2 + 0.146); bar.geometry.translate(0.25, 0, 0); bar.position.x = -1.6; bar.castShadow = false;
@@ -308,8 +322,9 @@ function buildPrinter(look) {
     }
     for (let k = 0; k < 5; k++) { const wrap = add(new T.TorusGeometry(0.862, 0.012, 5, 48), fil, -0.2 + k * 0.1, 0, 0, s); wrap.rotation.y = PI / 2; wrap.castShadow = false; }
     const mark = bx(0.5, 0.03, 0.14, std(0xffffff, 0.5), 0, 0.868, 0, s); mark.castShadow = false;
-    const led = bx(0.34, 0.05, 0.02, new T.MeshBasicMaterial({ color: 0x333333 }), -1.23 + i * 0.82, 0.34, 1.3, ams); led.castShadow = false;
-    spools.push({ s, fil }); lamps.push(led);
+    const led = bx(0.6, 0.13, 0.02, new T.MeshBasicMaterial({ color: 0x333333 }), -1.23 + i * 0.82, 0.34, 1.3, ams); led.castShadow = false;
+    const halo = new T.Sprite(new T.SpriteMaterial({ map: glowMap(), blending: T.AdditiveBlending, transparent: true, depthWrite: false, opacity: 0 })); halo.scale.set(2.3, 2.9, 1); halo.position.set(0, 0.1, 0.6); s.add(halo);
+    spools.push({ s, fil, halo, on: 0 }); lamps.push(led);
   }
   const lid = new T.Mesh(new T.CylinderGeometry(1.3, 1.3, 3.5, 40, 1, true, -PI / 2, PI), new T.MeshPhysicalMaterial({ color: 0xd8e6ea, transparent: true, opacity: 0.2, roughness: 0.05, side: T.DoubleSide, depthWrite: false, envMapIntensity: 1.6 }));
   lid.rotation.set(0, 0, PI / 2); lid.rotation.order = 'YXZ'; lid.position.set(0, 0.72, -0.1); lid.renderOrder = 6;
@@ -321,25 +336,29 @@ function buildPrinter(look) {
   const TN = 26, TR = 6, tp = new Float32Array((TN + 1) * TR * 3), tn = new Float32Array((TN + 1) * TR * 3), ti = [];
   for (let i = 0; i < TN; i++) for (let k = 0; k < TR; k++) { const a = i * TR + k, b = i * TR + (k + 1) % TR; ti.push(a, a + TR, b, b, a + TR, b + TR); }
   const tg = new T.BufferGeometry(); tg.setAttribute('position', new T.BufferAttribute(tp, 3).setUsage(T.DynamicDrawUsage)); tg.setAttribute('normal', new T.BufferAttribute(tn, 3).setUsage(T.DynamicDrawUsage)); tg.setIndex(ti);
-  const tm = new T.MeshStandardMaterial({ roughness: 0.3, emissiveIntensity: 0.25 }); const tube = new T.Mesh(tg, tm); tube.frustumCulled = false; tube.castShadow = true; root.add(tube);
+  const tc = new Float32Array((TN + 1) * TR * 3); tg.setAttribute('color', new T.BufferAttribute(tc, 3).setUsage(T.DynamicDrawUsage));
+  const tm = new T.MeshStandardMaterial({ roughness: 0.3, vertexColors: true, emissive: 0xffffff, emissiveIntensity: 0.06 }); const tube = new T.Mesh(tg, tm); tube.frustumCulled = false; tube.castShadow = true; root.add(tube);
+  const empty = new T.Color(0x59636a), blob = add(new T.SphereGeometry(0.13, 14, 10), new T.MeshStandardMaterial({ roughness: 0.35 })); blob.visible = false;
+  /** Fills the tube with a color from the spool end, as far as `fill` (0 to 1). */
+  function charge(color, fill) { for (let i = 0; i <= TN; i++) { const c = i / TN <= fill ? color : empty; for (let k = 0; k < TR; k++) c.toArray(tc, (i * TR + k) * 3); } tg.attributes.color.needsUpdate = true; }
   function bend(hx, hz) {
     const A = [0.9, NOZZLE_Y + 0.62, -1.7], C = [hx, NOZZLE_Y + 0.86, hz], B = [A[0] * 0.75 + hx * 0.2, NOZZLE_Y + 1.02, -1.35], E = [hx, NOZZLE_Y + 1.12, hz - 0.25];
     for (let i = 0; i <= TN; i++) {
       const t = i / TN, u = 1 - t, p = [0, 1, 2].map((q) => u * u * u * A[q] + 3 * u * u * t * B[q] + 3 * u * t * t * E[q] + t * t * t * C[q]);
       const v = [0, 1, 2].map((q) => 3 * u * u * (B[q] - A[q]) + 6 * u * t * (E[q] - B[q]) + 3 * t * t * (C[q] - E[q])), m = hypot(...v) || 1; v[0] /= m; v[1] /= m; v[2] /= m;
       const sx = v[2], sz = -v[0], sm = hypot(sx, sz) || 1, S = [sx / sm, 0, sz / sm], U = [v[1] * S[2], v[2] * S[0] - v[0] * S[2], -v[1] * S[0]];
-      for (let k = 0; k < TR; k++) { const a = k / TR * 2 * PI, o = (i * TR + k) * 3; for (let q = 0; q < 3; q++) { const nn = S[q] * cos(a) + U[q] * sin(a); tn[o + q] = nn; tp[o + q] = p[q] + nn * 0.035; } }
+      for (let k = 0; k < TR; k++) { const a = k / TR * 2 * PI, o = (i * TR + k) * 3; for (let q = 0; q < 3; q++) { const nn = S[q] * cos(a) + U[q] * sin(a); tn[o + q] = nn; tp[o + q] = p[q] + nn * 0.055; } }
     }
     tg.attributes.position.needsUpdate = tg.attributes.normal.needsUpdate = true;
   }
-  return { root, bed, beam, head, hot, glow, light, spools, lamps, tm, bend, bar, ring, x: 0, z: 0, beadMat: null };
+  return { root, bed, beam, head, hot, glow, light, spools, lamps, charge, blob, bend, bar, ring, x: 0, z: 0, sw: null, since: 0 };
 }
 let glowTex; function glowMap() { if (glowTex) return glowTex; const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.25, 'rgba(255,255,255,.5)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return (glowTex = new T.CanvasTexture(c)); }
 
 // ---------------------------------------------------------------- the stage
 
 export function createStage(canvas, opt) {
-  const small = matchMedia('(max-width: 760px)').matches, grid = small ? 58 : 76, SECONDS = 24;
+  const small = matchMedia('(max-width: 760px)').matches, grid = small ? 58 : 76, SECONDS = 15, SWAP = 1.7, EVERY = 3.2;
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.toneMapping = T.NeutralToneMapping; renderer.toneMappingExposure = 0.98; renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap;
   let dpr = min(devicePixelRatio || 1, small ? 1.5 : 1.75);
@@ -356,58 +375,86 @@ export function createStage(canvas, opt) {
   const paint = (s) => { const a = s.g.getAttribute('color'), A = a.array; for (let i = 0; i < s.slot.length; i++) { const c = colors[s.slot[i]]; for (let v = 0, o = i * 36; v < 12; v++) { A[o++] = c[0]; A[o++] = c[1]; A[o++] = c[2]; } } a.needsUpdate = true; };
   const get = (k) => { if (!cache.has(k)) { const s = slice(k.startsWith('=') ? wordModel(k.slice(1)) : MODELS[k], grid); s.key = k; paint(s); cache.set(k, s); } return cache.get(k); };
 
-  const mk = (look, x, ry) => { const p = buildPrinter(look); p.name = look.name; p.root.position.x = x; p.root.rotation.y = ry; p.mesh = new T.Mesh(undefined, bead); p.mesh.castShadow = p.mesh.receiveShadow = true; p.mesh.frustumCulled = false; p.bed.add(p.mesh); scene.add(p.root); return p; };
+  const mk = (look, x, ry) => { const p = buildPrinter(look); p.name = look.name; p.root.position.x = x; p.root.rotation.y = ry; p.view = new T.BufferGeometry(); p.mesh = new T.Mesh(p.view, bead); p.mesh.castShadow = p.mesh.receiveShadow = true; p.mesh.frustumCulled = false; p.bed.add(p.mesh); scene.add(p.root); return p; };
   const P = [
     mk({ name: 'X1E', shell: 0x8b9399, metal: true, badge: '#e9eef0', ams: 0x3b4044 }, -2.3, 0.13),
     mk({ name: 'P1S', shell: 0x4b5257, metal: false, badge: "#f3f6f7", ams: 0x646b70 }, 2.3, -0.13),
   ];
 
   // Finished parts, on the bench in front.
-  const bench = [[-4.1, 3.3, 0.5], [-0.05, 3.25, -0.2], [4.75, 2.75, -0.5]].map(([x, z, r]) => { const m = new T.Mesh(undefined, bead); m.position.set(x, 0.002, z); m.rotation.y = r; m.castShadow = m.receiveShadow = true; m.visible = false; scene.add(m); return { m, t: 1 }; });
+  const bench = [[-4.1, 3.3, 0.5], [0.4, 3.7, -0.2], [4.75, 2.75, -0.5]].map(([x, z, r]) => { const m = new T.Mesh(undefined, bead); m.position.set(x, 0.002, z); m.rotation.y = r; m.castShadow = m.receiveShadow = true; m.visible = false; scene.add(m); return { m, t: 1, size: x > -1 && x < 1 ? 0.85 : 1 }; });
   let seat = 0;
-  const deliver = (s, now) => { const b = bench[seat++ % 3]; b.m.geometry = s.g2; b.m.visible = true; b.key = s.key; b.t = now ? 1 : 0; };
+  const deliver = (s, now) => { const b = bench[seat++ % 3]; b.m.geometry = s.g2; b.m.visible = true; b.key = s.key; b.t = now ? 1 : 0; b.m.scale.setScalar(now ? b.size : 0.001); };
 
   const queue = ['robot', 'gear', 'rocket', 'dino']; let qi = 0;
   const nextKey = () => { for (let i = 0; i < 4; i++) { const k = queue[qi++ % 4]; if (P.every((p) => !p.job || p.job.key !== k)) return k; } return queue[0]; };
-  function load(p, k, at = 0) { p.job = get(k); p.t = p.job.total * at; p.i = 0; p.phase = 'print'; p.wait = 0; p.mesh.geometry = p.job.g; p.mesh.visible = true; p.mesh.scale.setScalar(1); }
+  // Each printer has its own view of the shared beads, so both can print the same part.
+  function load(p, k, at = 0) { p.job = get(k); p.t = p.job.total * at; p.i = 0; p.phase = 'print'; p.wait = 0; p.sw = null; p.since = at && p === P[0] ? 1.5 : 0; while (p.i < p.job.slot.length - 1 && p.job.end[p.i] < p.t) p.i++; p.c = p.job.seg[p.i][5]; p.dirty = true; for (const a of ['position', 'normal', 'color']) p.view.setAttribute(a, p.job.g.getAttribute(a)); p.view.setIndex(p.job.g.index); p.mesh.visible = true; p.mesh.scale.setScalar(1); }
 
   function step(p, dt) {
     const j = p.job, N = j.slot.length;
     if (p.phase === 'done') {
       p.wait += dt;
       const show = j.model.flat ? 3.4 : 1.1;
-      if (p.wait > show) { const k = clamp((p.wait - show) / 0.35); p.mesh.scale.setScalar(1 - k * k); if (k === 1) { deliver(j); load(p, p.ask || nextKey()); p.ask = null; } }
+      if (p.wait > show) { const k = clamp((p.wait - show) / 0.35); p.mesh.scale.setScalar(1 - k * k); if (k === 1) { deliver(j); load(p, nextKey()); } }
+    } else if (p.sw) {
+      p.sw.t += dt / SWAP; if (p.sw.t >= 1) { p.sw = null; p.since = 0; }
     } else {
-      p.t += dt * j.total / (j.model.flat ? 13 : SECONDS);
-      while (p.i < N - 1 && j.end[p.i] < p.t) p.i++;
-      if (p.t >= j.total) { p.phase = 'done'; p.wait = 0; p.i = N - 1; }
+      p.since += dt; p.t += dt * j.total / (j.model.flat ? 9 : SECONDS);
+      while (p.i < N - 1 && j.end[p.i] < p.t) {
+        p.i++;
+        const to = j.slot[p.i];
+        // Most color changes pass in the time lapse. Every few seconds one is shown in full.
+        if (to !== p.c) { const was = p.c; p.c = to; p.dirty = true; if (p.since > (j.model.flat ? 2 : EVERY)) { p.sw = { from: was, to, t: 0 }; p.t = j.start[p.i]; onSwap(p); break; } }
+      }
+      if (p.t >= j.total) finish(p);
     }
-    const done = p.phase === 'done', s = j.seg[p.i], swap = !done && p.t < j.start[p.i], part = done ? 1 : clamp((p.t - j.start[p.i]) / (j.end[p.i] - j.start[p.i]));
-    j.g.setDrawRange(0, done ? N * 36 : (p.i + (part > 0.5 ? 1 : 0)) * 36);
-    const tx = done ? 1.1 : swap ? 0.75 : s[0] + (s[3] - s[0]) * part, tz = done ? -1.2 : swap ? -1.3 : s[2] + (s[4] - s[2]) * part, k = 1 - Math.exp(-dt * (swap || done ? 16 : 34));
+    pose3(p, dt);
+  }
+  function finish(p) { p.phase = 'done'; p.wait = 0; p.i = p.job.slot.length - 1; p.c = p.job.slot[p.i]; p.sw = null; p.dirty = true; }
+  /** Puts the machine where its state says. A dt of Infinity goes straight there. */
+  function pose3(p, dt) {
+    const j = p.job, N = j.slot.length, done = p.phase === 'done', s = j.seg[p.i], w = p.sw && p.sw.t, away = p.sw && w < 0.9, part = done ? 1 : p.sw ? 0 : clamp((p.t - j.start[p.i]) / (j.end[p.i] - j.start[p.i]));
+    p.view.setDrawRange(0, done ? N * 36 : (p.i + (part > 0.5 ? 1 : 0)) * 36);
+    const tx = done || away ? 1.12 : s[0] + (s[3] - s[0]) * part, tz = done ? -1.2 : away ? 0.9 : s[2] + (s[4] - s[2]) * part, k = 1 - Math.exp(-dt * (away || done ? 11 : 34));
     p.x += (tx - p.x) * k; p.z += (tz - p.z) * k;
-    const by = NOZZLE_Y - (s[1] + 1) * LAYER - (done ? min(0.5, p.wait * 0.9) : 0); p.bed.position.y += (by - p.bed.position.y) * (1 - Math.exp(-dt * 12));
+    const by = NOZZLE_Y - (s[1] + 1) * LAYER - (done ? 0.5 : away ? 0.16 : 0); p.bed.position.y += (by - p.bed.position.y) * (1 - Math.exp(-dt * (done ? 3 : 12)));
     p.head.position.set(p.x, NOZZLE_Y, p.z); p.beam.position.z = p.z; p.bend(p.x, p.z);
-    const c = s[5]; p.swap = swap; p.layer = s[1] + 1;
-    if (c !== p.c || p.dirty) { p.c = c; p.dirty = false; const q = css[c]; p.tm.color.set(q); p.tm.emissive.set(q); p.hot.material.color.set(q); p.glow.material.color.set(q); p.ring.material.color.set(q); p.lamps.forEach((l, i) => l.material.color.set(i === c ? '#ffffff' : '#30363a')); (p === P[0] ? rimA : rimB).color.set(q); }
-    p.spools.forEach((q, i) => { const on = i === c && !done; q.v = (q.v || 0) + ((on ? (swap ? -9 : 5.5) : 0) - (q.v || 0)) * (1 - Math.exp(-dt * 9)); q.s.rotation.x += q.v * dt; });
-    p.bar.scale.x = max(0.02, p.i / N);
+    // The change itself: the old color pulls back, the next spool lights up, the new color runs down, then a purge.
+    const back = p.sw && w < 0.3, live = back ? p.sw.from : p.c, q = css[live], fill = !p.sw ? 1 : back ? 1 - w / 0.3 : clamp((w - 0.38) / 0.32);
+    if (p.dirty || p.sw || p.fill !== fill) { p.dirty = false; p.fill = fill; p.tint = p.tint || new T.Color(); p.charge(p.tint.set(q), fill); }
+    if (live !== p.live || p.paint !== q) { p.live = live; p.paint = q; for (const m of [p.hot, p.glow, p.ring]) m.material.color.set(q); (p === P[0] ? rimA : rimB).color.set(q); p.lamps.forEach((l, i) => l.material.color.set(i === live ? q : '#262c30')); p.spools.forEach((o, i) => o.halo.material.color.set(css[i])); }
+    p.hot.visible = p.glow.visible = fill > 0.95 && !done;
+    p.blob.visible = !!p.sw && w > 0.68; if (p.blob.visible) { const g = clamp((w - 0.68) / 0.17), fall = clamp((w - 0.87) / 0.13); p.blob.material.color.set(q); p.blob.scale.setScalar(max(0.01, g)); p.blob.position.set(1.12, NOZZLE_Y - 0.1 - fall * fall * 2.4, 0.9); }
+    p.spools.forEach((o, i) => {
+      const on = i === live && !done, e = 1 - Math.exp(-dt * 12);
+      o.on += ((on ? 1 : 0) - o.on) * e; o.v = (o.v || 0) + ((on ? (p.sw ? (back ? -13 : 13) : 4.5) : 0) - (o.v || 0)) * e; if (dt < 1) o.s.rotation.x += o.v * dt;
+      o.s.scale.setScalar(0.88 + 0.12 * o.on); o.fil.color.set(css[i]).multiplyScalar(0.62 + 0.38 * o.on); o.halo.material.opacity = o.on * (p.sw ? 0.6 : 0.16);
+    });
+    p.swap = !!p.sw; p.layer = s[1] + 1; p.bar.scale.x = max(0.02, p.i / N);
   }
 
-  // ---- camera: quick cuts between the whole bench, the nozzles and the spools
-  const mid = (p, y, z = 0) => new T.Vector3(p.root.position.x, y, z);
+  // ---- camera: the bench, then in to a color change, down to the nozzle, and out again
+  const at = (x, y, z = 0) => new T.Vector3(x, y, z);
   const SHOTS = {
-    wide: () => ({ at: new T.Vector3(0, 3.05, 0), from: new T.Vector3(-1.4, 5.9, 19.6), hold: 4.6 }),
-    x1e: () => ({ at: mid(P[0], 2.5), from: new T.Vector3(-4.5, 5.0, 8.6), hold: 3.6 }),
-    amsA: () => ({ at: mid(P[0], 5.1), from: new T.Vector3(-0.2, 8.1, 8.2), hold: 2.4 }),
-    p1s: () => ({ at: mid(P[1], 2.5), from: new T.Vector3(4.9, 5.0, 8.6), hold: 3.6 }),
-    amsB: () => ({ at: mid(P[1], 5.1), from: new T.Vector3(0.2, 8.1, 8.2), hold: 2.4 }),
-    word: () => ({ at: mid(P[0], 2.7, 0.2).setX(-2.45), from: new T.Vector3(-2.65, 3.5, 7.9), hold: 17.5 }),
+    wide: () => ({ at: at(0, 3.05), from: at(-1.4, 5.9, 19.6), hold: 9 }),
+    x1e: () => ({ at: at(-2.3, 3.5), from: at(-4.4, 5.1, 10.9), hold: 3 }),
+    amsA: () => ({ at: at(-2.3, 4.9), from: at(-3.7, 7.8, 8.6), hold: 3 }),
+    done: () => ({ at: at(-2.3, 2.55), from: at(-4, 4.1, 9.4), hold: 3 }),
+    p1s: () => ({ at: at(2.3, 3.5), from: at(0.6, 5.1, 10.9), hold: 3 }),
+    amsB: () => ({ at: at(2.3, 4.9), from: at(0.9, 7.8, 8.6), hold: 3 }),
+    word: () => ({ at: at(-2.4, 2.75, 0.2), from: at(-2.65, 3.6, 8.1), hold: 17 }),
   };
-  const REEL = ['wide', 'x1e', 'amsA', 'wide', 'p1s', 'amsB'];
-  let shot = 0, shotT = 0, from = null, cur = SHOTS.wide(), clock = 0, px = 0, pz = 0, pw = 0, ph = 0;
+  let turn = 1;
+  function onSwap(p) {
+    const i = P.indexOf(p); if (opt.still || cur.name === 'word' || (cur.name === 'wide' && shotT < 1.6) || (cur.name !== 'wide' && cur.of !== i)) return;
+    if (cur.name === 'wide' && i === turn && P[1 - i].phase === 'print' && shotT < 5) return;    // take turns
+    turn = i; go(i ? 'amsB' : 'amsA', true); cur.of = i; cur.follow = p.sw;
+  }
+  let shotT = 0, from = null, cur = SHOTS[small ? 'x1e' : 'wide'](), clock = 0, px = 0, pz = 0, pw = 0, ph = 0;
+  cur.name = small ? 'x1e' : 'wide'; cur.of = small ? 0 : -1;
   const pose = { at: cur.at.clone(), from: cur.from.clone() };
-  const go = (name) => { from = { at: pose.at.clone(), from: pose.from.clone() }; cur = SHOTS[name](); cur.name = name; shotT = 0; };
+  const go = (name, hard) => { from = hard ? null : { at: pose.at.clone(), from: pose.from.clone() }; cur = SHOTS[name](); cur.name = name; cur.of = name === 'x1e' || name === 'word' ? 0 : name === 'p1s' ? 1 : -1; shotT = 0; };
   function size() {
     const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return false;
     if (w !== pw || h !== ph) { pw = w; ph = h; renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); camera.aspect = w / h; }
@@ -415,14 +462,15 @@ export function createStage(canvas, opt) {
   }
   function frame(dt) {
     clock += dt; shotT += dt;
-    if (!opt.still && shotT > cur.hold) go(REEL[shot = (shot + 1) % REEL.length]);
-    const k = from ? ease(clamp(shotT / 0.75)) : 1, a = camera.aspect, far = a < 1.25 && cur.name !== 'amsA' && cur.name !== 'amsB' ? 1.25 / max(a, 0.62) : 1;
+    if (cur.follow && cur.follow.t > 0.42) { const i = cur.of; go(i ? 'p1s' : 'x1e'); }           // ride the new color down
+    else if (!opt.still && shotT > cur.hold) go('wide', true);
+    const k = from ? ease(clamp(shotT / 0.75)) : 1, a = camera.aspect, far = cur.name === 'wide' ? max(1, 1.25 / max(a, 0.62)) * (a < 1 ? 0.82 : 1) : a < 0.95 ? 0.95 / max(a, 0.6) : 1;
     pose.at.copy(from ? from.at : cur.at).lerp(cur.at, k);
-    const eye = cur.from.clone().sub(cur.at).multiplyScalar(far * (a < 1 ? 0.82 : 1)).add(cur.at); pose.from.copy(from ? from.from : eye).lerp(eye, k);
+    const eye = cur.from.clone().sub(cur.at).multiplyScalar(far).add(cur.at); pose.from.copy(from ? from.from : eye).lerp(eye, k);
     const sway = opt.still ? 0 : sin(clock * 0.35) * 0.35;
     camera.position.set(pose.from.x + sway + px * 0.9, pose.from.y - pz * 0.5, pose.from.z); camera.lookAt(pose.at);
     const sh = opt.shift ? opt.shift(pw, ph) : [0, 0]; camera.setViewOffset(pw, ph, sh[0], sh[1], pw, ph);
-    for (const b of bench) if (b.m.visible && b.t < 1) { b.t = min(1, b.t + dt * 2.2); const q = b.t; b.m.scale.setScalar(clamp(q * 1.6) * (1 + 0.18 * sin(q * PI))); }
+    for (const b of bench) if (b.m.visible && b.t < 1) { b.t = min(1, b.t + dt * 2.2); const q = b.t; b.m.scale.setScalar(b.size * clamp(q * 1.6) * (1 + 0.18 * sin(q * PI))); }
     for (const p of P) step(p, dt);
     renderer.render(scene, camera);
   }
@@ -433,10 +481,13 @@ export function createStage(canvas, opt) {
     raf = requestAnimationFrame(loop);
     const ms = now - last; last = now; if (!size()) return;
     frame(min(ms, 60) / 1000);
-    if (++ticks > 20 && ms < 400) { slow = slow * 0.95 + ms * 0.05; if (slow > 30 && ticks > 80) { ticks = 0; slow = 16; if (dpr > 1) { dpr = max(1, dpr * 0.75); pw = 0; } else if (renderer.shadowMap.enabled) { renderer.shadowMap.enabled = false; bead.needsUpdate = true; scene.traverse((o) => { if (o.material) o.material.needsUpdate = true; }); } else if (dpr > 0.6) { dpr = 0.6; pw = 0; } } }
+    if (++ticks > 20 && ms < 400) { slow = slow * 0.95 + ms * 0.05; if (slow > 42 && ticks > 80) { ticks = 0; slow = 16; if (dpr > 1) { dpr = max(1, dpr * 0.75); pw = 0; } else if (renderer.shadowMap.enabled) { renderer.shadowMap.enabled = false; bead.needsUpdate = true; scene.traverse((o) => { if (o.material) o.material.needsUpdate = true; }); } } }
     report();
   };
-  function report() { const s = JSON.stringify(P.map((p) => [p.name, p.job.model.name, p.layer, p.job.layers, p.c, p.phase === 'done' ? 'done' : p.swap ? 'swap' : 'print'])); if (s !== said) { said = s; opt.onStatus && opt.onStatus(P.map((p) => ({ printer: p.name, part: p.job.model.name, layer: p.layer, layers: p.job.layers, slot: p.c, done: p.phase === 'done', swap: p.swap }))); } }
+  function report() {
+    const list = P.map((p) => ({ printer: p.name, part: p.job.model.name, layer: p.layer, layers: p.job.layers, slot: p.live, done: p.phase === 'done', swap: p.sw ? [p.sw.from, p.sw.to] : null })), s = JSON.stringify(list);
+    if (s !== said) { said = s; opt.onStatus && opt.onStatus(list); }
+  }
   const run = () => { const on = seen && !paused && !document.hidden; if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } else if (!on && raf) { cancelAnimationFrame(raf); raf = 0; } };
   const once = () => { if (!raf && size()) { frame(0.0001); report(); } };
   new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; run(); }).observe(canvas);
@@ -445,15 +496,24 @@ export function createStage(canvas, opt) {
   if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', (e) => { px += (e.clientX / innerWidth - 0.5 - px) * 0.08; pz += (e.clientY / innerHeight - 0.5 - pz) * 0.08; }, { passive: true });
 
   const api = {
-    setColors(list) { css = list.slice(); colors = list.map((h) => { const c = new T.Color(h); return [c.r * 255, c.g * 255, c.b * 255]; }); cache.forEach(paint); P.forEach((p) => { p.dirty = true; p.spools.forEach((s, i) => s.fil.color.set(css[i])); }); if (P[0].job) once(); },
-    print(k) { const p = P[0]; if (p.job.key === k && p.phase === 'print') { go(k[0] === '=' ? 'word' : 'x1e'); return; } p.job && p.phase === 'done' && deliver(p.job); load(p, k); go(k[0] === '=' ? 'word' : 'x1e'); if (paused) { p.t = p.job.total; for (let i = 0; i < 40; i++) step(p, 0.05 * (i < 1)); once(); } },
-    printWord(w) { for (const k of [...cache.keys()]) if (k[0] === '=' && k !== '=' + w && !bench.some((b) => b.key === k) && P.every((p) => p.job.key !== k)) { cache.get(k).g.dispose(); cache.delete(k); } api.print('=' + w); },
+    setColors(list) { css = list.slice(); colors = list.map((h) => { const c = new T.Color(h); return [c.r * 255, c.g * 255, c.b * 255]; }); cache.forEach(paint); P.forEach((p) => { p.dirty = true; p.paint = ''; if (p.job) pose3(p, 0); }); if (P[0].job) once(); },
+    print(k) {
+      const p = P[0], view = k[0] === '=' ? 'word' : 'x1e';
+      if (paused) {                                   // no motion: show the finished part, already in shot
+        if (p.job.key !== k) { if (p.phase === 'done') deliver(p.job, true); load(p, k); }
+        finish(p); pose3(p, Infinity); go(view === 'word' ? view : 'done', true); once(); return;
+      }
+      if (p.job.key === k && p.phase === 'print') { go(view); return; }
+      if (p.phase === 'done') deliver(p.job);
+      load(p, k); go(view);
+    },
+    printWord(w) { for (const k of [...cache.keys()]) if (k[0] === '=' && k !== '=' + w && !bench.some((b) => b.key === k) && P.every((p) => p.job.key !== k)) { cache.get(k).g.dispose(); cache.get(k).g2.dispose(); cache.delete(k); } api.print('=' + w); },
     setPaused(v) { paused = v; run(); },
     get paused() { return paused; },
-    seek(name, seconds) { go(name); from = null; for (let i = 0; i < seconds * 30; i++) P.forEach((p) => step(p, 1 / 30)); cur.hold = 1e9; shotT = 1; size(); frame(0.001); },
+    seek(name, seconds) { go(name, true); for (let i = 0; i < seconds * 30; i++) P.forEach((p) => step(p, 1 / 30)); cur.hold = 1e9; cur.follow = null; size(); frame(0.001); report(); },
   };
   api.setColors(opt.colors);
-  load(P[0], 'rocket', 0.6); load(P[1], 'dino', opt.still ? 0.8 : 0.45); P.forEach((p) => { p.bed.position.y = NOZZLE_Y - 1; for (let i = 0; i < 30; i++) step(p, 0.01); });
+  load(P[0], 'rocket', 0.6); load(P[1], 'dino', opt.still ? 0.8 : 0.45); P.forEach((p) => pose3(p, Infinity));
   size(); frame(0.001); run();
   const rest = ['gear', 'robot']; const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300));
   (function more() { const k = rest.shift(); if (!k) return; idle(() => { deliver(get(k), true); once(); more(); }, { timeout: 1500 }); })();
