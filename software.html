@@ -62,7 +62,7 @@
     .hero h1 > span { white-space:nowrap; }
     .hero h1 .geo { display:block; margin-top:.8rem; font-size:clamp(1rem,1.5vw,1.25rem); line-height:1.3; letter-spacing:-.01em; color:var(--gold3); }
     .q { display:flex; align-items:flex-end; justify-content:center; min-height:1.25em; margin:1.3rem auto .95rem; font:700 clamp(1.45rem,2.7vw,2.25rem)/1.2 "Montserrat",sans-serif; letter-spacing:-.02em; color:#fff; }
-    .q b { font-weight:700; color:var(--gold3); } .q i { display:inline-block; width:.09em; height:1em; margin-left:.1em; vertical-align:-.12em; background:var(--gold3); animation:blink 1.1s steps(1) infinite; }
+    .q b { font-weight:700; color:var(--gold3); } .q u { visibility:hidden; text-decoration:none; } .q i { position:absolute; width:.09em; height:1em; margin:.12em 0 0 .1em; background:var(--gold3); animation:blink 1.1s steps(1) infinite; }
     @keyframes blink { 50% { opacity:0; } }
     .ring { position:relative; height:calc(var(--w) / 1.6); perspective:calc(var(--w) * 1.9); perspective-origin:50% 42%; }
     .scr { position:absolute; left:50%; top:0; width:var(--w); aspect-ratio:1.6; margin-left:calc(var(--w) / -2); border-radius:12px; overflow:hidden; background:#0b140e; container-type:inline-size; box-shadow:0 0 0 1px rgba(214,240,221,.22),0 40px 90px rgba(0,0,0,.6); transition:transform 1.05s cubic-bezier(.3,.75,.2,1),opacity .7s; }
@@ -75,7 +75,7 @@
     .scr[data-d="2"] { transform:translate3d(142%,0,calc(var(--w) * -.95)) rotateY(-48deg); } .scr[data-d="-2"] { transform:translate3d(-142%,0,calc(var(--w) * -.95)) rotateY(48deg); }
     .scr[data-d="3"], .scr[data-d="-3"] { opacity:0; pointer-events:none; } .scr[data-d="3"] { transform:translate3d(200%,0,calc(var(--w) * -1.5)) rotateY(-55deg); } .scr[data-d="-3"] { transform:translate3d(-200%,0,calc(var(--w) * -1.5)) rotateY(55deg); }
     .fan .scr:not([data-d="0"]) { animation:fan 1.5s .15s cubic-bezier(.2,.8,.2,1) backwards; }
-    @keyframes fan { from { transform:translate3d(0,0,calc(var(--w) * -.5)) rotateY(0); opacity:0; } }
+    @keyframes fan { from { transform:translate3d(0,0,calc(var(--w) * -.5)) rotateY(0); } }
     .run[data-d="0"] .kb { animation:kb 7s ease-out both; } @keyframes kb { from { transform:none; } to { transform:scale(1.13); } }
 
     .scr[href^="bid"] .kb { transform-origin:0 0; }
@@ -121,7 +121,7 @@
     .wh { background:#0d1710; }
     .wh-g { display:grid; grid-template-columns:minmax(0,1.25fr) minmax(0,1fr); gap:1.6rem clamp(2rem,5vw,5rem); align-items:start; margin-top:clamp(1.8rem,3.5vw,3rem); }
     .map { position:sticky; top:96px; } .map svg { display:block; width:100%; height:auto; }
-    .map .o { opacity:.24; transition:opacity .5s; } .map .ln { fill:none; stroke:#e0b840; stroke-width:4; stroke-linecap:round; stroke-dasharray:2 14; opacity:0; transition:opacity .4s; animation:flow 1s linear infinite; }
+    .map .o { opacity:.24; transition:opacity .5s; } .map .ln { fill:none; stroke:#e0b840; stroke-width:4; stroke-linecap:round; stroke-dasharray:2 14; opacity:0; transition:opacity .4s; animation:flow 1s linear infinite paused; } .vis .ln { animation-play-state:running; }
     @keyframes flow { to { stroke-dashoffset:-16; } }
     .map text { font:700 21px "Montserrat",sans-serif; fill:#cfe0d3; text-anchor:middle; }
     .blk { transition:transform .95s cubic-bezier(.5,0,.15,1); }
@@ -328,7 +328,7 @@
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> &rsaquo; <span aria-current="page">TES Software</span></nav>
       <h1 id="h1"><span>From &ldquo;what if&rdquo;</span> <span>to &ldquo;it works.&rdquo;</span><span class="geo">Custom software built in Cleveland, Ohio</span></h1>
     </div>
-    <p class="q" aria-hidden="true"><span>What if <b id="qText">the phone answered itself?</b><i></i></span></p>
+    <p class="q" aria-hidden="true"><span>What if <b id="qText">the phone answered itself?</b><i></i><u id="qRest"></u></span></p>
     <div class="ring fan" id="ring" role="group" aria-label="Software we built">
       <a class="scr" data-d="0" href="ai-receptionist.html" aria-label="What if the phone answered itself? AI Receptionist" data-q="the phone answered itself?" data-yes="It does." data-name="AI Receptionist">
         <div class="call" aria-hidden="true">
@@ -340,11 +340,11 @@
         </div>
       </a>
       <a class="scr" data-d="1" tabindex="-1" href="3d-shed-builder-tool.html" aria-label="What if customers could build their own quote? 3D Shed Builder" data-q="customers could build their own quote?" data-yes="They can." data-name="3D Shed Builder" data-clip="shed"><img src="assets/software/shed.webp" width="960" height="600" alt=""></a>
-      <a class="scr" data-d="2" tabindex="-1" href="ohio-crash-report-analysis-tool.html" aria-label="What if software read every report for us? Ohio Crash Report Analysis Tool" data-q="software read every report for us?" data-yes="It does." data-name="Ohio Crash Report Analysis Tool" data-clip="crash"><img src="assets/software/crash.webp" width="880" height="550" alt=""></a>
+      <a class="scr" data-d="2" tabindex="-1" href="ohio-crash-report-analysis-tool.html" aria-label="What if software read every report for us? Ohio Crash Report Analysis Tool" data-q="software read every report for us?" data-yes="It does." data-name="Ohio Crash Report Analysis Tool" data-clip="crash"><img src="assets/software/crash.webp" width="880" height="550" fetchpriority="low" alt=""></a>
       <a class="scr" data-d="3" tabindex="-1" href="shingleai-roof-estimate-tool.html" aria-label="What if our website could price a roof? ShingleAI Roof Estimator" data-q="our website could price a roof?" data-yes="It can." data-name="ShingleAI Roof Estimator"><img class="kb" src="assets/software/roof.webp" width="880" height="550" loading="lazy" alt=""></a>
       <a class="scr" data-d="-3" tabindex="-1" href="cleveland-geo-visualizer.html" aria-label="What if a whole city fit on one map? Cleveland Geo Visualizer" data-q="a whole city fit on one map?" data-yes="It does." data-name="Cleveland Geo Visualizer" data-clip="map"><img src="assets/software/map.webp" width="960" height="600" loading="lazy" alt=""></a>
-      <a class="scr" data-d="-2" tabindex="-1" href="bid-management-software.html" aria-label="What if the right bids came to us? Bid Management Software, early access" data-q="the right bids came to us?" data-yes="They can." data-name="Bid Management, early access"><img class="kb" src="assets/software/bids.webp" width="880" height="550" alt=""></a>
-      <a class="scr" data-d="-1" tabindex="-1" href="website-watch.html" aria-label="What if something watched our website all night? Website Watch" data-q="something watched our website all night?" data-yes="It does." data-name="Website Watch"><img class="kb" src="assets/home/watch-720.webp" width="720" height="450" alt=""></a>
+      <a class="scr" data-d="-2" tabindex="-1" href="bid-management-software.html" aria-label="What if the right bids came to us? Bid Management Software, early access" data-q="the right bids came to us?" data-yes="They can." data-name="Bid Management, early access"><img class="kb" src="assets/software/bids.webp" width="880" height="550" fetchpriority="low" alt=""></a>
+      <a class="scr" data-d="-1" tabindex="-1" href="website-watch.html" aria-label="What if something watched our website all night? Website Watch" data-q="something watched our website all night?" data-yes="It does." data-name="Website Watch"><img class="kb" src="assets/home/watch-720.webp" width="720" height="450" fetchpriority="high" alt=""></a>
     </div>
     <div class="ans">
       <a class="more-link ans-now" id="qAns" href="ai-receptionist.html"><span><b>It does.</b> <span>AI Receptionist</span></span></a>
@@ -464,7 +464,7 @@
   </div></section>
 </main>
 
-  <script src="assets/js/software-page.js?v=1" defer></script>
+  <script src="assets/js/software-page.js?v=2" defer></script>
 
   <!-- NEWSLETTER SIGNUP -->
   <section class="newsletter-section" aria-label="Email newsletter signup">

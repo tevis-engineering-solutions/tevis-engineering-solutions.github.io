@@ -7,7 +7,7 @@
   var thrifty = navigator.connection && navigator.connection.saveData;
 
   // ---- hero: type the question, bring its answer to the front, let it run, move on
-  var ring = $('ring'), scr = all('.scr', ring), qText = $('qText'), ans = $('qAns'), pp = $('pp');
+  var ring = $('ring'), scr = all('.scr', ring), qText = $('qText'), qRest = $('qRest'), ans = $('qAns'), pp = $('pp');
   var at = 0, on = !calm, seen = true, hover = false, typing = 0, left = 0, last = 0;
   var HOLD = 6400;
 
@@ -28,11 +28,12 @@
   }
   function rest(s) { s.classList.remove('run'); var v = s.querySelector('video'); if (v) v.pause(); }
 
-  function type(text) {
+  function type(text) {                                      // the untyped part is there but hidden, so nothing moves
     clearInterval(typing);
-    if (calm) { qText.textContent = text; return; }
-    var n = 0; qText.textContent = '\u200b';
-    typing = setInterval(function () { qText.textContent = text.slice(0, ++n); if (n >= text.length) clearInterval(typing); }, 32);
+    var n = calm ? text.length : 0;
+    function put() { qText.textContent = text.slice(0, n); qRest.textContent = text.slice(n); }
+    put();
+    if (!calm) typing = setInterval(function () { n++; put(); if (n >= text.length) clearInterval(typing); }, 32);
   }
   function show(i) {
     var n = scr.length, had = scr.indexOf(document.activeElement) >= 0;
@@ -67,7 +68,7 @@
     var v = scr[at].querySelector('video'); if (v) { if (seen && on) v.play().catch(function () {}); else v.pause(); }
   }, { threshold: .3 }).observe(ring);
   left = HOLD; last = performance.now();
-  if (!calm) { play(scr[0]); type(scr[0].dataset.q); }
+  if (!calm) play(scr[0]);                                   // the first question is already on the page
   setInterval(function () {
     var now = performance.now(), d = Math.min(400, now - last); last = now;
     if (!on || !seen || hover || document.hidden || ring.contains(document.activeElement)) return;
@@ -136,6 +137,8 @@
   // ---- where it lives: one open at a time, and the block moves there. Opening one also sets the form.
   var homes = $('homes'), rows = all('.homes > div[data-m]', homes);
   var pick = { desk: 'On our own computers', cloud: 'In the cloud', saas: 'A product we sell (SaaS)', site: 'Inside our website', phone: 'Phone app', back: 'Automation behind the scenes' };
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e) { homes.classList.toggle('vis', e[e.length - 1].isIntersecting); }).observe(homes);
+  else homes.classList.add('vis');
   var chosen = false; $('sHome').addEventListener('change', function () { chosen = true; });
   rows.forEach(function (r) {
     r.querySelector('button').addEventListener('click', function () {
