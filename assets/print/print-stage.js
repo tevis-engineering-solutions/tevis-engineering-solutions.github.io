@@ -7,14 +7,15 @@
  * lapse that slows down for a color change every few seconds, so the AMS can be seen working. It is an illustration, not a photo or
  * a simulation of print times.
  *
- *   import { createStage } from './print-stage.js'
- *   const s = createStage(canvas, { colors, still, onStatus })
- *   s.setColors(['#..' x4]); s.print('rocket'); s.printWord('CLE'); s.setPaused(true)
+ * This file never touches the page, because it normally runs in a worker (print-worker.js) so
+ * that building the scene cannot freeze scrolling. Use it through openStage() in print-open.js,
+ * which starts the worker, or runs this on the page where a browser cannot.
  *
  * One unit is 100 mm. three-lite.min.js is a tree-shaken three.js; print/README.md says how
  * to rebuild it.
  */
 import * as T from './three-lite.min.js';
+import { wordRaster } from './print-text.js';
 
 const LAYER = 0.038, WIDTH = 0.05, NOZZLE_Y = 2.9, BED = 1.28;
 const { sin, cos, abs, max, min, hypot, PI, sqrt } = Math;
@@ -150,23 +151,9 @@ MODELS.knob = { name: 'Clamping knob', height: 1.05, c: () => 0, d(x, y, z) {
 // The worn-out original beside its replacement: the same gear with a bite out of it.
 MODELS.worn = { name: 'Worn gear', height: 0.8, c: () => 0, d(x, y, z) { return max(MODELS.gear.d(x, y, z), 0.5 + 0.05 * sin(y * 23 + z * 9) - hypot(x - 0.62, z - 0.85), 0.16 - hypot(x + 0.95, z - 0.2)); } };
 
-/** A word as raised letters on a plate, each letter the next color. */
-function wordModel(text) {
-  const px = 90, c = document.createElement('canvas'), g = c.getContext('2d', { willReadFrequently: true });
-  const font = '800 ' + px + 'px Montserrat, "Arial Black", Arial, sans-serif';
-  g.font = font;
-  const wide = [...text].map((ch) => g.measureText(ch).width + 4), total = wide.reduce((a, b) => a + b, 0);
-  const scale = min(2.25 / total, 1.25 / px);
-
-  c.width = Math.ceil(total + 60); c.height = Math.ceil(px * 1.5);
-  g.font = font; g.textBaseline = 'middle';
-  // How far the letters reach above and below the middle: more than a plain capital for \u00cb or Q.
-  const reach = g.measureText(text), up = max(px * 0.37, reach.actualBoundingBoxAscent - px * 0.04 + 1), dn = max(px * 0.37, reach.actualBoundingBoxDescent + px * 0.04 + 1);
-  g.fillStyle = '#fff'; g.filter = 'blur(2px)';
-  let x0 = 30; const edges = [];
-  [...text].forEach((ch, i) => { g.fillText(ch, x0, c.height / 2 + px * 0.04); x0 += wide[i]; edges.push(x0); });
-  const data = g.getImageData(0, 0, c.width, c.height).data, w = c.width, h = c.height;
-  const at = (x, z) => { const u = Math.round(x / scale + w / 2), v = Math.round(z / scale + h / 2); return u < 0 || v < 0 || u >= w || v >= h ? 0 : data[(v * w + u) * 4 + 3] / 255; };
+/** A word as raised letters on a plate, each letter the next color. The page draws the letters (print-text.js). */
+function wordModel({ text, data, w, h, scale, total, up, dn, edges }) {
+  const at = (x, z) => { const u = Math.round(x / scale + w / 2), v = Math.round(z / scale + h / 2); return u < 0 || v < 0 || u >= w || v >= h ? 0 : data[v * w + u] / 255; };
   // Standing up, so it reads from the front: a plate, then the letters rising out of it.
   const hw = min(1.2, total * scale / 2 + 0.07), base = 0.12, tall = max((up + dn) * scale, 0.72), inks = [1, 2, 3];
   return {
@@ -277,11 +264,9 @@ function rounded(w, h, r) {
 }
 const slab = (shape, depth, bevel = 0.03) => { const g = new T.ExtrudeGeometry(shape, { depth: depth - bevel * 2, bevelThickness: bevel, bevelSize: bevel, bevelSegments: 3, curveSegments: 10 }); g.translate(0, 0, bevel - depth / 2); return g; };
 
-function label(text, color, px = 64, w = 256) {
-  const c = document.createElement('canvas'); c.width = w; c.height = 96; const g = c.getContext('2d');
-  g.font = '800 ' + px + 'px Montserrat, Arial, sans-serif'; g.fillStyle = color; g.textBaseline = 'middle'; g.textAlign = 'center'; g.fillText(text, w / 2, 50);
-  const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t;
-}
+const sheet = (w, h) => { if (typeof document === 'undefined') return new OffscreenCanvas(w, h); const c = document.createElement('canvas'); c.width = w; c.height = h; return c; };
+// Copied onto a canvas first: WebGL ignores "flip" for an ImageBitmap, and the name would be upside down.
+function label(art) { const c = sheet(art.width, art.height); c.getContext('2d').drawImage(art, 0, 0); const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4; return t; }
 
 function buildPrinter(look) {
   const root = new T.Group(), W = 3.89, D = 3.89, H = 4.5;
@@ -304,7 +289,7 @@ function buildPrinter(look) {
   bx(0.09, 0.62, 0.1, look.metal ? steel : dark, dw / 2 - 0.02, H / 2 + 0.1, D / 2 + 0.17);
 
   // The screen and the badge.
-  const face = new T.MeshBasicMaterial({ map: label(look.name, look.badge, 74) , transparent: true });
+  const face = new T.MeshBasicMaterial({ map: label(look.badge), transparent: true });
   const sign = add(new T.PlaneGeometry(0.78, 0.29), face, 1.28, H - 0.26, D / 2 + 0.106); sign.castShadow = false;
   const screen = new T.MeshBasicMaterial({ color: 0x35e07a });
   bx(look.metal ? 0.95 : 0.8, 0.3, 0.08, black, -1.25, H - 0.27, D / 2 + 0.1);
@@ -375,15 +360,15 @@ function buildPrinter(look) {
   }
   return { root, bed, beam, head, hot, glow, light, spools, lamps, charge, blob, bend, bar, ring, x: 0, z: 0, sw: null, since: 0 };
 }
-let glowTex; function glowMap() { if (glowTex) return glowTex; const c = document.createElement('canvas'); c.width = c.height = 64; const g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.25, 'rgba(255,255,255,.5)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return (glowTex = new T.CanvasTexture(c)); }
+let glowTex; function glowMap() { if (glowTex) return glowTex; const c = sheet(64, 64), g = c.getContext('2d'), r = g.createRadialGradient(32, 32, 0, 32, 32, 32); r.addColorStop(0, 'rgba(255,255,255,1)'); r.addColorStop(0.25, 'rgba(255,255,255,.5)'); r.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = r; g.fillRect(0, 0, 64, 64); return (glowTex = new T.CanvasTexture(c)); }
 
 // ---------------------------------------------------------------- the stage
 
 export function createStage(canvas, opt) {
-  const small = matchMedia('(max-width: 760px)').matches, grid = small ? 58 : 76, SECONDS = 15, SWAP = 1.7, EVERY = 3.2;
+  const small = opt.small, grid = small ? 58 : 76, SECONDS = 15, SWAP = 1.7, EVERY = 3.2;
   const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' });
   renderer.toneMapping = T.NeutralToneMapping; renderer.toneMappingExposure = 0.98; renderer.shadowMap.enabled = true; renderer.shadowMap.type = T.PCFShadowMap;
-  let dpr = min(devicePixelRatio || 1, small ? 1.5 : 1.75);
+  let dpr = min(opt.dpr || 1, small ? 1.5 : 1.75);
   const scene = new T.Scene(), camera = new T.PerspectiveCamera(30, 1, 0.5, 60);
   { const p = new T.PMREMGenerator(renderer), room = new T.RoomEnvironment(); scene.environment = p.fromScene(room, 0.03).texture; scene.environmentIntensity = 0.42; p.dispose(); }
   const key = new T.DirectionalLight(0xfffaf2, 2.5); key.position.set(-5, 11, 9); key.castShadow = true; key.shadow.mapSize.set(small ? 1024 : 2048, small ? 1024 : 2048); key.shadow.bias = -0.0006; key.shadow.normalBias = 0.02;
@@ -393,14 +378,14 @@ export function createStage(canvas, opt) {
 
   const bead = new T.MeshStandardMaterial({ vertexColors: true, roughness: 0.42, metalness: 0, envMapIntensity: 1.1 });
   let colors = [], css = [];
-  const cache = new Map();
+  const cache = new Map(), words = {};
   const paint = (s) => { const a = s.g.getAttribute('color'), A = a.array; for (let i = 0; i < s.slot.length; i++) { const c = colors[s.slot[i]]; for (let v = 0, o = i * 36; v < 12; v++) { A[o++] = c[0]; A[o++] = c[1]; A[o++] = c[2]; } } a.needsUpdate = true; };
-  const get = (k) => { if (!cache.has(k)) { const s = slice(k.startsWith('=') ? wordModel(k.slice(1)) : MODELS[k], grid); s.key = k; paint(s); cache.set(k, s); } return cache.get(k); };
+  const get = (k) => { if (!cache.has(k)) { const s = slice(k.startsWith('=') ? wordModel(words[k]) : MODELS[k], grid); s.key = k; paint(s); cache.set(k, s); } return cache.get(k); };
 
   const mk = (look, x, ry) => { const p = buildPrinter(look); p.name = look.name; p.root.position.x = x; p.root.rotation.y = ry; p.view = new T.BufferGeometry(); p.mesh = new T.Mesh(p.view, bead); p.mesh.castShadow = p.mesh.receiveShadow = true; p.mesh.frustumCulled = false; p.bed.add(p.mesh); scene.add(p.root); return p; };
   const P = [
-    mk({ name: 'X1E', shell: 0x8b9399, metal: true, badge: '#e9eef0', ams: 0x3b4044 }, -2.3, 0.13),
-    mk({ name: 'P1S', shell: 0x4b5257, metal: false, badge: "#f3f6f7", ams: 0x646b70 }, 2.3, -0.13),
+    mk({ name: 'X1E', shell: 0x8b9399, metal: true, badge: opt.badges.X1E, ams: 0x3b4044 }, -2.3, 0.13),
+    mk({ name: 'P1S', shell: 0x4b5257, metal: false, badge: opt.badges.P1S, ams: 0x646b70 }, 2.3, -0.13),
   ];
 
   // Finished parts, on the bench in front.
@@ -477,8 +462,9 @@ export function createStage(canvas, opt) {
   cur.name = small ? 'x1e' : 'wide'; cur.of = small ? 0 : -1;
   const pose = { at: cur.at.clone(), from: cur.from.clone() };
   const go = (name, hard) => { from = hard ? null : { at: pose.at.clone(), from: pose.from.clone() }; cur = SHOTS[name](); cur.name = name; cur.of = name === 'x1e' || name === 'word' ? 0 : name === 'p1s' ? 1 : -1; shotT = 0; };
+  let view = opt.view;
   function size() {
-    const w = canvas.clientWidth, h = canvas.clientHeight; if (!w || !h) return false;
+    const { w, h } = view; if (!w || !h) return false;
     if (w !== pw || h !== ph) { pw = w; ph = h; renderer.setPixelRatio(dpr); renderer.setSize(w, h, false); camera.aspect = w / h; }
     return true;
   }
@@ -491,7 +477,7 @@ export function createStage(canvas, opt) {
     const eye = cur.from.clone().sub(cur.at).multiplyScalar(far).add(cur.at); pose.from.copy(from ? from.from : eye).lerp(eye, k);
     const sway = opt.still ? 0 : sin(clock * 0.35) * 0.35;
     camera.position.set(pose.from.x + sway + px * 0.9, pose.from.y - pz * 0.5, pose.from.z); camera.lookAt(pose.at);
-    const sh = opt.shift ? opt.shift(pw, ph) : [0, 0]; camera.setViewOffset(pw, ph, sh[0], sh[1], pw, ph);
+    const sh = view.shift; camera.setViewOffset(pw, ph, sh[0], sh[1], pw, ph);
     for (const b of bench) if (b.m.visible && b.t < 1) { b.t = min(1, b.t + dt * 2.2); const q = b.t; b.m.scale.setScalar(b.size * clamp(q * 1.6) * (1 + 0.18 * sin(q * PI))); }
     for (const p of P) step(p, dt);
     renderer.render(scene, camera);
@@ -510,12 +496,8 @@ export function createStage(canvas, opt) {
     const list = P.map((p) => ({ printer: p.name, part: p.job.model.name, layer: p.layer, layers: p.job.layers, slot: p.live, done: p.phase === 'done', swap: p.sw ? [p.sw.from, p.sw.to] : null })), s = JSON.stringify(list);
     if (s !== said) { said = s; opt.onStatus && opt.onStatus(list); }
   }
-  const run = () => { const on = seen && !paused && !document.hidden; if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } else if (!on && raf) { cancelAnimationFrame(raf); raf = 0; } };
+  const run = () => { const on = seen && !paused; if (on && !raf) { last = performance.now(); raf = requestAnimationFrame(loop); } else if (!on && raf) { cancelAnimationFrame(raf); raf = 0; } };
   const once = () => { if (!raf && size()) { frame(0.0001); report(); } };
-  new IntersectionObserver((e) => { seen = e[e.length - 1].isIntersecting; run(); }).observe(canvas);
-  document.addEventListener('visibilitychange', run);
-  new ResizeObserver(() => once()).observe(canvas);
-  if (matchMedia('(hover: hover)').matches) addEventListener('pointermove', (e) => { px += (e.clientX / innerWidth - 0.5 - px) * 0.08; pz += (e.clientY / innerHeight - 0.5 - pz) * 0.08; }, { passive: true });
 
   const api = {
     setColors(list) { css = list.slice(); colors = list.map((h) => { const c = new T.Color(h); return [c.r * 255, c.g * 255, c.b * 255]; }); cache.forEach(paint); P.forEach((p) => { p.dirty = true; p.paint = ''; if (p.job) pose3(p, 0); }); if (P[0].job) once(); },
@@ -529,15 +511,17 @@ export function createStage(canvas, opt) {
       if (p.phase === 'done') deliver(p.job);
       load(p, k); go(view);
     },
-    printWord(w) { for (const k of [...cache.keys()]) if (k[0] === '=' && k !== '=' + w && !bench.some((b) => b.key === k) && P.every((p) => p.job.key !== k)) { cache.get(k).g.dispose(); cache.get(k).g2.dispose(); cache.delete(k); } api.print('=' + w); },
+    printWord(art) { const w = art.text; words['=' + w] = art; for (const k of [...cache.keys()]) if (k[0] === '=' && k !== '=' + w && !bench.some((b) => b.key === k) && P.every((p) => p.job.key !== k)) { cache.get(k).g.dispose(); cache.get(k).g2.dispose(); cache.delete(k); delete words[k]; } api.print('=' + w); },
     setPaused(v) { paused = v; run(); },
-    get paused() { return paused; },
+    setView(v) { view = v; once(); },
+    setSeen(v) { seen = v; run(); },
+    point(x, y) { px += (x - px) * 0.08; pz += (y - pz) * 0.08; },
     seek(name, seconds) { go(name, true); for (let i = 0; i < seconds * 30; i++) P.forEach((p) => step(p, 1 / 30)); cur.hold = 1e9; cur.follow = null; size(); frame(0.001); report(); },
   };
   api.setColors(opt.colors);
   load(P[0], 'rocket', 0.6); load(P[1], 'dino', opt.still ? 0.8 : 0.45); P.forEach((p) => pose3(p, Infinity));
   size(); frame(0.001); run();
-  const rest = ['gear', 'robot']; const idle = window.requestIdleCallback || ((f) => setTimeout(f, 300));
+  const rest = ['gear', 'robot']; const idle = globalThis.requestIdleCallback || ((f) => setTimeout(f, 300));
   (function more() { const k = rest.shift(); if (!k) return; idle(() => { deliver(get(k), true); once(); more(); }, { timeout: 1500 }); })();
   return api;
 }
@@ -547,7 +531,7 @@ export function snapshot(key, { colors, progress = 1, w = 900, h = 900, yaw = -0
   const canvas = document.createElement('canvas'), r = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, preserveDrawingBuffer: true });
   r.setSize(w, h, false); r.toneMapping = T.NeutralToneMapping; r.toneMappingExposure = 1; r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap;
   const scene = new T.Scene(), p = new T.PMREMGenerator(r); scene.environment = p.fromScene(new T.RoomEnvironment(), 0.03).texture; scene.environmentIntensity = 0.5;
-  const model = key[0] === '=' ? wordModel(key.slice(1)) : MODELS[key], s = slice(model, grid), a = s.g.getAttribute('color'), cs = colors.map((c) => { const q = new T.Color(c); return [q.r * 255, q.g * 255, q.b * 255]; });
+  const model = key[0] === '=' ? wordModel(wordRaster(key.slice(1))) : MODELS[key], s = slice(model, grid), a = s.g.getAttribute('color'), cs = colors.map((c) => { const q = new T.Color(c); return [q.r * 255, q.g * 255, q.b * 255]; });
   for (let i = 0; i < s.slot.length; i++) for (let v = 0; v < 12; v++) a.array.set(cs[s.slot[i]], (i * 12 + v) * 3);
   const layer = Math.ceil(s.layers * progress); let n = 0; for (const q of s.seg) if (q[6] !== 2 && q[1] < layer) n++;
   s.g2.setDrawRange(0, n * 36);

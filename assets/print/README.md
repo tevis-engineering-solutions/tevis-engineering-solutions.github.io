@@ -1,6 +1,6 @@
 # The 3D printer scene
 
-`print-stage.js` draws the scene on `3d-printing-cleveland.html`. `assets/js/print-page.js` runs the buttons under it.
+`print-stage.js` draws the scene on `3d-printing-cleveland.html`. `assets/js/print-page.js` runs the buttons under it. The scene runs in a worker (`print-worker.js`), started by `print-open.js`, because building it takes about 2 seconds and would freeze the page. `print-text.js` draws the lettering on the page and hands it over.
 
 - `three-lite.min.js` is three.js r185 (MIT) with only the parts the scene uses. To rebuild it, bundle an entry file that re-exports the `T.` names in `print-stage.js`, plus `RoomEnvironment` from `three/examples/jsm/environments/`, with esbuild: `--bundle --minify --format=esm`.
 - The `.webp` pictures are drawings from the same scene code, made with `snapshot()` in `print-stage.js`. They are not photos of real prints, and their alt text says so. Real photos go in the hidden `#photos` slots on the page.

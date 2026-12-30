@@ -174,6 +174,16 @@
     say(TEXT[r.error] || r.message || 'Something went wrong on our side. Everything you entered is still here. Please try again.', true);
     return null;
   }
+  // The spam check is a big download, so it waits until someone is near the form or uses it.
+  function loadCheck() {
+    if (loadCheck.done) return; loadCheck.done = true;
+    var s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'; s.async = true;
+    s.onerror = function () { s.remove(); loadCheck.done = false; };   // the next focus in the form tries again
+    document.head.appendChild(s);
+  }
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (e, o) { if (e.some(function (x) { return x.isIntersecting; })) { o.disconnect(); loadCheck(); } }, { rootMargin: '1200px 0px' }).observe(form);
+  else loadCheck();
+  form.addEventListener('focusin', loadCheck);
   function resetCheck() { try { if (window.turnstile) window.turnstile.reset(); } catch (e) {} }
 
   async function run(v) {

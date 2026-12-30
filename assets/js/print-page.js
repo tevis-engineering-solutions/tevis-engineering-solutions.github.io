@@ -1,6 +1,6 @@
 /*
  * print-page.js: the controls under the 3D scene on 3d-printing-cleveland.html.
- * The scene itself is assets/print/print-stage.js. Without WebGL, or with data saver on, the page shows two still
+ * The scene itself is in assets/print/, opened by print-open.js. Without WebGL, or with data saver on, the page shows two still
  * pictures instead and hides the controls; everything else on the page is plain HTML.
  */
 const $ = (id) => document.getElementById(id);
@@ -39,15 +39,14 @@ function giveUp() { stage.classList.remove('is-live'); stage.classList.add('is-s
 try {
   if (navigator.connection && navigator.connection.saveData) throw new Error('data saver');
   if (document.readyState !== 'complete') await new Promise((r) => addEventListener('load', r, { once: true }));
-  const { createStage } = await import('../print/print-stage.js');
+  const { openStage } = await import('../print/print-open.js');
   if (document.fonts && document.fonts.load) await Promise.race([document.fonts.load('800 90px Montserrat'), new Promise((r) => setTimeout(r, 800))]);
-  const scene = createStage($('pxCanvas'), {
-    colors: slots.map((s) => FILAMENT[s][1]), still, onStatus: status,
+  const scene = await openStage($('pxCanvas'), {
+    colors: slots.map((s) => FILAMENT[s][1]), still, small: matchMedia('(max-width: 760px)').matches, onStatus: status, onLost: giveUp,
     // Room for the headline on the left and the controls below.
     shift: (w, h) => (wide.matches ? [-w * (w / h > 1.55 ? 0.225 : 0.265), h * 0.03] : [0, 0]),
   });
   stage.classList.add('is-live'); bar.hidden = false;
-  $('pxCanvas').addEventListener('webglcontextlost', giveUp);
 
   const paint = () => {
     const css = slots.map((s) => FILAMENT[s][1]);
