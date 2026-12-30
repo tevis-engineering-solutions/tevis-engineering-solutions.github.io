@@ -1297,6 +1297,7 @@
     .fl-chip { font-size:0.68rem; font-weight:700; padding:0.1rem 0.45rem; border-radius:5px; border:1px solid var(--line); color:var(--muted); }
     .fl-chip.low { color:#e6bd62; border-color:rgba(200,152,48,0.6); }
     .fl-chip.out { color:#f0907a; border-color:rgba(224,138,104,0.6); }
+    .fl-chip.ref { color:#a9c7e8; border-color:rgba(127,184,224,0.5); }
     .fl-chip.ord { color:#8fd6a3; border-color:rgba(74,172,101,0.55); }
     .fl-acts { display:flex; border-top:1px solid var(--line); }
     .fl-acts button { flex:1; min-height:40px; border:0; border-left:1px solid var(--line); background:none; color:var(--muted); font:inherit; font-size:0.78rem; font-weight:600; cursor:pointer; }
@@ -1307,6 +1308,7 @@
     .fl-d h3 { font-family:"Montserrat",sans-serif; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin:1rem 0 0.4rem; }
     .fl-sp { display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem; padding:0.5rem 0; border-top:1px solid rgba(44,66,50,0.6); font-size:0.84rem; }
     .fl-sp > span { flex:1 1 7rem; font-variant-numeric:tabular-nums; }
+    .fl-bare { display:block; color:#a9c7e8; font-size:0.74rem; }
     .fl-sp input, .fl-sp select { min-height:36px; box-sizing:border-box; padding:0 0.5rem; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); font:inherit; font-size:0.82rem; }
     .fl-sp input { width:4.6rem; }
     .fl-row { display:flex; flex-wrap:wrap; gap:0.5rem; }
@@ -3796,9 +3798,11 @@
           <div class="fl-tabs" role="tablist" aria-label="Order soon">
             <button type="button" class="on" id="flTabLow" role="tab" aria-selected="true" aria-controls="flOrder">Running Low</button>
             <button type="button" id="flTabNew" role="tab" aria-selected="false" aria-controls="flOther">Other Colors</button>
+            <button type="button" id="flTabOrd" role="tab" aria-selected="false" aria-controls="flComing">On Order</button>
           </div>
           <div id="flOrder" role="tabpanel" aria-labelledby="flTabLow"></div>
           <div id="flOther" role="tabpanel" aria-labelledby="flTabNew" hidden></div>
+          <div id="flComing" role="tabpanel" aria-labelledby="flTabOrd" hidden></div>
         </div>
       </div>
       <div class="cu-top">
@@ -3807,6 +3811,7 @@
           <button type="button" class="fpill" data-view="in">In stock</button>
           <button type="button" class="fpill" data-view="opened">Opened</button>
           <button type="button" class="fpill" data-view="low">Low or out</button>
+          <button type="button" class="fpill" data-view="refill">Needs a spool</button>
           <button type="button" class="fpill" data-view="archived">Archived</button>
         </div>
         <button type="button" class="cu-add" id="flAdd">+ Add filament</button>
@@ -16016,6 +16021,9 @@
     function flName(i) { return i.brand + ' ' + i.material + ', ' + i.color; }
     function flG(g) { return g >= 1000 ? (Math.round(g / 10) / 100) + ' kg' : Math.round(g) + ' g'; }
     function flSlotName(s) { var p = s.split(':'); return p[0] + (p[1] === 'ext' ? ' external spool' : ' slot ' + p[1]); }
+    // Rolls that are bare refills: they need an empty spool before they can be used.
+    function flBare(i) { return i.spools.filter(function (s) { return s.needs_spool; }).length; }
+    function flOrdText(i) { return flCount(i.ordered_qty, 'roll') + (i.ordered_refills ? i.ordered_refills < i.ordered_qty ? ' (' + flCount(i.ordered_refills, 'refill') + ')' : i.ordered_qty === 1 ? ' (a refill)' : ' (all refills)' : ''); }
     function flCount(n, one, many) { return n + ' ' + (n === 1 ? one : many || one + 's'); }
 
     function flSwatch(i) {
@@ -16109,7 +16117,7 @@
         var id = x ? x.s.id : 0, on = id === (o.chosen || 0), b = el('button', on ? 'on' : null); b.type = 'button';
         b.appendChild(x ? flSwatch(x.i) : el('span', 'fl-sw none'));
         var t = el('span', null, x ? x.i.color : o.none);
-        if (x) t.appendChild(el('small', null, x.i.brand + ' ' + x.i.material + (on ? ' \u00b7 chosen now' : x.s.loaded_in && x.s.loaded_in !== o.slot ? ' \u00b7 now in ' + flSlotName(x.s.loaded_in) : '')));
+        if (x) t.appendChild(el('small', null, x.i.brand + ' ' + x.i.material + (on ? ' \u00b7 chosen now' : x.s.loaded_in && x.s.loaded_in !== o.slot ? ' \u00b7 now in ' + flSlotName(x.s.loaded_in) : '') + (x.s.needs_spool ? ' \u00b7 refill, needs a spool' : '')));
         b.appendChild(t);
         if (x) b.appendChild(el('b', null, x.s.pct + '%'));
         b.addEventListener('click', function () { picked = id; shut.click(); });
@@ -16333,10 +16341,13 @@
       function say(t, strong) { p.appendChild(strong ? el('b', null, t) : document.createTextNode(t)); }
       function link(t, view) { p.appendChild(licAction(t, null, function () { flFam = ''; document.querySelector('#flFilters [data-view="' + view + '"]').click(); flRender(); flGoList(); })); }
       say(flCount(flSum.spools, 'spool'), true); say(' on the shelf, '); say(flG(flSum.total_g), true); say(' in all. ');
-      if (flSum.low) { link(flCount(flSum.low, 'filament') + (flSum.low === 1 ? ' is' : ' are') + ' running low', 'low'); say(flSum.out ? ' and ' : '. '); }
-      if (flSum.out) { link(flSum.out + (flSum.out === 1 ? ' is' : ' are') + ' out of stock', 'low'); say('. '); }
+      if (flSum.low) { link(flCount(flSum.low, 'filament') + (flSum.low === 1 ? ' is' : ' are') + ' running low', 'low'); say(live.some(function (i) { return i.state === 'out' && !i.ordered_qty; }) ? ' and ' : '. '); }
+      // One already on order is not reported as out: the order says it.
+      var gone = live.filter(function (i) { return i.state === 'out' && !i.ordered_qty; }).length;
+      if (gone) { link(gone + (gone === 1 ? ' is' : ' are') + ' out of stock', 'low'); say('. '); }
       if (!flSum.low && !flSum.out && flSum.spools) say('Nothing is running low. ');
-      if (flSum.on_order) say(flCount(flSum.on_order, 'spool') + (flSum.on_order === 1 ? ' is' : ' are') + ' on order. ');
+      if (flSum.on_order) say(flCount(flSum.on_order, 'roll') + (flSum.on_order === 1 ? ' is' : ' are') + ' on order' + (flSum.refills_on_order ? ', ' + flSum.refills_on_order + ' of them refills' : '') + '. ');
+      if (flSum.refills) { link(flCount(flSum.refills, 'refill') + ' here ' + (flSum.refills === 1 ? 'needs a spool' : 'need spools'), 'refill'); say('. '); }
       if (flSum.used_90d_g) say(flG(flSum.used_90d_g) + ' used in the last 90 days.');
 
       var box = document.getElementById('flShelf'); box.textContent = '';
@@ -16364,24 +16375,27 @@
     }
 
     function flRenderOrder(live) {
-      var box = document.getElementById('flOrder'); box.textContent = '';
       var rank = { out: 0, low: 1, ok: 2 };
-      var need = live.filter(function (i) { return i.to_order || i.ordered_qty; }).sort(function (a, b) { return !!a.ordered_qty - !!b.ordered_qty || rank[a.state] - rank[b.state] || a.total_g - b.total_g; });
-      document.getElementById('flTabLow').textContent = 'Running Low' + (need.length ? ' (' + need.length + ')' : '');
-      if (!need.length) { box.appendChild(el('div', 'row-sub', 'Nothing to order. A filament shows here when it reaches its reorder point.')); return; }
-      need.forEach(function (i) {
-        var r = el('div', 'fl-ord');
-        r.appendChild(flSwatch(i));
-        var t = el('div', 'fl-ord-t', flName(i));
-        t.appendChild(el('small', null, i.ordered_qty ? flCount(i.ordered_qty, 'spool') + ' ordered ' + fmtDate(i.ordered_at) : i.state === 'out' ? 'Out of stock' : flG(i.total_g) + ' left'));
-        r.appendChild(t);
-        if (i.ordered_qty) r.appendChild(licAction('Arrived', 'fl-btn', function () { flArrive(i); }));
-        else {
-          if (i.buy_url) { var a = el('a', 'fl-btn', 'Buy'); a.href = i.buy_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; r.appendChild(a); }
-          r.appendChild(licAction('Mark ordered', 'fl-btn', function () { flOrdered(i); }));
-        }
-        box.appendChild(r);
-      });
+      function fill(id, tab, label, list, none) {
+        var box = document.getElementById(id); box.textContent = '';
+        document.getElementById(tab).textContent = label + (list.length ? ' (' + list.length + ')' : '');
+        if (!list.length) box.appendChild(el('div', 'row-sub', none));
+        list.forEach(function (i) {
+          var r = el('div', 'fl-ord');
+          r.appendChild(flSwatch(i));
+          var t = el('div', 'fl-ord-t', flName(i));
+          t.appendChild(el('small', null, i.ordered_qty ? flOrdText(i) + ', ordered ' + fmtDate(i.ordered_at) : i.state === 'out' ? 'Out of stock' : flG(i.total_g) + ' left'));
+          r.appendChild(t);
+          if (i.ordered_qty) r.appendChild(licAction('Arrived', 'fl-btn', function () { flArrive(i); }));
+          else {
+            if (i.buy_url) { var a = el('a', 'fl-btn', 'Buy'); a.href = i.buy_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; r.appendChild(a); }
+            r.appendChild(licAction('Mark ordered', 'fl-btn', function () { flOrdered(i); }));
+          }
+          box.appendChild(r);
+        });
+      }
+      fill('flOrder', 'flTabLow', 'Running Low', live.filter(function (i) { return i.to_order; }).sort(function (a, b) { return rank[a.state] - rank[b.state] || a.total_g - b.total_g; }), 'Nothing to order. A filament shows here when it reaches its reorder point.');
+      fill('flComing', 'flTabOrd', 'On Order', live.filter(function (i) { return i.ordered_qty; }).sort(function (a, b) { return flName(a).localeCompare(flName(b)); }), 'Nothing is on order.');
     }
 
     // Other Colors: everyday colors nobody here can print yet, for the materials the print
@@ -16399,12 +16413,12 @@
       Object.keys(FL_EVERYDAY).forEach(function (f) {
         var here = live.filter(function (i) { return i.family === f; });
         FL_EVERYDAY[f].forEach(function (c) {
-          function name(i) { return i.color.toLowerCase().replace(/grey/g, 'gray'); }
+          function name(i) { return i.color.toLowerCase().replace(/grey/g, 'gray').replace(/^jade white$/, 'white'); }
           var want = c.toLowerCase();
           if (here.some(function (i) { return name(i) === want && i.look === 'solid'; })) return;
-          var near = here.filter(function (i) { return i.state !== 'out' && (name(i).split(/[ -]/).pop() === want || (want === 'gray' && name(i) === 'silver')); })
+          var near = here.filter(function (i) { return (i.state !== 'out' || i.ordered_qty) && (name(i).split(/[ -]/).pop() === want || (want === 'gray' && name(i) === 'silver')); })
             .sort(function (a, b) { return (a.look !== 'solid') - (b.look !== 'solid'); })[0];
-          out.push({ family: f, color: c, near: near ? near.color.toLowerCase() + (near.look === 'solid' ? '' : ' ' + near.look) : '' });
+          out.push({ family: f, color: c, near: near ? (near.state === 'out' ? 'ordered ' : 'have ') + near.color.toLowerCase() + (near.look === 'solid' ? '' : ' ' + near.look) : '' });
         });
       });
       return out;
@@ -16423,7 +16437,7 @@
           var b = licAction('', 'fl-btn', function () { flOrderNew(m); });
           var s = el('span', 'fl-sw'); s.style.background = FL_HEX[m.color]; b.appendChild(s);
           b.appendChild(document.createTextNode(m.color));
-          if (m.near) b.appendChild(el('small', null, 'have ' + m.near));
+          if (m.near) b.appendChild(el('small', null, m.near));
           r.appendChild(b);
         });
         box.appendChild(r);
@@ -16433,21 +16447,23 @@
       var body = el('div', 'fgrid');
       var brand = formField(body, 'flnBrand', 'Brand', 'text', 'Bambu'); brand.value = 'Bambu';
       var mat = formField(body, 'flnMat', 'Material, as on the box', 'text', 'PLA Basic'); mat.value = FL_BOX[m.family];
-      var qty = formField(body, 'flnQty', 'Spools', 'number', '1'); qty.value = '1'; qty.min = '1'; qty.max = '50';
+      var qty = formField(body, 'flnQty', 'Rolls', 'number', '1'); qty.value = '1'; qty.min = '1'; qty.max = '50';
+      var ref = flRefillField(body, 'flnRef', 0);
       var url = formField(body, 'flnUrl', 'Where to buy (optional)', 'url', 'https://');
       askDialog({ title: 'Ordered ' + m.color.toLowerCase() + ' ' + m.family, lead: 'This records an order you placed. It does not buy anything.', body: body, buttons: [{ label: 'Cancel', value: null }, { label: 'Mark ordered', value: true, cls: 'prim', act: function () {
         var n = Number(qty.value);
-        if (!(n >= 1 && n <= 50 && n === Math.floor(n))) return { error: 'Enter a whole number of spools, up to 50.' };
-        return api('/admin/filament', { method: 'POST', body: { brand: brand.value, material: mat.value, family: m.family, color: m.color, hex: FL_HEX[m.color], buy_url: url.value, ordered_qty: n } }).then(function (r) {
+        if (!(n >= 1 && n <= 50 && n === Math.floor(n))) return { error: 'Enter a whole number of rolls, up to 50.' };
+        if (!flRefillsOk(Number(ref.value), n)) return { error: FL_REF_ERR };
+        return api('/admin/filament', { method: 'POST', body: { brand: brand.value, material: mat.value, family: m.family, color: m.color, hex: FL_HEX[m.color], buy_url: url.value, ordered_qty: n, ordered_refills: Number(ref.value) } }).then(function (r) {
           if (!r.ok) return { error: r.message || 'That did not save.' };
-          return loadFilament().then(function () { flSay(m.color + ' ' + m.family + ' is on order. It is under Running Low until it arrives.'); return r; });
+          return loadFilament().then(function () { flSay(m.color + ' ' + m.family + ' is on order. It is under On Order until it arrives.'); return r; });
         });
       } }] });
     }
-    function flOrderTab(other) {
-      [['flTabLow', 'flOrder', !other], ['flTabNew', 'flOther', other]].forEach(function (t) {
-        var b = document.getElementById(t[0]); b.classList.toggle('on', t[2]); b.setAttribute('aria-selected', t[2] ? 'true' : 'false');
-        document.getElementById(t[1]).hidden = !t[2];
+    function flOrderTab(tab) {
+      [['flTabLow', 'flOrder'], ['flTabNew', 'flOther'], ['flTabOrd', 'flComing']].forEach(function (t) {
+        var b = document.getElementById(t[0]), on = t[0] === tab; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+        document.getElementById(t[1]).hidden = !on;
       });
     }
 
@@ -16458,6 +16474,7 @@
         if (flView === 'in' && i.state === 'out') return false;
         if (flView === 'opened' && !i.spools.some(function (s) { return s.remaining_g < s.full_g; })) return false;
         if (flView === 'low' && i.state === 'ok') return false;
+        if (flView === 'refill' && !flBare(i)) return false;
         if (flFam && i.family !== flFam) return false;
         var hay = [i.brand, i.material, i.family, i.color, i.look].join(' ').toLowerCase().replace(/grey/g, 'gray');
         return words.every(function (w) { return hay.indexOf(w.replace(/grey/g, 'gray')) >= 0; });
@@ -16468,7 +16485,7 @@
       var list = document.getElementById('flList'); list.textContent = '';
       var shown = flShown();
       if (!shown.length) {
-        var no = el('div', 'state', !flItems.length ? 'No filament yet. Use + Add filament.' : flView === 'archived' ? 'Nothing archived.' : flView === 'opened' && !flQ && !flFam ? 'No opened spools.' : 'Nothing matches, so it is not on the shelf.');
+        var no = el('div', 'state', !flItems.length ? 'No filament yet. Use + Add filament.' : flView === 'archived' ? 'Nothing archived.' : flView === 'opened' && !flQ && !flFam ? 'No opened spools.' : flView === 'refill' && !flQ && !flFam ? 'Every refill on the shelf is on a spool.' : 'Nothing matches, so it is not on the shelf.');
         list.appendChild(no);
         if (flQ || flFam) no.appendChild(licAction('Clear the search', 'fl-btn', function () { flQ = ''; flFam = ''; document.getElementById('flQ').value = ''; flRender(); }));
         return;
@@ -16501,9 +16518,10 @@
         t.appendChild(m);
       });
       var ch = el('span', 'fl-chips');
-      if (i.state === 'out') ch.appendChild(el('span', 'fl-chip out', 'Out of stock'));
+      if (i.state === 'out' && !i.ordered_qty) ch.appendChild(el('span', 'fl-chip out', 'Out of stock'));
       if (i.state === 'low') ch.appendChild(el('span', 'fl-chip low', 'Low'));
       if (i.ordered_qty) ch.appendChild(el('span', 'fl-chip ord', i.ordered_qty + ' on order'));
+      var bare = flBare(i); if (bare) ch.appendChild(el('span', 'fl-chip ref', bare === 1 ? 'Refill, needs a spool' : bare + ' refills need spools'));
       i.spools.forEach(function (s) { if (s.loaded_in) ch.appendChild(el('span', 'fl-chip', 'In ' + flSlotName(s.loaded_in))); });
       if (ch.childNodes.length) t.appendChild(ch);
       o.appendChild(t);
@@ -16560,20 +16578,25 @@
         { label: 'Cancel', value: null },
         { label: 'Out of stock', value: true, cls: 'prim', act: function () { return flSend('/' + i.id + '/empty').then(function (r) { if (r) flSay(flName(i) + ' is out of stock.'); return r || { error: 'That did not save.' }; }); } }] });
     }
-    function flQtyAsk(i, title, label, start, fn) {
+    var FL_REF_ERR = 'The refills cannot be more than the number of rolls.';
+    function flRefillField(body, id, n) { var f = formField(body, id, 'Of those, refills with no spool', 'number', '0'); f.min = '0'; f.max = '50'; f.value = String(n || 0); return f; }
+    function flRefillsOk(k, n) { return k >= 0 && k <= n && k === Math.floor(k); }
+    function flQtyAsk(i, title, label, start, refills, fn) {
       var body = el('div', 'fgrid');
-      var q = formField(body, 'flQty', 'Spools', 'number', '1'); q.min = '1'; q.max = '50'; q.value = String(start || 1);
+      var q = formField(body, 'flQty', 'Rolls', 'number', '1'); q.min = '1'; q.max = '50'; q.value = String(start || 1);
       var pct = null;
       if (label === 'Add to the shelf') { pct = formField(body, 'flPct', 'How full (%)', 'number', '100'); pct.min = '1'; pct.max = '100'; pct.value = '100'; }
+      var ref = flRefillField(body, 'flRef', refills);
       return askDialog({ title: title, body: body, buttons: [{ label: 'Cancel', value: null }, { label: label, value: true, cls: 'prim', act: function () {
-        var n = Number(q.value), p = pct ? Number(pct.value) : 100;
-        if (!(n >= 1 && n <= 50 && n === Math.floor(n))) return { error: 'Enter a whole number of spools, up to 50.' };
+        var n = Number(q.value), k = Number(ref.value), p = pct ? Number(pct.value) : 100;
+        if (!(n >= 1 && n <= 50 && n === Math.floor(n))) return { error: 'Enter a whole number of rolls, up to 50.' };
+        if (!flRefillsOk(k, n)) return { error: FL_REF_ERR };
         if (!(p > 0 && p <= 100)) return { error: 'Enter a percentage from 1 to 100.' };
-        return fn(n, p).then(function (r) { return r || { error: 'That did not save.' }; });
+        return fn(n, p, k).then(function (r) { return r || { error: 'That did not save.' }; });
       } }] });
     }
-    function flOrdered(i) { return flQtyAsk(i, 'Ordered ' + flName(i), 'Mark ordered', 1, function (n) { return flSend('/' + i.id, { ordered_qty: n }, 'PATCH'); }); }
-    function flArrive(i) { return flQtyAsk(i, 'Add ' + flName(i), 'Add to the shelf', i.ordered_qty, function (n, p) { return flSend('/' + i.id + '/spools', { qty: n, pct: p }); }); }
+    function flOrdered(i) { return flQtyAsk(i, 'Ordered ' + flName(i), 'Mark ordered', 1, 0, function (n, p, k) { return flSend('/' + i.id, { ordered_qty: n, ordered_refills: k }, 'PATCH'); }); }
+    function flArrive(i) { return flQtyAsk(i, 'Add ' + flName(i), 'Add to the shelf', i.ordered_qty, i.ordered_refills, function (n, p, k) { return flSend('/' + i.id + '/spools', { qty: n, pct: p, refills: k }); }); }
 
     function flDetail(id) {
       var body = el('div', 'fl-d');
@@ -16584,13 +16607,16 @@
         body.appendChild(el('h3', null, i.spools.length ? 'Spools' : 'Out of stock'));
         i.spools.forEach(function (s) {
           var r = el('div', 'fl-sp');
-          r.appendChild(el('span', null, flG(s.remaining_g) + ' of ' + flG(s.full_g)));
+          var amt = el('span', null, flG(s.remaining_g) + ' of ' + flG(s.full_g)); if (s.needs_spool) amt.appendChild(el('small', 'fl-bare', 'Refill, needs a spool')); r.appendChild(amt);
           var p = document.createElement('input'); p.type = 'number'; p.min = '0'; p.max = '100'; p.value = s.pct; p.setAttribute('aria-label', 'Percent left');
           r.appendChild(p); r.appendChild(document.createTextNode('%'));
           r.appendChild(licAction('Set', 'fl-btn', function () {
             if (p.value === '' || !(Number(p.value) >= 0 && Number(p.value) <= 100)) return toast('Enter a percentage from 0 to 100.');
             flSend('/spools/' + s.id + '/set', { pct: Number(p.value) }).then(draw);
           }));
+          if (!i.archived_at && !s.loaded_in) {
+            r.appendChild(licAction(s.needs_spool ? 'Put on a spool' : 'This is a refill', 'fl-btn', function () { flSend('/spools/' + s.id + '/spool', { needs_spool: !s.needs_spool }).then(draw); }));
+          }
           // Set in a printer: the lock under Printer Status is the one way to change it.
           if (!i.archived_at && s.loaded_in) r.appendChild(el('small', 'fl-in', 'In ' + flSlotName(s.loaded_in) + '. To change it, use Change Filament under Printer Status.'));
           else if (!i.archived_at) {
@@ -16643,21 +16669,23 @@
       var re = formField(body, 'flfRe', 'Reorder at (% of a spool, 0 = never)', 'number', '30'); re.value = '30';
       var url = formField(body, 'flfUrl', 'Where to buy (optional)', 'url', 'https://');
       var notes = formField(body, 'flfNotes', 'Notes (optional)', 'text', 'Dry it first, nozzle size, temperature');
-      var qty = null, pct = null;
+      var qty = null, pct = null, ref = null;
       if (i) {
         brand.value = i.brand; mat.value = i.material; fam.value = i.family; color.value = i.color; hex.value = i.hex; look.value = i.look;
         size.value = i.spool_g; re.value = i.reorder_pct; url.value = i.buy_url || ''; notes.value = i.notes || '';
       } else {
         if (flFam) fam.value = flFam;
-        qty = formField(body, 'flfQty', 'Spools you have', 'number', '1'); qty.value = '1'; qty.min = '0'; qty.max = '50';
+        qty = formField(body, 'flfQty', 'Rolls you have', 'number', '1'); qty.value = '1'; qty.min = '0'; qty.max = '50';
         pct = formField(body, 'flfPct', 'How full (%)', 'number', '100'); pct.value = '100';
+        ref = flRefillField(body, 'flfRef', 0);
       }
       return askDialog({ title: i ? 'Edit ' + flName(i) : 'Add filament', body: body, buttons: [{ label: 'Cancel', value: null }, { label: i ? 'Save' : 'Add filament', value: true, cls: 'prim', act: function () {
         var b = { brand: brand.value, material: mat.value, family: fam.value, color: color.value, hex: hex.value, look: look.value, spool_g: size.value, reorder_pct: re.value, buy_url: url.value, notes: notes.value };
         if (qty) {
           var n = Number(qty.value);
-          if (!(n >= 0 && n <= 50 && n === Math.floor(n))) return { error: 'Enter a whole number of spools, up to 50.' };
-          b.spools = []; while (n--) b.spools.push(Number(pct.value));
+          if (!(n >= 0 && n <= 50 && n === Math.floor(n))) return { error: 'Enter a whole number of rolls, up to 50.' };
+          if (!flRefillsOk(Number(ref.value), n)) return { error: FL_REF_ERR };
+          b.refills = Number(ref.value); b.spools = []; while (n--) b.spools.push(Number(pct.value));
         }
         return api('/admin/filament' + (i ? '/' + i.id : ''), { method: i ? 'PATCH' : 'POST', body: b }).then(function (r) {
           return r.ok ? loadFilament().then(function () { return r; }) : { error: r.message || 'That did not save.' };
@@ -16665,8 +16693,7 @@
       } }] });
     }
 
-    document.getElementById('flTabLow').addEventListener('click', function () { flOrderTab(false); });
-    document.getElementById('flTabNew').addEventListener('click', function () { flOrderTab(true); });
+    ['flTabLow', 'flTabNew', 'flTabOrd'].forEach(function (t) { document.getElementById(t).addEventListener('click', function () { flOrderTab(t); }); });
     document.getElementById('flAdd').addEventListener('click', function () { flEdit(null); });
     document.getElementById('flQ').addEventListener('input', function (e) { flQ = e.target.value.trim(); flRenderList(); });
     document.querySelectorAll('#flFilters .fpill').forEach(function (b) { b.addEventListener('click', function () { flView = b.dataset.view; document.querySelectorAll('#flFilters .fpill').forEach(function (x) { x.classList.toggle('on', x === b); }); flRenderList(); }); });
