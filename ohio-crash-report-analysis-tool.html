@@ -4,21 +4,21 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ohio Crash Report Leads for Law Firms | Tevis Engineering</title>
-  <meta name="description" content="Ohio crash report leads for personal injury law firms without a broker list: software that reads OH-1 reports and builds your own injury-crash audience.">
+  <meta name="description" content="Ohio crash report leads for personal injury law firms: new injury crashes in your metro, State Patrol included, delivered weekly for $495 a month.">
   <meta name="author" content="Tyler Tevis, Tevis Engineering Solutions">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tevis Engineering Solutions">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://tevisengineering.com/ohio-crash-report-analysis-tool.html">
   <meta property="og:title" content="Ohio Crash Report Leads for Law Firms | Tevis Engineering">
-  <meta property="og:description" content="Ohio crash report leads for personal injury law firms. Read official OH-1 reports, build a de-duplicated victim audience, and own the pipeline instead of renting a broker list.">
+  <meta property="og:description" content="Ohio crash report leads for personal injury law firms: new injury crashes in your metro, State Patrol included, delivered weekly for $495 a month.">
   <meta property="og:image" content="https://tevisengineering.com/assets/crash/lead-dashboard-og.png">
   <meta property="og:image:width" content="1500">
   <meta property="og:image:height" content="1167">
-  <meta property="og:image:alt" content="Ohio Crash List lead dashboard — summary tiles, injury-leads-by-county chart, and an exportable lead table.">
+  <meta property="og:image:alt" content="The lead dashboard: an Ohio map shaded by leads per county, with leads per day and by injury level.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Ohio Crash Report Leads for Personal Injury Firms">
-  <meta name="twitter:description" content="Ohio crash report leads for personal injury law firms &mdash; built from the official OH-1 reports, not rented from a broker.">
+  <meta name="twitter:description" content="Ohio crash report leads for personal injury law firms: new injury crashes in your metro, State Patrol included, delivered weekly for $495 a month.">
   <meta name="twitter:image" content="https://tevisengineering.com/assets/crash/lead-dashboard-og.png">
   <link rel="canonical" href="https://tevisengineering.com/ohio-crash-report-analysis-tool.html">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png?v=2">
@@ -44,7 +44,7 @@
       --green: #4aac65;
       --gold: #c89830;
       --soft: #b9ccbc;       /* body copy on dark: between --text and --muted */
-      --hair: rgba(44,66,50,0.7);
+      --gold3: #e0b840;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
@@ -55,337 +55,186 @@
       line-height: 1.65;
       -webkit-font-smoothing: antialiased;
     }
-    .container { width: min(1160px, 92%); margin: 0 auto; }
     a { color: inherit; }
-    .gold { color: var(--gold); }
-    .grad { background:linear-gradient(90deg,#4aac65,#c89830); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
 
-    /* ---- type ---- */
-    .kicker { display:inline-flex; align-items:center; gap:0.5rem; font-family:"Montserrat",sans-serif; font-size:0.72rem; font-weight:800; letter-spacing:0.16em; text-transform:uppercase; color:var(--gold); margin-bottom:0.9rem; }
-    .kicker::before { content:""; width:18px; height:2px; border-radius:2px; background:var(--gold); }
-    h1 { font-family:"Montserrat",sans-serif; text-transform:uppercase; letter-spacing:0.01em; font-weight:800; font-size:clamp(2.1rem,4.6vw,3.35rem); line-height:1.08; margin-bottom:1.1rem; }
-    .sec h2, .cta-band h2 { font-family:"Montserrat",sans-serif; font-weight:700; letter-spacing:-0.01em; font-size:clamp(1.6rem,3.1vw,2.3rem); line-height:1.18; color:#f1f7f1; max-width:24ch; margin-bottom:0.9rem; }
-    .lead { font-size:1.08rem; color:var(--soft); max-width:64ch; }
-    .lead strong, .soft strong { color:#e9f2ea; font-weight:600; }
-    .fine { font-size:0.86rem; color:var(--muted); margin-top:1rem; max-width:80ch; }
-    .fine a, .lead a, .faq-a a, .notice a { color:var(--gold); }
+    /* ---- page shell ---- */
+    .in { width:100%; max-width:1280px; margin:0 auto; padding-inline:min(5vw,72px); }
+    .big-h { font-family:"Montserrat",sans-serif; font-weight:800; text-transform:uppercase; letter-spacing:-0.01em; font-size:clamp(1.8rem,4vw,3.15rem); line-height:1.05; color:#fff; text-wrap:balance; }
+    .big-h span { display:block; color:var(--gold3); }
+    .say { font-size:1.1rem; line-height:1.65; color:#d3e0d5; max-width:62ch; }
+    .say b, .say strong { color:#fff; font-weight:600; }
+    .say a, .faq-a a, .note a { color:var(--gold3); text-underline-offset:3px; }
+    .note { font-size:.9rem; line-height:1.6; color:#a3b8a7; max-width:80ch; }
+    .band { background:#101c14; border-block:1px solid rgba(44,66,50,.6); }
+    .sect { padding-block:clamp(3.8rem,7.5vw,6.8rem); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; text-decoration:none; border-radius:999px; padding:.8rem 1.6rem; font:700 .92rem "Montserrat",sans-serif; text-transform:uppercase; letter-spacing:.04em; border:0; cursor:pointer; color:#0d1710; background:linear-gradient(135deg,#c89830,#e0b840); box-shadow:0 10px 24px rgba(200,152,48,.22); transition:filter .2s; }
+    .btn:hover { filter:brightness(1.08); }
+    .btn[disabled] { opacity:.6; cursor:default; }
+    .more-link { display:inline-flex; align-items:center; gap:.6rem; min-height:44px; font:700 1rem "Montserrat",sans-serif; color:var(--gold3); text-decoration:none; }
+    .more-link::after { content:"\2192"; transition:transform .25s; }
+    .more-link:hover { text-decoration:underline; text-underline-offset:5px; }
+    .more-link:hover::after { transform:translateX(5px); }
+    main a:focus-visible, main button:focus-visible, main summary:focus-visible { outline:3px solid var(--gold3); outline-offset:3px; }
+    #pricing, #enrich, #film, #faq, #get-started, #trial, #subscribe { scroll-margin-top:84px; }
 
-    /* ---- layout ---- */
-    .sec { padding:5rem 0; border-top:1px solid rgba(44,66,50,0.45); }
-    .sec-head { margin-bottom:2.2rem; }
-    .sec-head.center { text-align:center; }
-    .sec-head.center h2, .sec-head.center .lead { margin-left:auto; margin-right:auto; }
-    /* a full-bleed tinted band behind a section, without leaving the container */
-    .band { background:rgba(20,32,25,0.55); box-shadow:0 0 0 100vmax rgba(20,32,25,0.55); clip-path:inset(0 -100vmax); }
-    .split { display:grid; grid-template-columns:1fr 1fr; gap:3rem; align-items:start; }
-    .split.wide-left { grid-template-columns:1.1fr 0.9fr; }
-    .split > *, .evolve > *, .hero > * { min-width:0; }   /* let wide children (the table) scroll, not stretch the grid */
-    #value .split { grid-template-columns:0.8fr 1.2fr; align-items:center; }
-    @media (max-width:900px) { #value .split { grid-template-columns:1fr; } }
-    @media (max-width:900px) { .split, .split.wide-left { grid-template-columns:1fr; gap:2rem; } .sec { padding:3.6rem 0; } }
+    /* ---- hero: the map is the menu ---- */
+    .breadcrumbs { padding-top:1.25rem; font-size:.8rem; color:#a3b8a7; }
+    .breadcrumbs a { color:inherit; text-decoration:none; }
+    .breadcrumbs a:hover { color:var(--gold3); }
+    .hero { padding-bottom:clamp(3rem,6vw,5rem); overflow:clip; }
+    .hero-g { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.02fr); gap:0 clamp(1.5rem,4vw,4rem); align-items:center; }
+    .hero h1 { font-family:"Montserrat",sans-serif; font-weight:800; text-transform:uppercase; letter-spacing:-.015em; font-size:clamp(2.1rem,4.35vw,3.65rem); line-height:1; color:#fff; text-wrap:balance; }
+    .hero h1 span { display:block; color:var(--gold3); }
+    .hero .say { margin:1.5rem 0 1.9rem; font-size:1.16rem; max-width:34rem; }
+    .hero-act { display:flex; flex-wrap:wrap; align-items:center; gap:.7rem 1.8rem; }
+    .map { position:relative; width:100%; max-width:660px; margin:0 auto; }
+    .map svg { display:block; width:100%; height:auto; overflow:visible; }
+    .m-off { fill:#16241b; stroke:#2c4232; stroke-width:1; }
+    .mt path { fill:#2d6a3f; stroke:#0d1710; stroke-width:1.4; transition:fill .45s ease; }
+    .mt { cursor:pointer; }
+    .mt:hover path { fill:#3d8a55; }
+    .mt.on path { fill:#e0b840; }
+    .m-edge { fill:none; stroke:#0d1710; stroke-width:5; stroke-linejoin:round; pointer-events:none; }
+    .m-b { position:absolute; transform:translate(-50%,-50%); min-width:44px; min-height:44px; padding:0 .4rem; background:none; border:0; cursor:pointer; white-space:nowrap; color:#fff; font:800 clamp(.82rem,1.55vw,1.28rem)/1 "Montserrat",sans-serif; letter-spacing:-.01em; transition:color .3s; }
+    .m-b[aria-pressed="true"] { color:#1a1403; }
+    .m-ne { left:76.5%; top:23.5%; } .m-co { left:43%; top:55.5%; } .m-ci { left:12.6%; top:75.5%; } .m-da { left:14.4%; top:59%; } .m-to { left:29.6%; top:16%; }
 
-    /* ---- buttons ---- */
-    .cta-row { margin-top:1.6rem; display:flex; gap:0.8rem; flex-wrap:wrap; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; gap:0.5rem; text-decoration:none; border-radius:999px; padding:0.85rem 1.35rem; font-weight:700; border:1px solid transparent; font-size:0.88rem; font-family:"Montserrat",sans-serif; text-transform:uppercase; letter-spacing:0.04em; cursor:pointer; transition:transform .2s, filter .2s, border-color .2s, background .2s; }
-    .btn:hover { transform:translateY(-1px); }
-    .btn-primary { background:linear-gradient(135deg,#c89830,#e0b840); color:#0d1710; box-shadow:0 10px 24px rgba(200,152,48,0.22); }
-    .btn-primary:hover { filter:brightness(1.06); }
-    .btn-secondary { border-color:rgba(74,172,101,0.4); background:rgba(74,172,101,0.08); color:#cdeed6; }
-    .btn-secondary:hover { border-color:var(--green); background:rgba(74,172,101,0.14); }
-    .btn-ghost { color:#cdeed6; padding-left:0.4rem; padding-right:0.4rem; }
-    .btn-ghost:hover { color:#fff; }
+    .pick { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1.9fr) auto; gap:1rem clamp(1.5rem,3.5vw,3.5rem); align-items:center; margin-top:clamp(1.6rem,3vw,2.6rem); padding-top:1.6rem; border-top:3px solid var(--gold3); }
+    .pick h2 { font:800 clamp(1.4rem,2.3vw,1.95rem)/1.1 "Montserrat",sans-serif; letter-spacing:-.02em; color:#fff; }
+    .pick p { color:#d3e0d5; line-height:1.6; }
+    .pick-c { min-height:4.8em; }
+    .pick-p { text-align:right; color:#d3e0d5; }
+    .pick-p b { display:block; font:800 2.3rem/1 "Montserrat",sans-serif; color:var(--gold3); letter-spacing:-.03em; }
+    .pick-p .btn { margin-top:.9rem; white-space:nowrap; }
 
-    /* ---- hero ---- */
-    .breadcrumbs { padding:1.25rem 0 0; font-size:0.8rem; color:var(--muted); }
-    .breadcrumbs a { color:var(--muted); text-decoration:none; }
-    .breadcrumbs a:hover { color:var(--green); }
-    .hero { display:grid; grid-template-columns:1fr 1.05fr; gap:3rem; align-items:center; padding:3rem 0 4.5rem; }
-    .pill { display:inline-flex; align-items:center; gap:0.55rem; border:1px solid rgba(200,152,48,0.4); border-radius:999px; padding:0.3rem 0.9rem 0.3rem 0.35rem; font-size:0.82rem; font-weight:600; color:#f1e4c2; background:rgba(200,152,48,0.08); text-decoration:none; margin-bottom:1.3rem; transition:border-color .2s; }
-    .pill:hover { border-color:var(--gold); }
-    .pill b { font-family:"Montserrat",sans-serif; font-size:0.64rem; letter-spacing:0.14em; text-transform:uppercase; color:#0d1710; background:var(--gold); padding:0.2rem 0.55rem; border-radius:999px; }
-    .hero .lead { font-size:1.12rem; }
-    .stats { display:grid; grid-template-columns:repeat(4,auto); justify-content:start; gap:0; margin-top:2.2rem; }
-    .stat { padding:0 1.4rem; border-left:1px solid var(--hair); }
-    .stat:first-child { padding-left:0; border-left:0; }
-    .stat b { display:block; font-family:"Montserrat",sans-serif; font-size:1.45rem; font-weight:800; line-height:1.1; color:#f1f7f1; }
-    .stat span { display:block; font-size:0.78rem; color:var(--muted); margin-top:0.3rem; max-width:15ch; line-height:1.4; }
-    @media (max-width:980px) { .hero { grid-template-columns:1fr; gap:2.4rem; padding-top:2.2rem; } }
-    @media (max-width:560px) { .stats { grid-template-columns:1fr 1fr; gap:1.2rem 0; } .stat:nth-child(3) { padding-left:0; border-left:0; } .cta-row .btn { flex:1 1 100%; } }
+    /* ---- what arrives ---- */
+    .arr { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1fr); gap:clamp(2rem,6vw,6rem); align-items:center; }
+    .paper { position:relative; margin:0; }
+    .paper img { display:block; width:100%; height:auto; border-radius:3px; box-shadow:0 34px 70px rgba(0,0,0,.55); transform:rotate(-1.6deg); }
+    .dash figcaption b { color:#fff; font-weight:600; }
+    .paper figcaption, .dash figcaption, .film figcaption { margin-top:1.4rem; font-size:.9rem; line-height:1.6; color:#a3b8a7; }
+    .rec { margin-top:1.8rem; }
+    .rec div { display:grid; grid-template-columns:11rem minmax(0,1fr); gap:1rem; padding:.72rem 0; border-top:1px solid rgba(143,214,163,.24); }
+    .rec div:last-child { border-bottom:1px solid rgba(143,214,163,.24); }
+    .rec dt { font:700 1rem/1.45 "Montserrat",sans-serif; color:#fff; }
+    .rec dd { color:#c3d3c6; line-height:1.5; }
+    .dash { margin:clamp(3.5rem,7vw,6rem) 0 0; }
+    .dash-h { display:grid; grid-template-columns:minmax(0,1.3fr) minmax(0,1fr); gap:1rem clamp(2rem,6vw,5rem); align-items:end; margin-bottom:2rem; }
+    .dash-h h3 { font:800 clamp(1.45rem,2.7vw,2.2rem)/1.12 "Montserrat",sans-serif; letter-spacing:-.02em; color:#fff; text-wrap:balance; }
+    .dash img { display:block; width:100%; height:auto; border-radius:6px; box-shadow:0 34px 80px rgba(0,0,0,.5); }
 
-    /* ---- product shots in an app-window frame ---- */
-    .frame { position:relative; border-radius:14px; border:1px solid rgba(74,172,101,0.22); background:#0b120d; overflow:hidden; box-shadow:0 30px 80px rgba(0,0,0,0.55), 0 0 0 1px rgba(255,255,255,0.02) inset; }
-    .frame::before { content:""; display:block; height:26px; border-bottom:1px solid rgba(44,66,50,0.6); background:
-        radial-gradient(circle at 14px 13px, #3a5444 4px, transparent 4.5px),
-        radial-gradient(circle at 30px 13px, #3a5444 4px, transparent 4.5px),
-        radial-gradient(circle at 46px 13px, #3a5444 4px, transparent 4.5px), #101b14; }
-    .frame img, .frame video { display:block; width:100%; height:auto; }
-    .hero-shot { position:relative; }
-    .hero-shot::after { content:""; position:absolute; inset:12% 0 -10% 8%; z-index:-1; background:radial-gradient(closest-side, rgba(74,172,101,0.22), transparent); filter:blur(10px); }
-    .shot { margin:0; }
-    .shot figcaption { margin-top:0.8rem; font-size:0.86rem; color:var(--muted); line-height:1.55; }
-    .shot figcaption b { color:#dfeadf; font-weight:600; }
-    .tag { display:inline-block; font-family:"Montserrat",sans-serif; font-size:0.62rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); font-weight:800; margin-right:0.45rem; }
-    .gallery { display:grid; grid-template-columns:1fr 1fr; gap:2rem; margin-top:3rem; }
-    .gallery .span-2 { grid-column:1 / -1; }
-    @media (max-width:760px) { .gallery { grid-template-columns:1fr; } }
-    .film-wrap { max-width:940px; margin:0 auto; }
-    .film video { aspect-ratio:16/9; background:#0b120d; }
-    /* the film player: the AI Receptionist page's gold edge and ringed play button */
-    @property --cf-a { syntax:'<angle>'; inherits:false; initial-value:0deg; }
-    .film-edge { position:relative; border-radius:22px; padding:2px; background:linear-gradient(135deg, rgba(200,152,48,0.6), rgba(74,172,101,0.3) 45%, rgba(200,152,48,0.6)); box-shadow:0 44px 110px rgba(0,0,0,0.6), 0 0 140px rgba(200,152,48,0.16); transition:transform .35s ease, box-shadow .35s ease; }
-    .film-edge::before { content:""; position:absolute; inset:0; border-radius:inherit; padding:2px; z-index:2; pointer-events:none;
-      background:conic-gradient(from var(--cf-a), transparent 0 58%, #f0c75a 74%, #6dc882 86%, transparent 100%);
-      -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude;
-      animation:cfEdge 5s linear infinite; }
-    @keyframes cfEdge { to { --cf-a:360deg; } }
-    .film:not(.is-started) .film-edge:hover { transform:translateY(-3px); box-shadow:0 52px 120px rgba(0,0,0,0.62), 0 0 160px rgba(200,152,48,0.26); }
-    .film.is-started .film-edge::before { animation-play-state:paused; opacity:0.45; }
-    .film-frame { position:relative; border-radius:20px; overflow:hidden; background:#060e08; aspect-ratio:16/9; }
+    /* ---- pricing: who does the work ---- */
+    .jobs { width:100%; border-collapse:separate; border-spacing:0; margin-top:clamp(2rem,4vw,3.4rem); table-layout:fixed; }
+    .jobs col.c0 { width:25%; } .jobs col.c1 { width:31%; }
+    .jobs th, .jobs td { text-align:left; vertical-align:top; padding:1rem 1.4rem; border-top:1px solid rgba(143,214,163,.2); line-height:1.5; }
+    .jobs tbody th { padding-left:0; font:600 1rem/1.5 "Inter",sans-serif; color:#fff; }
+    .jobs td { color:#b9ccbc; }
+    .jobs thead th, .jobs thead td { border-top:3px solid #2d6a3f; padding-top:1.5rem; padding-bottom:1.7rem; }
+    .jobs thead td:first-child { border-top-color:transparent; }
+    .j-n { display:block; font:800 clamp(1.15rem,1.8vw,1.5rem)/1.15 "Montserrat",sans-serif; letter-spacing:-.015em; color:#fff; }
+    .j-p { display:block; margin:.7rem 0 .65rem; font:800 clamp(1.75rem,3vw,2.5rem)/1 "Montserrat",sans-serif; letter-spacing:-.03em; color:#fff; }
+    .j-p small { font:500 .92rem "Inter",sans-serif; letter-spacing:0; color:#c3d3c6; }
+    .j-w { display:block; font:400 .98rem/1.55 "Inter",sans-serif; color:#c3d3c6; }
+    .jobs .best { background:#1b3a26; color:#eaf3ec; }
+    .jobs thead .best { border-top-color:var(--gold3); }
+    .jobs .best .j-p { color:var(--gold3); font-size:clamp(2.1rem,4vw,3.3rem); }
+    .jobs .best .j-w { color:#e0ecdf; }
+    .jobs tbody .best { font-weight:600; border-top-color:rgba(224,184,64,.28); }
+    .jobs tfoot td { padding-top:1.4rem; padding-bottom:1.6rem; }
+    .j-go, .j-more { display:none; }
+    .j-more button { background:none; border:0; padding:0; cursor:pointer; }
+    .jobs + .note { margin-top:1.6rem; }
+
+    /* ---- the film ---- */
+    .film-g { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.75fr); gap:clamp(2rem,5vw,4.5rem); align-items:center; }
+    .film-g .say { margin:1.4rem 0 1rem; }
+    .film { margin:0; }
+    .film-frame { position:relative; border-top:3px solid var(--gold3); overflow:hidden; background:#060e08; aspect-ratio:16/9; box-shadow:0 34px 80px rgba(0,0,0,.5); }
     .film-frame video { display:block; width:100%; height:100%; object-fit:cover; background:#060e08; }
-    .film-play { position:absolute; inset:0; z-index:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:1rem; padding:0 1rem 11%; border:0; cursor:pointer; color:#fff; font:inherit; background:radial-gradient(46% 52% at 50% 42%, rgba(4,10,6,0.66), rgba(4,10,6,0.28) 62%, rgba(4,10,6,0) 100%); transition:background .3s ease; }
-    .film-play:hover { background:radial-gradient(46% 52% at 50% 42%, rgba(4,10,6,0.5), rgba(4,10,6,0.16) 62%, rgba(4,10,6,0) 100%); }
-    .film-play:focus-visible { outline:3px solid #fff; outline-offset:-8px; }
-    .film-btn { position:relative; width:108px; height:108px; flex:0 0 auto; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:2.2rem; color:#0d1710; background:linear-gradient(135deg,#c89830,#e0b840); box-shadow:0 18px 46px rgba(0,0,0,0.55); transition:transform .25s ease; }
-    .film-btn i { margin-left:7px; }
-    .film-btn::before, .film-btn::after { content:""; position:absolute; inset:0; border-radius:50%; border:2px solid rgba(224,184,64,0.75); animation:cfRing 2.4s ease-out infinite; }
-    .film-btn::after { animation-delay:1.2s; }
-    @keyframes cfRing { to { transform:scale(1.8); opacity:0; } }
-    .film-play:hover .film-btn { transform:scale(1.08); }
-    .film-cta { display:flex; flex-direction:column; align-items:center; gap:0.15rem; padding:0.6rem 1.3rem 0.65rem; border-radius:999px; background:rgba(6,14,8,0.78); border:1px solid rgba(200,152,48,0.5); }
-    .film-cta b { font:800 0.98rem/1.15 "Montserrat",sans-serif; text-transform:uppercase; letter-spacing:0.1em; color:#fff; }
-    .film-cta small { display:flex; align-items:center; gap:0.4rem; font:500 0.8rem/1.2 "Inter",sans-serif; color:#cfe0d2; }
-    .film-cta small i { color:var(--gold); }
+    .film-play { position:absolute; inset:0; display:flex; align-items:flex-end; padding:1.3rem; border:0; cursor:pointer; color:#fff; background:linear-gradient(transparent 45%,rgba(4,10,6,.82)); }
+    .film-play span { display:inline-flex; align-items:center; gap:.9rem; font:800 1.05rem "Montserrat",sans-serif; }
+    .film-play svg { width:58px; height:58px; flex:none; }
+    .film-play:focus-visible { outline-offset:-6px; }
     .film.is-started .film-play { display:none; }
-    .film figcaption { margin-top:1.1rem; }
-    @media (max-width:980px) { .film-btn { width:88px; height:88px; font-size:1.85rem; } }
-    @media (max-width:640px) {
-      .film-edge { border-radius:18px; }
-      .film-frame { border-radius:16px; }
-      .film-play { gap:0.55rem; padding-bottom:9%; }
-      .film-btn { width:62px; height:62px; font-size:1.35rem; }
-      .film-btn i { margin-left:4px; }
-      .film-cta { padding:0.32rem 0.8rem 0.36rem; }
-      .film-cta b { font-size:0.7rem; letter-spacing:0.08em; }
-      .film-cta small { display:none; }
-    }
-    @media (prefers-reduced-motion: reduce) { .film-edge::before, .film-btn::before, .film-btn::after { animation:none !important; } }
 
-    /* ---- feature cards ---- */
-    .features { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
-    @media (max-width:960px) { .features { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-    @media (max-width:600px) { .features { grid-template-columns:1fr; } }
-    .card { background:linear-gradient(180deg, rgba(28,46,34,0.55), rgba(20,32,25,0.55)); border:1px solid var(--hair); border-radius:14px; padding:1.35rem 1.3rem; transition:border-color .2s, transform .2s; }
-    .card:hover { border-color:rgba(200,152,48,0.38); }
-    .card h3 { font-family:"Montserrat",sans-serif; font-size:1rem; font-weight:700; color:#f1f7f1; margin:0.9rem 0 0.4rem; }
-    .card p { font-size:0.93rem; color:var(--soft); }
-    .ic { width:40px; height:40px; border-radius:10px; display:grid; place-items:center; background:rgba(74,172,101,0.1); border:1px solid rgba(74,172,101,0.24); color:var(--green); font-size:0.95rem; }
-    .card.new { border-color:rgba(200,152,48,0.45); }
-    .card.new .ic { background:rgba(200,152,48,0.12); border-color:rgba(200,152,48,0.35); color:var(--gold); }
-    .badge { display:inline-block; margin-left:0.4rem; vertical-align:2px; font-family:"Montserrat",sans-serif; font-size:0.58rem; letter-spacing:0.12em; text-transform:uppercase; color:#0d1710; background:var(--gold); padding:0.15rem 0.45rem; border-radius:999px; }
-
-    /* ---- steps ---- */
-    .steps { list-style:none; counter-reset:step; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
-    .steps.stack { grid-template-columns:1fr; gap:1.1rem; }
-    .steps li { counter-increment:step; position:relative; padding:1.2rem 1.2rem 1.25rem; border-radius:14px; border:1px solid var(--hair); background:rgba(20,32,25,0.5); }
-    .steps li::before { content:counter(step, decimal-leading-zero); display:block; font-family:"Montserrat",sans-serif; font-weight:800; font-size:0.78rem; letter-spacing:0.08em; color:var(--gold); margin-bottom:0.55rem; }
-    .steps.stack li { padding:0 0 0 3rem; border:0; background:none; }
-    .steps.stack li::before { position:absolute; left:0; top:0.1rem; width:2.1rem; height:2.1rem; border-radius:999px; display:grid; place-items:center; border:1px solid rgba(200,152,48,0.45); margin:0; font-size:0.72rem; }
-    .steps strong { display:block; color:#f1f7f1; font-weight:600; margin-bottom:0.25rem; }
-    .steps p { color:var(--soft); font-size:0.93rem; }
-    @media (max-width:900px) { .steps { grid-template-columns:1fr 1fr; } }
-    @media (max-width:560px) { .steps { grid-template-columns:1fr; } }
-    .notice { margin-top:1.6rem; border-left:3px solid var(--gold); padding:0.2rem 0 0.2rem 1.1rem; color:var(--soft); font-size:0.95rem; max-width:82ch; }
-    .notice b { color:#f2e2c0; }
-
-    /* ---- before / after numbers ---- */
-    .nums { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
-    .num { border:1px solid var(--hair); border-radius:14px; padding:1.25rem 1.3rem; background:rgba(13,23,16,0.5); }
-    .num .from { color:var(--muted); font-size:0.85rem; text-decoration:line-through; text-decoration-color:rgba(138,164,141,0.6); }
-    .num .to { display:block; font-family:"Montserrat",sans-serif; font-weight:800; font-size:1.5rem; color:var(--gold); line-height:1.15; margin:0.2rem 0 0.3rem; }
-    .num span:last-child { color:var(--soft); font-size:0.9rem; }
-    @media (max-width:760px) { .nums { grid-template-columns:1fr; } }
-
-    /* ---- check lists ---- */
-    ul.ticks { list-style:none; display:grid; gap:0.55rem; }
-    ul.ticks.cols { grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:0.6rem 1.6rem; }
-    ul.ticks li { position:relative; padding-left:1.5rem; color:var(--soft); font-size:0.94rem; }
-    ul.ticks li::before { content:"\2713"; position:absolute; left:0; top:0; color:var(--gold); font-weight:700; }
-    ul.ticks li b { color:#f1f7f1; font-weight:600; }
-
-    /* ---- enrichment: what a match can include ---- */
-    .match { border:1px solid rgba(200,152,48,0.32); border-radius:16px; background:linear-gradient(180deg, rgba(28,46,34,0.6), rgba(13,23,16,0.6)); padding:1.5rem; }
-    .match h3 { font-family:"Montserrat",sans-serif; font-size:1.05rem; color:#f1f7f1; margin-bottom:0.3rem; }
-    .match > p { color:var(--muted); font-size:0.88rem; margin-bottom:1.1rem; }
-    .fgroup { padding:0.95rem 0; border-top:1px solid rgba(44,66,50,0.55); }
-    .fgroup h4 { display:flex; align-items:center; gap:0.55rem; font-family:"Montserrat",sans-serif; font-size:0.8rem; letter-spacing:0.06em; text-transform:uppercase; color:#dfeadf; margin-bottom:0.25rem; }
-    .fgroup h4 i { color:var(--gold); width:1rem; text-align:center; }
-    .fgroup p { color:var(--soft); font-size:0.88rem; margin-bottom:0.5rem; }
-    .chips { display:flex; flex-wrap:wrap; gap:0.35rem; }
-    .chips code { font-family:"Inter",sans-serif; font-size:0.76rem; color:#cfe0d2; background:rgba(13,23,16,0.75); border:1px solid var(--hair); border-radius:6px; padding:0.18rem 0.5rem; }
-    .chips code.in { border-color:rgba(74,172,101,0.5); color:#cdeed6; }
-    .match .fine { margin-top:0.9rem; }
-    .stats-row { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; margin-top:2.6rem; }
-    .stats-row .stat { border:1px solid var(--hair); border-radius:14px; padding:1.1rem 1.25rem; background:rgba(13,23,16,0.45); }
-    .stats-row .stat:first-child { padding-left:1.25rem; border-left:1px solid var(--hair); }
-    .stats-row .stat b { font-size:1.9rem; }
-    .stats-row .stat b.grad { display:inline-block; }
-    .stats-row .stat span { max-width:none; font-size:0.85rem; }
-    @media (max-width:700px) { .stats-row { grid-template-columns:1fr; } }
-    .ways { display:grid; grid-template-columns:1fr 1fr; gap:1rem; margin-top:2rem; }
-    .way { border:1px solid var(--hair); border-radius:14px; padding:1.3rem 1.35rem; background:rgba(20,32,25,0.55); }
-    .way h3 { font-family:"Montserrat",sans-serif; font-size:1rem; color:#f1f7f1; margin-bottom:0.45rem; display:flex; align-items:center; gap:0.55rem; }
-    .way h3 i { color:var(--gold); }
-    .way p { color:var(--soft); font-size:0.92rem; }
-    @media (max-width:760px) { .ways { grid-template-columns:1fr; } }
-
-    /* ---- comparison table ---- */
-    .ptable-wrap { overflow-x:auto; border:1px solid var(--hair); border-radius:14px; }
-    .ptable { width:100%; border-collapse:collapse; font-size:0.93rem; min-width:540px; }
-    .ptable th, .ptable td { text-align:left; padding:0.85rem 1.05rem; border-bottom:1px solid rgba(44,66,50,0.55); vertical-align:top; }
-    .ptable thead th { color:var(--muted); text-transform:uppercase; font-size:0.68rem; letter-spacing:0.08em; font-family:"Montserrat",sans-serif; }
-    .ptable tbody tr:last-child td { border-bottom:none; }
-    .ptable td.rowlab { color:#dfeadf; font-weight:600; }
-    .ptable td { color:var(--soft); }
-    .ptable .hl { background:rgba(74,172,101,0.08); color:#eaf3ec; }
-    .ptable thead th.hl { color:#9fe3b4; }
-
-    /* ---- pricing ---- */
-    .models { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
-    @media (max-width:900px) { .models { grid-template-columns:1fr; } }
-    .model { position:relative; border:1px solid var(--hair); border-radius:16px; padding:1.5rem 1.4rem; background:rgba(20,32,25,0.55); display:flex; flex-direction:column; }
-    .model h3 { font-family:"Montserrat",sans-serif; font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--gold); margin-bottom:0.6rem; }
-    .model .mprice { font-family:"Montserrat",sans-serif; font-size:1.9rem; font-weight:800; color:#f1f7f1; line-height:1.1; margin-bottom:0.9rem; }
-    .model .mprice small { font-size:0.46em; color:var(--muted); font-weight:500; letter-spacing:0; }
-    .model p { font-size:0.92rem; color:var(--soft); margin-bottom:0.7rem; }
-    .model .fit { margin-top:auto; padding-top:0.8rem; border-top:1px solid rgba(44,66,50,0.55); font-size:0.84rem; color:var(--muted); margin-bottom:0; }
-    .model .fit b { color:#dfeadf; }
-    .sub-h { font-family:"Montserrat",sans-serif; font-weight:700; font-size:1.25rem; color:#f1f7f1; margin:3.4rem 0 0.4rem; }
-    .plans { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; margin-top:1.4rem; align-items:stretch; }
-    @media (max-width:900px) { .plans { grid-template-columns:1fr; } }
-    .plan { position:relative; border:1px solid var(--hair); border-radius:16px; padding:1.6rem 1.4rem; background:rgba(20,32,25,0.55); display:flex; flex-direction:column; }
-    .plan.feat { border-color:rgba(200,152,48,0.7); background:linear-gradient(180deg, rgba(200,152,48,0.08), rgba(20,32,25,0.55) 40%); box-shadow:0 18px 50px rgba(200,152,48,0.1); }
-    .plan .ribbon { position:absolute; top:-11px; left:1.4rem; background:linear-gradient(135deg,#c89830,#e0b840); color:#3a2c07; font-family:"Montserrat",sans-serif; font-size:0.6rem; letter-spacing:0.12em; text-transform:uppercase; font-weight:800; padding:4px 12px; border-radius:999px; }
-    .plan .pname { font-family:"Montserrat",sans-serif; font-size:1rem; font-weight:700; color:#f1f7f1; margin-bottom:0.5rem; }
-    .plan .price { font-family:"Montserrat",sans-serif; font-size:2.2rem; font-weight:800; color:#f1f7f1; line-height:1; }
-    .plan .price small { font-size:0.38em; color:var(--muted); font-weight:500; }
-    .plan .annual { font-size:0.8rem; color:var(--gold); font-weight:600; margin-top:0.5rem; }
-    .plan ul.spec { list-style:none; margin:1.2rem 0 1.4rem; display:grid; gap:0.5rem; }
-    .plan ul.spec li { position:relative; padding-left:1.4rem; font-size:0.9rem; color:var(--soft); }
-    .plan ul.spec li::before { content:"\2713"; position:absolute; left:0; top:0; color:var(--gold); font-weight:700; }
-    .plan .btn { margin-top:auto; width:100%; font-size:0.8rem; }
-    .incl-box { margin-top:2rem; border:1px solid var(--hair); border-radius:14px; padding:1.3rem 1.4rem; background:rgba(13,23,16,0.4); }
-    .incl-box h3 { font-family:"Montserrat",sans-serif; font-size:0.78rem; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); margin-bottom:0.9rem; }
-
-    /* ---- crash report fields ---- */
-    .fields { display:flex; flex-wrap:wrap; gap:0.4rem; margin-top:1.4rem; }
-    .fields code { font-family:"Inter",sans-serif; font-size:0.82rem; background:rgba(20,32,25,0.7); border:1px solid var(--hair); border-radius:6px; padding:0.3rem 0.65rem; color:#cfe0d2; }
-    .fields code.opt { border-color:rgba(200,152,48,0.45); color:#f1e4c2; }
-    .oh1 { max-width:420px; justify-self:end; }
-    @media (max-width:900px) { .oh1 { justify-self:start; } }
+    /* ---- contact details ---- */
+    .enr { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:1.5rem clamp(2rem,6vw,6rem); }
+    .enr .say + .say { margin-top:1.1rem; }
 
     /* ---- FAQ ---- */
-    .faq { max-width:860px; margin:0 auto; }
-    .faq details { border-bottom:1px solid rgba(44,66,50,0.6); }
-    .faq details:first-of-type { border-top:1px solid rgba(44,66,50,0.6); }
-    .faq summary { cursor:pointer; padding:1.15rem 0.2rem; font-family:"Montserrat",sans-serif; font-weight:600; font-size:1.02rem; color:#eef5ef; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem; }
+    .faq-g { display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1.5fr); gap:2rem clamp(2rem,6vw,6rem); align-items:start; }
+    .faq details { border-top:1px solid rgba(143,214,163,.24); }
+    .faq details:last-of-type { border-bottom:1px solid rgba(143,214,163,.24); }
+    .faq summary { cursor:pointer; padding:1.15rem 0; font:700 1.08rem/1.4 "Montserrat",sans-serif; color:#fff; list-style:none; display:flex; justify-content:space-between; gap:1.4rem; }
     .faq summary::-webkit-details-marker { display:none; }
-    .faq summary::after { content:"+"; flex:none; width:1.7rem; height:1.7rem; border-radius:999px; display:grid; place-items:center; border:1px solid rgba(200,152,48,0.45); color:var(--gold); font-weight:700; }
+    .faq summary::after { content:"+"; flex:none; font-size:1.5rem; line-height:1; color:var(--gold3); }
     .faq details[open] summary::after { content:"\2212"; }
-    .faq .faq-a { padding:0 0.2rem 1.3rem; color:var(--soft); font-size:0.97rem; max-width:76ch; }
+    .faq-a { padding:0 0 1.4rem; color:#c9d8cc; line-height:1.7; max-width:72ch; }
+    .faq-a p + p { margin-top:.7rem; }
+    .faq-a b { color:#fff; }
+    .guides { margin-top:1.6rem; }
+    .guides a { display:block; padding:.6rem 0; color:#d3e0d5; font-weight:500; line-height:1.45; text-decoration:underline; text-decoration-color:rgba(224,184,64,.5); text-underline-offset:4px; }
+    .guides a:hover { color:var(--gold3); }
 
-    /* ---- reading ---- */
-    .reading-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; }
-    @media (max-width:1000px) { .reading-grid { grid-template-columns:1fr 1fr; } }
-    @media (max-width:560px) { .reading-grid { grid-template-columns:1fr; } }
-    a.rcard { display:flex; flex-direction:column; text-decoration:none; color:inherit; }
-    a.rcard h3 { margin-top:0; font-size:0.98rem; line-height:1.4; }
-    a.rcard .rmore { margin-top:auto; padding-top:0.9rem; color:#e0b840; font-weight:700; font-size:0.88rem; }
+    /* ---- get started ---- */
+    .go-g { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:2.4rem clamp(2rem,6vw,6rem); align-items:start; }
+    .go-g .say { margin-top:1.3rem; }
+    .f { display:grid; grid-template-columns:1fr 1fr; gap:1.1rem 1.2rem; }
+    .f .full, .f button, .f .cf-turnstile { grid-column:1 / -1; }
+    .f label { display:block; font-weight:600; color:#e4ede5; margin-bottom:.4rem; }
+    .f input, .f select, .f textarea { width:100%; min-height:50px; padding:.75rem .9rem; border-radius:6px; border:1px solid #58705f; background:#0a130d; color:#fff; font:400 1rem "Inter",sans-serif; }
+    .f textarea { resize:vertical; }
+    .f input::placeholder, .f textarea::placeholder { color:#8fa593; }
+    .f input:focus, .f select:focus, .f textarea:focus { outline:3px solid var(--gold3); outline-offset:1px; }
+    .f .trap { position:absolute; left:-9999px; width:1px; height:1px; min-height:0; opacity:0; }
+    .f .btn { justify-self:start; }
+    .f .note { grid-column:1 / -1; }
+    .cf-turnstile { width:100%; max-width:420px; min-height:65px; }
+    .ok-msg, .buy-error { display:none; }
+    .ok-msg { padding:1.3rem 0 1.3rem 1.3rem; border-left:3px solid var(--gold3); color:#eaf3ec; line-height:1.65; font-size:1.08rem; }
+    .ok-msg a { color:var(--gold3); }
+    .buy-error { grid-column:1 / -1; color:#ffb4a8; font-weight:600; line-height:1.5; }
+    .self { display:grid; grid-template-columns:1fr 1.3fr; gap:2.6rem clamp(2rem,6vw,6rem); margin-top:clamp(3.4rem,6vw,5.2rem); padding-top:clamp(2.2rem,4vw,3.2rem); border-top:1px solid rgba(143,214,163,.3); }
+    .self h3 { font:800 clamp(1.35rem,2.2vw,1.8rem)/1.15 "Montserrat",sans-serif; letter-spacing:-.015em; color:#fff; }
+    .self h3 + p { margin:.7rem 0 1.5rem; color:#d3e0d5; line-height:1.6; }
+    .buy-total { grid-column:1 / -1; display:flex; align-items:baseline; flex-wrap:wrap; gap:.4rem .7rem; min-height:2.4rem; }
+    .bt-label { display:none; }
+    .bt-was { color:#a3b8a7; text-decoration:line-through; }
+    .bt-now { font:800 1.9rem/1 "Montserrat",sans-serif; color:var(--gold3); }
+    .bt-cycle { color:#d3e0d5; }
+    .bt-save { color:var(--gold3); font-weight:700; }
 
-    /* ---- get started: trial, subscribe, other ---- */
-    .cta-band { margin:5rem 0 0; border:1px solid rgba(74,172,101,0.26); border-radius:20px; padding:3rem 2rem; text-align:center; background:radial-gradient(120% 120% at 50% 0%, rgba(74,172,101,0.14), transparent 60%), linear-gradient(160deg,#16261d,#0f1c14); }
-    .cta-band h2 { margin:0 auto 0.7rem; }
-    .cta-band > p { color:var(--soft); max-width:640px; margin:0 auto 2rem; }
-    .buy-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.2rem; max-width:1000px; margin:0 auto; text-align:left; align-items:start; }
-    @media (max-width:860px) { .buy-grid { grid-template-columns:1fr; } .cta-band { padding:2.2rem 1.1rem; } }
-    .buy-panel { background:rgba(13,23,16,0.55); border:1px solid var(--hair); border-radius:16px; padding:1.4rem 1.3rem; }
-    .buy-panel h3 { font-family:"Montserrat",sans-serif; font-size:1.05rem; color:#fff; margin:0 0 0.3rem; }
-    .buy-panel .lede { color:var(--muted); font-size:0.9rem; margin:0 0 1rem; }
-    .buy-form, .req-form { display:grid; grid-template-columns:1fr 1fr; gap:0.75rem; text-align:left; margin:0; }
-    .req-form { max-width:760px; margin:1.2rem auto 0; }
-    .buy-form .full, .req-form .full { grid-column:1 / -1; }
-    .buy-form label, .req-form label { display:block; font-size:0.74rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); margin-bottom:0.35rem; font-weight:600; }
-    .buy-form input, .buy-form select, .req-form input, .req-form select, .req-form textarea { width:100%; padding:0.68rem 0.8rem; border-radius:10px; border:1px solid var(--line); background:#0a130d; color:var(--text); font-size:0.92rem; font-family:"Inter",sans-serif; outline:none; transition:border-color .2s, box-shadow .2s; }
-    .buy-form input:focus, .buy-form select:focus, .req-form input:focus, .req-form select:focus, .req-form textarea:focus { border-color:var(--green); box-shadow:0 0 0 3px rgba(74,172,101,0.15); }
-    .buy-form button, .req-form button { grid-column:1 / -1; }
-    .buy-form .trap, .req-form .trap { position:absolute; left:-9999px; opacity:0; height:0; overflow:hidden; }
-    .buy-note { font-size:0.8rem; color:var(--muted); margin:0.2rem 0 0; grid-column:1 / -1; }
-    .req-success { max-width:760px; margin:1rem auto 0; background:rgba(74,172,101,0.1); border:1px solid rgba(74,172,101,0.35); border-radius:12px; padding:1.2rem; color:#cdeed6; text-align:left; }
-    .req-success a { color:#cdeed6; }
-    .buy-panel .req-success { margin:0 0 1rem; }
-    .cf-turnstile { width:100%; max-width:100%; overflow:hidden; grid-column:1 / -1; }
-    .cf-turnstile iframe { max-width:100% !important; }
-    /* These start a purchase now rather than just scrolling, so they need a real tap
-       target. The shared .btn padding renders 37px on a phone. */
-    [data-buy] { min-height:44px; }
-    .buy-total { grid-column:1 / -1; display:flex; align-items:baseline; flex-wrap:wrap; gap:0.5rem 0.7rem; padding:0.85rem 1rem; border-radius:10px; background:rgba(74,172,101,0.09); border:1px solid rgba(74,172,101,0.28); }
-    .bt-label { font-family:"Montserrat",sans-serif; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
-    .bt-was { color:var(--muted); text-decoration:line-through; font-size:1rem; }
-    .bt-now { font-family:"Montserrat",sans-serif; font-weight:800; font-size:1.35rem; color:#fff; }
-    .bt-cycle { color:var(--muted); font-size:0.85rem; }
-    .bt-save { margin-left:auto; font-family:"Montserrat",sans-serif; font-weight:700; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em; color:#0d1710; background:linear-gradient(135deg,#c89830,#e0b840); padding:0.25rem 0.6rem; border-radius:999px; }
-    @media (max-width:560px) { .bt-save { margin-left:0; } }
-    .buy-error { grid-column:1 / -1; display:none; background:rgba(200,60,60,0.12); border:1px solid rgba(220,90,90,0.4); border-radius:8px; padding:0.7rem 0.85rem; color:#ffc9c9; font-size:0.88rem; }
-    .other-buy { max-width:760px; margin:2.6rem auto 0; padding-top:2rem; border-top:1px solid rgba(44,66,50,0.6); }
-    .other-buy h3 { font-family:"Montserrat",sans-serif; font-size:1.05rem; color:#fff; margin:0 0 0.35rem; }
-    .other-buy > p { color:var(--muted); font-size:0.9rem; margin:0 auto; max-width:640px; }
-    @media (max-width:560px) { .req-form, .buy-form { grid-template-columns:1fr; } }
-
-    /* ---- what's new: then vs. now ---- */
-    .evolve { display:grid; grid-template-columns:0.62fr 1.6fr; gap:1.4rem; align-items:stretch; }
-    @media (max-width:960px) { .evolve { grid-template-columns:1fr; } .evolve .then { order:2; } }
-    .era { font-family:"Montserrat",sans-serif; font-size:0.68rem; font-weight:800; letter-spacing:0.14em; text-transform:uppercase; color:var(--muted); margin-bottom:0.35rem; }
-    .then { border:1px dashed rgba(44,66,50,0.9); border-radius:18px; padding:1.5rem 1.4rem; background:rgba(13,23,16,0.35); }
-    .then h3 { font-family:"Montserrat",sans-serif; font-size:1.05rem; color:#a9bcac; margin-bottom:1rem; }
-    .then ul { list-style:none; display:grid; gap:0.6rem; }
-    .then li { position:relative; padding-left:1.15rem; color:var(--muted); font-size:0.9rem; line-height:1.45; }
-    .then li::before { content:""; position:absolute; left:0.1rem; top:0.55em; width:0.4rem; height:0.4rem; border-radius:50%; background:#3a5444; }
-    /* the "now" panel: a gold gradient border with a slow drift, and a soft gold glow */
-    .now-panel { position:relative; border-radius:20px; padding:1.6rem; background:
-        linear-gradient(160deg, rgba(28,46,34,0.96), rgba(13,23,16,0.98)) padding-box,
-        linear-gradient(120deg, #c89830, #4aac65 35%, #e0b840 65%, #c89830) border-box;
-      background-size:100% 100%, 240% 240%; border:1.5px solid transparent;
-      overflow:hidden; box-shadow:0 30px 90px rgba(200,152,48,0.14), 0 0 0 1px rgba(200,152,48,0.06); animation:nowDrift 9s ease-in-out infinite alternate; }
-    .now-panel::before { content:""; position:absolute; inset:-30% -10% auto 30%; height:70%; z-index:0; pointer-events:none;
-      background:radial-gradient(closest-side, rgba(200,152,48,0.16), transparent); }
-    .now-panel > * { position:relative; z-index:1; }
-    @keyframes nowDrift { from { background-position:0 0, 0% 50%; } to { background-position:0 0, 100% 50%; } }
-    @media (prefers-reduced-motion: reduce) { .now-panel { animation:none; } }
-    .now-panel .era { color:var(--gold); }
-    .now-head h3 { font-family:"Montserrat",sans-serif; font-size:clamp(1.25rem,2.2vw,1.6rem); color:#fff; margin-bottom:1.2rem; }
-    .hero-tile { display:grid; grid-template-columns:auto 1fr auto; gap:1.1rem; align-items:center; text-decoration:none; color:inherit; border-radius:16px; padding:1.25rem 1.3rem; border:1px solid rgba(200,152,48,0.5); background:linear-gradient(120deg, rgba(200,152,48,0.16), rgba(200,152,48,0.04) 60%); transition:transform .2s, border-color .2s, box-shadow .2s; }
-    .hero-tile:hover { transform:translateY(-2px); border-color:var(--gold); box-shadow:0 14px 40px rgba(200,152,48,0.18); }
-    .ic.big { width:54px; height:54px; border-radius:14px; font-size:1.3rem; background:linear-gradient(135deg,#c89830,#e0b840); color:#0d1710; border:0; box-shadow:0 10px 26px rgba(200,152,48,0.3); }
-    .ht-body { display:block; }
-    .ht-body .badge { margin:0 0 0.35rem; }
-    .ht-title { display:block; font-family:"Montserrat",sans-serif; font-weight:800; font-size:1.18rem; color:#fff; line-height:1.25; margin:0.35rem 0 0.35rem; }
-    .ht-text { display:block; color:#d9e6da; font-size:0.93rem; }
-    .ht-more { display:inline-block; margin-top:0.5rem; color:#e0b840; font-weight:700; font-size:0.88rem; }
-    .ht-stat { text-align:center; padding-left:1.1rem; border-left:1px solid rgba(200,152,48,0.35); }
-    .ht-stat b { display:block; font-family:"Montserrat",sans-serif; font-weight:800; font-size:2.3rem; line-height:1; color:#e0b840; }
-    .ht-stat span { display:block; font-size:0.74rem; color:var(--soft); max-width:11ch; margin-top:0.35rem; line-height:1.35; }
-    @media (max-width:640px) { .hero-tile { grid-template-columns:1fr; } .now-panel { padding:1.2rem; } .ht-stat { grid-column:1 / -1; display:flex; align-items:baseline; gap:0.6rem; text-align:left; padding:0.8rem 0 0; border-left:0; border-top:1px solid rgba(200,152,48,0.35); } .ht-stat span { max-width:none; } }
-    .now-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0.8rem; margin-top:0.9rem; }
-    @media (max-width:760px) { .now-grid { grid-template-columns:1fr 1fr; } }
-    @media (max-width:460px) { .now-grid { grid-template-columns:1fr; } }
-    .tile { border-radius:14px; padding:1rem 1.05rem; border:1px solid rgba(74,172,101,0.22); background:rgba(13,23,16,0.55); transition:border-color .2s, transform .2s; }
-    .tile:hover { border-color:rgba(74,172,101,0.5); transform:translateY(-2px); }
-    .tile .ic { width:34px; height:34px; border-radius:9px; font-size:0.85rem; margin-bottom:0.6rem; }
-    .tile b { display:block; font-family:"Montserrat",sans-serif; font-size:0.92rem; color:#f1f7f1; margin-bottom:0.2rem; }
-    .tile > span:last-child { display:block; color:var(--soft); font-size:0.84rem; line-height:1.45; }
-    #whats-new .nums { margin-top:1.4rem; }
+    @media (max-width:900px) {
+      .hero-g, .arr, .dash-h, .film-g, .enr, .faq-g, .go-g, .self { grid-template-columns:minmax(0,1fr); }
+      .hero-g { gap:1.4rem; } .hero h1 { margin-top:1.4rem; }
+      .pick { grid-template-columns:minmax(0,1fr); gap:.7rem; } .pick-c { min-height:0; } .pick-p { text-align:left; }
+      .pick-p .btn { display:flex; }
+      /* the table becomes three columns under each job, metro first */
+      .jobs, .jobs tbody, .jobs tfoot, .jobs thead { display:block; }
+      .jobs colgroup { display:none; }
+      .jobs thead tr { display:grid; gap:1.4rem; }
+      .jobs tfoot { display:none; }
+      .jobs thead tr { position:relative; } .jobs thead td:first-child { position:absolute; width:1px; height:1px; padding:0; border:0; overflow:hidden; clip-path:inset(50%); }
+      .j-go { display:flex; margin-top:1rem; } .more-link.j-go { margin-top:.3rem; }
+      .jobs.fold .j-more { display:block; margin-top:1.4rem; } .jobs.fold:not(.open) #jobsRows { display:none; } .jobs .j-more tr { display:block; border:0; padding:0; } .jobs .j-more td { display:block; padding:0; border:0 !important; } .j-more button[aria-expanded="true"]::after { transform:rotate(-90deg); } .j-more button[aria-expanded="false"]::after { transform:rotate(90deg); }
+      .jobs thead th { padding:1.3rem 0 0; } .jobs thead .best { padding:1.3rem 1.2rem 1.4rem; margin-inline:calc(-1 * min(5vw,72px)); padding-inline:min(5vw,72px); }
+      .jobs tbody { margin-top:2.4rem; }
+      .jobs tbody tr { display:grid; grid-template-columns:1.15fr 1fr 1fr; border-top:1px solid rgba(143,214,163,.3); padding:1rem 0 1.1rem; }
+      .jobs tbody th { grid-column:1 / -1; border:0; padding:0 0 .6rem; }
+      .jobs tbody td { border:0; padding:.55rem .6rem .55rem 0; font-size:.92rem; } .jobs tbody td + td { padding-left:.7rem; }
+      .jobs tbody td.best { padding:.55rem .7rem; border-top:3px solid var(--gold3); } .jobs tbody td:not(.best) { border-top:3px solid #2d6a3f; }
+      .jobs tbody td::before { content:attr(data-c); display:block; font:700 .74rem/1.3 "Montserrat",sans-serif; color:#a3b8a7; margin-bottom:.25rem; } .jobs tbody td.best::before { color:var(--gold3); }
+    }
+    @media (max-width:560px) {
+      .f { grid-template-columns:minmax(0,1fr); }
+      .rec div { grid-template-columns:8.4rem minmax(0,1fr); gap:.8rem; }
+      .hero-act .btn, .f .btn { width:100%; }
+      .film-play { padding:.8rem; } .film-play svg { width:44px; height:44px; } .film-play span { font-size:.92rem; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } main *, main *::after { transition:none !important; } }
 
     /* Newsletter signup */
-    .newsletter-section { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 3.5rem 5%; margin-top: 4rem; }
+    .newsletter-section { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 3.5rem 5%; }
     .newsletter-inner { max-width: 640px; margin: 0 auto; text-align: center; }
     .newsletter-heading { font-family: "Montserrat", sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--text); margin: 0 0 0.5rem; text-transform: uppercase; letter-spacing: 0.04em; }
     .newsletter-sub { color: var(--muted); font-size: 0.95rem; margin: 0 0 1.75rem; }
@@ -467,77 +316,16 @@
   }
   </script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Ohio Crash Report Analysis Tool",
-    "applicationCategory": "BusinessApplication",
-    "operatingSystem": "Windows 10, Windows 11",
-    "description": "Ohio crash report leads for personal injury law firms. Reads Ohio's official OH-1 crash reports and builds a de-duplicated audience of injury-crash victims — name, mailing address, injury severity, county, agency and crash date. Available as a one-time purchase, an all-inclusive subscription, or a done-for-you data service.",
-    "url": "https://tevisengineering.com/ohio-crash-report-analysis-tool.html",
-    "image": "https://tevisengineering.com/assets/crash/lead-dashboard-og.png",
-    "provider": {"@id": "https://tevisengineering.com/#business"},
-    "publisher": {"@id": "https://tevisengineering.com/#business"},
-    "areaServed": {"@type": "State", "name": "Ohio"},
-    "featureList": [
-      "Interactive county picker for all 88 Ohio counties",
-      "Law-enforcement agency search (statewide)",
-      "AI extraction of every person on each crash report",
-      "De-duplication into an owned audience database",
-      "Filterable lead dashboard with per-report PDF links",
-      "One-click CSV export"
-    ],
-    "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "USD",
-      "lowPrice": "199",
-      "highPrice": "1199",
-      "offerCount": "3"
-    }
-  }
+  {"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Ohio Crash Report Analysis Tool", "applicationCategory": "BusinessApplication", "operatingSystem": "Windows 10, Windows 11", "description": "Software that reads Ohio's official OH-1 crash reports and turns them into a clean list of injured people: name, mailing address, injury, county, agency and crash date. Own it or license it, or have TES run it for your metro every week.", "url": "https://tevisengineering.com/ohio-crash-report-analysis-tool.html", "image": "https://tevisengineering.com/assets/crash/lead-dashboard-og.png", "provider": {"@id": "https://tevisengineering.com/#business"}, "publisher": {"@id": "https://tevisengineering.com/#business"}, "areaServed": {"@type": "State", "name": "Ohio"}, "featureList": ["Interactive county picker for all 88 Ohio counties", "Law-enforcement agency search (statewide)", "AI extraction of every person on each crash report", "De-duplication into an owned audience database", "Filterable lead dashboard with per-report PDF links", "One-click CSV export"], "offers": {"@type": "AggregateOffer", "priceCurrency": "USD", "lowPrice": "199", "highPrice": "3995", "offerCount": 3, "offers": [{"@type": "Offer", "name": "Own It", "price": "3995", "priceCurrency": "USD", "url": "https://tevisengineering.com/ohio-crash-report-analysis-tool.html#pricing", "description": "One-time license, run on your own Claude account"}, {"@type": "Offer", "name": "License It, 1,000 reports a month", "price": "199", "priceCurrency": "USD", "url": "https://tevisengineering.com/ohio-crash-report-analysis-tool.html#pricing", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "199", "priceCurrency": "USD", "unitCode": "MON", "valueAddedTaxIncluded": false}}, {"@type": "Offer", "name": "License It, 4,000 reports a month", "price": "349", "priceCurrency": "USD", "url": "https://tevisengineering.com/ohio-crash-report-analysis-tool.html#pricing", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "349", "priceCurrency": "USD", "unitCode": "MON", "valueAddedTaxIncluded": false}}]}}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "Service", "name": "Ohio crash report leads, weekly metro package", "serviceType": "Crash report data delivery for law firms", "description": "Ohio crash report leads for personal injury law firms: new injury crashes in your metro, State Patrol included, delivered weekly for $495 a month.", "url": "https://tevisengineering.com/ohio-crash-report-analysis-tool.html", "provider": {"@id": "https://tevisengineering.com/#business"}, "areaServed": [{"@type": "AdministrativeArea", "name": "Cleveland and Northeast Ohio"}, {"@type": "AdministrativeArea", "name": "Columbus and Central Ohio"}, {"@type": "AdministrativeArea", "name": "Cincinnati and Southwest Ohio"}, {"@type": "AdministrativeArea", "name": "Dayton and the Miami Valley"}, {"@type": "AdministrativeArea", "name": "Toledo and Northwest Ohio"}], "offers": {"@type": "Offer", "name": "Metro Package", "price": "495", "priceCurrency": "USD", "url": "https://tevisengineering.com/ohio-crash-report-analysis-tool.html#pricing", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "495", "priceCurrency": "USD", "unitCode": "MON", "valueAddedTaxIncluded": false}}}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tevisengineering.com/"},{"@type":"ListItem","position":2,"name":"TES Software","item":"https://tevisengineering.com/software.html"},{"@type":"ListItem","position":3,"name":"Ohio Crash Report Analysis Tool","item":"https://tevisengineering.com/ohio-crash-report-analysis-tool.html"}]}
   </script>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Where does the crash data come from?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "From Ohio's own official public Crash Retrieval portal, operated by the Ohio Department of Public Safety. The tool reads the same public OH-1 crash reports anyone can request — it does not hack, scrape around security, or defeat the site's anti-bot check. A person clears one quick CAPTCHA per search, and everything after that is automated. If you want the manual version of that process, we wrote it up in how to get an Ohio crash report."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Are phone numbers and emails included?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Not by default. Phone and email are almost never printed on a crash report, so the base output is an addressable audience (name, mailing address, injury, county, agency, date) — the same shape as the broker spreadsheets, which sell contacts as a paid “append.” When you want them, contact enrichment adds phones and emails for only the leads you select. On the software, it runs on your own People Data Labs account: PDL bills you directly, charges only for matches, and you set a cap on every run. On a subscription or Data as a Service, we can handle it for you instead and bill on usage — the contact data your leads actually use plus a modest service fee — up to a monthly limit you choose. Either way it is optional; the tool works fully without it. See what is actually on an OH-1 for the full field list."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How much does it cost to run?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "On the own-it option the only per-use cost is AI — about 0.2¢ per injury report read, a few dollars a month for a weekly regional pull. The subscription includes the AI in the monthly price. A rules-only mode runs the whole pipeline for $0."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "How should we handle compliance?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The tool reads public records through the state's own public portal and respects its controls. What you do with the data afterwards is yours to determine: every field has its own rules about outreach, and they differ by industry and change over time. Do your own due diligence with your own counsel and use the tool inside the policies that govern your practice. We are happy to build filters, suppression lists, and cadence controls that fit whatever those policies turn out to be. Contact enrichment adds phone and email data, which brings outreach rules of its own; the same advice applies, and we’ll set the holds and suppression to match."
-        }
-      }
-    ]
-  }
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Which counties are in each metro?", "acceptedAnswer": {"@type": "Answer", "text": "Cleveland and Northeast Ohio: Ashland, Ashtabula, Columbiana, Cuyahoga, Erie, Geauga, Huron, Lake, Lorain, Mahoning, Medina, Portage, Richland, Stark, Summit, Trumbull and Wayne. Columbus and Central Ohio: Delaware, Fairfield, Franklin, Hocking, Licking, Madison, Morrow, Perry, Pickaway and Union. Cincinnati and Southwest Ohio: Brown, Butler, Clermont, Clinton, Hamilton and Warren. Dayton and the Miami Valley: Clark, Darke, Greene, Miami, Montgomery and Preble. Toledo and Northwest Ohio: Fulton, Hancock, Henry, Lucas, Ottawa, Sandusky and Wood. Somewhere else in Ohio? Tell us the counties and we’ll tell you what we can do."}}, {"@type": "Question", "name": "Why sell metros instead of the whole state?", "acceptedAnswer": {"@type": "Answer", "text": "The state makes a person clear a CAPTCHA for each county search. A metro is the most ground we can cover well every week, so that is what we promise. If you need all 88 counties, buy the software. It has no monthly limit, and the whole state is more than the 4,000-report license covers."}}, {"@type": "Question", "name": "Where does the data come from?", "acceptedAnswer": {"@type": "Answer", "text": "Ohio’s official public crash report portal, run by the Ohio Department of Public Safety. These are the same OH-1 reports anyone can request. A person clears the CAPTCHA on every search; nothing gets around the state’s controls. Reports show up as police agencies file them, sometimes days after the crash, so each weekly search looks back two weeks. A report filed later than that can be missed. Here is how to pull one yourself."}}, {"@type": "Question", "name": "How many leads should we expect?", "acceptedAnswer": {"@type": "Answer", "text": "Northeast Ohio had 1,506 people hurt and not charged in crashes during October 2026, from 1,160 reports. That is our largest metro. The others are smaller, and every month is different."}}, {"@type": "Question", "name": "Is there a contract on the metro package?", "acceptedAnswer": {"@type": "Answer", "text": "It runs month to month and is billed at the start of each month. Either of us can end it with 30 days’ notice."}}, {"@type": "Question", "name": "Can another firm buy the same metro?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The metro package is not exclusive to one firm."}}, {"@type": "Question", "name": "Are phone numbers and emails included?", "acceptedAnswer": {"@type": "Answer", "text": "Not by default, because they are rarely printed on a crash report. You can add them for the leads you choose. On the software you can connect your own People Data Labs account and pay them directly. Or we handle it and bill what you use, with a small monthly minimum in months you use it, up to the limit you set."}}, {"@type": "Question", "name": "What does it cost to run if we own it?", "acceptedAnswer": {"@type": "Answer", "text": "Only the AI: about 0.2¢ for each injury report it reads, billed by Anthropic to your own account. That is usually a few dollars a month. A rules-only mode costs nothing. Fixes for changes to the state’s site are included for 60 days. After that we quote them."}}, {"@type": "Question", "name": "What about solicitation rules?", "acceptedAnswer": {"@type": "Answer", "text": "You are responsible for how you use the data, including the Ohio Rules of Professional Conduct and any privacy or marketing law that applies. We provide data and software, not legal advice. We can build filters, holds and suppression lists to fit your policy."}}]}
   </script>
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 </head>
@@ -593,600 +381,273 @@
   </div>
 </div>
 
-  <main class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="index.html">Home</a> &rsaquo; <a href="software.html">TES Software</a> &rsaquo; <span>Ohio Crash Report Analysis Tool</span>
-    </nav>
-
+  <main>
     <section class="hero">
-      <div>
-        <a class="pill" href="#whats-new"><b>New</b> Version 1.3: contact enrichment, a map dashboard and AI at about 0.2&cent; a report</a>
-        <h1>Ohio crash report <span class="grad">leads for law firms</span></h1>
-        <p class="lead">
-          Software that turns Ohio's official OH-1 crash reports into a clean, de-duplicated <strong>audience of crash-involved
-          people</strong>: name, mailing address, injury, county, agency and crash date. Built for <strong>personal-injury law
-          firms and injury-care practices</strong> that would rather <strong>own</strong> the pipeline than rent a broker's spreadsheet.
-        </p>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="#get-started">Start your free trial</a>
-          <a class="btn btn-secondary" href="#pricing">See pricing</a>
-          <a class="btn btn-ghost" href="#film"><i class="fa-solid fa-circle-play"></i> Watch it run</a>
+      <div class="in">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> &rsaquo; <a href="software.html">TES Software</a> &rsaquo; Ohio Crash Report Analysis Tool</nav>
+        <div class="hero-g">
+          <div>
+            <h1>Ohio crash report leads <span>for law firms, every week</span></h1>
+            <p class="say">Pick your metro. Each week we search its counties for new injury crashes, State Patrol included, and send you the people who were hurt: name, mailing address, injury and the report itself.</p>
+            <div class="hero-act">
+              <a class="btn" href="#get-started">Get My Metro</a>
+              <a class="more-link" href="#pricing">Compare the three ways to buy</a>
+            </div>
+          </div>
+          <div class="map" role="group" aria-label="Choose a metro">
+            <svg viewBox="32 34 742 800" aria-hidden="true" focusable="false"><path class="m-off" d="M291 652L386 660L391 651L394 616L392 593L360 592L349 585L305 582L285 614L284 638L290 643ZM507 527L570 529L571 511L570 495L564 489L565 444L488 441L485 485L479 495L491 500L490 513L494 517L503 517ZM304 780L322 781L330 770L345 758L366 752L372 783L381 791L392 782L389 769L400 763L401 754L407 748L409 730L393 728L390 725L391 711L382 706L317 705L309 694L304 693ZM545 598L544 624L553 636L565 637L568 649L576 637L592 637L596 631L597 619L611 607L617 610L624 621L652 610L659 600L669 595L683 574L679 568L646 568L640 563L629 565L610 556L605 567L588 565L569 567L566 572L568 587L565 590L551 588ZM227 774L236 778L244 766L263 763L272 770L288 773L295 784L301 784L304 780L304 693L296 685L284 682L235 692ZM379 259L332 261L282 259L281 222L283 203L376 203ZM284 682L235 692L204 690L201 687L202 642L212 644L218 635L250 611L285 614L284 638L290 643L291 652ZM581 427L628 429L629 412L639 406L640 381L640 355L630 349L631 334L606 331L576 337L573 340L573 376L566 380L566 393L582 399ZM393 417L435 419L441 424L485 424L488 378L487 355L481 351L477 354L461 354L457 357L413 356L410 359L410 399L407 402L393 402ZM488 441L565 444L573 440L573 431L581 427L582 399L566 393L566 380L488 378L485 424ZM647 503L718 508L729 491L732 456L737 450L736 440L705 438L648 439L646 486ZM646 486L627 486L606 499L592 499L586 511L571 511L570 495L564 489L565 444L573 440L573 431L581 427L628 429L632 438L648 439ZM474 650L563 656L568 649L565 637L553 636L544 624L545 598L513 595L510 592L510 575L492 575L491 591L474 593L471 596L469 612L469 629L475 635ZM204 275L170 278L164 287L129 287L128 279L119 274L119 259L129 255L131 220L148 219L206 221ZM421 731L421 742L424 745L434 745L440 754L440 763L443 766L456 766L459 769L459 784L472 788L486 787L493 780L491 755L485 741L497 731L497 718L505 702L500 695L467 693L464 690L447 688L443 726L440 729L424 728ZM182 416L216 419L227 424L258 425L264 367L203 358L188 359L183 371ZM281 365L264 367L203 358L203 335L206 297L265 297L268 300L268 320L281 328ZM47 396L107 396L110 325L106 315L49 314ZM304 693L309 694L317 705L382 706L386 660L291 652L284 682L296 685ZM640 563L646 568L679 568L683 574L698 561L710 557L712 544L717 538L712 524L719 516L718 508L647 503L634 507L634 537L640 543ZM464 690L467 693L500 695L505 702L515 693L529 700L534 708L531 720L536 724L542 723L551 711L561 712L559 700L562 691L556 681L565 673L563 656L474 650L467 654ZM472 788L470 809L464 819L448 821L430 828L421 827L413 812L397 795L384 794L381 791L392 782L389 769L400 763L401 754L407 748L409 730L421 731L421 742L424 745L434 745L440 754L440 763L443 766L456 766L459 769L459 784ZM118 324L144 325L151 332L164 332L168 335L203 335L206 297L204 275L170 278L164 287L129 287L128 293L119 299ZM488 378L566 380L573 376L573 340L576 337L574 330L496 330L481 333L481 351L487 355ZM250 611L285 614L305 582L306 544L241 539L237 574L252 579ZM53 161L131 162L132 150L125 141L122 100L56 101L52 114ZM447 688L464 690L467 654L474 650L475 635L469 629L469 612L435 610L429 615L394 616L391 651L425 656L431 665L443 665L447 669ZM111 431L177 435L182 416L183 371L130 370L127 373L127 389L124 392L114 392L110 397ZM409 730L421 731L424 728L440 729L443 726L447 688L447 669L443 665L431 665L425 656L391 651L386 660L382 706L391 711L390 725L393 728ZM177 467L263 474L267 452L267 430L258 425L227 424L216 419L182 416L177 435ZM50 257L119 259L129 255L131 220L127 210L114 210L108 200L52 200ZM640 563L629 565L610 556L605 567L588 565L589 553L579 546L579 533L570 529L571 511L586 511L592 499L606 499L627 486L646 486L647 503L634 507L634 537L640 543ZM510 575L510 592L513 595L545 598L551 588L565 590L568 587L566 572L569 567L588 565L589 553L579 546L579 533L570 529L507 527L505 534L514 540L513 569ZM148 219L131 220L127 210L114 210L108 200L52 200L53 161L131 162L146 163L149 166ZM118 324L110 325L106 315L49 314L50 257L119 259L119 274L128 279L129 287L128 293L119 299ZM107 396L110 397L114 392L124 392L127 389L127 373L130 370L183 371L188 359L203 358L203 335L168 335L164 332L151 332L144 325L118 324L110 325ZM332 323L281 328L268 320L268 300L265 297L266 282L272 276L275 263L282 259L332 261ZM640 381L694 381L697 356L707 350L708 343L707 337L697 331L697 319L694 316L669 315L649 316L644 320L644 329L640 333L631 334L630 349L640 355ZM705 438L648 439L632 438L628 429L629 412L639 406L640 381L694 381L707 385ZM310 380L346 382L347 375L358 367L358 339L361 336L371 336L374 333L374 324L332 323L281 328L281 365L306 366ZM705 438L736 440L754 405L750 384L754 369L741 346L708 343L707 350L697 356L694 381L707 385ZM332 323L374 324L396 321L396 261L379 259L332 261Z"/><g class="mt on" data-m="ne"><path data-n="Ashland" d="M481 351L477 354L461 354L461 321L454 315L454 305L448 298L445 259L444 247L447 244L461 243L487 244L488 257L495 261L496 330L481 333Z"/><path data-n="Ashtabula" d="M760 145L681 146L677 100L677 68L751 40L756 41L759 53Z"/><path data-n="Columbiana" d="M708 343L741 346L745 340L755 340L766 332L763 276L715 277L709 271L703 271L693 278L669 278L669 315L694 316L697 319L697 331L707 337Z"/><path data-n="Cuyahoga" d="M536 197L568 198L585 196L583 184L586 181L616 181L615 134L602 133L597 119L560 148L522 148L521 178L536 184Z"/><path data-n="Erie" d="M378 195L458 197L458 164L454 163L440 172L430 172L415 164L401 149L395 154L378 153L359 159L362 165L373 164L376 167Z"/><path data-n="Geauga" d="M679 180L616 181L615 134L628 132L634 117L661 115L662 103L665 100L677 100L681 146Z"/><path data-n="Huron" d="M445 259L396 261L379 259L376 203L378 195L458 197L461 243L447 244L444 247Z"/><path data-n="Lake" d="M597 119L602 133L615 134L628 132L634 117L661 115L662 103L665 100L677 100L677 68L638 88L630 89L611 103Z"/><path data-n="Lorain" d="M461 243L487 244L488 231L491 228L501 228L508 214L517 214L523 198L536 197L536 184L521 178L522 148L519 144L512 143L487 152L472 162L458 164L458 197Z"/><path data-n="Mahoning" d="M763 276L715 277L709 271L703 271L693 278L669 278L668 260L682 256L683 227L762 225Z"/><path data-n="Medina" d="M568 259L495 261L488 257L487 244L488 231L491 228L501 228L508 214L517 214L523 198L536 197L568 198Z"/><path data-n="Portage" d="M617 259L668 260L682 256L683 227L679 180L616 181Z"/><path data-n="Richland" d="M461 354L457 357L413 356L413 325L410 322L396 321L396 261L445 259L448 298L454 305L454 315L461 321Z"/><path data-n="Stark" d="M631 334L606 331L576 337L574 330L576 277L610 278L613 275L613 263L617 259L668 260L669 278L669 315L649 316L644 320L644 329L640 333Z"/><path data-n="Summit" d="M617 259L613 263L613 275L610 278L576 277L575 263L568 259L568 198L585 196L583 184L586 181L616 181Z"/><path data-n="Trumbull" d="M762 225L683 227L679 180L681 146L760 145Z"/><path data-n="Wayne" d="M496 330L574 330L576 277L575 263L568 259L495 261Z"/></g><g class="mt" data-m="co"><path data-n="Delaware" d="M323 446L389 450L393 417L393 402L365 399L361 387L350 386L346 382L310 380L309 420L313 424L321 425Z"/><path data-n="Fairfield" d="M454 553L439 552L432 564L417 563L413 571L397 572L394 575L380 574L377 571L378 522L384 512L383 492L387 490L440 495L439 510L450 515L451 530L457 536Z"/><path data-n="Franklin" d="M310 518L378 522L384 512L383 492L387 490L389 450L323 446L322 451L315 455L315 463L309 468L307 475L311 488L308 496Z"/><path data-n="Hocking" d="M469 612L435 610L429 615L394 616L392 593L394 575L397 572L413 571L417 563L432 564L439 552L454 553L458 566L471 566L478 573L492 575L491 591L474 593L471 596Z"/><path data-n="Licking" d="M479 495L440 495L387 490L389 450L393 417L435 419L441 424L485 424L488 441L485 485Z"/><path data-n="Madison" d="M241 539L306 544L310 518L308 496L311 488L307 475L309 468L315 463L315 455L267 452L263 474L252 523L248 527L241 527Z"/><path data-n="Morrow" d="M346 382L350 386L361 387L365 399L393 402L407 402L410 399L410 359L413 356L413 325L410 322L396 321L374 324L374 333L371 336L361 336L358 339L358 367L347 375Z"/><path data-n="Perry" d="M510 575L492 575L478 573L471 566L458 566L454 553L457 536L451 530L450 515L439 510L440 495L479 495L491 500L490 513L494 517L503 517L507 527L505 534L514 540L513 569Z"/><path data-n="Pickaway" d="M305 582L349 585L360 592L392 593L394 575L380 574L377 571L378 522L310 518L306 544Z"/><path data-n="Union" d="M267 452L315 455L322 451L323 446L321 425L313 424L309 420L310 380L306 366L281 365L264 367L258 425L267 430Z"/></g><g class="mt" data-m="ci"><path data-n="Brown" d="M169 745L186 743L198 748L217 772L227 774L235 692L204 690L201 687L202 642L181 640Z"/><path data-n="Butler" d="M39 625L76 624L120 628L124 577L119 571L119 565L101 564L98 568L41 568Z"/><path data-n="Clermont" d="M123 689L125 700L136 716L137 734L160 745L169 745L181 640L178 638L136 634L127 643L131 653Z"/><path data-n="Clinton" d="M181 640L202 642L212 644L218 635L250 611L252 579L237 574L184 571L178 638Z"/><path data-n="Hamilton" d="M136 634L127 643L131 653L123 689L107 684L99 669L92 674L85 673L78 678L72 678L62 672L55 663L49 663L43 669L39 668L39 625L76 624L120 628L132 630Z"/><path data-n="Warren" d="M136 634L178 638L184 571L162 566L119 565L119 571L124 577L120 628L132 630Z"/></g><g class="mt" data-m="da"><path data-n="Clark" d="M173 508L206 514L213 521L241 527L248 527L252 523L263 474L177 467L172 502Z"/><path data-n="Darke" d="M110 491L100 493L44 491L47 396L107 396L110 397L111 431Z"/><path data-n="Greene" d="M184 571L237 574L241 539L241 527L213 521L206 514L173 508L165 517L162 566Z"/><path data-n="Miami" d="M110 491L151 492L158 501L172 502L177 467L177 435L111 431Z"/><path data-n="Montgomery" d="M119 565L162 566L165 517L173 508L172 502L158 501L151 492L110 491L100 493L101 564Z"/><path data-n="Preble" d="M101 564L98 568L41 568L44 491L100 493Z"/></g><g class="mt" data-m="to"><path data-n="Fulton" d="M132 150L205 151L207 98L122 100L125 141Z"/><path data-n="Hancock" d="M206 297L265 297L266 282L272 276L275 263L282 259L281 222L206 221L204 275Z"/><path data-n="Henry" d="M148 219L206 221L208 166L205 151L132 150L131 162L146 163L149 166Z"/><path data-n="Lucas" d="M205 151L208 166L228 155L235 142L250 133L256 124L283 124L320 120L300 104L283 104L275 96L207 98Z"/><path data-n="Ottawa" d="M401 149L395 154L378 153L359 159L299 158L293 149L284 149L283 124L320 120L337 123L350 138L359 143L369 142L372 133L380 130L386 137L396 137L400 141Z"/><path data-n="Sandusky" d="M283 203L376 203L378 195L376 167L373 164L362 165L359 159L299 158L293 149L284 149Z"/><path data-n="Wood" d="M206 221L281 222L283 203L284 149L283 124L256 124L250 133L235 142L228 155L208 166Z"/></g><path class="m-edge" d="M122 100L125 141L132 150M401 149L395 154L378 153L359 159M132 150L131 162M359 159L362 165L373 164L376 167L378 195M131 162L146 163L149 166L148 219M378 195L376 203M283 203L376 203M283 203L281 222M376 203L379 259M148 219L206 221M206 221L204 275M281 222L282 259M282 259L275 263L272 276L266 282L265 297M379 259L396 261M396 261L396 321M204 275L206 297M206 297L265 297M669 315L649 316L644 320L644 329L640 333L631 334M669 315L694 316L697 319L697 331L707 337L708 343M396 321L374 324M396 321L410 322L413 325L413 356M374 324L374 333L371 336L361 336L358 339L358 367L347 375L346 382M496 330L481 333L481 351M496 330L574 330M574 330L576 337M631 334L606 331L576 337M708 343L741 346M481 351L477 354L461 354M461 354L457 357L413 356M413 356L410 359L410 399L407 402L393 402M281 365L306 366L310 380M281 365L264 367M264 367L258 425M310 380L346 382M47 396L107 396M107 396L110 397M110 397L111 431M393 402L393 417M393 417L435 419L441 424L485 424M485 424L488 441M258 425L267 430L267 452M111 431L177 435M177 435L177 467M488 441L485 485L479 495M267 452L263 474M177 467L263 474M263 474L252 523L248 527L241 527M479 495L491 500L490 513L494 517L503 517L507 527M507 527L505 534L514 540L513 569L510 575M241 527L241 539M241 539L306 544M241 539L237 574M306 544L305 582M101 564L119 565M101 564L98 568L41 568M119 565L162 566M162 566L184 571M184 571L237 574M237 574L252 579L250 611M510 575L492 575M492 575L491 591L474 593L471 596L469 612M305 582L349 585L360 592L392 593M392 593L394 616M250 611L218 635L212 644L202 642M469 612L435 610L429 615L394 616M202 642L201 687L204 690L235 692M235 692L227 774"/></svg>
+            <button class="m-b m-ne" type="button" data-m="ne" aria-pressed="true">Cleveland</button>
+            <button class="m-b m-to" type="button" data-m="to" aria-pressed="false">Toledo</button>
+            <button class="m-b m-co" type="button" data-m="co" aria-pressed="false">Columbus</button>
+            <button class="m-b m-da" type="button" data-m="da" aria-pressed="false">Dayton</button>
+            <button class="m-b m-ci" type="button" data-m="ci" aria-pressed="false">Cincinnati</button>
+          </div>
         </div>
-        <div class="stats">
-          <div class="stat"><b>~0.2&cent;</b><span>AI cost to read a report</span></div>
-          <div class="stat"><b>2,500&times;</b><span>cheaper than buying reports retail</span></div>
-          <div class="stat"><b>88</b><span>Ohio counties, plus agency search</span></div>
-          <div class="stat"><b>$0</b><span>per-record fee, because you own it</span></div>
+        <div class="pick" aria-live="polite">
+          <h2 id="pickName">Cleveland and Northeast Ohio</h2>
+          <p class="pick-c" id="pickList">All 17 counties: Ashland, Ashtabula, Columbiana, Cuyahoga, Erie, Geauga, Huron, Lake, Lorain, Mahoning, Medina, Portage, Richland, Stark, Summit, Trumbull and Wayne, plus State Patrol crashes in every one of them.</p>
+          <div class="pick-p"><b>$495</b> a month, plus tax<br><a class="btn" href="#get-started" id="pickGo">Get Cleveland</a></div>
         </div>
       </div>
-      <figure class="shot hero-shot">
-        <div class="frame">
-          <img src="assets/crash/lead-dashboard.webp" alt="Ohio Crash List lead dashboard: filters, summary tiles, an Ohio map shaded by leads per county with a county ranking, a leads-per-day chart stacked by injury, and a breakdown of who the leads are." width="1500" height="1208" fetchpriority="high" decoding="async">
-        </div>
-        <figcaption><span class="tag">The output</span>A live lead map, leads per day and who the leads are. Every number follows the filters. <em>Real client data; personal details are not shown.</em></figcaption>
-      </figure>
     </section>
 
-    <section class="sec" id="film">
-      <div class="sec-head center">
-        <span class="kicker">One-minute film</span>
-        <h2>See a real scan from start to finish</h2>
-        <p class="lead">Pick counties, clear one CAPTCHA, let the AI read the reports, then work the leads on the dashboard and add their phones and emails.</p>
+    <section class="band sect" id="fields">
+      <div class="in">
+        <div class="arr">
+          <figure class="paper">
+            <img src="assets/crash/oh1-report.webp" width="880" height="1139" loading="lazy" decoding="async" alt="Page one of a real Ohio OH-1 traffic crash report from the Cleveland Police Department, with the officers' details blurred">
+          </figure>
+          <div>
+            <h2 class="big-h">A five-page report in. <span>One clean line per person out.</span></h2>
+            <dl class="rec">
+              <div><dt>Who</dt><dd>Name, age, and whether they were driving, riding or on foot</dd></div>
+              <div><dt>Where to write</dt><dd>The mailing address printed on the report</dd></div>
+              <div><dt>How badly hurt</dt><dd>The officer&rsquo;s injury rating: possible, minor or serious</dd></div>
+              <div><dt>The crash</dt><dd>Date, county, police agency and report number</dd></div>
+              <div><dt>The proof</dt><dd>The report itself, one click from every name</dd></div>
+            </dl>
+            <p class="say rec">Each week you get a private download link with the new leads as a spreadsheet and their report PDFs. Drivers charged with an offense are left out, and people you already have are not sent again.</p>
+          </div>
+        </div>
+        <figure class="dash">
+          <div class="dash-h">
+            <h3>All of it also lands on a live dashboard.</h3>
+            <p class="say">It opens in any browser. Click a county, an injury level or a date range and the whole page follows. Export what you see for your mail house, CRM or ad platform.</p>
+          </div>
+          <img src="assets/crash/lead-map.webp" srcset="assets/crash/lead-map-760.webp 760w, assets/crash/lead-map.webp 1456w" sizes="(max-width:1280px) 90vw, 1136px" width="1456" height="933" loading="lazy" decoding="async" alt="The lead dashboard for Northeast Ohio in October 2026: 17 counties shaded by leads, a ranking led by Cuyahoga with 574, leads per day by injury level, and who the leads are">
+          <figcaption><b>Real numbers: 1,506 people were hurt and not charged in Northeast Ohio crashes in October 2026.</b> Other metros are smaller, and every month is different. No personal details are shown.</figcaption>
+        </figure>
       </div>
-      <figure class="shot film film-wrap" id="crashFilmBox">
-        <div class="film-edge">
+    </section>
+
+    <section class="sect" id="pricing">
+      <div class="in">
+        <h2 class="big-h">Same crashes, three ways to buy. <span>Only one does the work for you.</span></h2>
+        <table class="jobs">
+          <caption class="sr-only">What each option costs and who does each job</caption>
+          <colgroup><col class="c0"><col class="c1"><col><col></colgroup>
+          <thead><tr>
+            <td></td>
+            <th scope="col" class="best"><span class="j-n">Metro Package</span><span class="j-p">$495 <small>a month</small></span><span class="j-w">We clear the CAPTCHAs, run the scans and send you the leads. Month to month.</span><a class="btn j-go" href="#get-started">Get My Metro</a></th>
+            <th scope="col"><span class="j-n">Own It</span><span class="j-p">$3,995 <small>once</small></span><span class="j-w">Your staff runs the software, on your own Claude account, with no monthly fee to us.</span><a class="more-link j-go" href="#get-started" data-want="Own It ($3,995 once)">Ask to own it</a></th>
+            <th scope="col"><span class="j-n">License It</span><span class="j-p">$199 <small>a month</small></span><span class="j-w">The same software on a meter, AI included. Your staff runs it. Stop any time.</span><a class="more-link j-go" href="#trial">Try it free</a></th>
+          </tr></thead>
+          <tbody class="j-more"><tr><td colspan="4"><button type="button" class="more-link" id="jobsMore" aria-expanded="false" aria-controls="jobsRows">Compare every detail</button></td></tr></tbody>
+          <tbody id="jobsRows">
+            <tr><th scope="row">Clear a CAPTCHA for every county, every week</th><td class="best" data-c="Metro">We do</td><td data-c="Own It">Your staff</td><td data-c="License">Your staff</td></tr>
+            <tr><th scope="row">Run the scans and check the results</th><td class="best" data-c="Metro">We do</td><td data-c="Own It">Your staff</td><td data-c="License">Your staff</td></tr>
+            <tr><th scope="row">Export and organize the leads</th><td class="best" data-c="Metro">We do</td><td data-c="Own It">Your staff</td><td data-c="License">Your staff</td></tr>
+            <tr><th scope="row">Pay for the AI that reads each report</th><td class="best" data-c="Metro">Included</td><td data-c="Own It">Your own Claude account, about 0.2&cent; a report</td><td data-c="License">Included</td></tr>
+            <tr><th scope="row">Fix it when the state&rsquo;s site changes</th><td class="best" data-c="Metro">We do</td><td data-c="Own It">We do, for 60 days</td><td data-c="License">We do</td></tr>
+            <tr><th scope="row">Where it covers</th><td class="best" data-c="Metro">Your metro, its surrounding counties and State Patrol</td><td data-c="Own It">Any of Ohio&rsquo;s 88 counties</td><td data-c="License">Any of Ohio&rsquo;s 88 counties</td></tr>
+            <tr><th scope="row">How much you get</th><td class="best" data-c="Metro">New injury reports every week, with no limit to track</td><td data-c="Own It">No monthly limit</td><td data-c="License">1,000 reports a month, or 4,000 for $349</td></tr>
+          </tbody>
+          <tfoot><tr>
+            <td class="gap"></td>
+            <td class="best"><a class="btn" href="#get-started">Get My Metro</a></td>
+            <td><a class="more-link" href="#get-started" data-want="Own It ($3,995 once)">Ask to own it</a></td>
+            <td><a class="more-link" href="#trial">Try it free</a></td>
+          </tr></tfoot>
+        </table>
+        <p class="note">All prices are plus applicable sales tax. Yearly licenses save 20%. Northeast Ohio runs about 1,500 injury reports a month, so license 4,000 for a metro that size. Phone numbers and emails are an optional extra on all three.</p>
+      </div>
+    </section>
+
+    <section class="band sect" id="film">
+      <div class="in film-g">
+        <div>
+          <h2 class="big-h">This is the job <span>we take off your desk.</span></h2>
+          <p class="say">Watch one real scan: pick the counties, clear the CAPTCHA, let the AI read, work the leads. Northeast Ohio takes 17 of those searches every week.</p>
+          <p class="say">Have someone on staff for that? License it to start small, or own it if you will run it for years.</p>
+          <a class="more-link" href="#trial">Try it yourself, free for 14 days</a>
+        </div>
+        <figure class="film" id="crashFilmBox">
           <div class="film-frame">
             <video id="crashFilm" controls preload="none" playsinline poster="assets/crash/ohio-crash-tool-film-poster-v2.webp" width="1920" height="1080">
               <source src="assets/crash/ohio-crash-tool-film-v2.mp4" type="video/mp4">
               <track kind="captions" src="assets/crash/ohio-crash-tool-film-v2.vtt" srclang="en" label="English">
               Your browser does not play this video. <a href="assets/crash/ohio-crash-tool-film-v2.mp4">Download it (MP4, 14 MB)</a>.
             </video>
-            <button class="film-play" type="button" aria-label="Play the one-minute film, with sound">
-              <span class="film-btn" aria-hidden="true"><i class="fa-solid fa-play"></i></span>
-              <span class="film-cta" aria-hidden="true"><b>Watch the film</b><small><i class="fa-solid fa-volume-high"></i> 65 seconds &middot; sound on</small></span>
+            <button class="film-play" type="button" aria-label="Play the film: 65 seconds, with sound">
+              <span><svg viewBox="0 0 58 58" aria-hidden="true"><circle cx="29" cy="29" r="29" fill="#e0b840"/><path d="M23 18l18 11-18 11z" fill="#0d1710"/></svg>65 seconds, with sound</span>
             </button>
           </div>
-        </div>
-        <figcaption><span class="tag">Real data</span>A client's real crash data, with <b>names, street addresses, ZIPs, birth dates and citation numbers redacted</b> and report numbers replaced. The phones and emails in the enrichment step are sample results, also redacted.</figcaption>
-      </figure>
-    </section>
-
-    <section class="sec" id="whats-new">
-      <div class="sec-head center">
-        <span class="kicker">What's new</span>
-        <h2>Two months in, it does <span class="grad">a lot more</span> than make a list</h2>
-        <p class="lead">It shipped in August as a fast way to turn crash reports into a lead list. Version 1.3.6 is a full lead desk: it finds the leads, cleans them, maps them, and now finds their phone numbers too.</p>
-      </div>
-      <div class="evolve">
-        <div class="then">
-          <p class="era">Where it started &middot; August 2026</p>
-          <h3>A scanner and a list</h3>
-          <ul>
-            <li>Search by county or one agency</li>
-            <li>AI reads each report into one record per person</li>
-            <li>A table of leads with county counts</li>
-            <li>Every injured person listed, including cited drivers</li>
-            <li>One Claude model, priced as it ran</li>
-            <li>Names and addresses only</li>
-          </ul>
-        </div>
-        <div class="now-panel">
-          <div class="now-head">
-            <p class="era">Where it is now &middot; Version 1.3.6, October 2026</p>
-            <h3>A lead desk your team works from</h3>
-          </div>
-          <a class="hero-tile" href="#enrich">
-            <span class="ic big"><i class="fa-solid fa-address-book"></i></span>
-            <span class="ht-body">
-              <span class="badge">New</span>
-              <span class="ht-title">Phone and email for the leads you pick</span>
-              <span class="ht-text">Package any filtered audience and enrich it through People Data Labs: mobile numbers and personal emails that also match ad audiences on Facebook, Google and connected TV. A cost preview, a cap on every run, and no one paid for twice.</span>
-              <span class="ht-more">See how enrichment works &rarr;</span>
-            </span>
-            <span class="ht-stat"><b>86%</b><span>of leads matched in testing</span></span>
-          </a>
-          <div class="now-grid">
-            <div class="tile"><span class="ic"><i class="fa-solid fa-map"></i></span><b>A live Ohio map</b><span>Leads shaded by county; click one to filter everything.</span></div>
-            <div class="tile"><span class="ic"><i class="fa-solid fa-user-check"></i></span><b>Cleaner leads</b><span>Drivers charged with an offense are set aside for you.</span></div>
-            <div class="tile"><span class="ic"><i class="fa-solid fa-magnifying-glass"></i></span><b>Find any crash</b><span>Search every report and see everyone on it.</span></div>
-            <div class="tile"><span class="ic"><i class="fa-solid fa-crosshairs"></i></span><b>Sharper targeting</b><span>Single agencies inside a county; export by crash or pull date.</span></div>
-            <div class="tile"><span class="ic"><i class="fa-solid fa-gauge-high"></i></span><b>You set the AI spend</b><span>Haiku 5.5, trimmed text, half-price batching, cost up front.</span></div>
-            <div class="tile"><span class="ic"><i class="fa-solid fa-certificate"></i></span><b>Signed by TES</b><span>Windows shows Tevis Engineering Solutions, LLC as the publisher.</span></div>
-          </div>
-        </div>
-      </div>
-      <div class="nums">
-        <div class="num"><span class="from">~1.5&cent; per report</span><span class="to">~0.2&cent;</span><span>AI cost to read a report, with Haiku 5.5 and trimmed text</span></div>
-        <div class="num"><span class="from">County bar chart</span><span class="to">Live Ohio map</span><span>Hover, click and filter the whole dashboard</span></div>
-        <div class="num"><span class="from">Name and address</span><span class="to">Phone and email</span><span>Optional enrichment for the leads you pick</span></div>
-      </div>
-    </section>
-
-    <section class="sec band" id="how">
-      <div class="split wide-left">
-        <div class="sec-head">
-          <span class="kicker">How it works</span>
-          <h2>From the state's crash portal to a lead list you <span class="gold">own</span></h2>
-          <p class="lead">
-            The tool searches Ohio's official Crash Retrieval portal by county or law-enforcement agency, reads every injury
-            report with AI, leaves out drivers who were charged with an offense, and de-duplicates everyone into a database on
-            your own computer. You only ever solve CAPTCHAs. Everything else is automatic.
-          </p>
-        </div>
-        <div class="notice">
-          <b>Why the one human step?</b> Ohio's portal puts a CAPTCHA on every search so a person, not a bot, makes each
-          request. We <strong>deliberately do not build CAPTCHA-defeating automation</strong>: it is brittle, it works against
-          the site's controls, and it is the wrong exposure for a professional practice. Want it fully unattended? Add a paid,
-          contracted data feed as an upgrade.
-        </div>
-      </div>
-      <ol class="steps">
-        <li><strong>Pick your scope</strong><p>Choose counties on the map or one law-enforcement agency, and a date window.</p></li>
-        <li><strong>Clear one check</strong><p>A staff member clears one quick anti-bot check per search, a few minutes for a multi-county pull.</p></li>
-        <li><strong>Fetch and read</strong><p>The tool pages the results, downloads the injury reports, reads each one into records, and sets aside cited drivers.</p></li>
-        <li><strong>Work the leads</strong><p>De-duplicated leads land on the map dashboard, ready to filter, search, enrich and export.</p></li>
-      </ol>
-    </section>
-
-    <section class="sec" id="capabilities">
-      <div class="sec-head">
-        <span class="kicker">What it does</span>
-        <h2>Everything between a crash report and a call list</h2>
-      </div>
-      <div class="features">
-        <article class="card">
-          <span class="ic"><i class="fa-solid fa-map-location-dot"></i></span>
-          <h3>County and agency search</h3>
-          <p>A clickable map and list of all 88 Ohio counties with presets (NE Ohio, big metros, statewide), or one department's injury crashes statewide.</p>
-        </article>
-        <article class="card">
-          <span class="ic"><i class="fa-solid fa-robot"></i></span>
-          <h3>AI extraction, your way</h3>
-          <p><strong>One record per person</strong> on each report, with name, address, age, gender and injury. Hybrid, rules-only ($0), always-AI, or download now and read later.</p>
-        </article>
-        <article class="card">
-          <span class="ic"><i class="fa-solid fa-gauge-high"></i></span>
-          <h3>You set the AI spend</h3>
-          <p>Pick the Claude model, trim the boilerplate every report repeats (about 54% fewer tokens), or batch at half price. The cost shows before you start.</p>
-        </article>
-        <article class="card">
-          <span class="ic"><i class="fa-solid fa-layer-group"></i></span>
-          <h3>Clean, de-duplicated leads</h3>
-          <p>The same person across several crashes collapses into one entry with full provenance. Drivers charged with an offense are left out automatically.</p>
-        </article>
-        <article class="card">
-          <span class="ic"><i class="fa-solid fa-chart-column"></i></span>
-          <h3>A dashboard that filters itself</h3>
-          <p>Hover a county for its count, click it to filter the whole page. Filter by injury, date window or the latest pull, and export exactly what you see.</p>
-        </article>
-        <article class="card">
-          <span class="ic"><i class="fa-solid fa-magnifying-glass"></i></span>
-          <h3>Find any crash</h3>
-          <p>Search every report by number, name, street, city, agency or date and see everyone on it, with a link to the source PDF.</p>
-        </article>
-        <article class="card new">
-          <span class="ic"><i class="fa-solid fa-address-book"></i></span>
-          <h3>Contact enrichment <span class="badge">New</span></h3>
-          <p>Add phone numbers and emails to the leads <strong>you</strong> pick. Package exactly the audience you want and enrich only that, with a cost cap on every run.</p>
-        </article>
-        <article class="card">
-          <span class="ic"><i class="fa-solid fa-file-pdf"></i></span>
-          <h3>Every lead has a source</h3>
-          <p>Each row links to the OH-1 report it came from, stored in your database, so anyone on your team can check a lead in one click.</p>
-        </article>
-        <article class="card">
-          <span class="ic"><i class="fa-solid fa-shield-halved"></i></span>
-          <h3>Signed and local</h3>
-          <p>Windows shows Tevis Engineering Solutions, LLC as the verified publisher, and your lead database lives on your own computer.</p>
-        </article>
-      </div>
-      <div class="gallery">
-        <figure class="shot">
-          <div class="frame"><img src="assets/crash/app-setup.webp" alt="Ohio Crash Scanner setup screen: crash date range, extraction mode, model and token-saving options, a county list with presets, and an Ohio map with seventeen Northeast Ohio counties selected." width="1222" height="892" loading="lazy" decoding="async"></div>
-          <figcaption><span class="tag">The app</span><b>Pick your scope on a map.</b> Presets or single counties, or switch to one agency. See the cost per report before you press Start.</figcaption>
-        </figure>
-        <figure class="shot">
-          <div class="frame"><img src="assets/crash/app-scan.webp" alt="Ohio Crash Scanner mid-run: extracting party information from Lorain County reports, a progress bar, a log of each county's results, and the AI cost so far." width="1202" height="732" loading="lazy" decoding="async"></div>
-          <figcaption><span class="tag">The run</span><b>It reads every report while you watch.</b> A two-county week read 26 reports for about five cents.</figcaption>
-        </figure>
-        <figure class="shot span-2">
-          <div class="frame"><img src="assets/crash/dashboard-find.webp" alt="Find a crash: a search for Akron on October 8, 2026 returns one Summit County crash with three drivers, their roles, injuries and ages; names and street addresses are redacted." width="1500" height="370" loading="lazy" decoding="async"></div>
-          <figcaption><span class="tag">Find a crash</span><b>One search, everyone on the report.</b> <em>Names, street addresses and ZIPs redacted; report numbers replaced.</em></figcaption>
+          <figcaption>Real client data with names, addresses, birth dates and citation numbers redacted and report numbers replaced. The phones and emails shown are samples.</figcaption>
         </figure>
       </div>
     </section>
 
-    <section class="sec band" id="enrich">
-      <div class="split">
+    <section class="sect" id="enrich">
+      <div class="in enr">
+        <h2 class="big-h">Need a phone number? <span>Add it to the people you pick.</span></h2>
         <div>
-          <div class="sec-head">
-            <span class="kicker">Contact enrichment</span>
-            <h2>Phone and email, <span class="gold">only for the leads you choose</span></h2>
-            <p class="lead">An Ohio crash report gives you a name and a mailing address. It almost never gives you a phone number. Contact enrichment closes that gap through People Data Labs, a third-party identity provider, on a budget you set.</p>
-          </div>
-          <ol class="steps stack">
-            <li><strong>Filter</strong><p>Narrow the dashboard to the leads worth reaching: county, date window, injury level, drivers who were not cited.</p></li>
-            <li><strong>Package</strong><p>One click bundles that exact list and tells you how many are in it, how many were already looked up, and the most it can cost.</p></li>
-            <li><strong>Enrich</strong><p>Each person is looked up at the match confidence you set. Anyone already done is skipped, and the run stops at your cap.</p></li>
-            <li><strong>Reach out</strong><p>Phones and emails land in the dashboard and a contacts export, ready for your CRM, mail house or ad platform.</p></li>
-          </ol>
-        </div>
-        <aside class="match" aria-labelledby="matchHead">
-          <h3 id="matchHead">What a People Data Labs match can include</h3>
-          <p>One match is one record from PDL's Person Base bundle. Fields that are useful for marketing, directly or indirectly:</p>
-          <div class="fgroup">
-            <h4><i class="fa-solid fa-phone"></i> Reach them directly</h4>
-            <p>Call, text or email the people you have chosen.</p>
-            <div class="chips"><code class="in">mobile_phone</code><code class="in">phone_numbers</code><code class="in">recommended_personal_email</code><code class="in">personal_emails</code><code class="in">work_email</code></div>
-          </div>
-          <div class="fgroup">
-            <h4><i class="fa-solid fa-bullseye"></i> Reach them on the platforms they use</h4>
-            <p>Emails and phones double as match keys for Facebook, Google and connected-TV custom audiences. Profile links show where someone is active.</p>
-            <div class="chips"><code>facebook_url</code><code>linkedin_url</code><code>twitter_url</code><code>profiles</code></div>
-          </div>
-          <div class="fgroup">
-            <h4><i class="fa-solid fa-user"></i> Know who they are</h4>
-            <p>Segment and personalize by work and life stage, or build lookalike audiences.</p>
-            <div class="chips"><code>job_title</code><code>job_title_levels</code><code>job_company_name</code><code>industry</code><code>job_company_size</code><code>birth_year</code></div>
-          </div>
-          <div class="fgroup">
-            <h4><i class="fa-solid fa-location-dot"></i> Know where they are</h4>
-            <p>Confirm the mailing address on the report and target by metro.</p>
-            <div class="chips"><code>location_street_address</code><code>location_locality</code><code>location_postal_code</code><code>location_metro</code><code>street_addresses</code></div>
-          </div>
-          <div class="fgroup">
-            <h4><i class="fa-solid fa-signal"></i> Read the signals</h4>
-            <p>Self-reported interests, and a score for how current the profile is.</p>
-            <div class="chips"><code>interests</code><code>activity_score</code></div>
-          </div>
-          <p class="fine">Highlighted fields are in your dashboard and exports today. The rest come back on the same match at no extra credit; ask us if you want any of them added to your export. Contact values need a paid PDL plan.</p>
-        </aside>
-      </div>
-      <div class="stats-row">
-        <div class="stat"><b class="grad">86%</b><span>of crash leads matched to a real person</span></div>
-        <div class="stat"><b class="grad">~1 in 2</b><span>came back with a phone or email at high confidence</span></div>
-        <div class="stat"><b class="grad">$0</b><span>for a lookup that finds no one</span></div>
-      </div>
-      <p class="fine">From our October 2026 test of 99 randomly chosen Northeast Ohio leads. Results vary by county, by how complete each report is, and by the confidence setting you choose.</p>
-      <div class="ways">
-        <div class="way">
-          <h3><i class="fa-solid fa-key"></i> Your own account</h3>
-          <p>Connect your own People Data Labs account in Settings, on any edition. PDL bills you directly at their rates, and your key stays on your computer. PDL charges per <strong>match</strong>, so a lookup that finds no one costs nothing, and with &ldquo;reachable only&rdquo; on, a match counts only when it has a phone or email. PDL&rsquo;s free plan includes up to 100 lookups a month (it confirms contact data exists but hides the values); paid plans that show phones and emails start at $98 a month. <a href="https://www.peopledatalabs.com/pricing/person" target="_blank" rel="noopener">Current PDL pricing</a>.</p>
-        </div>
-        <div class="way">
-          <h3><i class="fa-solid fa-handshake"></i> Let us handle it</h3>
-          <p>Rather not manage another vendor? We enrich your leads through our own data account, right in the app on a subscription, or in your regular delivery on Data as a Service. Billing follows <strong>usage</strong>: you pay for the contact data your leads actually use, plus a modest service fee, and lookups that come back empty cost you nothing. A small monthly minimum applies in months you use it. You set a monthly contact limit, metered against your license, and we never go past it without your OK.</p>
-        </div>
-      </div>
-      <div class="incl-box">
-        <h3>Spend controls on every run</h3>
-        <ul class="ticks cols">
-          <li>You choose every lead, with no blanket enrichment</li>
-          <li>A spending cap on every run</li>
-          <li>Already-enriched people skipped automatically</li>
-          <li>A match-confidence threshold you set (default: high)</li>
-          <li>The cost shown before every run</li>
-          <li>A log of every lookup and credit spent</li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="sec" id="value">
-      <div class="split">
-        <div class="sec-head">
-          <span class="kicker">The math</span>
-          <h2>What it saves vs. <span class="gold">buying Ohio crash reports</span></h2>
-          <p class="lead">Brokers are not defeating the CAPTCHA either. They hold an authorized, contracted pipe into the same records and resell it. You pay only for the AI that <strong>reads</strong> each report, about 0.2&cent;, not for gated access.</p>
-          <p class="fine">Illustrative market ranges for about 1,000 injury reports. At the scale of a typical broker file (thousands of reports), that is tens of thousands of dollars retail versus a few dollars here. More in <a href="blog/ohio-crash-report-leads-for-law-firms.html">buying a list vs. building your own pipeline</a>.</p>
-        </div>
-        <div class="ptable-wrap">
-          <table class="ptable">
-            <thead><tr><th></th><th>Buying reports retail (e.g. BuyCrash)</th><th class="hl">This tool</th></tr></thead>
-            <tbody>
-              <tr><td class="rowlab">Cost to obtain &amp; read 1,000</td><td>$5,000 &ndash; $15,000</td><td class="hl">~$2 in AI</td></tr>
-              <tr><td class="rowlab">Per report</td><td>$5 &ndash; $15</td><td class="hl">~$0.002 (about 0.2&cent;)</td></tr>
-              <tr><td class="rowlab">Exclusivity</td><td>Non-exclusive, resold to competitors</td><td class="hl">Exclusive: you generate &amp; own it</td></tr>
-              <tr><td class="rowlab">Afterward</td><td>You bought copies</td><td class="hl">You own the audience and reuse it freely</td></tr>
-            </tbody>
-          </table>
+          <p class="say">A crash report gives you a name and a mailing address, and rarely a phone or email. We can look those up through People Data Labs for the leads you choose, up to a monthly limit you set.</p>
+          <p class="say">In our October 2026 test of 99 random Northeast Ohio leads, <b>86% matched a real person</b> and about half came back with a phone or email. Results vary by county and by how complete the report is. You pay only for what is found, with a small monthly minimum in months you use it.</p>
         </div>
       </div>
     </section>
-    <section class="sec band" id="pricing">
-      <div class="sec-head">
-        <span class="kicker">Pricing</span>
-        <h2>Three ways to get Ohio crash leads</h2>
-        <p class="lead">Own the software, subscribe to it, or skip the app and just get the data. Every option is validated, so you never pay for junk records, and every option costs a fraction of what the big data channels charge.</p>
-      </div>
-      <div class="models">
-        <div class="model">
-          <h3>Own it</h3>
-          <p class="mprice">$3,995 <small>one-time + tax</small></p>
-          <p>Buy the software outright and run it in-house on <strong>your own AI key</strong>, so you pay for AI at cost with no recurring license fee. Your data never leaves your office. Includes a 60-day portal-change warranty; AI typically runs a few dollars a month.</p>
-          <p class="fit"><b>Best when</b> you want control and the lowest long-run cost.</p>
-        </div>
-        <div class="model">
-          <h3>License it</h3>
-          <p class="mprice">from $199 <small>/ month + tax</small></p>
-          <p>An all-inclusive <strong>subscription</strong> with AI, updates, support and portal-change fixes built in. It always works and stays current, with nothing to maintain. Month-to-month, cancel anytime.</p>
-          <p class="fit"><b>Best when</b> you want it to just work and keep improving.</p>
-        </div>
-        <div class="model">
-          <h3>Data as a Service</h3>
-          <p class="mprice">from $495 <small>/ month + tax</small></p>
-          <p>Never open the app. <strong>We</strong> run it and deliver validated, injury-tagged crashes, with the source report and every party on it, for your counties and agencies, up to twice a week. Add phones and emails, billed on usage.</p>
-          <p class="fit"><b>Best when</b> you just want the data, with no operational lift.</p>
-        </div>
-      </div>
 
-      <h3 class="sub-h">License it: the all-inclusive subscription</h3>
-      <p class="lead">The AI is included, and support, updates, new features and portal-change fixes are all built in. You run the weekly pull (a few minutes); we keep everything behind it running.</p>
-      <div class="plans">
-        <div class="plan">
-          <p class="pname">Starter</p>
-          <p class="price">$199<small>/mo + tax</small></p>
-          <p class="annual">$1,910/yr + tax &middot; save 20%</p>
-          <ul class="spec">
-            <li>1,000 reports a month</li>
-            <li>1&ndash;3 counties or 1 agency</li>
-            <li>Weekly refresh</li>
-            <li>1 user</li>
-            <li>Email support</li>
-          </ul>
-          <button type="button" class="btn btn-secondary" data-buy="starter">Subscribe</button>
-        </div>
-        <div class="plan feat">
-          <span class="ribbon">Most popular</span>
-          <p class="pname">Pro</p>
-          <p class="price">$549<small>/mo + tax</small></p>
-          <p class="annual">$5,270/yr + tax &middot; save 20%</p>
-          <ul class="spec">
-            <li>4,000 reports a month</li>
-            <li>A full region (~15 counties) + 1 agency</li>
-            <li>Twice-weekly refresh</li>
-            <li>Up to 3 users</li>
-            <li>Priority support</li>
-            <li>Custom output format</li>
-          </ul>
-          <button type="button" class="btn btn-primary" data-buy="pro">Subscribe</button>
-        </div>
-        <div class="plan">
-          <p class="pname">Firm / Statewide</p>
-          <p class="price">$1,199<small>/mo + tax</small></p>
-          <p class="annual">$11,510/yr + tax &middot; save 20%</p>
-          <ul class="spec">
-            <li>15,000 reports a month</li>
-            <li>Statewide or unlimited counties + agencies</li>
-            <li>Twice-weekly or faster</li>
-            <li>Unlimited users</li>
-            <li>Phone support</li>
-            <li>Custom integrations &amp; dashboards</li>
-          </ul>
-          <button type="button" class="btn btn-secondary" data-buy="enterprise">Subscribe</button>
-        </div>
-      </div>
-      <div class="incl-box">
-        <h3>Every subscription includes</h3>
-        <ul class="ticks cols">
-          <li>AI usage, on our key, nothing to manage</li>
-          <li>All software updates &amp; new features</li>
-          <li>Portal-change fixes handled for you</li>
-          <li>Support &amp; onboarding / training</li>
-          <li>Setup fee waived on annual prepay</li>
-          <li>Your validated audience, refreshed on cadence</li>
-          <li>Optional contact enrichment: your own People Data Labs account, or ours, billed on usage</li>
-        </ul>
-      </div>
-      <p class="fine">Not sure which counties to start with? See <a href="blog/ohio-crash-reports-by-county.html">how to choose your coverage area</a>. Data as a Service is priced by coverage: 1&ndash;3 counties $495/mo, 4&ndash;10 $1,100, a full region (11&ndash;25) $1,500, statewide from $2,500, or pay per validated crash ($3&ndash;$8). Contact enrichment is an optional add-on, billed on usage (with a small monthly minimum) up to a monthly limit you set. All prices are plus applicable sales tax. Every plan is built to your counties, cadence and budget; <a href="#get-started">request a tailored quote</a>. A 14-day, 100-report free trial is available to evaluate the tool first.</p>
-    </section>
-
-    <section class="sec" id="fields">
-      <div class="split">
+    <section class="band sect" id="faq">
+      <div class="in faq-g">
         <div>
-          <div class="sec-head">
-            <span class="kicker">The record</span>
-            <h2>What data an Ohio crash report gives you</h2>
-            <p class="lead">Every lead is read from the official OH-1 and links back to the full report in your database.</p>
-          </div>
-          <div class="fields">
-            <code>report_number</code><code>crash_date</code><code>county</code><code>agency</code><code>unit / role</code><code>last, first, middle</code><code>date_of_birth</code><code>age</code><code>gender</code><code>street</code><code>city</code><code>state</code><code>ZIP</code><code>injury_code</code><code>injury_description</code><code class="opt">+ optional phone</code><code class="opt">+ optional email</code>
-          </div>
-          <p class="fine">Injury severity: Fatal / Suspected Serious / Suspected Minor / Injury Possible / No Apparent. Our guide to <a href="blog/what-is-in-an-ohio-crash-report.html">what is on an Ohio crash report</a> explains each field and where the severity scale can mislead you.</p>
+          <h2 class="big-h">Before <span>you ask</span></h2>
+          <nav class="guides" aria-label="Guides to Ohio crash reports">
+            <a href="blog/how-to-get-an-ohio-crash-report.html">How to get an Ohio crash report</a>
+            <a href="blog/what-is-in-an-ohio-crash-report.html">What is in an OH-1, field by field</a>
+            <a href="blog/ohio-crash-reports-by-county.html">Ohio crash reports by county</a>
+            <a href="blog/ohio-crash-report-leads-for-law-firms.html">Buying a list or building your own</a>
+          </nav>
         </div>
-        <figure class="shot oh1">
-          <div class="frame"><img src="assets/crash/oh1-report.webp" alt="A sample Ohio OH-1 traffic crash report, page 1, opened from a lead's PDF link." width="905" height="1160" loading="lazy" decoding="async"></div>
-          <figcaption><span class="tag">The source</span><b>The actual report</b> behind every lead, a real public record with the officer's details blurred.</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section class="sec band svc-faq" id="faq" aria-label="Frequently asked questions">
-      <div class="sec-head center">
-        <span class="kicker">FAQ</span>
-        <h2>Frequently asked questions</h2>
-      </div>
-      <div class="faq">
-        <details>
-          <summary>Where does the crash data come from?</summary>
-          <div class="faq-a">From Ohio's own official public Crash Retrieval portal, operated by the Ohio Department of Public Safety. The tool reads the same public OH-1 crash reports anyone can request &mdash; it does not hack, scrape around security, or defeat the site's anti-bot check. A person clears one quick CAPTCHA per search, and everything after that is automated. If you want the manual version of that process, we wrote it up in <a href="blog/how-to-get-an-ohio-crash-report.html">how to get an Ohio crash report</a>.</div>
-        </details>
-        <details>
-          <summary>Are phone numbers and emails included?</summary>
-          <div class="faq-a">Not by default. Phone and email are almost never printed on a crash report, so the base output is an addressable audience (name, mailing address, injury, county, agency, date) &mdash; the same shape as the broker spreadsheets, which sell contacts as a paid &ldquo;append.&rdquo; When you want them, <a href="#enrich">contact enrichment</a> adds phones and emails for only the leads you select. On the software, it runs on your own People Data Labs account: PDL bills you directly, charges only for matches, and you set a cap on every run. On a subscription or Data as a Service, we can handle it for you instead and bill on usage &mdash; the contact data your leads actually use plus a modest service fee &mdash; up to a monthly limit you choose. Either way it is optional; the tool works fully without it. See <a href="blog/what-is-in-an-ohio-crash-report.html">what is actually on an OH-1</a> for the full field list.</div>
-        </details>
-        <details>
-          <summary>How much does it cost to run?</summary>
-          <div class="faq-a">On the own-it option the only per-use cost is AI &mdash; about 0.2&cent; per injury report read, a few dollars a month for a weekly regional pull. The subscription includes the AI in the monthly price. A rules-only mode runs the whole pipeline for $0.</div>
-        </details>
-        <details>
-          <summary>How should we handle compliance?</summary>
-          <div class="faq-a">The tool reads public records through the state's own public portal and respects its controls. What you do with the data afterwards is yours to determine: every field has its own rules about outreach, and they differ by industry and change over time. Do your own due diligence with your own counsel and use the tool inside the policies that govern your practice. We are happy to build filters, suppression lists, and cadence controls that fit whatever those policies turn out to be. Contact enrichment adds phone and email data, which brings outreach rules of its own; the same advice applies, and we&rsquo;ll set the holds and suppression to match.</div>
-        </details>
-      </div>
-    </section>
-
-    <section class="sec reading" id="reading">
-      <div class="sec-head">
-        <span class="kicker">Guides</span>
-        <h2>Working with <span class="gold">Ohio crash report data</span></h2>
-        <p class="lead">Where the records come from, what is on them, and how to scope coverage, whether or not you ever use our software.</p>
-      </div>
-      <div class="reading-grid">
-        <a class="card rcard" href="blog/how-to-get-an-ohio-crash-report.html">
-          <h3>How to Get an Ohio Crash Report (OH-1): Where to Look and How Long It Takes</h3>
-          <p>Where the OH-1 lives, how long it takes to appear, which agency to ask, and what gets redacted before you see it.</p>
-          <span class="rmore">Read the guide &rarr;</span>
-        </a>
-        <a class="card rcard" href="blog/ohio-crash-report-leads-for-law-firms.html">
-          <h3>Ohio Crash Report Leads: Buying a List vs. Building Your Own Pipeline</h3>
-          <p>What you are actually paying a crash-lead broker for, why exclusivity is the real problem, and what it costs to run the pipeline yourself.</p>
-          <span class="rmore">Read the guide &rarr;</span>
-        </a>
-        <a class="card rcard" href="blog/what-is-in-an-ohio-crash-report.html">
-          <h3>What&#39;s Actually in an Ohio Crash Report (OH-1), Field by Field</h3>
-          <p>A walk through the OH-1: crash identifiers, units, person rows, and the injury severity scale. Which fields matter and which are not there at all.</p>
-          <span class="rmore">Read the guide &rarr;</span>
-        </a>
-        <a class="card rcard" href="blog/ohio-crash-reports-by-county.html">
-          <h3>Ohio Crash Reports by County: How to Choose Your Coverage Area</h3>
-          <p>Ohio has 88 counties and hundreds of reporting agencies. Picking coverage by population is the obvious move and usually the wrong one.</p>
-          <span class="rmore">Read the guide &rarr;</span>
-        </a>
-      </div>
-    </section>
-
-    <section class="cta-band" id="get-started">
-      <span class="kicker">Get started</span>
-      <h2>Try it free, or subscribe in a minute</h2>
-      <p>Both are instant and neither needs us to be awake. To buy it outright, pay another way, or set up something bespoke, ask below and you will hear back from the engineer within one business day.</p>
-      <div class="buy-grid">
-        <div class="buy-panel" id="trialPanel">
-        <h3>Start a free trial now</h3>
-        <p class="lede">14 days, 100 report analyses. We email your license key and a sign-in link straight away &mdash; no card, no call.</p>
-        <div class="req-success" id="trialSuccess" style="display:none;">
-          <strong>Check your email.</strong> Your license key and a one-click sign-in link are on the way to <span id="trialEmailEcho"></span>. If it has not arrived in a few minutes, look in spam or call <a href="tel:+12163028486" style="color:#cdeed6;">(216)&nbsp;302&#8209;8486</a>.
+        <div class="faq">
+          <details>
+            <summary>Which counties are in each metro?</summary>
+            <div class="faq-a"><p><b>Cleveland and Northeast Ohio:</b> Ashland, Ashtabula, Columbiana, Cuyahoga, Erie, Geauga, Huron, Lake, Lorain, Mahoning, Medina, Portage, Richland, Stark, Summit, Trumbull and Wayne.</p><p><b>Columbus and Central Ohio:</b> Delaware, Fairfield, Franklin, Hocking, Licking, Madison, Morrow, Perry, Pickaway and Union.</p><p><b>Cincinnati and Southwest Ohio:</b> Brown, Butler, Clermont, Clinton, Hamilton and Warren.</p><p><b>Dayton and the Miami Valley:</b> Clark, Darke, Greene, Miami, Montgomery and Preble.</p><p><b>Toledo and Northwest Ohio:</b> Fulton, Hancock, Henry, Lucas, Ottawa, Sandusky and Wood.</p><p>Somewhere else in Ohio? Tell us the counties and we&rsquo;ll tell you what we can do.</p></div>
+          </details>
+          <details>
+            <summary>Why sell metros instead of the whole state?</summary>
+            <div class="faq-a"><p>The state makes a person clear a CAPTCHA for each county search. A metro is the most ground we can cover well every week, so that is what we promise. If you need all 88 counties, buy the software. It has no monthly limit, and the whole state is more than the 4,000-report license covers.</p></div>
+          </details>
+          <details>
+            <summary>Where does the data come from?</summary>
+            <div class="faq-a"><p>Ohio&rsquo;s official public crash report portal, run by the Ohio Department of Public Safety. These are the same OH-1 reports anyone can request. A person clears the CAPTCHA on every search; nothing gets around the state&rsquo;s controls. Reports show up as police agencies file them, sometimes days after the crash, so each weekly search looks back two weeks. A report filed later than that can be missed. Here is <a href="blog/how-to-get-an-ohio-crash-report.html">how to pull one yourself</a>.</p></div>
+          </details>
+          <details>
+            <summary>How many leads should we expect?</summary>
+            <div class="faq-a"><p>Northeast Ohio had 1,506 people hurt and not charged in crashes during October 2026, from 1,160 reports. That is our largest metro. The others are smaller, and every month is different.</p></div>
+          </details>
+          <details>
+            <summary>Is there a contract on the metro package?</summary>
+            <div class="faq-a"><p>It runs month to month and is billed at the start of each month. Either of us can end it with 30 days&rsquo; notice.</p></div>
+          </details>
+          <details>
+            <summary>Can another firm buy the same metro?</summary>
+            <div class="faq-a"><p>Yes. The metro package is not exclusive to one firm.</p></div>
+          </details>
+          <details>
+            <summary>Are phone numbers and emails included?</summary>
+            <div class="faq-a"><p>Not by default, because they are rarely printed on a crash report. You can add them for the leads you choose. On the software you can connect your own People Data Labs account and pay them directly. Or we handle it and bill what you use, with a small monthly minimum in months you use it, up to the limit you set.</p></div>
+          </details>
+          <details>
+            <summary>What does it cost to run if we own it?</summary>
+            <div class="faq-a"><p>Only the AI: about 0.2&cent; for each injury report it reads, billed by Anthropic to your own account. That is usually a few dollars a month. A rules-only mode costs nothing. Fixes for changes to the state&rsquo;s site are included for 60 days. After that we quote them.</p></div>
+          </details>
+          <details>
+            <summary>What about solicitation rules?</summary>
+            <div class="faq-a"><p>You are responsible for how you use the data, including the Ohio Rules of Professional Conduct and any privacy or marketing law that applies. We provide data and software, not legal advice. We can build filters, holds and suppression lists to fit your policy.</p></div>
+          </details>
         </div>
-        <form class="buy-form" id="trialForm" novalidate>
-          <input type="text" name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <div class="full">
-            <label for="trialEmail">Email</label>
-            <input id="trialEmail" type="email" name="email" required autocomplete="email" placeholder="you@yourfirm.com">
-          </div>
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAAEfjPSABvMOUzIl3" data-theme="dark" data-size="flexible"></div>
-          <div class="buy-error" id="trialError" role="alert"></div>
-          <button type="submit" class="btn btn-primary" id="trialSubmit">Email My Free Trial Key</button>
-          <p class="buy-note">One trial per firm. The 14 days start when you activate, not when we send the key.</p>
-        </form>
       </div>
+    </section>
 
-        <div class="buy-panel" id="buyPanel">
-        <h3>Subscribe</h3>
-        <p class="lede">Choose the Plan and Billing Options below and we'll take you to PayPal to complete the transaction. Your license key is emailed the moment the payment clears.</p>
-        <form class="buy-form" id="buyForm" novalidate>
-          <input type="text" name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+    <section class="sect" id="get-started">
+      <div class="in">
+        <div class="go-g">
           <div>
-            <label for="buyPlan">Plan</label>
-            <select id="buyPlan" name="plan">
-              <option value="starter">Starter</option>
-              <option value="pro" selected>Pro</option>
-              <option value="enterprise">Firm / Statewide</option>
-            </select>
+            <h2 class="big-h">Tell us what you need. <span>Tyler will write back.</span></h2>
+            <p class="say">He&rsquo;s the engineer who built it, and you&rsquo;ll hear from him within one business day. Prefer to talk? Call <a href="tel:+12163028486">(216)&nbsp;302&#8209;8486</a>.</p>
           </div>
           <div>
-            <label for="buyCadence">Billing</label>
-            <select id="buyCadence" name="cadence">
-              <option value="monthly" selected>Monthly</option>
-              <option value="annual">Annually</option>
-            </select>
+            <div class="ok-msg" id="reqSuccess"><b>Thanks, your request is in.</b> We&rsquo;ll reply within one business day. For anything urgent, call <a href="tel:+12163028486">(216)&nbsp;302&#8209;8486</a>.</div>
+            <form id="reqForm" class="f" action="https://formspree.io/f/maqvanal" method="POST" data-send-once data-sent-show="#reqSuccess" data-request="crash">
+              <input type="hidden" name="_subject" value="Ohio Crash Tool: request">
+              <input type="hidden" name="_next" value="https://tevisengineering.com/ohio-crash-report-analysis-tool.html?requested=1">
+              <input type="hidden" name="product" value="Ohio Crash Report Analysis Tool">
+              <input type="text" name="_honeypot" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <div>
+                <label for="reqModel">What you want</label>
+                <select id="reqModel" name="model">
+                  <option value="Metro Package ($495 a month)">Metro Package</option>
+                  <option value="Own It ($3,995 once)">Own It</option>
+                  <option>License, paid by invoice</option>
+                  <option>Not sure yet</option>
+                </select>
+              </div>
+              <div id="metroBox">
+                <label for="reqMetro">Metro</label>
+                <select id="reqMetro" name="metro">
+                  <option data-m="ne">Cleveland and Northeast Ohio</option>
+                  <option data-m="co">Columbus and Central Ohio</option>
+                  <option data-m="ci">Cincinnati and Southwest Ohio</option>
+                  <option data-m="da">Dayton and the Miami Valley</option>
+                  <option data-m="to">Toledo and Northwest Ohio</option>
+                  <option>Somewhere else in Ohio</option>
+                </select>
+              </div>
+              <div><label for="reqName">Name</label><input id="reqName" type="text" name="name" required autocomplete="name"></div>
+              <div><label for="reqFirm">Firm or practice</label><input id="reqFirm" type="text" name="firm" autocomplete="organization"></div>
+              <div class="full"><label for="reqEmail">Email</label><input id="reqEmail" type="email" name="email" required autocomplete="email"></div>
+              <div class="full"><label for="reqCounties">Anything else? (optional)</label><textarea maxlength="3500" id="reqCounties" name="message" rows="3"></textarea></div>
+              <div class="cf-turnstile" data-sitekey="0x4AAAAAAEfjPSABvMOUzIl3" data-theme="dark" data-size="flexible"></div>
+              <button type="submit" class="btn">Send My Request</button>
+            </form>
           </div>
-          <div>
-            <label for="buyEmail">Work email</label>
-            <input id="buyEmail" type="email" name="email" required autocomplete="email" placeholder="you@yourfirm.com">
-          </div>
-          <div>
-            <label for="buyZip">Billing ZIP code</label>
-            <input id="buyZip" type="text" name="zip" required inputmode="numeric" autocomplete="postal-code" maxlength="10" placeholder="44107">
-          </div>
-          <div class="cf-turnstile" data-sitekey="0x4AAAAAAEfjPSABvMOUzIl3" data-theme="dark" data-size="flexible"></div>
-          <div class="buy-error" id="buyError" role="alert"></div>
-          <!-- Rendered from GET /portal-api/public/plans, the same catalog the server
-               charges from, so the quoted figure cannot drift from the invoice. The
-               markup here is only a fallback for a failed fetch. -->
-          <div class="buy-total" id="buyTotal" aria-live="polite">
-            <span class="bt-label">Price</span>
-            <span class="bt-now" id="btNow">$549.00</span>
-            <span class="bt-cycle" id="btCycle">per month, plus applicable sales tax</span>
-          </div>
-          <button type="submit" class="btn btn-primary" id="buySubmit">Continue to PayPal</button>
-          <p class="buy-note">Cancel any time from PayPal. Annual plans bill once for the year.</p>
-        </form>
-      </div>
-      </div>
+        </div>
 
-      <div class="other-buy">
-        <h3>Another way to buy</h3>
-        <p>Not everything fits a card and a checkout. Buying outright, Data as a Service, paying by check, ACH or wire, invoicing on net terms, a purchase order, several seats, or a paid pilot: tell us what you need and we&rsquo;ll set it up by hand.</p>
-        <div class="req-success" id="reqSuccess" style="display:none;">
-        <strong>Thanks &mdash; your request is in.</strong> We&rsquo;ll reply within one business day with a quote, payment details, or whatever the arrangement needs. For anything urgent, call <a href="tel:+12163028486" style="color:#cdeed6;">(216)&nbsp;302&#8209;8486</a>.
-      </div>
-      <form id="reqForm" class="req-form" action="https://formspree.io/f/maqvanal" method="POST" data-send-once data-sent-show="#reqSuccess" data-request="crash">
-        <input type="hidden" name="_subject" value="Ohio Crash Tool — Quote / Custom Arrangement">
-        <input type="hidden" name="_next" value="https://tevisengineering.com/ohio-crash-report-analysis-tool.html?requested=1">
-        <input type="hidden" name="product" value="Ohio Crash Report Analysis Tool">
-        <input type="text" name="_honeypot" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
-        <div>
-          <label for="reqName">Name</label>
-          <input id="reqName" type="text" name="name" required autocomplete="name">
+        <div class="self">
+          <div id="trial">
+            <h3>Try the software free</h3>
+            <p>14 days and 100 reports, on your own Windows PC. We email the key right away. No card.</p>
+            <div class="ok-msg" id="trialSuccess"><b>Check your email.</b> Your license key and a sign-in link are on the way to <span id="trialEmailEcho"></span>. If they have not arrived in a few minutes, look in spam or call <a href="tel:+12163028486">(216)&nbsp;302&#8209;8486</a>.</div>
+            <form class="f" id="trialForm" novalidate>
+              <input type="text" name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <div class="full"><label for="trialEmail">Work email</label><input id="trialEmail" type="email" name="email" required autocomplete="email"></div>
+              <div class="cf-turnstile" data-sitekey="0x4AAAAAAEfjPSABvMOUzIl3" data-theme="dark" data-size="flexible"></div>
+              <div class="buy-error" id="trialError" role="alert"></div>
+              <button type="submit" class="btn" id="trialSubmit">Email My Free Trial Key</button>
+              <p class="note">One trial per firm. The 14 days start when you activate it.</p>
+            </form>
+          </div>
+          <div id="subscribe">
+            <h3>License it now</h3>
+            <p>Pay through PayPal and your key is emailed when the payment clears.</p>
+            <form class="f" id="buyForm" novalidate>
+              <input type="text" name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+              <div>
+                <label for="buyPlan">Reports a month</label>
+                <select id="buyPlan" name="plan">
+                  <option value="starter" selected>1,000 reports, 1 user</option>
+                  <option value="pro">4,000 reports, up to 3 users</option>
+                </select>
+              </div>
+              <div>
+                <label for="buyCadence">Billing</label>
+                <select id="buyCadence" name="cadence">
+                  <option value="monthly" selected>Monthly</option>
+                  <option value="annual">Yearly, save 20%</option>
+                </select>
+              </div>
+              <div><label for="buyEmail">Work email</label><input id="buyEmail" type="email" name="email" required autocomplete="email"></div>
+              <div><label for="buyZip">Billing ZIP code</label><input id="buyZip" type="text" name="zip" required inputmode="numeric" autocomplete="postal-code" maxlength="10"></div>
+              <div class="cf-turnstile" data-sitekey="0x4AAAAAAEfjPSABvMOUzIl3" data-theme="dark" data-size="flexible"></div>
+              <div class="buy-error" id="buyError" role="alert"></div>
+              <!-- Rendered from GET /portal-api/public/plans, the same catalog the server charges
+                   from, so the quoted figure cannot drift from the charge. This is the fallback. -->
+              <div class="buy-total" id="buyTotal" aria-live="polite"><span class="bt-now">$199.00</span><span class="bt-cycle">per month, plus applicable sales tax</span></div>
+              <button type="submit" class="btn" id="buySubmit">Continue to PayPal</button>
+              <p class="note">Cancel any time from PayPal. Yearly plans bill once for the year.</p>
+            </form>
+          </div>
         </div>
-        <div>
-          <label for="reqFirm">Firm / practice</label>
-          <input id="reqFirm" type="text" name="firm" autocomplete="organization">
-        </div>
-        <div>
-          <label for="reqEmail">Email</label>
-          <input id="reqEmail" type="email" name="email" required autocomplete="email">
-        </div>
-        <div>
-          <label for="reqModel">How you'd like to work</label>
-          <select id="reqModel" name="model">
-            <option value="Not sure yet - help me choose">Not sure yet &mdash; help me choose</option>
-            <option value="Own it outright (one-time)">Own it outright (one-time)</option>
-            <option value="Subscription, but invoiced">Subscription, but invoiced (not PayPal)</option>
-            <option value="Data as a service">Data as a service</option>
-            <option value="Multiple seats / firm-wide">Multiple seats or firm-wide</option>
-            <option value="Paid pilot or evaluation">Paid pilot or evaluation</option>
-            <option value="Extended trial">Extended or supervised trial</option>
-            <option value="Something else">Something else</option>
-          </select>
-        </div>
-        <div>
-          <label for="reqPayment">Preferred payment</label>
-          <select id="reqPayment" name="payment_method">
-            <option value="No preference">No preference</option>
-            <option value="Card or PayPal">Card or PayPal</option>
-            <option value="Check">Check</option>
-            <option value="ACH / bank transfer">ACH or bank transfer</option>
-            <option value="Wire">Wire</option>
-            <option value="Invoice, net terms">Invoice on net terms</option>
-            <option value="Purchase order">Purchase order / procurement</option>
-          </select>
-        </div>
-        <div>
-          <label for="reqWhen">Timing</label>
-          <select id="reqWhen" name="timing">
-            <option value="Just exploring">Just exploring</option>
-            <option value="Within a month">Within a month</option>
-            <option value="This week">This week</option>
-            <option value="Budget cycle / specific date">Budget cycle or a specific date</option>
-          </select>
-        </div>
-        <div class="full">
-          <label for="reqCounties">Target counties or agencies (and anything else)</label>
-          <textarea maxlength="3500" id="reqCounties" name="counties" rows="3" placeholder="e.g. Cuyahoga, Summit, Lorain — weekly; or Ohio State Highway Patrol statewide"></textarea>
-        </div>
-        <div class="cf-turnstile full" data-sitekey="0x4AAAAAAEfjPSABvMOUzIl3" data-theme="dark" data-size="flexible"></div>
-        <button type="submit" class="btn btn-primary">Send My Request</button>
-      </form>
       </div>
     </section>
   </main>
@@ -1310,14 +771,15 @@
         var el = form.querySelector('[name="cf-turnstile-response"]');
         return el ? el.value : '';
       }
-      function resetChallenge() {
-        // Turnstile tokens are single use; a retry needs a fresh one.
-        if (window.turnstile && window.turnstile.reset) { try { window.turnstile.reset(); } catch (e) {} }
+      function resetChallenge(form) {
+        // Turnstile tokens are single use; a retry needs a fresh one, from this form's own check.
+        var check = form && form.querySelector('.cf-turnstile');
+        if (check && window.turnstile && window.turnstile.reset) { try { window.turnstile.reset(check); } catch (e) {} }
       }
       function showError(box, msg) {
         box.textContent = msg;
         box.style.display = 'block';
-        resetChallenge();
+        if (tokenFrom(box.closest('form'))) resetChallenge(box.closest('form'));
       }
       function post(url, payload) {
         var timeout = new Promise(function(resolve) {
@@ -1344,7 +806,7 @@
           box.style.display = 'none';
           if (!email || email.indexOf('@') < 1) { showError(box, 'Please enter a valid work email.'); return; }
           var token = tokenFrom(tForm);
-          if (!token) { showError(box, 'Still checking that you are human — give it a second and try again.'); return; }
+          if (!token) { showError(box, 'Still checking that you are human. Give it a second and try again.'); return; }
 
           btn.disabled = true; btn.textContent = 'Sending your key…';
           post('/portal-api/public/trial', {
@@ -1355,23 +817,27 @@
             btn.disabled = false; btn.textContent = 'Email My Free Trial Key';
             if (r && r.ok) {
               document.getElementById('trialEmailEcho').textContent = email;
-              document.getElementById('trialSuccess').style.display = 'block';
+              var done = document.getElementById('trialSuccess');
+              done.setAttribute('role', 'status'); done.setAttribute('tabindex', '-1');
+              done.style.display = 'block'; done.style.outline = 'none';
               tForm.style.display = 'none';
+              done.focus({ preventScroll: true }); done.scrollIntoView({ block: 'center' });
               return;
             }
             if (r && r.error === 'trial_already_used') {
-              showError(box, r.message || 'That address has already used its free trial. Subscribe below, or call us.');
+              showError(box, r.message || 'That address has already used its free trial. You can license it on this page, or call (216) 302-8486.');
               return;
             }
             if (r && r.error === 'rate_limited') {
               showError(box, 'That is a lot of attempts from this connection. Please try again later or call (216) 302-8486.');
               return;
             }
+            if (r && r.error === 'challenge_failed') { showError(box, 'The quick human check expired. It has been refreshed, so please press the button again.'); return; }
             if (r && r.error === 'invalid_email') { showError(box, 'That email address does not look right.'); return; }
-            showError(box, 'Something went wrong starting your trial. Please use the quote form below, or call (216) 302-8486.');
+            showError(box, 'Something went wrong starting your trial. Please use the request form above, or call (216) 302-8486.');
           }).catch(function() {
             btn.disabled = false; btn.textContent = 'Email My Free Trial Key';
-            showError(box, 'Could not reach us just now. Please use the quote form below, or call (216) 302-8486.');
+            showError(box, 'Could not reach us just now. Please use the request form above, or call (216) 302-8486.');
           });
         });
       }
@@ -1389,7 +855,7 @@
           var token = tokenFrom(bForm);
           var zip = document.getElementById('buyZip').value.trim();
           if (!/^\d{5}(-?\d{4})?$/.test(zip)) { showError(box, 'Enter your five-digit billing ZIP code.'); return; }
-          if (!token) { showError(box, 'Still checking that you are human — give it a second and try again.'); return; }
+          if (!token) { showError(box, 'Still checking that you are human. Give it a second and try again.'); return; }
 
           btn.disabled = true; btn.textContent = 'Taking you to PayPal…';
           post('/portal-api/public/subscribe', {
@@ -1410,10 +876,11 @@
               showError(box, 'Too many attempts from this connection. Please try again shortly.');
               return;
             }
+            if (r && r.error === 'challenge_failed') { showError(box, 'The quick human check expired. It has been refreshed, so please press the button again.'); return; }
             if (r && r.error === 'invalid_email') { showError(box, 'That email address does not look right.'); return; }
             var ZIPMSG = { bad_zip: 'Enter a five-digit ZIP code.', zip_not_ohio: 'That ZIP code is not in Ohio.', unknown_zip: 'We could not find that ZIP code. Check it, or call (216) 302-8486.', zip_required: 'Enter your billing ZIP code so sales tax can be worked out.' };
             if (r && ZIPMSG[r.error]) { showError(box, ZIPMSG[r.error]); return; }
-            showError(box, 'We could not start checkout just now. Please use the quote form below, or call (216) 302-8486 and we will set it up for you.');
+            showError(box, 'We could not start checkout just now. Please use the request form above, or call (216) 302-8486 and we will set it up for you.');
           }).catch(function() {
             btn.disabled = false; btn.textContent = 'Continue to PayPal';
             showError(box, 'Could not reach us just now. Please call (216) 302-8486.');
@@ -1425,7 +892,7 @@
       //
       // Fetched from /public/plans, which serves the same catalog the server charges
       // from. Hardcoding these figures is how a page ends up quoting $5,720 while PayPal
-      // bills $5,270; deriving them from one source makes that impossible.
+      // bills another; deriving them from one source makes that impossible.
       var PRICES = null;
       var totalEl = document.getElementById('buyTotal');
 
@@ -1435,9 +902,15 @@
       }
 
       function renderTotal() {
-        if (!PRICES || !totalEl) return;
+        if (!totalEl) return;
         var plan = document.getElementById('buyPlan').value;
         var cadence = document.getElementById('buyCadence').value;
+        if (!PRICES) {
+          // The price list has not loaded: the figure in the markup is only right for one choice.
+          var known = plan === 'starter' && cadence === 'monthly';
+          totalEl.textContent = known ? '$199.00 per month, plus applicable sales tax' : 'PayPal shows the exact price before you approve it.';
+          return;
+        }
         var tier = null;
         for (var i = 0; i < PRICES.length; i++) {
           if (PRICES[i].plan === plan && PRICES[i].cadence === cadence) { tier = PRICES[i]; break; }
@@ -1480,20 +953,38 @@
 
       document.getElementById('buyPlan').addEventListener('change', renderTotal);
       document.getElementById('buyCadence').addEventListener('change', renderTotal);
+    })();
 
-      // Tier buttons preselect a plan and bring the checkout panel into view.
-      var buyButtons = document.querySelectorAll('[data-buy]');
-      for (var i = 0; i < buyButtons.length; i++) {
-        buyButtons[i].addEventListener('click', function() {
-          var sel = document.getElementById('buyPlan');
-          if (sel) sel.value = this.getAttribute('data-buy');
-          renderTotal();
-          var panel = document.getElementById('buyPanel');
-          if (panel) panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
-          var em = document.getElementById('buyEmail');
-          if (em) setTimeout(function() { em.focus(); }, 400);
-        });
+    // ---- the metro picker: the map, the line under it and the form agree
+    (function () {
+      var METRO = {"ne": ["Cleveland and Northeast Ohio", "All 17 counties: Ashland, Ashtabula, Columbiana, Cuyahoga, Erie, Geauga, Huron, Lake, Lorain, Mahoning, Medina, Portage, Richland, Stark, Summit, Trumbull and Wayne, plus State Patrol crashes in every one of them."], "co": ["Columbus and Central Ohio", "All 10 counties: Delaware, Fairfield, Franklin, Hocking, Licking, Madison, Morrow, Perry, Pickaway and Union, plus State Patrol crashes in every one of them."], "ci": ["Cincinnati and Southwest Ohio", "All 6 counties: Brown, Butler, Clermont, Clinton, Hamilton and Warren, plus State Patrol crashes in every one of them."], "da": ["Dayton and the Miami Valley", "All 6 counties: Clark, Darke, Greene, Miami, Montgomery and Preble, plus State Patrol crashes in every one of them."], "to": ["Toledo and Northwest Ohio", "All 7 counties: Fulton, Hancock, Henry, Lucas, Ottawa, Sandusky and Wood, plus State Patrol crashes in every one of them."]};
+      var btns = document.querySelectorAll('.m-b'), shapes = document.querySelectorAll('.mt');
+      var sel = document.getElementById('reqMetro'), want = document.getElementById('reqModel');
+      function each(list, fn) { Array.prototype.forEach.call(list, fn); }
+      function choose(id, fromForm) {
+        each(btns, function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-m') === id ? 'true' : 'false'); if (b.getAttribute('data-m') === id) document.getElementById('pickGo').textContent = 'Get ' + b.textContent; });
+        each(shapes, function (g) { g.classList.toggle('on', g.getAttribute('data-m') === id); });
+        document.getElementById('pickName').textContent = METRO[id][0];
+        document.getElementById('pickList').textContent = METRO[id][1];
+        if (!fromForm) each(sel.options, function (o) { if (o.getAttribute('data-m') === id) sel.value = o.value; });
       }
+      each(btns, function (b) { b.addEventListener('click', function () { choose(b.getAttribute('data-m')); }); });
+      each(shapes, function (g) { g.addEventListener('click', function () { choose(g.getAttribute('data-m')); }); });
+      sel.addEventListener('change', function () { var id = sel.options[sel.selectedIndex].getAttribute('data-m'); if (id) choose(id, true); });
+      // A link that means one option sets the form to it; the metro buttons set it back.
+      each(document.querySelectorAll('a[href="#get-started"]'), function (a) {
+        a.addEventListener('click', function () { want.value = a.getAttribute('data-want') || want.options[0].value; scope(); });
+      });
+      // Only the metro package and "not sure" have a metro to send.
+      function scope() {
+        var off = /^(Own It|License)/.test(want.value);
+        document.getElementById('metroBox').hidden = off; sel.disabled = off;
+      }
+      want.addEventListener('change', scope); window.addEventListener('pageshow', scope);
+      // On a phone the table's rows wait behind one button.
+      var jobs = document.querySelector('.jobs'), more = document.getElementById('jobsMore');
+      jobs.classList.add('fold');
+      more.addEventListener('click', function () { more.setAttribute('aria-expanded', String(jobs.classList.toggle('open'))); });
     })();
 
     // ---- the film: the big button starts it, the frame comes into view, and how far people watch
@@ -1505,7 +996,7 @@
       function track(name, params) { if (window.tesTrack) window.tesTrack(name, params); }
       // Controls are in the markup for anyone without scripts; with them, the big button starts it and the controls come back once it plays.
       v.removeAttribute('controls');
-      btn.addEventListener('click', function () { var go = v.play(); if (go && go.catch) go.catch(function () {}); });
+      btn.addEventListener('click', function () { v.setAttribute('controls', ''); v.setAttribute('tabindex', '-1'); v.focus({ preventScroll: true }); var go = v.play(); if (go && go.catch) go.catch(function () {}); });
       // The first time it plays, bring the whole frame into view under the sticky bar.
       function inView() {
         var bar = document.querySelector('.tnav-bar'), top = bar ? bar.getBoundingClientRect().bottom : 0;
