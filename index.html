@@ -169,11 +169,7 @@
   @keyframes rvUp { from { transform:translateY(24px); } to { transform:none; } }
 
   /* ---------- Animated gold circuit accent line ---------- */
-  .mh-cl { max-width:360px; margin:0.9rem auto 0; height:18px; }
-  .mh-cl svg { width:100%; height:100%; overflow:visible; }
-  .mh-cl-trace { fill:none; stroke:var(--tes-gold-500); stroke-width:2; stroke-linecap:round; stroke-dasharray:22 200; opacity:0.7; filter:drop-shadow(0 0 3px rgba(200,152,48,0.5)); animation:clFlow 4.5s linear infinite; }
   @keyframes clFlow { from { stroke-dashoffset:222; } to { stroke-dashoffset:0; } }
-  .mh-cl-node { fill:var(--tes-gold-300); transform-box:fill-box; transform-origin:center; filter:drop-shadow(0 0 5px rgba(224,184,64,0.85)); animation:clPulse 3s ease-in-out infinite; }
   @keyframes clPulse { 0%,100% { opacity:0.4; transform:scale(0.7); } 50% { opacity:1; transform:scale(1.25); } }
 
   /* ---------- Shared by the software, services and engineering sections ---------- */
@@ -249,7 +245,6 @@
   @media (max-width:350px) { .dk-phone { width:92px; right:.9rem; } .tome { font-size:9px; right:.8rem; } }
 
   /* ---------- Software showcase ---------- */
-  #services { padding-bottom:3rem; } #services .lead { margin-bottom:0; }
   .sw { position:relative; background:#06100a; border-block:1px solid var(--border-default); }
   .sw-in { max-width:var(--container-wide); margin:0 auto; padding:clamp(3.5rem,7vw,6.5rem) min(5vw,72px) clamp(3rem,6vw,5rem); }
   .sw-head, .en-head { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:1.4rem clamp(2rem,6vw,5rem); align-items:end; }
@@ -257,7 +252,7 @@
 
   .call { margin-top:clamp(2.6rem,5vw,4.2rem); padding-top:clamp(1.8rem,3vw,2.6rem); border-top:3px solid var(--tes-gold-300); }
   .call-top { display:grid; grid-template-columns:minmax(0,1.6fr) minmax(0,1fr); gap:1rem clamp(2rem,6vw,5rem); align-items:start; }
-  .call h4 { font-family:var(--font-display); font-weight:800; font-size:clamp(1.7rem,3.2vw,2.5rem); letter-spacing:-0.02em; line-height:1.05; color:#fff; margin:0; }
+  .call h3 { font-family:var(--font-display); font-weight:800; font-size:clamp(1.7rem,3.2vw,2.5rem); letter-spacing:-0.02em; line-height:1.05; color:#fff; margin:0; }
   .call-who { font-weight:600; color:var(--tes-green-300); margin:.6rem 0 0; } .call-desc { font-size:1.05rem; line-height:1.6; color:#d3e0d5; margin:0; }
   .call-wave { --p:0%; display:grid; grid-template-columns:1fr 1fr; gap:.9rem 2rem; margin-top:clamp(2rem,4vw,3rem); }
   .cap { font-size:clamp(1.05rem,1.5vw,1.25rem); line-height:1.42; font-weight:500; color:#fff; margin:0; transition:opacity .3s; } .cap b { display:block; font:700 .85rem var(--font-display); margin-bottom:.25rem; }
@@ -295,8 +290,8 @@
   .core-head { max-width:44rem; } .core-head p { margin-top:1.1rem; }
   .core-g { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); gap:1.25rem; margin-top:clamp(2rem,4vw,3.2rem); }
   .co { position:relative; overflow:hidden; display:flex; flex-direction:column; border-radius:22px; background:#173224; } .co-web { grid-row:span 2; background:linear-gradient(170deg,#1c4a31,#0f2618 75%); } .co-auto { background:#12281b; } .co-sup { background:#0f2219; }
-  .co-t { padding:clamp(1.4rem,2.4vw,2.2rem); } .co h4 { font-family:var(--font-display); font-weight:800; font-size:clamp(1.45rem,2.3vw,2rem); letter-spacing:-0.02em; line-height:1.1; margin:0; }
-  .co h4 a { color:#fff; text-decoration:none; } .co h4 a::after { content:''; position:absolute; inset:0; z-index:3; } .co h4 a:focus-visible { outline:none; } .co h4 a:focus-visible::after { outline:3px solid var(--tes-gold-300); outline-offset:-4px; border-radius:22px; }
+  .co-t { padding:clamp(1.4rem,2.4vw,2.2rem); } .co h3 { font-family:var(--font-display); font-weight:800; font-size:clamp(1.45rem,2.3vw,2rem); letter-spacing:-0.02em; line-height:1.1; margin:0; }
+  .co h3 a { color:#fff; text-decoration:none; } .co h3 a::after { content:''; position:absolute; inset:0; z-index:3; } .co h3 a:focus-visible { outline:none; } .co h3 a:focus-visible::after { outline:3px solid var(--tes-gold-300); outline-offset:-4px; border-radius:22px; }
   .co p { font-size:1.02rem; line-height:1.6; color:#d3e0d5; margin:.7rem 0 .5rem; }
   .co-web .co-art { position:relative; flex:1; min-height:380px; } .co-portal, .co-mail { position:absolute; height:auto; transition:transform .6s var(--ease-out); }
   .co-portal { left:clamp(1.4rem,2.4vw,2.2rem); top:.4rem; width:104%; max-width:none; border-radius:12px; box-shadow:0 0 0 1px rgba(255,255,255,.14),0 26px 50px rgba(0,0,0,.5); }
@@ -363,7 +358,7 @@
   @media (max-width:720px) { .hx-cat { flex-direction:column; gap:.9rem; margin-top:2.5rem; } .hx-cat-rule { width:100%; flex:0 0 1px; } .hx-cat-link { width:100%; justify-content:center; } }
 
   /* ---------- About ---------- */
-  .about { max-width:840px; margin:0 auto; padding:2rem 5% 3rem; text-align:center; }
+  .about { max-width:840px; margin:0 auto; padding:2rem 5% 3rem; text-align:center; } .sw + .about { padding-top:clamp(4rem,7vw,6rem); }
   .about p.a1 { color:var(--text-body); font-size:1.12rem; line-height:1.8; margin:0 auto 1.25rem; }
   .about p.a2 { color:var(--text-muted); font-size:1.05rem; line-height:1.8; margin-bottom:1.75rem; }
 
@@ -494,12 +489,10 @@
 
   @media (max-width:600px) {
     .section { padding:3.25rem 5% 1rem; }
-    .mh-cl { max-width:240px; }
     .sh h2 { font-size:2rem; }
   }
   @media (prefers-reduced-motion:reduce) {
     .rv, .rv.is-in { opacity:1; transform:none; animation:none; }
-    .mh-cl-trace, .mh-cl-node { animation:none; }
     html { scroll-behavior:auto; }
   }
   </style>
@@ -597,19 +590,56 @@
     </div>
   </div> -->
 
-  <!-- ============ SERVICES ============ -->
-  <section class="section" id="services">
-    <div class="sh"><p class="eyebrow">What we do</p><h2>IT Services and Software in Cleveland</h2><span class="rule"></span></div>
-    <div class="mh-cl"><svg viewBox="0 0 1200 40" preserveAspectRatio="none" aria-hidden="true"><path class="mh-cl-trace" d="M0,20 H150 L180,8 H470 L500,32 H760 L790,12 H1020 L1050,20 H1200"/><circle cx="180" cy="8" r="4" class="mh-cl-node" style="animation-delay:0s"/><circle cx="470" cy="32" r="4" class="mh-cl-node" style="animation-delay:.5s"/><circle cx="760" cy="12" r="4" class="mh-cl-node" style="animation-delay:1s"/><circle cx="1020" cy="20" r="4" class="mh-cl-node" style="animation-delay:1.5s"/></svg></div>
-    <p class="lead">We build and run our own software, and we handle the hands-on technology work that keeps a business moving. Everything is scoped and quoted before a minute is billed.</p>
+  <!-- ---- Core services ---- -->
+  <section class="section core" id="services" aria-labelledby="coreH">
+    <div class="core-head">
+      <h2 class="big-h" id="coreH">The work that keeps <span>you running</span></h2>
+      <p>Three kinds of work make up most of what we do. Each starts with a free intro call and a written scope.</p>
+    </div>
+    <div class="core-g">
+      <article class="co co-web">
+        <div class="co-t"><h3><a href="website_creation.html">Websites</a></h3>
+          <p>A fast site that brings in work, and the working parts behind it when you need them: online payment, customer logins, support requests, quote tools. Then we keep it running, month to month.</p>
+          <span class="more-link" aria-hidden="true">Web &amp; app design <i class="fa-solid fa-arrow-right"></i></span>
+          <small class="co-note">Shown: our own site and customer portal, with a sample client.</small></div>
+        <div class="co-art" aria-hidden="true"><img class="co-portal" src="assets/home/site.webp" srcset="assets/home/site-720.webp 720w, assets/home/site.webp 1120w" sizes="(min-width:861px) 48vw, 90vw" width="1120" height="674" loading="lazy" decoding="async" alt=""><img class="co-mail" src="assets/home/tickets.webp" width="618" height="543" loading="lazy" decoding="async" alt=""></div>
+      </article>
+      <article class="co co-auto" data-go>
+        <div class="co-art" aria-hidden="true"><div class="wk"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><i class="wk-old">3-hour report</i><i class="wk-free">Hours back</i><i class="wk-new"><b class="fa-solid fa-check"></b> Sent</i></div></div>
+        <div class="co-t"><h3><a href="contact.html">Automation</a></h3>
+          <p>The report that takes three hours every Monday does not have to. We find the manual work hiding in your week, script it, and hand the hours back.</p>
+          <span class="more-link" aria-hidden="true">Scope an automation <i class="fa-solid fa-arrow-right"></i></span></div>
+      </article>
+      <article class="co co-sup" data-go>
+        <div class="co-art" aria-hidden="true"><svg viewBox="0 0 520 190"><path class="sp-bad" pathLength="1" d="M10 168 L222 166 L242 84 L262 166 L306 168 L326 52 L346 166 L404 164 L426 12 L448 166 L470 168 L484 100 L498 167 L510 168"/><path class="sp-good" pathLength="1" d="M10 128 H510"/><text x="406" y="22" text-anchor="end" class="sp-l1">Surprise invoices</text><text x="10" y="114" class="sp-l2">One number, every month</text></svg></div>
+        <div class="co-t"><h3><a href="how_support_works.html">Monthly Support</a></h3>
+          <p>One predictable number instead of a surprise invoice after every incident. Remote and on-site across the Cleveland area, from a person who already knows your setup.</p>
+          <span class="more-link" aria-hidden="true">How support works <i class="fa-solid fa-arrow-right"></i></span></div>
+      </article>
+    </div>
 
+    <p class="hx-foot">Not sure which one you need? Tell us what is slow or missing and we will tell you what would fix it. <a href="contact.html">Start there</a>.</p>
+
+    <!-- ---- Full catalog ---- --->
+    <div class="hx-cat">
+      <span class="hx-cat-rule" aria-hidden="true"></span>
+      <a class="hx-cat-link" href="service_catalog.html">
+        <span class="hx-cat-ic" aria-hidden="true"><i class="fa-solid fa-rectangle-list"></i></span>
+        <span class="hx-cat-txt">
+          <strong>The Complete Service Catalog</strong>
+          <span>Every service we offer, in one line sheet</span>
+        </span>
+        <i class="fa-solid fa-arrow-right hx-cat-arrow" aria-hidden="true"></i>
+      </a>
+      <span class="hx-cat-rule" aria-hidden="true"></span>
+    </div>
   </section>
 
   <!-- ---- Software showcase ---- -->
   <section class="sw" id="software" aria-labelledby="swH">
     <div class="sw-in">
       <div class="sw-head">
-        <h3 class="big-h" id="swH">Software we build <span>and run</span></h3>
+        <h2 class="big-h" id="swH">Software we build <span>and run</span></h2>
         <div><p>Working products we designed, host, and support. Put your name on one, or buy it outright instead of renting it forever.</p>
         <a class="more-link" href="software.html">Explore all software <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
       </div>
@@ -617,7 +647,7 @@
       <article class="call" aria-labelledby="spotTitle">
         <div class="call-top">
           <div>
-            <h4 id="spotTitle">AI Receptionist</h4>
+            <h3 id="spotTitle">AI Receptionist</h3>
             <p class="call-who">For trades, offices, salons and shops that miss calls</p>
           </div>
           <p class="call-desc">It picks up every call, day or night, in English or Spanish. It books real appointments and only interrupts you for an emergency.</p>
@@ -669,51 +699,6 @@
       </ul>
 
       <p class="sw-ask">Need something that does not exist yet? <a href="contact.html">Tell us about the job that eats your week <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></p>
-    </div>
-  </section>
-
-  <!-- ---- Core services ---- -->
-  <section class="section core" aria-labelledby="coreH">
-    <div class="core-head">
-      <h3 class="big-h" id="coreH">The work that keeps <span>you running</span></h3>
-      <p>Three kinds of work make up most of what we do. Each starts with a free intro call and a written scope.</p>
-    </div>
-    <div class="core-g">
-      <article class="co co-web">
-        <div class="co-t"><h4><a href="website_creation.html">Websites</a></h4>
-          <p>A fast site that brings in work, and the working parts behind it when you need them: online payment, customer logins, support requests, quote tools. Then we keep it running, month to month.</p>
-          <span class="more-link" aria-hidden="true">Web &amp; app design <i class="fa-solid fa-arrow-right"></i></span>
-          <small class="co-note">Shown: our own site and customer portal, with a sample client.</small></div>
-        <div class="co-art" aria-hidden="true"><img class="co-portal" src="assets/home/site.webp" srcset="assets/home/site-720.webp 720w, assets/home/site.webp 1120w" sizes="(min-width:861px) 48vw, 90vw" width="1120" height="674" loading="lazy" decoding="async" alt=""><img class="co-mail" src="assets/home/tickets.webp" width="618" height="543" loading="lazy" decoding="async" alt=""></div>
-      </article>
-      <article class="co co-auto" data-go>
-        <div class="co-art" aria-hidden="true"><div class="wk"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><i class="wk-old">3-hour report</i><i class="wk-free">Hours back</i><i class="wk-new"><b class="fa-solid fa-check"></b> Sent</i></div></div>
-        <div class="co-t"><h4><a href="contact.html">Automation</a></h4>
-          <p>The report that takes three hours every Monday does not have to. We find the manual work hiding in your week, script it, and hand the hours back.</p>
-          <span class="more-link" aria-hidden="true">Scope an automation <i class="fa-solid fa-arrow-right"></i></span></div>
-      </article>
-      <article class="co co-sup" data-go>
-        <div class="co-art" aria-hidden="true"><svg viewBox="0 0 520 190"><path class="sp-bad" pathLength="1" d="M10 168 L222 166 L242 84 L262 166 L306 168 L326 52 L346 166 L404 164 L426 12 L448 166 L470 168 L484 100 L498 167 L510 168"/><path class="sp-good" pathLength="1" d="M10 128 H510"/><text x="406" y="22" text-anchor="end" class="sp-l1">Surprise invoices</text><text x="10" y="114" class="sp-l2">One number, every month</text></svg></div>
-        <div class="co-t"><h4><a href="how_support_works.html">Monthly Support</a></h4>
-          <p>One predictable number instead of a surprise invoice after every incident. Remote and on-site across the Cleveland area, from a person who already knows your setup.</p>
-          <span class="more-link" aria-hidden="true">How support works <i class="fa-solid fa-arrow-right"></i></span></div>
-      </article>
-    </div>
-
-    <p class="hx-foot">Not sure which one you need? Tell us what is slow or missing and we will tell you what would fix it. <a href="contact.html">Start there</a>.</p>
-
-    <!-- ---- Full catalog ---- --->
-    <div class="hx-cat">
-      <span class="hx-cat-rule" aria-hidden="true"></span>
-      <a class="hx-cat-link" href="service_catalog.html">
-        <span class="hx-cat-ic" aria-hidden="true"><i class="fa-solid fa-rectangle-list"></i></span>
-        <span class="hx-cat-txt">
-          <strong>The Complete Service Catalog</strong>
-          <span>Every service we offer, in one line sheet</span>
-        </span>
-        <i class="fa-solid fa-arrow-right hx-cat-arrow" aria-hidden="true"></i>
-      </a>
-      <span class="hx-cat-rule" aria-hidden="true"></span>
     </div>
   </section>
 
