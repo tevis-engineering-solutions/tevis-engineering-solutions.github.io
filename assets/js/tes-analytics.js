@@ -119,7 +119,7 @@ var TES_TAGS = {
   }, true);
 
   // ---- Clicks ----
-  var CTA = /(?:^|\/)(contact|book|make_ticket|login|engineering-services-cleveland|replacement-parts-cleveland|ai-receptionist|pricing_sheet|service_catalog)\.html|#get-started/;
+  var CTA = /(?:^|\/)(contact|book|make_ticket|login|engineering-services-cleveland|replacement-parts-cleveland|3d-printing-cleveland|ai-receptionist|pricing_sheet|service_catalog)\.html|#get-started/;
   document.addEventListener('click', function (e) {
     var a = e.target.closest && e.target.closest('a[href]');
     if (!a) return;

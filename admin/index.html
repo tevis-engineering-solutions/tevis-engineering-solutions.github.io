@@ -26484,7 +26484,8 @@
       panel.appendChild(mkActions(d));
       panel.appendChild(mkFacts(d));
 
-      var tabs = paneTabs(panel, ['Timeline', 'Details', 'Report card', 'Emails', 'Quotes', 'Appointments'], 'lead');
+      var tabs = paneTabs(panel, ['Timeline', 'Details', 'Report card', 'Emails', 'Quotes', 'Appointments'].concat((d.prints || []).length ? ['Prints'] : []), 'lead');
+      if ((d.prints || []).length) { tabs.count('Prints', d.prints.length); mkPrints(tabs.pane('Prints'), d); }
       tabs.count('Appointments', (d.appointments || []).length);
       (function () {
         var host = tabs.pane('Appointments');
@@ -27211,6 +27212,38 @@
       list('Your own words (in no draft)', df.added, function (a) { return '+ ' + a; });
       list('Cut', df.cut, function (a) { return '− ' + a; });
       list('Reworded', df.edited, function (a) { return '"' + a.draft + '" → "' + a.sent + '"'; });
+    }
+
+    // 3D print requests from 3d-printing-cleveland.html. The files are strangers' files:
+    // they only ever download, and open in the slicer, never here.
+    function mkPrints(p, d) {
+      d.prints.forEach(function (q) {
+        var sec = el('section', 'cust-sec');
+        sec.appendChild(el('h3', null, 'Print request, ' + fmtDate(q.submitted_at)));
+        sec.appendChild(el('div', 'row-sub', ['Quantity ' + q.quantity, q.material, q.delivery + ' (' + q.zip + ')', q.deadline ? 'needed by ' + q.deadline : 'no deadline given'].join(' · ')));
+        sec.appendChild(el('div', 'row-sub', [q.name, q.email, q.phone].filter(Boolean).join(' · ')));
+        var note = el('div', 'row-main', q.details); note.style.whiteSpace = 'pre-wrap'; note.style.margin = '0.6rem 0';
+        sec.appendChild(note);
+        q.files.forEach(function (f) {
+          var rw = el('div', 'row'), left = el('div');
+          left.appendChild(el('div', 'row-main', f.filename));
+          left.appendChild(el('div', 'row-sub', fmtSize(f.size_bytes) + (f.deleted_at ? ' · deleted ' + fmtDate(f.deleted_at) + (f.deleted_by ? ' by ' + f.deleted_by : '') : '')));
+          rw.appendChild(left);
+          if (!f.deleted_at) {
+            var right = el('div', 'cust-badges'), a = el('a', 'doclink', 'Download');
+            a.href = API + '/admin/leads/' + d.lead.id + '/prints/' + f.id;
+            a.setAttribute('aria-label', 'Download ' + f.filename);
+            right.appendChild(a);
+            right.appendChild(licAction('Delete', null, function () {
+              if (!confirm('Delete ' + f.filename + '? The file is gone for good.')) return;
+              mkApi('/prints/' + f.id, 'DELETE', undefined, 'File deleted');
+            }));
+            rw.appendChild(right);
+          }
+          sec.appendChild(rw);
+        });
+        p.appendChild(sec);
+      });
     }
 
     function mkQuotes(p, d) {
