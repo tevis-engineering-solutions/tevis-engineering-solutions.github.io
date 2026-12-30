@@ -289,7 +289,7 @@
   .core { max-width:var(--container-wide); padding-inline:min(5vw,72px); padding-top:clamp(4rem,8vw,7rem); }
   .core-head { max-width:44rem; } .core-head p { margin-top:1.1rem; }
   .core-g { display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,1fr); gap:1.25rem; margin-top:clamp(2rem,4vw,3.2rem); }
-  .co { position:relative; overflow:hidden; display:flex; flex-direction:column; border-radius:22px; background:#173224; } .co-web { grid-row:span 2; background:linear-gradient(170deg,#1c4a31,#0f2618 75%); } .co-auto { background:#12281b; } .co-sup { background:#0f2219; }
+  .co { position:relative; overflow:hidden; display:flex; flex-direction:column; border-radius:22px; background:#173224; } .co-web { grid-row:span 2; background:linear-gradient(170deg,#1c4a31,#0f2618 75%); } .co-auto { background:linear-gradient(165deg,#237a50,#174a31 55%,#12331f); } .co-sup { background:#0f2219; }
   .co-t { padding:clamp(1.4rem,2.4vw,2.2rem); } .co h3 { font-family:var(--font-display); font-weight:800; font-size:clamp(1.45rem,2.3vw,2rem); letter-spacing:-0.02em; line-height:1.1; margin:0; }
   .co h3 a { color:#fff; text-decoration:none; } .co h3 a::after { content:''; position:absolute; inset:0; z-index:3; } .co h3 a:focus-visible { outline:none; } .co h3 a:focus-visible::after { outline:3px solid var(--tes-gold-300); outline-offset:-4px; border-radius:22px; }
   .co p { font-size:1.02rem; line-height:1.6; color:#d3e0d5; margin:.7rem 0 .5rem; }
@@ -298,12 +298,14 @@
   .co-note { display:block; font-size:.88rem; color:#b7cabb; margin-top:.2rem; }
   .co-mail { left:44%; top:clamp(150px,17vw,250px); width:50%; border-radius:10px; transform:rotate(-3deg); box-shadow:0 24px 44px rgba(0,0,0,.55); } .co-web:hover .co-mail { transform:rotate(-1deg) translateY(-14px); } .co-web:hover .co-portal { transform:translateX(-10px); }
   .co-auto .co-art, .co-sup .co-art { padding:clamp(1.3rem,2.2vw,2rem) clamp(1.4rem,2.4vw,2.2rem) 0; } .co-auto .co-t, .co-sup .co-t { padding-top:1.1rem; margin-top:auto; }
-  .wk { position:relative; display:grid; grid-template-columns:repeat(5,1fr); height:142px; border-top:1px solid rgba(255,255,255,.2); background:repeating-linear-gradient(transparent 0 35px,rgba(255,255,255,.1) 35px 36px) 0 34px; } .wk span { font:700 .85rem var(--font-display); color:#c3d3c6; padding:.45rem 0 0 .5rem; border-left:1px solid rgba(255,255,255,.1); }
-  .wk i { position:absolute; left:3px; width:calc(20% - 6px); font:600 .8rem/1.25 var(--font-body); border-radius:6px; padding:.45rem .5rem; }
-  .wk-old { top:36px; height:104px; color:#fff; background:repeating-linear-gradient(135deg,#59665d 0 9px,#4d5951 9px 18px); opacity:0; } .wk-free { top:74px; height:64px; display:grid; place-content:center; text-align:center; color:var(--tes-green-300); border:2px dashed #4f8f63; } .wk-new { top:36px; min-height:34px; color:#17130a; background:var(--tes-gold-300); white-space:nowrap; } .wk-new b { margin-right:.2rem; }
-  .is-wait .wk-new, .is-wait .wk-free, .is-wait .sp-bad, .is-wait .sp-good { opacity:0; } .is-wait .wk-old { opacity:1; }
-  .is-go .wk-old { animation:wkOld 2.6s 0s both var(--ease-out); } .is-go .wk-new, .is-go .wk-free { animation:wkNew .6s 2.2s both var(--ease-out); } .is-go .wk-free { animation-delay:2.6s; }
-  @keyframes wkOld { 0%,60% { opacity:1; clip-path:inset(0); } 100% { opacity:1; clip-path:inset(0 0 100% 0); } } @keyframes wkNew { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+  .wk { position:relative; display:grid; grid-template-columns:repeat(5,1fr); height:206px; border-top:1px solid rgba(255,255,255,.28); } .wk > span { position:relative; font:700 .85rem var(--font-display); color:#e4ede5; padding:.45rem 0 0 .5rem; border-left:1px solid rgba(255,255,255,.16); }
+  .wk i { position:absolute; z-index:1; left:3px; right:3px; top:36px; height:34px; display:flex; align-items:center; gap:.35rem; padding:0 .5rem; border-radius:6px; font:600 .8rem/1.2 var(--font-body); color:#d6f0dd; background:#0e2a1b; white-space:nowrap; } .wk i b { font-size:.72rem; color:var(--tes-green-300); }
+  .wk i::before { content:attr(data-job); position:absolute; left:0; right:0; top:0; height:var(--h); padding:.5rem; box-sizing:border-box; border-radius:6px; white-space:normal; color:#fff; background:repeating-linear-gradient(135deg,#59665d 0 9px,#4d5951 9px 18px); clip-path:inset(0 0 100% 0); }
+  .wk-free { position:absolute; left:0; right:0; top:78px; bottom:0; display:grid; place-content:center; border-radius:10px; font:800 clamp(1.9rem,3.5vw,3rem)/1 var(--font-display); letter-spacing:-0.035em; color:#17130a; background:linear-gradient(100deg,#c89830,var(--tes-gold-300) 45%,#f3d67c); box-shadow:0 14px 34px rgba(0,0,0,.28); }
+  .wk-lit { position:absolute; inset:0; z-index:2; border-left:3px solid #fbe6a6; opacity:0; } .wk-lit::before { content:''; position:absolute; top:0; bottom:0; right:100%; width:70px; background:linear-gradient(90deg,transparent,rgba(251,230,166,.4)); }
+  .is-wait .wk i::before { clip-path:inset(0); } .is-wait .wk-free { clip-path:inset(0 100% 0 0); } .is-wait .sp-bad, .is-wait .sp-good { opacity:0; }
+  .is-go .wk i::before { animation:wkJob .5s calc(.75s + var(--d)*.5s) both var(--ease-out); } .is-go .wk-free { animation:wkFree 2.5s .7s both linear; } .is-go .wk-lit { animation:wkLit 2.5s .7s both linear; }
+  @keyframes wkJob { from { clip-path:inset(0); } to { clip-path:inset(0 0 100% 0); } } @keyframes wkFree { from { clip-path:inset(0 100% 0 0); } to { clip-path:inset(0 0 0 0); } } @keyframes wkLit { 0% { opacity:0; transform:none; } 6%,92% { opacity:1; } 100% { opacity:0; transform:translateX(100%); } }
   .co-sup svg { display:block; width:100%; height:auto; overflow:visible; } .co-sup path { fill:none; stroke-linejoin:round; stroke-linecap:round; } .sp-bad { stroke:#8b9a8f; stroke-width:2.5; } .sp-good { stroke:var(--tes-gold-300); stroke-width:6; } .co-sup text { font:600 15px var(--font-body); fill:#c3d3c6; } .co-sup .sp-l2 { fill:#fff; font-weight:700; }
   .is-go .sp-bad { stroke-dasharray:1; animation:spDraw 1.6s both ease-in-out; } .is-go .sp-good { stroke-dasharray:1; animation:spDraw 1.1s 1.2s both var(--ease-out); } @keyframes spDraw { from { stroke-dashoffset:1; } to { stroke-dashoffset:0; } }
 
@@ -331,7 +333,7 @@
     .en-also { grid-template-columns:minmax(0,1fr); } .en-also a { padding:1.1rem 0; }
   }
   @media (min-width:861px) and (max-width:1199px) { .en-also { grid-template-columns:repeat(2,minmax(0,1fr)); } }
-  @media (max-width:460px) { .wk i { font-size:.7rem; padding-inline:.4rem .3rem; } }
+  @media (max-width:460px) { .wk i { font-size:.7rem; padding-inline:.3rem .1rem; } .wk i::before { padding:.45rem .3rem; } .wk i b { display:none; } }
   @media (max-width:560px) { .call-cta .btn { width:100%; } }
   @media (prefers-reduced-motion:reduce) {
     .dock *, .show *, .co *, .ep, .ep img, .more-link i, .en-also i { transition:none !important; animation:none !important; }
@@ -605,10 +607,10 @@
         <div class="co-art" aria-hidden="true"><img class="co-portal" src="assets/home/site.webp" srcset="assets/home/site-720.webp 720w, assets/home/site.webp 1120w" sizes="(min-width:861px) 48vw, 90vw" width="1120" height="674" loading="lazy" decoding="async" alt=""><img class="co-mail" src="assets/home/tickets.webp" width="618" height="543" loading="lazy" decoding="async" alt=""></div>
       </article>
       <article class="co co-auto" data-go>
-        <div class="co-art" aria-hidden="true"><div class="wk"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><i class="wk-old">3-hour report</i><i class="wk-free">Hours back</i><i class="wk-new"><b class="fa-solid fa-check"></b> Sent</i></div></div>
-        <div class="co-t"><h3><a href="contact.html">Automation</a></h3>
-          <p>The report that takes three hours every Monday does not have to. We find the manual work hiding in your week, script it, and hand the hours back.</p>
-          <span class="more-link" aria-hidden="true">Scope an automation <i class="fa-solid fa-arrow-right"></i></span></div>
+        <div class="co-art" aria-hidden="true"><div class="wk"><span>Mon<i data-job="3-hour report" style="--d:0;--h:166px"><b class="fa-solid fa-check"></b>Report</i></span><span>Tue<i data-job="Typing bills" style="--d:1;--h:112px"><b class="fa-solid fa-check"></b>Billing</i></span><span>Wed<i data-job="Copying orders" style="--d:2;--h:142px"><b class="fa-solid fa-check"></b>Orders</i></span><span>Thu<i data-job="Chasing emails" style="--d:3;--h:98px"><b class="fa-solid fa-check"></b>Emails</i></span><span>Fri<i data-job="Adding up hours" style="--d:4;--h:154px"><b class="fa-solid fa-check"></b>Hours</i></span><strong class="wk-free">Hours back</strong><em class="wk-lit"></em></div></div>
+        <div class="co-t"><h3><a href="ai-integration.html">AI &amp; Automation</a></h3>
+          <p>The report that takes three hours every Monday does not have to. We find the manual work hiding in your week, hand it to AI or a simple script, and give you the hours back.</p>
+          <span class="more-link" aria-hidden="true">See what AI can take over <i class="fa-solid fa-arrow-right"></i></span></div>
       </article>
       <article class="co co-sup" data-go>
         <div class="co-art" aria-hidden="true"><svg viewBox="0 0 520 190"><path class="sp-bad" pathLength="1" d="M10 168 L222 166 L242 84 L262 166 L306 168 L326 52 L346 166 L404 164 L426 12 L448 166 L470 168 L484 100 L498 167 L510 168"/><path class="sp-good" pathLength="1" d="M10 128 H510"/><text x="406" y="22" text-anchor="end" class="sp-l1">Surprise invoices</text><text x="10" y="114" class="sp-l2">One number, every month</text></svg></div>
