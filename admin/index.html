@@ -2173,7 +2173,7 @@
     .mk-archnote { display:flex; align-items:center; gap:0.7rem; flex-wrap:wrap; margin:0.7rem 0; padding:0.6rem 0.8rem; border:1px solid var(--gold); border-radius:10px; font-size:0.84rem; }
     .mk-sync { display:flex; align-items:flex-start; gap:0.7rem; margin:0.7rem 0; padding:0.6rem 0.8rem; border:1px solid var(--line); border-radius:10px; background:var(--card); font-size:0.84rem; }
     .mk-sync[hidden] { display:none; }
-    #mkMail > details { margin-bottom:0.8rem; } #mkMail > .mk-sub-h { margin:1rem 0 0.5rem; }
+    #mkMail > details { margin-bottom:0.8rem; }
     .mk-sync > span { flex:1 1 auto; min-width:0; align-self:center; overflow-wrap:anywhere; }
     .mk-archnote span { flex:1 1 16rem; }
     .mk-arch { position:relative; overflow-x:auto; border:1px solid var(--line); border-radius:0 0 10px 10px; margin-bottom:1rem; background:var(--card-2); }
@@ -3958,7 +3958,7 @@
     </section>
     <section id="mkCamp" hidden aria-label="Campaigns"></section>
     <section id="mkTrends" hidden aria-label="Trends"></section>
-    <section id="mkMail" hidden aria-label="Email with customers, and people who may be leads"></section>
+    <section id="mkMail" hidden aria-label="People from your mailbox who may be leads"></section>
     <section id="mkCalls" hidden aria-label="Phone calls answered by the AI receptionist"></section>
     <div class="cu-modal" id="clModal" hidden>
       <div class="cu-modal-box" role="dialog" aria-modal="true" aria-labelledby="clModalTitle">
@@ -4923,6 +4923,8 @@
     }
 
     // Grace on "Due on Receipt" invoices, in days (Tyler's call, Session 49).
+    var BILL_RIGHT = /^(invoice(\s*(#|no\.?|number|date))?|date|due(\s*date)?|(payment\s*)?terms|p\.?o\.?\s*(#|number)|(first|final)\s*payment|timing)\s*:?$/i;
+    var BILL_ROW = /^(attention|attn|name|company|address|contact|phone|e-?mail|project|timing)\.?\s*:?$/i;
     var RECEIPT_GRACE_DAYS = 7;
 
     // Our own addresses are on every invoice we send. They are never the customer.
@@ -5220,18 +5222,30 @@
       for (var k = 0; k < lines.length; k++) {
         if (/^(bill(ed)?\s*to|invoice(d)?\s*to|customer|client)\b/i.test(lines[k].text)) { bt = lines[k]; break; }
       }
-      var block = [];
+      var block = [], attention = '', named = '';
       if (bt) {
-        var runs = [];
-        pages[bt.page].items.forEach(function (it) {
-          if (it.y < bt.y - 1 && it.y > bt.y - 90 && it.x >= bt.x - 4 && it.x < bt.x + 230) runs.push(it);
+        var near = pages[bt.page].items.filter(function (it) { return it.y <= bt.y + 1 && it.y > bt.y - 90 && it.x >= bt.x - 4; });
+        // The right-hand column starts at its own labels (Invoice #, Date, Terms).
+        var cut = bt.x + 230;
+        near.forEach(function (it) { if (it.x > bt.x + 60 && it.x < cut && BILL_RIGHT.test(it.str.trim())) cut = it.x; });
+        pdfLines([{ items: near.filter(function (it) { return it.x < cut - 1; }) }]).forEach(function (l) {
+          // The house layout is a table: a label cell (Bill To, Attention, Address), then
+          // its value. A label is never a value, even when its value was left empty.
+          var cells = [], end = null;
+          l.runs.forEach(function (rn) {
+            if (end == null || rn.x - end > 8) cells.push(rn.str); else cells[cells.length - 1] += (rn.x - end >= 1.5 ? ' ' : '') + rn.str;
+            end = rn.x + (rn.w || 0);
+          });
+          var text = l.text, lab = /^(bill(ed)?\s*to|invoiced?\s*to|customer|client)\s*[:#-]?\s*/i.exec(text);
+          if (Math.abs(l.y - bt.y) <= 2.5) { if (lab) text = text.slice(lab[0].length); if (text) block.unshift(text); return; }
+          var row = BILL_ROW.exec(cells[0].trim());
+          if (!row) { if (text) block.push(text); return; }
+          var val = cells.slice(1).join(' ').trim(), key = row[1].toLowerCase();
+          if (!val || /^(address|project|timing)/.test(key)) return;
+          if (/^(attention|attn|name)/.test(key)) attention = attention || val;
+          else if (key === 'company') named = named || val;
+          else block.push(val);
         });
-        pdfLines([{ items: runs }]).forEach(function (l) {
-          // An inline "Bill to: Name" puts the name on the label line itself.
-          if (l.text) block.push(l.text);
-        });
-        var inline = bt.text.replace(/^(bill(ed)?\s*to|invoice(d)?\s*to|customer|client)\s*[:#-]?\s*/i, '');
-        if (inline) block.unshift(inline);
       }
       var emails = [];
       block.concat(lines.map(function (l) { return l.text; })).forEach(function (t) {
@@ -5256,6 +5270,12 @@
         if (out.name === out.name.toUpperCase()) out.name = titleCase(out.name);
       }
       if (!out.company && texty.length > 1) out.company = texty[1];
+      // Named by their own rows: the person from Attention, and Bill To is the company.
+      if (named) out.company = named;
+      if (attention) {
+        if (!out.company && out.name && out.name !== attention) out.company = out.name;
+        out.name = attention;
+      }
 
       // 5. Service and description. The section heading over the line items names
       //    the engagement; the first sentence of the summary paragraph describes it.
@@ -8294,17 +8314,16 @@
     // Business-line calls the AI receptionist filed on a file (Worker: callsFor). A row
     // opens the call in the Inbox reader, with its recording and transcript.
     // Email from Proton, a line each: the text is not kept, so the link finds the original.
-    function mailRows(host, list, who) {
+    function mailRows(host, list) {
       list.forEach(function (m) {
         var bits = [];
-        if (who) bits.push(who(m)); else if (m.name || m.address) bits.push(m.name || m.address);
+        if (m.name || m.address) bits.push(m.name || m.address);
         bits.push(m.summary || m.subject || 'No subject');
         var right = el('div', 'cust-badges');
         right.appendChild(badge(m.direction === 'out' ? 'Sent' : 'Received', m.direction === 'out' ? '#8aa48d' : '#4aac65'));
         var a = el('a', 'ct-btn sm', 'In Proton'); a.href = m.proton_url; a.target = '_blank'; a.rel = 'noopener noreferrer';
         a.title = 'Subject: ' + (m.subject || '(none)');
         right.appendChild(a);
-        if (who) { var f = el('a', 'ct-btn sm', 'Their file'); f.href = m.account_id ? '#c=' + m.account_id : '#o=' + m.org_id; right.appendChild(f); }
         host.appendChild(row(fmt(m.at), bits.join(' · '), right, null));
       });
     }
@@ -8901,6 +8920,7 @@
             .map(function (rn) { return rn.str; }).join(' ').replace(/\s+/g, ' ').trim();
           if (!left) continue;
           if (/@|\d{3}\D{0,3}\d{3}\D?\d{4}|^\d+\s/.test(left)) break;  // an email, a phone, a street: past the name
+          if (BILL_ROW.test(left)) continue;                              // a label with nothing beside it
           got.push(left);
         }
         return { name: got[0] || '', company: got[1] || '' };
@@ -26299,7 +26319,8 @@
       });
     }
 
-    // ---- email: people to decide on, and every email with a customer ----
+    // ---- email: people from the mailbox to decide on ----
+    // Email with customers is history, not work: it lives on each customer's file only.
     var MM_KIND = { prospect: 'May want work', unclear: 'Unclear', outreach: 'You wrote first, no answer' };
     function mmDecide(addresses, action) {
       return api('/admin/leads/mail/contacts/decide', { method: 'POST', body: { addresses: addresses, action: action } }).then(function (r) {
@@ -26341,10 +26362,7 @@
           });
           w.appendChild(d);
         });
-        var h = el('h3', 'mk-sub-h', 'Email with customers (' + r.emails.length + (r.emails.length === 500 ? ', the latest' : '') + ')');
-        w.appendChild(h);
-        if (!r.emails.length) { w.appendChild(el('div', 'state', 'No customer email yet. Use Sync Proton email on the Leads tab.')); return; }
-        mailRows(w, r.emails, function (m) { return m.company || m.person || m.name || m.address; });
+        if (!w.childNodes.length) w.appendChild(el('div', 'state', 'Nobody to decide on. Sync Proton email, on the Leads tab, lists new people here.'));
       });
     }
 
