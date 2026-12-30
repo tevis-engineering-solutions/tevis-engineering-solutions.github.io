@@ -4925,6 +4925,7 @@
     // Grace on "Due on Receipt" invoices, in days (Tyler's call, Session 49).
     var BILL_RIGHT = /^(invoice(\s*(#|no\.?|number|date))?|date|due(\s*date)?|(payment\s*)?terms|p\.?o\.?\s*(#|number)|(first|final)\s*payment|timing)\s*:?$/i;
     var BILL_ROW = /^(attention|attn|name|company|address|contact|phone|e-?mail|project|timing)\.?\s*:?$/i;
+    var INV_NUM_RE = /^TES-INV-(?:[A-Z]+-)?\d{4}-\d{1,6}(?:-\d{1,2})?(?![A-Z0-9])/i;
     var RECEIPT_GRACE_DAYS = 7;
 
     // Our own addresses are on every invoice we send. They are never the customer.
@@ -5166,7 +5167,10 @@
       // 1. The number IS the filename, by convention. The label on the page is a
       //    fallback for a file somebody renamed.
       var base = String(filename || '').replace(/\.pdf$/i, '').trim();
-      if (/^[A-Za-z0-9][A-Za-z0-9 _.-]{2,}$/.test(base)) out.number = base.replace(/\s+/g, '-');
+      // "TES-INV-2026-017_AKN-Interiors_Keystone-Deposit" is TES-INV-2026-017.
+      var own = INV_NUM_RE.exec(base);
+      if (own) out.number = own[0].toUpperCase();
+      else if (/^[A-Za-z0-9][A-Za-z0-9 _.-]{2,}$/.test(base)) out.number = base.replace(/\s+/g, '-');
       if (!out.number) {
         var n = valueAfter(lines, /\binvoice\s*(#|no\.?|number)\s*/i);
         if (/^[A-Za-z0-9][A-Za-z0-9_.-]{2,}$/.test(n)) out.number = n;
@@ -5687,7 +5691,10 @@
         // match is refused as a new invoice; the dialog offers to replace that
         // invoice's PDF instead. The Worker refuses the same on Create regardless.
         var num = (b.parsed && b.parsed.number) || file.name.replace(/\.pdf$/i, '');
-        return api('/admin/invoices/check?number=' + encodeURIComponent(num) + (b.sha ? '&sha256=' + b.sha : ''))
+        var check = function (n) { return api('/admin/invoices/check?number=' + encodeURIComponent(n) + (b.sha ? '&sha256=' + b.sha : '')); };
+        // Two invoices are on file under their whole file name, from before the number was cut out of it.
+        var whole = file.name.replace(/\.pdf$/i, '').trim().replace(/\s+/g, '-');
+        return check(num).then(function (c) { return c && c.ok && !c.match && whole.toLowerCase() !== num.toLowerCase() ? check(whole) : c; })
           .then(function (c) {
             if (c && c.ok && c.match) {
               clearPdf();
