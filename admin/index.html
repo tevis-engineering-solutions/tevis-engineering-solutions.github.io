@@ -1138,6 +1138,16 @@
     .fl-sws { display:flex; flex-wrap:wrap; gap:0.3rem; }
     .fl-sw { flex:0 0 auto; display:inline-block; width:20px; height:20px; border-radius:50%; border:1px solid rgba(255,255,255,0.45); }
     .fl-sw.low { box-shadow:0 0 0 2px var(--card), 0 0 0 4px var(--gold); }
+    .fl-slot { display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:0.6rem; align-items:center; padding:0.25rem 0; font-size:0.84rem; }
+    .fl-slot select { min-height:36px; width:100%; min-width:0; box-sizing:border-box; padding:0 0.5rem; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); font:inherit; font-size:0.8rem; }
+    .fl-pr-h { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:0.2rem 0.6rem; font-family:"Montserrat",sans-serif; font-size:0.8rem; font-weight:700; margin:0.7rem 0 0.25rem; }
+    .fl-pr-h small { font-family:"Open Sans",sans-serif; font-weight:400; font-size:0.74rem; color:var(--muted); }
+    .fl-pr-h:first-child { margin-top:0; }
+    .fl-print { padding:0.5rem 0; font-size:0.84rem; line-height:1.4; overflow-wrap:anywhere; }
+    .fl-print + .fl-print { border-top:1px solid rgba(44,66,50,0.6); }
+    .fl-print small { display:block; color:var(--muted); font-size:0.74rem; }
+    .fl-print .fl-row { margin-top:0.4rem; }
+    .fl-prints { max-height:480px; overflow:auto; color-scheme:dark; }
     .fl-tabs { display:flex; gap:0.2rem; border-bottom:1px solid var(--line); margin-bottom:0.4rem; }
     .fl-tabs button { background:none; border:0; border-bottom:2px solid transparent; color:var(--muted); font:inherit; font-size:0.82rem; font-weight:600; min-height:38px; padding:0 0.7rem; cursor:pointer; }
     .fl-tabs button.on { color:var(--text); border-bottom-color:var(--gold); }
@@ -3721,6 +3731,8 @@
           <div id="flOrder" role="tabpanel" aria-labelledby="flTabLow"></div>
           <div id="flOther" role="tabpanel" aria-labelledby="flTabNew" hidden></div>
         </div>
+        <div class="chart-panel"><h3>In the printers</h3><div id="flPrinters"></div></div>
+        <div class="chart-panel"><h3 id="flPrintsH">Prints</h3><div class="fl-prints" id="flPrints"></div></div>
       </div>
       <div class="cu-top">
         <div class="filters" id="flFilters">
@@ -15913,7 +15925,7 @@
     // ---- 3D printing: filament on the shelf (src/filament.js) ----------------------
     // One card per filament, one meter per spool. Amounts are grams, the figure Bambu
     // Studio shows after slicing, with percent of a spool beside them.
-    var flItems = [], flSum = null, flFamilies = [], flSlots = [], flView = 'all', flFam = '', flQ = '';
+    var flPrints = {}, flItems = [], flSum = null, flFamilies = [], flSlots = [], flView = 'all', flFam = '', flQ = '';
     var FL_HINT = { PLA: 'rigid, indoor; softens in heat', PETG: 'tougher; brackets and covers', ABS: 'takes heat and knocks', ASA: 'like ABS, for outdoors', TPU: 'flexible', Nylon: 'strong and wear-resistant; keep it dry', PET: 'stiff and heat-resistant', PC: 'very strong, high heat', Support: 'support interface only, not for parts' };
     function flName(i) { return i.brand + ' ' + i.material + ', ' + i.color; }
     function flG(g) { return g >= 1000 ? (Math.round(g / 10) / 100) + ' kg' : Math.round(g) + ' g'; }
@@ -15960,7 +15972,7 @@
       return api('/admin/filament').then(function (r) {
         var list = document.getElementById('flList');
         if (!r.ok) { list.textContent = ''; list.appendChild(el('div', 'state', r.message || 'Could not load the filament list.')); return; }
-        flItems = r.items; flSum = r.summary; flFamilies = r.families; flSlots = r.slots;
+        flPrints = r.prints || {}; flItems = r.items; flSum = r.summary; flFamilies = r.families; flSlots = r.slots;
         flRender();
       });
     }
@@ -16017,7 +16029,88 @@
 
       flRenderOrder(live);
       flRenderOther(live);
+      flRenderPrinters(live);
+      flRenderPrints();
       flRenderList();
+    }
+
+    // Which spool is in which slot. Finished prints come off the spool named here.
+    function flRenderPrinters(live) {
+      var box = document.getElementById('flPrinters'), was = '', a = flPrints.alive; box.textContent = '';
+      var here = a && Date.now() / 1000 - a.at < 900;
+      var spools = [];
+      live.forEach(function (i) { i.spools.forEach(function (s) { if (s.remaining_g > 0) spools.push({ i: i, s: s }); }); });
+      spools.sort(function (x, y) { return flName(x.i).localeCompare(flName(y.i)); });
+      flSlots.forEach(function (k) {
+        var pr = k.split(':')[0];
+        if (pr !== was) {
+          was = pr;
+          var h = el('div', 'fl-pr-h', pr), st = here && a.printers[pr];
+          h.appendChild(el('small', null, !a ? 'automatic tracking has not started' : !here ? 'PC not heard from since ' + fmt(a.at) : !st ? 'not reachable from the PC' : st.state === 'RUNNING' ? 'printing' + (st.percent != null ? ', ' + st.percent + '%' : '') : st.state === 'PAUSE' ? 'paused' : 'connected'));
+          box.appendChild(h);
+        }
+        var r = el('label', 'fl-slot'); r.appendChild(el('span', null, k.split(':')[1] === 'ext' ? 'External spool' : 'AMS slot ' + k.split(':')[1]));
+        var sel = document.createElement('select'), cur = spools.filter(function (x) { return x.s.loaded_in === k; })[0];
+        var o = el('option', null, 'Empty or not set'); o.value = ''; sel.appendChild(o);
+        spools.forEach(function (x) { var p = el('option', null, flName(x.i) + ' (' + x.s.pct + '%)' + (x.s.loaded_in && x.s.loaded_in !== k ? ', now in ' + flSlotName(x.s.loaded_in) : '')); p.value = x.s.id; sel.appendChild(p); });
+        sel.value = cur ? String(cur.s.id) : '';
+        sel.addEventListener('change', function () { sel.disabled = true; flSend('/spools/' + (sel.value || cur.s.id) + '/load', { slot: sel.value ? k : null }); });
+        r.appendChild(sel); box.appendChild(r);
+      });
+    }
+
+    var FL_WHY = {
+      stopped: 'The print stopped early, so the amount is not known.', no_grams: 'The printer did not hand over the grams.',
+      no_slot: 'Could not tell which slot it came from.', no_spool: 'No spool was set for that slot.',
+      loaded_after: 'The spool there now was put in after this print.', old_file: 'The file on the printer is older than this print, so check the grams.',
+      ran_out: 'The spool ran out. This much came off another one.', empty: 'The spool set for that slot was already empty.',
+      gone: 'That spool is no longer on the list.', busy: 'The spool was being changed at the time.'
+    };
+    function flItemName(p, it) {
+      var x = it.spool_id && flItems.filter(function (i) { return i.spools.some(function (s) { return s.id === it.spool_id; }); })[0];
+      return x && it.taken_g != null ? flName(x) : (it.slot ? flSlotName(p.printer + ':' + it.slot) : p.printer) + (it.type ? ', ' + it.type : '');
+    }
+    function flRenderPrints() {
+      var box = document.getElementById('flPrints'), open = flPrints.open || []; box.textContent = '';
+      document.getElementById('flPrintsH').textContent = 'Prints' + (open.length ? ' (' + open.length + ' to settle)' : '');
+      open.forEach(function (p) {
+        var d = el('div', 'fl-print'); d.appendChild(el('b', null, p.name));
+        d.appendChild(el('small', null, [p.printer, p.ended === 'failed' ? 'stopped' + (p.percent != null ? ' at ' + p.percent + '%' : '') : 'finished', fmt(p.ended_at)].join(' \u00b7 ')));
+        p.items.forEach(function (it, n) {
+          if (it.taken_g != null) { d.appendChild(el('small', null, flItemName(p, it) + ': took ' + flG(it.taken_g))); return; }
+          d.appendChild(el('div', null, flItemName(p, it) + (it.grams ? ', ' + flG(it.grams) + (it.why === 'stopped' ? ' for the whole job' : '') : '')));
+          d.appendChild(el('small', null, FL_WHY[it.why] || 'This needs a look.'));
+          var r = el('div', 'fl-row'); r.appendChild(licAction('Take it off a spool', 'fl-btn', function () { flSettle(p, it, n); })); d.appendChild(r);
+        });
+        var r2 = el('div', 'fl-row'); r2.appendChild(licAction('Ignore this print', 'fl-btn', function (e) { e.target.disabled = true; flSend('/prints/' + p.id + '/ignore').then(function (r) { if (r) flSay('Ignored ' + p.name + '. Nothing more comes off for it.'); }); }));
+        d.appendChild(r2); box.appendChild(d);
+      });
+      var done = (flPrints.recent || []).filter(function (p) { return p.status !== 'review'; });
+      done.forEach(function (p) {
+        var d = el('div', 'fl-print', p.name), took = p.items.filter(function (it) { return it.taken_g != null; });
+        d.appendChild(el('small', null, p.printer + ' \u00b7 ' + fmt(p.ended_at) + (p.status === 'ignored' ? ' \u00b7 ignored' : '')));
+        took.forEach(function (it) { d.appendChild(el('small', null, flItemName(p, it) + ': ' + flG(it.taken_g))); });
+        box.appendChild(d);
+      });
+      if (!open.length && !done.length) box.appendChild(el('div', 'row-sub', 'Prints from the X1E and P1S show here when they end.'));
+    }
+    function flSettle(p, it, n) {
+      var body = el('div', 'fgrid'), sel = formField(body, 'flSetS', 'Spool', 'select');
+      var none = el('option', null, 'Pick a spool'); none.value = ''; sel.appendChild(none);
+      var here = p.printer + ':' + it.slot;
+      flItems.filter(function (i) { return !i.archived_at; }).sort(function (a, b) { return flName(a).localeCompare(flName(b)); }).forEach(function (i) {
+        i.spools.forEach(function (s) { if (!(s.remaining_g > 0)) return; var o = el('option', null, flName(i) + ', ' + flG(s.remaining_g) + ' left' + (s.loaded_in ? ' (' + flSlotName(s.loaded_in) + ')' : '')); o.value = s.id; sel.appendChild(o); if (s.loaded_in === here && it.why !== 'loaded_after') sel.value = String(s.id); });
+      });
+      var g = formField(body, 'flSetG', 'Grams used', 'number', ''); g.min = '0'; g.step = '0.1';
+      var guess = it.grams && it.why === 'stopped' ? (p.percent != null ? Math.round(it.grams * p.percent / 10) / 10 : '') : it.grams || '';
+      g.value = guess;
+      askDialog({ title: 'Settle ' + p.name, lead: it.why === 'stopped' && guess !== '' ? 'It stopped at ' + p.percent + '%. The grams are that share of the job, which is only a guess.' : FL_WHY[it.why], body: body, buttons: [
+        { label: 'Cancel', value: null },
+        { label: 'Take it off', value: true, cls: 'prim', act: function () {
+          if (!sel.value) return { error: 'Pick the spool it came off.' };
+          if (!(Number(g.value) > 0)) return { error: 'Enter the grams used, more than 0.' };
+          return flSend('/prints/' + p.id + '/settle', { item: n, spool_id: Number(sel.value), grams: Number(g.value) }).then(function (r) { if (r) flSay('Settled.'); return r || { error: 'That did not save.' }; });
+        } }] });
     }
 
     function flRenderOrder(live) {
