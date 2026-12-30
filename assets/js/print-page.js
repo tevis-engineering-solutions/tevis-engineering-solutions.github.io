@@ -9,27 +9,23 @@ const FILAMENT = [['White', '#fbf7ee'], ['Red', '#ff3b2a'], ['Blue', '#12a5ff'],
 const slots = [0, 1, 2, 3], still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const wide = matchMedia('(min-width: 1024px)');
 
-/** Black or white, whichever reads better on a filament color. */
-function ink(hex) {
-  const [r, g, b] = [1, 3, 5].map((i) => { const v = parseInt(hex.slice(i, i + 2), 16) / 255; return v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; });
-  return 0.2126 * r + 0.7152 * g + 0.0722 * b > 0.179 ? '#0d120e' : '#ffffff';
-}
-
 const rows = {};
+/** One quiet line per printer: the layer count, and a dot in the color it is printing. The time
+    lapse can change color several times a second, so the dot holds each one for a moment. */
 function status(list) {
   list.forEach((p) => {
-    const row = rows[p.printer] || (rows[p.printer] = $('pxNow').appendChild(document.createElement('div')));
-    const dot = (s) => { const i = document.createElement('i'); i.style.background = FILAMENT[slots[s]][1]; return i; };
-    const name = document.createElement('b'); name.textContent = p.printer;
-    row.classList.toggle('is-swap', !!p.swap);
-    if (p.swap) {
-      const to = FILAMENT[slots[p.swap[1]]];
-      row.style.setProperty('--to', to[1]); row.style.setProperty('--on', ink(to[1]));
-      row.replaceChildren(name, dot(p.swap[0]), FILAMENT[slots[p.swap[0]]][0] + ' to ' + to[0], dot(p.swap[1]));
-    } else row.replaceChildren(name, p.part + (p.done ? ', done' : ', layer ' + p.layer + ' of ' + p.layers), dot(p.slot));
+    let row = rows[p.printer];
+    if (!row) {
+      const line = document.createElement('div'), name = document.createElement('b');
+      row = rows[p.printer] = { text: document.createElement('span'), dot: document.createElement('i') };
+      name.textContent = p.printer; line.append(name, row.text, row.dot); $('pxNow').append(line);
+    }
+    row.text.textContent = p.part + (p.done ? ', done' : ', layer ' + p.layer + ' of ' + p.layers);
+    if (p.slot !== row.slot && (row.slot === undefined || performance.now() - row.at > 1200)) { row.slot = p.slot; row.at = performance.now(); }
+    row.dot.style.background = FILAMENT[slots[row.slot]][1];
   });
   const x = list[0];
-  bar.querySelectorAll('.px-spool').forEach((b, i) => b.classList.toggle('is-on', i === x.slot && !x.done));
+  bar.querySelectorAll('.px-spool').forEach((b, i) => b.classList.toggle('is-on', i === rows[x.printer].slot && !x.done));
 }
 
 // The small motions further down play once each time they scroll into view, and end by themselves.
