@@ -2161,7 +2161,30 @@
       .mk-when { text-align:right; }
       .mk-head { display:none; }
     }
+    /* Keep for later: the bookmark on every lead row. */
+    .mk-flag { flex:0 0 32px; width:32px; min-height:44px; background:none; border:0; padding:0; color:var(--muted); font-size:0.9rem; cursor:pointer; border-radius:6px; opacity:0.6; }
+    .mk-flag:hover, .mk-flag.on { opacity:1; color:var(--gold); }
+    .mk-flag:focus-visible { outline:2px solid var(--gold); outline-offset:-2px; opacity:1; }
+    .mk-head .mk-flagspace { flex:0 0 32px; }
+    .mk-keep { display:grid; gap:0.7rem; margin:0.6rem 0; }
+    .mk-keep label { display:block; font-size:0.8rem; margin-bottom:0.25rem; }
+    .mk-keep input { width:100%; min-height:42px; padding:0.5rem 0.7rem; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:8px; font:inherit; font-size:0.9rem; color-scheme:dark; }
+    #mkFilters .fpill.on .ct-chip { color:inherit; border-color:currentColor; }
+    .mk-archnote { display:flex; align-items:center; gap:0.7rem; flex-wrap:wrap; margin:0.7rem 0; padding:0.6rem 0.8rem; border:1px solid var(--gold); border-radius:10px; font-size:0.84rem; }
+    .mk-archnote span { flex:1 1 16rem; }
+    .mk-arch { position:relative; overflow-x:auto; border:1px solid var(--line); border-radius:0 0 10px 10px; margin-bottom:1rem; background:var(--card-2); }
+    .mk-arch table { width:100%; border-collapse:collapse; font-size:0.82rem; }
+    .mk-arch th, .mk-arch td { text-align:left; padding:0.4rem 0.7rem; border-top:1px solid rgba(138,164,141,0.18); white-space:nowrap; }
+    .mk-arch thead th { border-top:0; background:var(--card); }
+    .mk-arch th button { background:none; border:0; padding:0.25rem 0; font:800 0.64rem "Montserrat",sans-serif; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); cursor:pointer; min-height:28px; }
+    .mk-arch th button.on, .mk-arch th button:hover { color:var(--gold); }
+    .mk-arch td { color:var(--muted); }
+    .mk-arch td a { color:var(--text); font-weight:600; text-decoration:none; display:inline-block; max-width:17rem; overflow:hidden; text-overflow:ellipsis; vertical-align:bottom; }
+    .mk-arch td a:hover { text-decoration:underline; }
+    .mks-blocked { margin-top:0.6rem; padding:0.6rem 0.75rem; border:1px solid var(--gold); border-radius:8px; font-size:0.8rem; line-height:1.5; }
+    .mks-blocked b { display:block; margin-bottom:0.2rem; }
     .mk-chips { display:flex; flex-wrap:wrap; gap:0.3rem; margin:0.6rem 0 0.8rem; }
+    .mk-stagebox { display:flex; flex-wrap:wrap; gap:0.4rem; align-items:center; }
     .mk-stagebox select { min-height:40px; }
     .mk-notes { margin-top:0.9rem; }
     .mk-notes textarea { width:100%; box-sizing:border-box; }
@@ -3794,13 +3817,13 @@
               <div class="mks-card-h"><h3 class="mk-sub-h">State reports</h3><span class="mks-meta" id="mksFeedMeta"></span></div>
               <div id="mksFeed"></div>
               <div class="mks-upload">
-                <p class="mks-up-hint">When the state&rsquo;s site keeps refusing the reader, open the report there yourself, save it (Ctrl+S), and upload it here. It picks up where the reader stopped.</p>
+                <p class="mks-up-hint">When the state&rsquo;s site refuses the reader, open each report there yourself, save it (Ctrl+S), and upload them here. You can pick all four at once.</p>
                 <div class="mks-up-row">
                   <label for="mksUpCode" class="sr-only">Report</label>
                   <select id="mksUpCode"><option value="WI0100R">LLC</option><option value="WI0050R">Corporation</option><option value="WI0070R">Nonprofit</option><option value="WI0080R">Professional corporation</option></select>
                   <a class="ct-btn sm" id="mksUpOpen" href="https://publicfiles.ohiosos.gov/free/OnlineBusinessReports/WI0100R.TXT" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i> Open on the state&rsquo;s site</a>
-                  <button type="button" class="ct-btn sm" id="mksUpBtn"><i class="fa-solid fa-upload" aria-hidden="true"></i> Upload the saved file</button>
-                  <input type="file" id="mksUpFile" accept=".txt,.TXT,text/plain" hidden>
+                  <button type="button" class="ct-btn sm" id="mksUpBtn"><i class="fa-solid fa-upload" aria-hidden="true"></i> Upload the saved files</button>
+                  <input type="file" id="mksUpFile" accept=".txt,.TXT,text/plain" multiple hidden>
                 </div>
                 <div class="mks-up-note" id="mksUpNote" role="status" aria-live="polite"></div>
               </div>
@@ -3868,10 +3891,12 @@
       <div class="filters ct-filters" id="mkFilters">
         <button type="button" class="fpill on" data-view="open">Open</button>
         <button type="button" class="fpill" data-view="due">Follow-ups due <span class="ct-chip gold" id="mkDueN" hidden></span></button>
+        <button type="button" class="fpill" data-view="flagged">Kept for later <span class="ct-chip gold" id="mkFlagN" hidden></span></button>
         <button type="button" class="fpill" data-view="hot">Hot</button>
         <button type="button" class="fpill" data-view="won">Won</button>
         <button type="button" class="fpill" data-view="closed">Lost / parked</button>
         <button type="button" class="fpill" data-view="all">All</button>
+        <button type="button" class="fpill" data-view="archive">Archive <span class="ct-chip" id="mkArchN" hidden></span></button>
       </div>
       <div class="ct-tools">
         <label for="mkVertical" class="sr-only">Vertical</label>
@@ -25523,6 +25548,7 @@
       meeting: '#22c55e', quoted: '#a78bfa', won: '#4aac65', lost: '#ef4444', parked: '#6b7280' };
     var MK_CHANNEL_LABEL = { email: 'Email', text: 'Text', call: 'Call', form: 'Contact form', letter: 'Letter', linkedin: 'LinkedIn', 'in-person': 'In person' };
     var MK_ERROR = {
+      flag_past: 'Pick a day from today on.',
       duplicate: 'That website is already a lead.', name_required: 'Give the lead a website, a company or an email.',
       bad_domain: 'That does not look like a website address.', invalid_email: 'That email address does not look right.',
       bad_channel: 'Pick how you reached them.', has_quotes: 'This lead has quotes. Mark it lost or parked instead.',
@@ -25536,10 +25562,8 @@
     function mkStageLabel(s) { return (mkVocab && mkVocab.stage_label[s]) || s; }
     function mkName(l) { return l.company || l.domain || l.email || l.number; }
 
-    function loadMarketing() {
-      // Arriving on the list by URL (Back, a link, #marketing) closes an open lead;
-      // otherwise the lead stays drawn over a hidden list.
-      if (!/^#l=/.test(location.hash)) { mkId = null; if (!document.getElementById('mkOne').hidden) mkClose(); }
+    // The list's filters, shared by the list, the archive and the archive's export.
+    function mkQuery() {
       var qs = '?view=' + mkView + (mkSearch ? '&q=' + encodeURIComponent(mkSearch) : '');
       var v = document.getElementById('mkVertical').value, src = document.getElementById('mkSource').value;
       if (v) qs += '&vertical=' + encodeURIComponent(v);
@@ -25548,12 +25572,24 @@
       var web = document.getElementById('mkWebsite').value, aud = document.getElementById('mkAudited').value;
       if (web) qs += '&website=' + web;
       if (aud) qs += '&audited=' + aud;
-      return Promise.all([api('/admin/leads/summary'), api('/admin/leads' + qs), mcCampaigns()]).then(function (res) {
+      return qs;
+    }
+    function loadMarketing() {
+      // Arriving on the list by URL (Back, a link, #marketing) closes an open lead;
+      // otherwise the lead stays drawn over a hidden list.
+      if (!/^#l=/.test(location.hash)) { mkId = null; if (!document.getElementById('mkOne').hidden) mkClose(); }
+      var qs = mkQuery();
+      return Promise.all([api('/admin/leads/summary'), api(mkView === 'archive' ? '/admin/leads/archive' + qs : '/admin/leads' + qs), mcCampaigns()]).then(function (res) {
         var s = res[0], r = res[1];
         if (s.ok) { mkVocab = s.vocab; mkSummary(s.summary); mkRulesBadge(s.summary.rules_proposed); }
         var w = document.getElementById('mkList');
         w.textContent = '';
         if (!r.ok) { w.appendChild(el('div', 'state', 'Could not load leads.')); return; }
+        if (mkView === 'archive') {
+          mkRows = []; mkSel = {}; mkArch = r; mkArchRender();
+          if (mkId) mkOpen(mkId, true);
+          return;
+        }
         mkRows = r.leads;
         // A selection only means something for rows still on screen.
         var onScreen = {};
@@ -25563,6 +25599,91 @@
         if (mkId) mkOpen(mkId, true);
       });
     }
+
+    // The archive: leads nobody touched for 30 days (the cron moves them), or archived by
+    // hand. A plain table, nothing loaded but who, what kind and when. Opening one shows
+    // its whole file; Restore puts it back on the list.
+    var mkArch = { leads: [], total: 0 }, mkArchSort = { col: 'last_touch_at', dir: 'desc' };
+    var MK_ARCH_COLS = [['company', 'Business'], ['contact_name', 'Name'], ['vertical', 'Vertical'], ['city', 'City'], ['email', 'Email or phone'],
+      ['first_sent_at', 'First contacted'], ['last_touch_at', 'Last contact'], ['stage', 'Ended as']];
+    function mkArchRows() {
+      var c = mkArchSort.col, sign = mkArchSort.dir === 'desc' ? -1 : 1;
+      var val = function (l) { return c === 'company' ? mkName(l).toLowerCase() : c === 'email' ? (l.email || l.phone || '') : typeof l[c] === 'string' ? l[c].toLowerCase() : l[c]; };
+      return mkArch.leads.slice().sort(function (a, b) {
+        var x = val(a), y = val(b);
+        if (!x || !y) return x ? -1 : y ? 1 : 0;   // blanks last either way
+        return sign * (typeof x === 'number' ? x - y : String(x).localeCompare(String(y)));
+      });
+    }
+    function mkArchRender() {
+      var w = document.getElementById('mkList');
+      w.textContent = '';
+      var bar = el('div', 'mk-bar');
+      bar.appendChild(el('span', 'mk-bar-n', mkArch.total + ' archived' + (mkArch.total > mkArch.leads.length ? ' (newest ' + mkArch.leads.length + ' shown; the export has them all)' : '') + '. A lead with no activity for 30 days moves here.'));
+      bar.appendChild(mkExportPick('archive'));
+      w.appendChild(bar);
+      if (!mkArch.leads.length) { w.appendChild(el('div', 'state', mkSearch ? 'Nothing in the archive matches.' : 'Nothing archived.')); return; }
+      var box = el('div', 'mk-arch'), t = el('table'), thead = el('thead'), hr = el('tr');
+      MK_ARCH_COLS.forEach(function (c) {
+        var th = el('th'), on = mkArchSort.col === c[0];
+        th.scope = 'col';
+        if (on) th.setAttribute('aria-sort', mkArchSort.dir === 'desc' ? 'descending' : 'ascending');
+        th.appendChild(licAction(c[1] + (on ? (mkArchSort.dir === 'desc' ? ' \u2193' : ' \u2191') : ''), on ? 'on' : null, function () {
+          mkArchSort = on ? { col: c[0], dir: mkArchSort.dir === 'asc' ? 'desc' : 'asc' } : { col: c[0], dir: /_at$/.test(c[0]) ? 'desc' : 'asc' };
+          mkArchRender();
+        }));
+        hr.appendChild(th);
+      });
+      var ah = el('th'); ah.appendChild(el('span', 'sr-only', 'Restore')); hr.appendChild(ah);
+      thead.appendChild(hr); t.appendChild(thead);
+      var tb = el('tbody');
+      mkArchRows().forEach(function (l) {
+        var tr = el('tr'), td = el('td'), a = el('a', null, mkName(l));
+        a.href = '#l=' + l.id; a.title = [mkName(l), l.company && l.domain ? l.domain : '', l.number].filter(Boolean).join(' \u00b7 ');
+        a.addEventListener('click', function (e) { if (e.ctrlKey || e.metaKey || e.shiftKey) return; e.preventDefault(); mkOpen(l.id); });
+        td.appendChild(a); tr.appendChild(td);
+        [l.contact_name, l.vertical, l.city, l.email || fmtPhone(l.phone), l.first_sent_at ? fmtDate(l.first_sent_at) : '', l.last_touch_at ? fmtDate(l.last_touch_at) : '', mkStageLabel(l.stage)]
+          .forEach(function (v) { tr.appendChild(el('td', null, v || '\u2014')); });
+        var act = el('td'), b = licAction('Restore', 'ct-btn sm', function () {
+          b.disabled = true;
+          api('/admin/leads/' + l.id + '/restore', { method: 'POST' }).then(function (r) {
+            if (!r.ok) { b.disabled = false; return toast(mkErr(r)); }
+            toast(mkName(l) + ' is back on the list'); loadMarketing();
+          });
+        });
+        b.setAttribute('aria-label', 'Restore ' + mkName(l));
+        act.appendChild(b); tr.appendChild(act); tb.appendChild(tr);
+      });
+      t.appendChild(tb); box.appendChild(t); w.appendChild(box);
+    }
+
+    // Keep for later. leads: one or several. A kept lead is never archived; with a day it
+    // comes up under Follow-ups due and on Home that morning.
+    function mkFlagAsk(leads) {
+      var one = leads.length === 1 ? leads[0] : null, was = !!(one && one.flagged_at);
+      var box = el('div', 'mk-keep');
+      var day = ctInput('date', one && one.flag_until ? mkDay(one.flag_until) : '');
+      day.min = mkDay(Date.now() / 1000);
+      var note = ctInput('text', (one && one.flag_note) || '', { maxlength: 200, placeholder: 'Asked for a call in March' });
+      ctField(box, 'Come back to it on (optional)', day);
+      ctField(box, 'Note (optional)', note);
+      var send = function (clear) {
+        var f = clear ? {} : { until: dayToTs(day.value), note: note.value.trim() };
+        var req = one ? api('/admin/leads/' + one.id + '/flag', { method: 'POST', body: clear ? { clear: true } : f })
+          : api('/admin/leads/bulk', { method: 'POST', body: { action: 'flag', ids: leads.map(function (l) { return l.id; }), until: f.until, note: f.note } });
+        return req.then(function (r) {
+          if (!r.ok) return { error: mkErr(r) };
+          if (!one && r.refused && r.refused.length) return { error: r.done + ' kept. Not kept: ' + r.refused.map(function (x) { return (x.name || x.number || x.id) + ' (' + mkErr(x) + ')'; }).join(', ') };
+        });
+      };
+      var buttons = [{ label: was ? 'Save' : 'Keep for later', value: 'keep', cls: 'prim', act: function () { return send(false); } }];
+      if (was) buttons.push({ label: 'Stop keeping it', value: 'clear', act: function () { return send(true); } });
+      buttons.push({ label: 'Cancel', value: null });
+      return askDialog({ title: 'Keep ' + (one ? mkName(one) : leads.length + ' leads') + ' for later',
+        lead: 'It stays off the 30-day archive until you say otherwise. Pick a day and it comes up as a follow-up then.', body: box, buttons: buttons })
+        .then(function (v) { if (v) toast(v === 'keep' ? 'Kept for later' : 'No longer kept; 30 days start again'); return v; });
+    }
+    function mkDay(ts) { var d = new Date(ts * 1000); return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2); }
 
     // The list reads like an inbox: one line per lead, a checkbox to select several,
     // the name in bold, a snippet of what is known, and the date on the right.
@@ -25613,6 +25734,10 @@
         mv.setAttribute('aria-label', 'Move the selected leads to a stage');
         mv.addEventListener('change', function () { if (mv.value) mkBulk('stage', mv.value); });
         bar.appendChild(mv);
+        bar.appendChild(licAction('Keep for later', 'ct-btn sm', function () {
+          mkFlagAsk(mkRows.filter(function (l) { return mkSel[l.id]; })).then(function (v) { if (v) mkSel = {}; loadMarketing(); });
+        }));
+        bar.appendChild(licAction('Archive', 'ct-btn sm', function () { mkBulk('archive'); }));
         var del = el('button', 'ct-btn sm danger', 'Delete'); del.type = 'button';
         del.addEventListener('click', function () { mkBulk('delete'); });
         bar.appendChild(del);
@@ -25637,6 +25762,7 @@
         col: mkSort.col, dir: mkSort.dir,
         on: function (c) { mkSort = mkSortNext(mkSort, c); try { localStorage.setItem('tes_mksort_leads', JSON.stringify(mkSort)); } catch (e) { /* this browser only */ } mkListRender(); },
       }));
+      ul.firstChild.insertBefore(el('span', 'mk-flagspace'), ul.firstChild.children[1]);
       mkColsApply(ul, 'leads');
       ul.setAttribute('role', 'list');
       mkSorted(mkRows).forEach(function (l) {
@@ -25646,11 +25772,19 @@
         cb.setAttribute('aria-label', 'Select ' + mkName(l));
         cb.addEventListener('change', function () { if (cb.checked) mkSel[l.id] = true; else delete mkSel[l.id]; mkListRender(); });
         li.appendChild(cb);
+        var fl = el('button', 'mk-flag' + (l.flagged_at ? ' on' : '')); fl.type = 'button';
+        var fi = el('i', (l.flagged_at ? 'fa-solid' : 'fa-regular') + ' fa-bookmark'); fi.setAttribute('aria-hidden', 'true'); fl.appendChild(fi);
+        fl.title = l.flagged_at ? 'Kept for later' + (l.flag_until ? ' until ' + fmtDate(l.flag_until) : '') + (l.flag_note ? ': ' + l.flag_note : '') : 'Keep for later';
+        fl.setAttribute('aria-label', (l.flagged_at ? 'Change or stop keeping ' : 'Keep for later: ') + mkName(l));
+        fl.disabled = l.stage === 'won';
+        fl.addEventListener('click', function () { mkFlagAsk([l]).then(function (v) { if (v) loadMarketing(); }); });
+        li.appendChild(fl);
         var open = el('button', 'mk-open'); open.type = 'button';
         open.appendChild(el('span', 'mk-who', mkName(l)));
         var snip = el('span', 'mk-snip');
         snip.appendChild(el('span', 'mk-stage', mkStageLabel(l.stage)));
         var bits = [l.company && l.domain ? l.domain : '', l.vertical, l.city, l.email].filter(Boolean).join(' · ');
+        if (l.flag_note) bits = l.flag_note + (bits ? ' · ' + bits : '');
         if (bits) snip.appendChild(document.createTextNode(' ' + bits));
         open.appendChild(snip);
         var tags = el('span', 'mk-tags');
@@ -25659,6 +25793,11 @@
         if (!l.domain) tags.appendChild(el('span', 'ct-chip', 'No site'));
         else if (!l.audits) tags.appendChild(el('span', 'ct-chip', 'No report'));
         if (l.drafts) tags.appendChild(el('span', 'ct-chip green', l.drafts === 1 ? 'Draft' : l.drafts + ' drafts'));
+        // The last week before it leaves the list.
+        if (l.archives_at && l.archives_at - now < 7 * 86400) {
+          var left = Math.ceil((l.archives_at - now) / 86400);
+          tags.appendChild(el('span', 'ct-chip gold', left > 0 ? 'Archives in ' + left + (left === 1 ? ' day' : ' days') : 'Archives today'));
+        }
         open.appendChild(tags);
         var when = el('span', 'mk-when');
         if (l.next_due) {
@@ -25753,10 +25892,11 @@
       return sel;
     }
     function mkExportView(which, fmt) {
-      var name = (which === 'leads' ? 'leads' : 'new-businesses') + '-' + new Date().toISOString().slice(0, 10);
+      var name = (which === 'leads' ? 'leads' : which === 'archive' ? 'lead-archive' : 'new-businesses') + '-' + new Date().toISOString().slice(0, 10);
       var req = which === 'leads'
         ? fetch('/portal-api/admin/leads/export', { method: 'POST', credentials: 'same-origin', headers: { 'content-type': 'application/json' },
             body: JSON.stringify({ ids: mkSorted(mkRows).map(function (l) { return l.id; }) }) })
+        : which === 'archive' ? fetch('/portal-api/admin/leads/archive.csv' + mkQuery(), { credentials: 'same-origin' })
         : fetch('/portal-api/admin/sos/view.csv' + mksQuery(0), { credentials: 'same-origin' });
       toast('Preparing the export…');
       req.then(function (r) {
@@ -25771,7 +25911,7 @@
           // cell is typed as text already, so the guard comes off.
           Object.keys(ws).forEach(function (k) { var c = ws[k]; if (k[0] !== '!' && c && c.t === 's' && /^'[=+\-@\t]/.test(c.v)) { c.v = c.v.slice(1); delete c.w; } });
           ws['!freeze'] = { xSplit: 0, ySplit: 1 };
-          wb.SheetNames[0] = which === 'leads' ? 'Leads' : 'New businesses';
+          wb.SheetNames[0] = which === 'leads' ? 'Leads' : which === 'archive' ? 'Archive' : 'New businesses';
           wb.Sheets[wb.SheetNames[0]] = ws;
           delete wb.Sheets.Sheet1;
           XLSX.writeFile(wb, name + '.xlsx');
@@ -25821,16 +25961,17 @@
       var q = action === 'delete'
         ? 'Delete ' + ids.length + ' lead' + (ids.length === 1 ? '' : 's') + ' and their contact logs? Leads with quotes, and leads that became customers, are skipped. This cannot be undone.'
         : action === 'campaign' ? 'Attribute ' + ids.length + ' lead' + (ids.length === 1 ? '' : 's') + ' to "' + ((mcList.filter(function (c) { return String(c.id) === String(campaignId); })[0] || {}).name || 'the campaign') + '"?'
+        : action === 'archive' ? 'Archive ' + ids.length + ' lead' + (ids.length === 1 ? '' : 's') + '? You can restore them from the Archive.'
         : 'Move ' + ids.length + ' lead' + (ids.length === 1 ? '' : 's') + ' to ' + mkStageLabel(stage) + '?';
       if (!window.confirm(q)) { mkListRender(); return; }
       api('/admin/leads/bulk', { method: 'POST', body: { action: action, ids: ids, stage: stage, campaign_id: campaignId } }).then(function (r) {
         if (!r.ok) { toast(mkErr(r)); return; }
         mkSel = {};
         (r.refused || []).forEach(function (x) { mkSel[x.id] = true; });
-        var msg = (action === 'delete' ? 'Deleted ' : action === 'campaign' ? 'Attributed ' : 'Moved ') + r.done;
+        var msg = (action === 'delete' ? 'Deleted ' : action === 'campaign' ? 'Attributed ' : action === 'archive' ? 'Archived ' : 'Moved ') + r.done;
         if ((r.refused || []).length) {
           msg += '; ' + r.refused.length + ' skipped';
-          window.alert('Not ' + (action === 'delete' ? 'deleted' : 'moved') + ' (still selected):\n' + r.refused.map(function (x) { return '• ' + (x.name || x.number || x.id) + ': ' + mkErr(x); }).join('\n'));
+          window.alert('Not ' + (action === 'delete' ? 'deleted' : action === 'archive' ? 'archived' : 'moved') + ' (still selected):\n' + r.refused.map(function (x) { return '• ' + (x.name || x.number || x.id) + ': ' + mkErr(x); }).join('\n'));
         }
         toast(msg);
         loadMarketing();
@@ -25856,6 +25997,7 @@
       });
       var due = document.getElementById('mkDueN');
       due.hidden = !s.due; due.textContent = String(s.due || '');
+      [['mkFlagN', s.flagged], ['mkArchN', s.archived]].forEach(function (x) { var c = document.getElementById(x[0]); c.hidden = !x[1]; c.textContent = String(x[1] || ''); });
       // Filters are filled once, from the vocabulary and the verticals actually on file.
       var vs = document.getElementById('mkVertical'), keep = vs.value;
       vs.textContent = ''; vs.appendChild(new Option('All verticals', ''));
@@ -25904,6 +26046,7 @@
         if (!r.ok) {
           err.textContent = mkErr(r); err.hidden = false;
           if (r.error === 'duplicate' && r.id) {
+            if (r.archived) err.textContent = 'That business is in the archive.';
             var a = el('a', null, ' Open ' + (r.number || 'it')); a.href = '#l=' + r.id; err.appendChild(a);
           }
           return;
@@ -26038,9 +26181,21 @@
         mkApi('/stage', 'POST', { stage: to, note: note || '' }, 'Moved to ' + mkStageLabel(to));
       });
       stageBox.appendChild(st);
+      if (l.stage !== 'won' && !l.account_id && !l.archived_at) {
+        stageBox.appendChild(licAction(l.flagged_at ? 'Kept for later' : 'Keep for later', 'ct-btn', function () { mkFlagAsk([l]).then(function (v) { if (v) mkOpen(l.id, true); }); }));
+        stageBox.appendChild(licAction('Archive', 'ct-btn', function () {
+          api('/admin/leads/' + l.id + '/archive', { method: 'POST' }).then(function (r) { if (!r.ok) return toast(mkErr(r)); toast('Archived'); mkClose(); loadMarketing(); });
+        }));
+      }
       head.appendChild(stageBox);
       panel.appendChild(head);
 
+      if (l.archived_at) {
+        var an = el('div', 'mk-archnote');
+        an.appendChild(el('span', null, 'In the archive since ' + fmtDate(l.archived_at) + (l.archived_by === 'auto' ? ', after 30 days without activity.' : '.') + ' Any new contact brings it back.'));
+        an.appendChild(licAction('Restore to the list', 'ct-btn prim', function () { mkApi('/restore', 'POST', {}, 'Back on the list'); }));
+        panel.appendChild(an);
+      }
       var chips = el('div', 'chips mk-chips');
       chips.appendChild(badge(mkStageLabel(l.stage), MK_STAGE_COLOR[l.stage] || '#8aa48d'));
       if (l.verdict) chips.appendChild(el('span', 'ct-chip gold', l.verdict));
@@ -26048,6 +26203,7 @@
       if (l.grade) chips.appendChild(el('span', 'ct-chip', 'Grade ' + l.grade + (l.score != null ? ' (' + l.score + ')' : '')));
       if (l.archetype) chips.appendChild(el('span', 'ct-chip', l.archetype));
       if (l.next_due) chips.appendChild(el('span', 'ct-chip ' + (l.next_due <= Date.now() / 1000 ? 'red' : ''), (l.next_action || 'Follow up') + ' · ' + fmtDate(l.next_due)));
+      if (l.flagged_at) chips.appendChild(el('span', 'ct-chip gold', 'Kept for later' + (l.flag_note && !l.flag_until ? ': ' + l.flag_note : '')));
       if (l.replied_at) chips.appendChild(el('span', 'ct-chip green', 'Replied ' + fmtDate(l.replied_at)));
       panel.appendChild(chips);
 
@@ -28241,19 +28397,31 @@
       feed.textContent = '';
       var month = (f.files[0] && f.files[0].month) || null;
       meta.textContent = (month ? 'Published ' + month : 'Nothing read yet') + (f.last_check ? ' · checked ' + fmt(f.last_check) : '');
-      var refusing = 0, done = 0;
+      var refusing = 0, done = 0, miss = f.blocked_since ? (f.missing || []) : [];
       f.files.forEach(function (x) {
         var row = el('div', 'mks-file');
         row.appendChild(el('span', null, x.type));
+        var needs = miss.indexOf(x.type) >= 0;
         var waiting = !!x.retry_at, parked = !x.done && x.errors >= 9;
         if (waiting || parked) refusing++;
         if (x.done) done++;
         row.appendChild(mksBar(x.done ? 100 : x.progress, waiting || parked));
-        var st = x.done ? (x.kept + ' kept') : x.uploading ? 'uploading, ' + x.progress + '%' : parked ? 'paused, resumes at the next check' : waiting ? 'refused; retry ' + fmt(x.retry_at) : !x.month ? 'waiting' : x.progress + '%';
-        row.appendChild(el('span', 'mks-state' + (x.done ? ' done' : waiting || parked ? ' warn' : ''), st));
+        var st = needs && !x.uploading ? 'needs the ' + f.latest_month + ' upload' : x.done ? (x.kept + ' kept') : x.uploading ? 'uploading, ' + x.progress + '%' : parked ? 'paused, resumes at the next check' : waiting ? 'refused; retry ' + fmt(x.retry_at) : !x.month ? 'waiting' : x.progress + '%';
+        row.appendChild(el('span', 'mks-state' + (needs ? ' warn' : x.done ? ' done' : waiting || parked ? ' warn' : ''), st));
         feed.appendChild(row);
       });
-      if (f.last_error) feed.appendChild(el('div', 'mks-problem', 'Last problem: ' + f.last_error + '. A refused piece waits and tries again, from 30 minutes up to 12 hours.'));
+      if (miss.length) {
+        var bl = el('div', 'mks-blocked');
+        bl.appendChild(el('b', null, 'The ' + f.latest_month + ' reports need a hand upload'));
+        bl.appendChild(document.createTextNode('The state put a check for people in front of these files, so the automatic reader is refused. Open each one below in your browser, save it (Ctrl+S), then upload them together. The website search starts on the new filings by itself.'));
+        var ln = el('div');
+        f.files.filter(function (x) { return miss.indexOf(x.type) >= 0; }).forEach(function (x, i) {
+          if (i) ln.appendChild(document.createTextNode(' \u00b7 '));
+          var a = el('a', null, x.type); a.href = x.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.style.color = 'var(--gold)'; ln.appendChild(a);
+        });
+        bl.appendChild(ln);
+        feed.appendChild(bl);
+      } else if (f.last_error && !f.blocked_since) feed.appendChild(el('div', 'mks-problem', 'Last problem: ' + f.last_error + '. The reader tries again on its own.'));
       mksUpDefault(f.files);
 
       var ll = document.getElementById('mksLookupLine');
@@ -28286,7 +28454,7 @@
       var mini = document.getElementById('mksMini');
       mini.textContent = '';
       var bit = function (label, value) { var s = el('span'); s.appendChild(document.createTextNode(label + ' ')); s.appendChild(el('b', null, value)); mini.appendChild(s); };
-      bit('Reports', month ? month + (done === f.files.length ? ', read' : refusing ? ', ' + refusing + ' waiting to retry' : ', reading') : 'none yet');
+      bit('Reports', month ? month + (done === f.files.length && !miss.length ? ', read' : miss.length ? ', ' + f.latest_month + ' needs an upload' : refusing ? ', ' + refusing + ' waiting to retry' : ', reading') : 'none yet');
       if (lk.configured) {
         bit('Lookup', lk.paused ? 'paused' : 'running');
         bit('Found', (lk.found || 0) + ' sites, ' + (lk.with_email || 0) + ' with email');
@@ -28689,10 +28857,11 @@
       for (var i = 0; i < u8.length; i += 32768) s += String.fromCharCode.apply(null, u8.subarray(i, i + 32768));
       return btoa(s);
     }
-    function mksUpload(file, code) {
+    // next: runs when this file is finished, read or not; what: how it went, for the last note.
+    function mksUpload(file, code, next) {
       var name = document.getElementById('mksUpCode').selectedOptions[0].textContent;
       var btn = document.getElementById('mksUpBtn');
-      var stop = function (msg) { mksUpBusy = false; btn.disabled = false; mksUpNote(msg, 'warn'); mksSummary(); };
+      var stop = function (msg) { mksUpBusy = false; btn.disabled = false; mksUpNote(msg, 'warn'); mksSummary(); if (next) next(name + ': ' + msg); };
       mksUpBusy = true; btn.disabled = true;
       mksUpNote('Checking the file…');
       // A saved bot-check page is HTML, not a report: refuse it before anything is sent.
@@ -28702,7 +28871,7 @@
         }
         return api('/admin/sos/upload', { method: 'POST', body: { code: code, size: file.size } }).then(function (r) {
           if (!r.ok) return stop('Upload refused: ' + mkErr(r));
-          if (r.done) { mksUpBusy = false; btn.disabled = false; mksUpNote('The ' + name + ' report for ' + r.month + ' is already read.', 'done'); return; }
+          if (r.done) { mksUpBusy = false; btn.disabled = false; mksUpNote('The ' + name + ' report for ' + r.month + ' is already read.', 'done'); if (next) next(); return; }
           mksUpNote(r.resumed ? 'Same file the reader was on. Carrying on from ' + Math.round(r.offset / file.size * 100) + '%.' : 'Reading the ' + name + ' report…');
           var step = function (off) {
             return file.slice(off, off + MKS_CHUNK).arrayBuffer().then(function (buf) {
@@ -28713,7 +28882,8 @@
               if (p.done) {
                 mksUpBusy = false; btn.disabled = false;
                 mksUpNote('Read the ' + name + ' report. New filings are on the list, and the website search picks them up.', 'done');
-                mksSummary(); mksLoad();
+                mksLoad();
+                if (next) next();
                 return;
               }
               mksUpNote('Reading the ' + name + ' report… ' + Math.round(p.offset / file.size * 100) + '%');
@@ -28727,9 +28897,25 @@
     document.getElementById('mksUpCode').addEventListener('change', function () { mksUpPicked = true; mksUpSync(); });
     document.getElementById('mksUpBtn').addEventListener('click', function () { document.getElementById('mksUpFile').click(); });
     document.getElementById('mksUpFile').addEventListener('change', function () {
-      var file = this.files && this.files[0];
+      var picked = Array.prototype.slice.call(this.files || []), file = picked[0];
       this.value = '';
       if (!file || mksUpBusy) return;
+      // Several at once: the state's file names say which is which. One after another,
+      // because each piece moves the same reading position.
+      if (picked.length > 1) {
+        var jobs = picked.map(function (x) { return { file: x, m: /WI0(100|050|070|080)R/i.exec(x.name) }; });
+        var bad = jobs.filter(function (j) { return !j.m; });
+        if (bad.length) return mksUpNote('Keep the state\u2019s file names (WI0100R.TXT and so on) to upload several at once. Not recognized: ' + bad.map(function (j) { return j.file.name; }).join(', '), 'warn');
+        var probs = [], total = jobs.length;
+        var run = function (p) {
+          if (p) probs.push(p);
+          var j = jobs.shift();
+          if (!j) return mksUpNote(probs.length ? (total - probs.length) + ' of ' + total + ' read. ' + probs.join(' ') : 'All ' + total + ' reports read. The website search picks up the new filings.', probs.length ? 'warn' : 'done');
+          document.getElementById('mksUpCode').value = 'WI0' + j.m[1] + 'R'; mksUpPicked = true; mksUpSync();
+          mksUpload(j.file, 'WI0' + j.m[1] + 'R', run);
+        };
+        return run();
+      }
       // The saved file keeps the state's name (WI0100R.TXT), which settles which report it is.
       var m = /WI0(100|050|070|080)R/i.exec(file.name);
       var sel = document.getElementById('mksUpCode');
@@ -28744,7 +28930,7 @@
       api('/admin/sos/check', { method: 'POST' }).then(function (r) {
         b.disabled = false; b.textContent = 'Check for a new month';
         if (!r.ok) return toast(mkErr(r));
-        toast(r.changed.length ? 'New reports found; reading ' + r.changed.length + ' file' + (r.changed.length === 1 ? '' : 's') + '. The rest finishes on its own.' : 'No new month yet.');
+        toast(r.feed && r.feed.blocked_since ? 'The state\u2019s site refused the check. ' + (r.feed.missing.length ? 'Upload the ' + r.feed.latest_month + ' reports by hand.' : 'The newest reports are already in.') : r.changed.length ? 'New reports found; reading ' + r.changed.length + ' file' + (r.changed.length === 1 ? '' : 's') + '. The rest finishes on its own.' : 'No new month yet.');
         mksLoad();
       });
     });
