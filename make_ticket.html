@@ -537,8 +537,8 @@
   // response and is shown inline, so there is no redirect round-trip.
   //
   // The <form action> still points at Formspree on purpose: if the Worker is
-  // unreachable for any reason, submitForm() falls back to a native POST so a lead
-  // is never silently lost. Remove the fallback once the Worker has run clean for
+  // unreachable for any reason, handleSubmit() sends the same fields there in the
+  // background so a lead is never silently lost. Remove the fallback once the Worker has run clean for
   // a couple of weeks.
   function handleSubmit(e) {
     e.preventDefault();
@@ -576,22 +576,32 @@
       if (r && r.ok && r.ticket_number) {
         showTicketSuccess(r.ticket_number);
       } else {
-        try { if (window.turnstile) window.turnstile.reset(); } catch (e) {}
-        if (window.TESFormOnce) TESFormOnce.mark(ticketForm);
-        ticketForm.submit();
+        sendBackup();
       }
-    }).catch(function () {
-      try { if (window.turnstile) window.turnstile.reset(); } catch (e) {}
-      if (window.TESFormOnce) TESFormOnce.mark(ticketForm);
-      ticketForm.submit();
-    });
+    }).catch(sendBackup);
+
+    // In the background, so the visitor stays on this page (assets/js/form-send.js).
+    // There is no ticket number this way, so the card leaves that line out.
+    function sendBackup() {
+      if (!window.TESFormSend) { ticketForm.submit(); return; }   // that script did not load
+      TESFormSend.backup(ticketForm).then(function (took) {
+        if (took) { showTicketSuccess(null); return; }
+        try { if (window.turnstile) window.turnstile.reset(); } catch (e) {}
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane" style="margin-right:8px;"></i>Submit Support Ticket';
+        alert('Something went wrong and your ticket did not go through. Everything you typed is still here. Please try again, or call or text (216) 302-8486.');
+      });
+    }
   }
 
   function showTicketSuccess(number) {
+    ticketForm.reset();
+    toggleOnSiteAddress();
     const wrapper = document.getElementById('formWrapper');
     const card = document.getElementById('successCard');
     const slot = document.getElementById('ticketNumberSlot');
-    if (slot) slot.textContent = number;
+    if (slot) slot.textContent = number || '';
+    document.getElementById('ticketNumberLine').style.display = number ? '' : 'none';
     if (wrapper) wrapper.style.display = 'none';
     if (card) {
       card.style.display = 'block';
@@ -622,6 +632,7 @@
   })();
 </script>
 
+<script src="assets/js/form-send.js" defer></script>
 <script src="assets/js/form-once.js" defer></script>
 <script src="assets/js/tes-analytics.js" defer></script>
 </body>

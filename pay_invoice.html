@@ -642,7 +642,7 @@
         <p class="lead">Use this form for invoice corrections, payment confirmation, failed transactions, and billing record updates.</p>
 
         <div id="billingFormWrapper">
-          <form class="support-form" id="billingForm" action="https://formspree.io/f/mzdoowdj" method="POST" data-send-once data-sent-hide="#billingFormWrapper" data-sent-show="#billingSuccessCard" data-sent-class="visible" data-ack="billing">
+          <form class="support-form" id="billingForm" action="https://formspree.io/f/mzdoowdj" method="POST" data-send-once data-sent-hide="#billingFormWrapper" data-sent-show="#billingSuccessCard" data-sent-class="visible" data-request="billing">
             <div>
               <label for="bill-name" style="display:block; font-size:0.8rem; font-weight:700; color:#b4c3dd; margin-bottom:0.25rem;">Full Name <span style="color:#ff6a8e;">*</span></label>
               <input id="bill-name" type="text" name="name" placeholder="Your full name" required autocomplete="name">
@@ -677,7 +677,7 @@
             </div>
             <div>
               <label for="bill-message" style="display:block; font-size:0.8rem; font-weight:700; color:#b4c3dd; margin-bottom:0.25rem;">Details <span style="color:#ff6a8e;">*</span></label>
-              <textarea id="bill-message" name="message" rows="6" placeholder="Describe your billing issue, timeline, and any payment reference IDs." required></textarea>
+              <textarea maxlength="2500" id="bill-message" name="message" rows="6" placeholder="Describe your billing issue, timeline, and any payment reference IDs." required></textarea>
             </div>
 
             <input type="hidden" name="_subject" value="Billing/Invoice Support Request - Tevis Engineering Solutions">
@@ -1015,7 +1015,7 @@
       mega.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', function() { setOpen(false); }); });
     })();
 </script>
-<script src="assets/js/form-ack.js" defer></script>
+<script src="assets/js/form-send.js" defer></script>
 <script src="assets/js/form-once.js" defer></script>
 <script src="assets/js/tes-analytics.js" defer></script>
 </body>

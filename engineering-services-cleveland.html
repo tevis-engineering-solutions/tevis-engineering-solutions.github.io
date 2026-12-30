@@ -584,7 +584,7 @@
       <div class="req-success" id="reqSuccess" hidden>
         <strong>Thanks, your project request is in.</strong> We will reply within one business day. For anything urgent, call <a href="tel:+12163028486" class="success-tel">(216)&nbsp;302&#8209;8486</a>.
       </div>
-      <form id="reqForm" class="req-form" action="https://formspree.io/f/maqvanal" method="POST" data-send-once data-sent-show="#reqSuccess" data-ack="engineering">
+      <form id="reqForm" class="req-form" action="https://formspree.io/f/maqvanal" method="POST" data-send-once data-sent-show="#reqSuccess" data-request="engineering">
         <input type="hidden" name="_subject" value="Engineering Services &mdash; Project Request">
         <input type="hidden" name="_next" value="https://tevisengineering.com/engineering-services-cleveland.html?requested=1#get-started">
         <input type="hidden" name="product" value="Engineering Services">
@@ -619,7 +619,7 @@
         </fieldset>
         <div class="full">
           <label for="reqNotes">Tell us what it needs to do</label>
-          <textarea id="reqNotes" name="notes" rows="4" required placeholder="e.g. A sensor box for our walk-in cooler that texts us over 40&deg;F, an app to track our equipment, or a knob for a machine that is no longer made"></textarea>
+          <textarea maxlength="3500" id="reqNotes" name="notes" rows="4" required placeholder="e.g. A sensor box for our walk-in cooler that texts us over 40&deg;F, an app to track our equipment, or a knob for a machine that is no longer made"></textarea>
         </div>
         <div>
           <label for="reqName">Name</label>
@@ -754,7 +754,7 @@
     }
   </script>
 
-<script src="assets/js/form-ack.js" defer></script>
+<script src="assets/js/form-send.js" defer></script>
 <script src="assets/js/form-once.js" defer></script>
 <script src="assets/js/tes-analytics.js" defer></script>
 </body>

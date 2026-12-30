@@ -599,9 +599,8 @@
     // this form used to depend on, so a message arrives in seconds.
     //
     // The <form action> still points at Formspree on purpose: if the Worker is
-    // unreachable, times out, or cannot reach Telegram, the handler falls back to
-    // a native POST so a lead is never silently lost. That fallback redirects back
-    // here with ?submitted=1, which shows the same confirmation card.
+    // unreachable, times out, or cannot reach Telegram, the handler sends the same
+    // fields there in the background, so a lead is never silently lost.
     (function() {
       var form = document.getElementById('contactForm');
       if (!form) return;
@@ -611,6 +610,7 @@
       var IDLE = '<i class="fa-solid fa-paper-plane"></i> Send Message';
 
       function showSuccess() {
+        form.reset();
         Array.prototype.forEach.call(form.children, function(el) {
           if (el !== success) el.style.display = 'none';
         });
@@ -656,9 +656,12 @@
       }
 
       function fallbackToEmail() {
-        try { if (window.turnstile) window.turnstile.reset(); } catch (e) {}
-        if (window.TESFormOnce) TESFormOnce.mark(form);
-        form.submit();
+        // In the background, so the visitor stays on this page (assets/js/form-send.js).
+        if (!window.TESFormSend) { form.submit(); return; }   // that script did not load
+        TESFormSend.backup(form).then(function(took) {
+          if (took) { showSuccess(); return; }
+          fail('Something went wrong and your message did not go through. Everything you typed is still here. Please try again, or call or text (216) 302-8486.');
+        });
       }
 
       form.addEventListener('submit', function(e) {
@@ -740,6 +743,7 @@ function tesLoadChat(){ if (tesLoadChat.done) return; tesLoadChat.done = true;
 window.addEventListener('load', function(){ setTimeout(tesLoadChat, 4000); });
 })();
   </script>
+<script src="assets/js/form-send.js" defer></script>
 <script src="assets/js/form-once.js" defer></script>
 <script src="assets/js/tes-analytics.js" defer></script>
 </body>

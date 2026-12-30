@@ -1363,7 +1363,7 @@
         <div class="req-success" id="reqSuccess" hidden>
           <strong>Thanks, your request is in.</strong> We will reply within one business day to set up a short call. For anything urgent, call <a href="tel:+12163028486" class="success-tel">(216)&nbsp;302&#8209;8486</a>.
         </div>
-        <form id="reqForm" class="req-form ar-form rv" action="https://formspree.io/f/maqvanal" method="POST" data-send-once data-sent-show="#reqSuccess" data-ack="receptionist">
+        <form id="reqForm" class="req-form ar-form rv" action="https://formspree.io/f/maqvanal" method="POST" data-send-once data-sent-show="#reqSuccess" data-request="receptionist">
           <input type="hidden" name="_subject" value="AI Receptionist: Quote Request">
           <input type="hidden" name="_next" value="https://tevisengineering.com/ai-receptionist.html?requested=1#get-started">
           <input type="hidden" name="product" value="AI Receptionist">
@@ -1408,7 +1408,7 @@
           </fieldset>
           <div class="full">
             <label for="arNotes">Tell us about your calls</label>
-            <textarea id="arNotes" name="notes" rows="4" required placeholder="e.g. Three-truck plumbing shop. We miss calls when everyone is on a job, and after 5 PM it all goes to voicemail. We book on Google Calendar."></textarea>
+            <textarea maxlength="3500" id="arNotes" name="notes" rows="4" required placeholder="e.g. Three-truck plumbing shop. We miss calls when everyone is on a job, and after 5 PM it all goes to voicemail. We book on Google Calendar."></textarea>
           </div>
           <div>
             <label for="arName">Name</label>
@@ -1910,7 +1910,7 @@
     }
   </script>
 
-<script src="assets/js/form-ack.js" defer></script>
+<script src="assets/js/form-send.js" defer></script>
 <script src="assets/js/form-once.js" defer></script>
 <script src="assets/js/tes-analytics.js" defer></script>
 </body>

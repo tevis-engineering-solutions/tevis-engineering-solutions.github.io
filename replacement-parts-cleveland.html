@@ -874,7 +874,7 @@
       <div class="req-success" id="reqSuccess" hidden>
         <strong>Thanks, your part request is in.</strong> We will reply within one business day and ask for photos. For anything urgent, call <a href="tel:+12163028486" class="success-tel">(216)&nbsp;302&#8209;8486</a>.
       </div>
-      <form id="reqForm" class="req-form" action="https://formspree.io/f/maqvanal" method="POST" data-send-once data-sent-show="#reqSuccess" data-ack="parts">
+      <form id="reqForm" class="req-form" action="https://formspree.io/f/maqvanal" method="POST" data-send-once data-sent-show="#reqSuccess" data-request="parts">
         <input type="hidden" name="_subject" value="Replacement Parts &mdash; Part Request">
         <input type="hidden" name="_next" value="https://tevisengineering.com/replacement-parts-cleveland.html?requested=1#get-started">
         <input type="hidden" name="product" value="Replacement Parts">
@@ -905,7 +905,7 @@
         </fieldset>
         <div class="full">
           <label for="rpNotes">Describe the part and what happened</label>
-          <textarea id="rpNotes" name="notes" rows="4" required placeholder="e.g. The tension knob on a 1990s drill press snapped. The shaft is still fine and the maker no longer sells the knob."></textarea>
+          <textarea maxlength="3500" id="rpNotes" name="notes" rows="4" required placeholder="e.g. The tension knob on a 1990s drill press snapped. The shaft is still fine and the maker no longer sells the knob."></textarea>
         </div>
         <div>
           <label for="rpName">Name</label>
@@ -1096,7 +1096,7 @@
     }
   </script>
 
-<script src="assets/js/form-ack.js" defer></script>
+<script src="assets/js/form-send.js" defer></script>
 <script src="assets/js/form-once.js" defer></script>
 <script src="assets/js/tes-analytics.js" defer></script>
 </body>

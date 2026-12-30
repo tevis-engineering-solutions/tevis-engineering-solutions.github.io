@@ -105,17 +105,23 @@ var TES_TAGS = {
     ticketForm:   ['support_ticket', 'support'],
     billingForm:  ['billing_request', 'billing'],
   };
-  document.addEventListener('submit', function (e) {
-    var f = e.target;
-    if (!f || f.tagName !== 'FORM' || f.dataset.tesTracked) return;
+  function formSent(f) {
     var m = FORMS[f.id] || (f.classList.contains('newsletter-form') ? ['sign_up', 'newsletter'] : null);
     if (!m) return;
-    f.dataset.tesTracked = '1';
-    setTimeout(function () { delete f.dataset.tesTracked; }, 4000);
     var params = { form_name: m[1] };
     var kind = f.querySelector('[name="project_type"], [name="start"], [name="model"]');
     if (kind && kind.value) params.form_choice = kind.value;
     track(m[0], params);
+  }
+  // Request forms stay on the page and can take more than one press, so form-send.js calls
+  // this itself, once, when the request has gone through.
+  window.tesFormSent = formSent;
+  document.addEventListener('submit', function (e) {
+    var f = e.target;
+    if (!f || f.tagName !== 'FORM' || f.dataset.tesTracked || f.hasAttribute('data-request')) return;
+    f.dataset.tesTracked = '1';
+    setTimeout(function () { delete f.dataset.tesTracked; }, 4000);
+    formSent(f);
   }, true);
 
   // ---- Clicks ----

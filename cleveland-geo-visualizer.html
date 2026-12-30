@@ -860,7 +860,7 @@
       <div class="req-success" id="reqSuccess" style="display:none;">
         <strong>Thanks &mdash; your request is in.</strong> We'll reply within one business day. For anything urgent, call <a href="tel:+12163028486" class="success-tel">(216)&nbsp;302&#8209;8486</a>.
       </div>
-      <form id="reqForm" class="req-form" action="https://formspree.io/f/maqvanal" method="POST" data-send-once data-sent-show="#reqSuccess" data-ack="geo">
+      <form id="reqForm" class="req-form" action="https://formspree.io/f/maqvanal" method="POST" data-send-once data-sent-show="#reqSuccess" data-request="geo">
         <input type="hidden" name="_subject" value="Cleveland Geo Visualizer — Quote / Consult Request">
         <input type="hidden" name="_next" value="https://tevisengineering.com/cleveland-geo-visualizer.html?requested=1">
         <input type="hidden" name="product" value="Cleveland Geo Visualizer">
@@ -896,7 +896,7 @@
         </div>
         <div class="full">
           <label for="reqNotes">Whose data, and what it should answer</label>
-          <textarea id="reqNotes" name="notes" rows="3" placeholder="e.g. our city's permits and code cases on one map for residents; we publish to an ArcGIS portal already"></textarea>
+          <textarea maxlength="3500" id="reqNotes" name="notes" rows="3" placeholder="e.g. our city's permits and code cases on one map for residents; we publish to an ArcGIS portal already"></textarea>
         </div>
         <div class="cf-turnstile full" data-sitekey="0x4AAAAAAEfjPSABvMOUzIl3" data-theme="dark" data-size="flexible"></div>
         <button type="submit" class="btn btn-primary">Get My Quote</button>
@@ -1004,8 +1004,8 @@
         window.open('https://buttondown.com/tevisengineering', 'popupwindow', 'scrollbars=yes,width=800,height=600');
       });
     }
-    // Suggestion box: AJAX to Formspree so the page does not reload. On any failure fall back
-    // to a native submit, which lands back here with ?suggested=1. Nothing is lost either way.
+    // Suggestion box: AJAX to Formspree so the page does not reload. On a failure the
+    // words stay in the box to send again.
     (function() {
       var form = document.getElementById('sugForm'), ok = document.getElementById('sugSuccess');
       var err = document.getElementById('sugError'), btn = document.getElementById('sugBtn');
@@ -1022,7 +1022,7 @@
         fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' }, signal: ctl ? ctl.signal : undefined })
           .then(function(r) { if (!r.ok) throw new Error('http ' + r.status); return r.json(); })
           .then(function() { if (timer) clearTimeout(timer); done(); })
-          .catch(function() { if (timer) clearTimeout(timer); busy = false; btn.disabled = false; if (window.TESFormOnce) TESFormOnce.mark(form); form.submit(); });
+          .catch(function() { if (timer) clearTimeout(timer); busy = false; btn.disabled = false; err.textContent = 'That did not go through. What you wrote is still here. Please try again.'; err.hidden = false; });
       });
     })();
     // Trial/quote request success state (Formspree _next redirect back with ?requested=1)
@@ -1036,7 +1036,7 @@
   </script>
 
   <script src="assets/js/geo-coverage.js" defer></script>
-<script src="assets/js/form-ack.js" defer></script>
+<script src="assets/js/form-send.js" defer></script>
 <script src="assets/js/form-once.js" defer></script>
 <script src="assets/js/tes-analytics.js" defer></script>
 </body>

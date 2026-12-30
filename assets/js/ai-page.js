@@ -90,19 +90,3 @@ if (!still) new IntersectionObserver((es, o) => { if (es.some((e) => e.isInterse
     ['pointerdown', 'keydown', 'input'].forEach((k) => bar.addEventListener(k, () => { watch.disconnect(); cancelAnimationFrame(raf); }));
   } else set(100);
 }
-
-// ---- the yes button
-{
-  const ASKS = [
-    ['Send Dana the $8,240 deck quote?', 'Sent. A copy is in your files.', 'OK. It stays a draft.'],
-    ['Refund $85 to a customer?', 'Refunded. The books are updated.', 'OK. Nothing leaves your account.'],
-    ['Order 12 filters for $96?', 'Ordered. The delivery date is on your calendar.', 'OK. Still on the list.'],
-    ['Post this reply to a two-star review?', 'Posted. Nicely handled.', 'OK. You can reword it first.'],
-  ];
-  const card = $('aiAsk'), q = $('aiAskQ'), a = $('aiAskA'), yes = $('aiYes'); let n = 0, timer = 0;
-  const answer = (which) => {
-    if (timer) return; a.textContent = ASKS[n][which]; if (which === 1) yes.classList.add('is-down'); setTimeout(() => yes.classList.remove('is-down'), 180);
-    timer = setTimeout(() => { timer = 0; n = (n + 1) % ASKS.length; q.textContent = ASKS[n][0]; a.textContent = ''; card.classList.remove('is-new'); void card.offsetWidth; card.classList.add('is-new'); }, 1900);
-  };
-  yes.addEventListener('click', () => answer(1)); $('aiNo').addEventListener('click', () => answer(2));
-}
