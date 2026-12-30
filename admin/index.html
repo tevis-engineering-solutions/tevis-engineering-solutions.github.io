@@ -1140,14 +1140,35 @@
     .fl-sw.low { box-shadow:0 0 0 2px var(--card), 0 0 0 4px var(--gold); }
     .fl-slot { display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:0.6rem; align-items:center; padding:0.25rem 0; font-size:0.84rem; }
     .fl-slot select { min-height:36px; width:100%; min-width:0; box-sizing:border-box; padding:0 0.5rem; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); font:inherit; font-size:0.8rem; }
-    .fl-pr-h { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:0.2rem 0.6rem; font-family:"Montserrat",sans-serif; font-size:0.8rem; font-weight:700; margin:0.7rem 0 0.25rem; }
-    .fl-pr-h small { font-family:"Open Sans",sans-serif; font-weight:400; font-size:0.74rem; color:var(--muted); }
-    .fl-pr-h:first-child { margin-top:0; }
+    .fl-wide { margin-bottom:1rem; }
+    .fl-ps-top { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:baseline; gap:0.2rem 0.8rem; }
+    .fl-ps-top small { font-size:0.74rem; color:var(--muted); }
+    .fl-ps { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr)); gap:0.8rem; align-items:start; }
+    .fl-pc { border:1px solid var(--line); border-radius:12px; background:var(--card); padding:0.8rem 0.9rem; min-width:0; }
+    .fl-pc.busy { border-color:rgba(74,172,101,0.55); }
+    .fl-pc.warn { border-color:rgba(200,152,48,0.65); }
+    .fl-pc-h { display:flex; justify-content:space-between; align-items:center; gap:0.6rem; }
+    .fl-pc-h b { font-family:"Montserrat",sans-serif; font-size:1.05rem; }
+    .fl-st { display:inline-flex; align-items:center; gap:0.4rem; font-size:0.76rem; font-weight:700; padding:0.2rem 0.6rem; border-radius:99px; border:1px solid var(--line); color:var(--muted); }
+    .fl-st::before { content:""; width:8px; height:8px; border-radius:50%; background:currentColor; }
+    .fl-st.busy { color:#8fd6a3; border-color:rgba(74,172,101,0.55); }
+    .fl-st.warn { color:#e6bd62; border-color:rgba(200,152,48,0.6); }
+    .fl-st.off::before { background:none; border:2px solid currentColor; width:5px; height:5px; }
+    .fl-job { margin:0.6rem 0 0.7rem; font-size:0.84rem; line-height:1.4; overflow-wrap:anywhere; min-height:3.6rem; }
+    .fl-job small { display:block; color:var(--muted); font-size:0.76rem; font-variant-numeric:tabular-nums; }
+    .fl-bar { display:block; height:6px; border-radius:3px; background:var(--line); overflow:hidden; margin:0.35rem 0; }
+    .fl-bar i { display:block; height:100%; background:var(--green); }
+    .fl-pc.warn .fl-bar i { background:var(--gold); }
+    .fl-slot.use > span:first-child { color:#8fd6a3; font-weight:700; }
+    .fl-slot > span small { display:block; font-size:0.7rem; font-weight:400; color:var(--muted); }
+    .fl-slot-p { display:flex; align-items:center; gap:0.5rem; min-width:0; }
+    .fl-slot-p select { flex:1; }
+    .fl-slot-p .fl-sw.none { border-style:dashed; background:none; }
     .fl-print { padding:0.5rem 0; font-size:0.84rem; line-height:1.4; overflow-wrap:anywhere; }
-    .fl-print + .fl-print { border-top:1px solid rgba(44,66,50,0.6); }
+    .fl-print { border-top:1px solid rgba(44,66,50,0.6); }
     .fl-print small { display:block; color:var(--muted); font-size:0.74rem; }
     .fl-print .fl-row { margin-top:0.4rem; }
-    .fl-prints { max-height:480px; overflow:auto; color-scheme:dark; }
+    .fl-prints { max-height:480px; overflow:auto; color-scheme:dark; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); gap:0 1.2rem; }
     .fl-tabs { display:flex; gap:0.2rem; border-bottom:1px solid var(--line); margin-bottom:0.4rem; }
     .fl-tabs button { background:none; border:0; border-bottom:2px solid transparent; color:var(--muted); font:inherit; font-size:0.82rem; font-weight:600; min-height:38px; padding:0 0.7rem; cursor:pointer; }
     .fl-tabs button.on { color:var(--text); border-bottom-color:var(--gold); }
@@ -3720,6 +3741,11 @@
 
     <section id="invtFilament" aria-label="3D printing filament" hidden>
       <div class="tiles" id="flTiles"></div>
+      <div class="chart-panel fl-wide">
+        <div class="fl-ps-top"><h3>Printer Status</h3><small id="flHeard"></small></div>
+        <div class="fl-ps" id="flPrinters"></div>
+      </div>
+      <div class="chart-panel fl-wide"><h3 id="flPrintsH">Prints</h3><div class="fl-prints" id="flPrints"></div></div>
       <div class="charts">
         <div class="chart-panel"><h3>In stock by material</h3><div class="fl-dots" id="flFams"></div></div>
         <div class="chart-panel">
@@ -3731,8 +3757,6 @@
           <div id="flOrder" role="tabpanel" aria-labelledby="flTabLow"></div>
           <div id="flOther" role="tabpanel" aria-labelledby="flTabNew" hidden></div>
         </div>
-        <div class="chart-panel"><h3>In the printers</h3><div id="flPrinters"></div></div>
-        <div class="chart-panel"><h3 id="flPrintsH">Prints</h3><div class="fl-prints" id="flPrints"></div></div>
       </div>
       <div class="cu-top">
         <div class="filters" id="flFilters">
@@ -16034,30 +16058,62 @@
       flRenderList();
     }
 
-    // Which spool is in which slot. Finished prints come off the spool named here.
+    // What each printer is doing, and which spool is in which slot. Finished prints come off
+    // the spool named here. The status comes from the watcher on Tyler's PC (tes-print-sync).
+    var FL_STATE = { RUNNING: ['Printing', 'busy'], PREPARE: ['Preparing', 'busy'], SLICING: ['Preparing', 'busy'], PAUSE: ['Paused', 'warn'], FAILED: ['Stopped', 'warn'], FINISH: ['Idle', ''], IDLE: ['Idle', ''] };
+    function flLeft(m) { return m < 1 ? 'under a minute left' : m < 60 ? m + ' min left' : Math.floor(m / 60) + ' h ' + (m % 60) + ' min left'; }
     function flRenderPrinters(live) {
-      var box = document.getElementById('flPrinters'), was = '', a = flPrints.alive; box.textContent = '';
+      var box = document.getElementById('flPrinters'), a = flPrints.alive; box.textContent = '';
       var here = a && Date.now() / 1000 - a.at < 900;
+      document.getElementById('flHeard').textContent = !a ? 'The watcher has not started on the PC yet.' : 'Updated ' + fmt(a.at) + (here ? '' : '. The PC is off or the watcher has stopped.');
       var spools = [];
       live.forEach(function (i) { i.spools.forEach(function (s) { if (s.remaining_g > 0) spools.push({ i: i, s: s }); }); });
       spools.sort(function (x, y) { return flName(x.i).localeCompare(flName(y.i)); });
-      flSlots.forEach(function (k) {
-        var pr = k.split(':')[0];
-        if (pr !== was) {
-          was = pr;
-          var h = el('div', 'fl-pr-h', pr), st = here && a.printers[pr];
-          h.appendChild(el('small', null, !a ? 'automatic tracking has not started' : !here ? 'PC not heard from since ' + fmt(a.at) : !st ? 'not reachable from the PC' : st.state === 'RUNNING' ? 'printing' + (st.percent != null ? ', ' + st.percent + '%' : '') : st.state === 'PAUSE' ? 'paused' : 'connected'));
-          box.appendChild(h);
-        }
-        var r = el('label', 'fl-slot'); r.appendChild(el('span', null, k.split(':')[1] === 'ext' ? 'External spool' : 'AMS slot ' + k.split(':')[1]));
-        var sel = document.createElement('select'), cur = spools.filter(function (x) { return x.s.loaded_in === k; })[0];
-        var o = el('option', null, 'Empty or not set'); o.value = ''; sel.appendChild(o);
-        spools.forEach(function (x) { var p = el('option', null, flName(x.i) + ' (' + x.s.pct + '%)' + (x.s.loaded_in && x.s.loaded_in !== k ? ', now in ' + flSlotName(x.s.loaded_in) : '')); p.value = x.s.id; sel.appendChild(p); });
-        sel.value = cur ? String(cur.s.id) : '';
-        sel.addEventListener('change', function () { sel.disabled = true; flSend('/spools/' + (sel.value || cur.s.id) + '/load', { slot: sel.value ? k : null }); });
-        r.appendChild(sel); box.appendChild(r);
+      var names = []; flSlots.forEach(function (k) { var n = k.split(':')[0]; if (names.indexOf(n) < 0) names.push(n); });
+      names.forEach(function (n) {
+        var st = here ? a.printers[n] : null;
+        var say = !here ? ['Unknown', 'off'] : !st ? ['Offline', 'off'] : FL_STATE[st.state] || ['Connected', ''];
+        var on = st && (say[1] === 'busy' || st.state === 'PAUSE');
+        var c = el('div', 'fl-pc' + (say[1] === 'busy' || say[1] === 'warn' ? ' ' + say[1] : ''));
+        var h = el('div', 'fl-pc-h'); h.appendChild(el('b', null, n)); h.appendChild(el('span', 'fl-st ' + say[1], say[0])); c.appendChild(h);
+        var j = el('div', 'fl-job'); c.appendChild(j);
+        if (on) {
+          j.appendChild(el('div', null, st.job || 'Unnamed print'));
+          if (st.percent != null) { var bar = el('span', 'fl-bar'), f = el('i'); f.style.width = st.percent + '%'; bar.appendChild(f); j.appendChild(bar); }
+          j.appendChild(el('small', null, [st.percent != null ? st.percent + '%' : '', st.left_min != null ? flLeft(st.left_min) : '', st.layers ? 'layer ' + (st.layer || 0) + ' of ' + st.layers : ''].filter(Boolean).join(' \u00b7 ')));
+        } else if (st) {
+          j.appendChild(el('div', null, st.state === 'FAILED' ? 'The last print stopped early.' : 'Ready for a print.'));
+          if (st.job) j.appendChild(el('small', null, 'Last: ' + st.job));
+        } else j.appendChild(el('small', null, here ? 'Switched off, or not on the network.' : 'No news from the PC, so the status is not known.'));
+
+        flSlots.forEach(function (k) {
+          if (k.split(':')[0] !== n) return;
+          var sl = k.split(':')[1], cur = spools.filter(function (x) { return x.s.loaded_in === k; })[0];
+          // No AMS on this printer: its slots stay out of the way until one is connected.
+          if (sl !== 'ext' && st && st.ams === false && !cur) return;
+          var use = on && st.active === sl, r = el('label', 'fl-slot' + (use ? ' use' : ''));
+          var t = el('span', null, sl === 'ext' ? 'External' : 'AMS slot ' + sl); if (use) t.appendChild(el('small', null, 'in use')); r.appendChild(t);
+          var w = el('span', 'fl-slot-p'); w.appendChild(cur ? flSwatch(cur.i) : el('span', 'fl-sw none'));
+          var sel = document.createElement('select'), o = el('option', null, 'Empty or not set'); o.value = ''; sel.appendChild(o);
+          sel.setAttribute('aria-label', n + (sl === 'ext' ? ' external spool' : ' AMS slot ' + sl));
+          spools.forEach(function (x) { var p = el('option', null, flName(x.i) + ' (' + x.s.pct + '%)' + (x.s.loaded_in && x.s.loaded_in !== k ? ', now in ' + flSlotName(x.s.loaded_in) : '')); p.value = x.s.id; sel.appendChild(p); });
+          sel.value = cur ? String(cur.s.id) : '';
+          sel.addEventListener('change', function () { sel.disabled = true; flSend('/spools/' + (sel.value || cur.s.id) + '/load', { slot: sel.value ? k : null }); });
+          w.appendChild(sel); r.appendChild(w); c.appendChild(r);
+          var told = st && st.ams && (st.slots || []).filter(function (x) { return x.slot === sl; })[0];
+          if (told && !told.type && cur) c.appendChild(el('div', 'row-sub', 'The printer reports slot ' + sl + ' as empty.'));
+          if (told && told.type && !cur) c.appendChild(el('div', 'row-sub', 'The printer reports ' + told.type + ' in slot ' + sl + '. Pick its spool so prints come off it.'));
+        });
+        if (st && st.ams === false) c.appendChild(el('div', 'row-sub', 'No AMS connected.'));
+        box.appendChild(c);
       });
     }
+    // Keeps the status fresh while the tab is on screen, but never under someone's hands.
+    setInterval(function () {
+      var sec = document.getElementById('invtFilament'), at = document.activeElement;
+      if (document.hidden || !sec || !sec.offsetParent || !flSum || document.querySelector('dialog[open]') || (at && sec.contains(at) && at.tagName !== 'BODY')) return;
+      loadFilament();
+    }, 60000);
 
     var FL_WHY = {
       stopped: 'The print stopped early, so the amount is not known.', no_grams: 'The printer did not hand over the grams.',
