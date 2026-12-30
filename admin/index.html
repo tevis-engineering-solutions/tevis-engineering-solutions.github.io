@@ -2171,6 +2171,10 @@
     .mk-keep input { width:100%; min-height:42px; padding:0.5rem 0.7rem; background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:8px; font:inherit; font-size:0.9rem; color-scheme:dark; }
     #mkFilters .fpill.on .ct-chip { color:inherit; border-color:currentColor; }
     .mk-archnote { display:flex; align-items:center; gap:0.7rem; flex-wrap:wrap; margin:0.7rem 0; padding:0.6rem 0.8rem; border:1px solid var(--gold); border-radius:10px; font-size:0.84rem; }
+    .mk-sync { display:flex; align-items:flex-start; gap:0.7rem; margin:0.7rem 0; padding:0.6rem 0.8rem; border:1px solid var(--line); border-radius:10px; background:var(--card); font-size:0.84rem; }
+    .mk-sync[hidden] { display:none; }
+    #mkMail > details { margin-bottom:0.8rem; } #mkMail > .mk-sub-h { margin:1rem 0 0.5rem; }
+    .mk-sync > span { flex:1 1 auto; min-width:0; align-self:center; overflow-wrap:anywhere; }
     .mk-archnote span { flex:1 1 16rem; }
     .mk-arch { position:relative; overflow-x:auto; border:1px solid var(--line); border-radius:0 0 10px 10px; margin-bottom:1rem; background:var(--card-2); }
     .mk-arch table { width:100%; border-collapse:collapse; font-size:0.82rem; }
@@ -3799,6 +3803,7 @@
       <button type="button" class="mk-mode" id="mkModeCamp" role="tab" aria-selected="false">Campaigns</button>
       <button type="button" class="mk-mode" id="mkModeTrends" role="tab" aria-selected="false">Trends</button>
       <button type="button" class="mk-mode" id="mkModeCalls" role="tab" aria-selected="false">Calls</button>
+      <button type="button" class="mk-mode" id="mkModeMail" role="tab" aria-selected="false">Email</button>
     </div>
     <section id="mkSos" hidden aria-label="New Ohio businesses">
       <div class="mks-status">
@@ -3876,6 +3881,7 @@
     </section>
     <section id="mkCamp" hidden aria-label="Campaigns"></section>
     <section id="mkTrends" hidden aria-label="Trends"></section>
+    <section id="mkMail" hidden aria-label="Email with customers, and people who may be leads"></section>
     <section id="mkCalls" hidden aria-label="Phone calls answered by the AI receptionist"></section>
     <div class="cu-modal" id="clModal" hidden>
       <div class="cu-modal-box" role="dialog" aria-modal="true" aria-labelledby="clModalTitle">
@@ -3910,9 +3916,11 @@
         <label for="mkQ" class="sr-only">Search leads</label>
         <input type="search" id="mkQ" placeholder="Company, domain, name" autocomplete="off">
         <button type="button" class="ct-btn" id="mkRulesBtn" aria-expanded="false" aria-controls="mkRules">Style rules <span class="ct-chip gold" id="mkRulesN" hidden></span></button>
+        <button type="button" class="ct-btn" id="mkSyncBtn" title="Reads your mail through Proton Mail Bridge on this PC"><i class="fa-solid fa-envelope" aria-hidden="true"></i> Sync Proton email</button>
         <button type="button" class="ct-btn prim" id="mkNewBtn">+ Add lead</button>
       </div>
     </div>
+    <div class="mk-sync" id="mkSync" hidden><span id="mkSyncOut" role="status" aria-live="polite"></span><button type="button" class="ct-btn sm" id="mkSyncHide">Close</button></div>
     <section class="newinv" id="mkNew" hidden>
       <h2>New lead</h2>
       <form id="mkNewForm" autocomplete="off">
@@ -3939,7 +3947,7 @@
     <div id="mkOne" hidden></div>
     <details class="ct-q-add mk-import" id="mkImport">
       <summary>Import: email from Proton, or the local prospecting files</summary>
-      <p class="ct-note"><b>Email from Proton.</b> With Proton Mail Bridge running, double-click <code>refresh.bat</code> in <code>C:\dev\tes-mail-sync</code> (or run <code>node sync.mjs</code> there). It reads Sent and Inbox, keeps the mail to or from a lead, and writes <code>out\mail-sync-&lt;date&gt;.json</code>. Pick that file here. Each email lands on the lead's contact log with its text, replies move the lead to Replied, and what you sent becomes examples of your writing for new drafts. Anything already here is skipped.</p>
+      <p class="ct-note"><b>Email from Proton.</b> Use <b>Sync Proton email</b> at the top of this list, on the PC where Proton Mail Bridge is running. Email with a lead lands on their contact log with its text, replies move the lead to Replied, and what you sent becomes examples of your writing for new drafts. Email with a customer is one short line on their file and under Email, with a link to the original. People who asked you for work or were quoted become leads. Anything already here is skipped. First time on a PC: double-click <code>install.bat</code> in <code>C:\dev\tes-mail-sync</code>. A file written by <code>refresh.bat</code> there can still be picked here.</p>
       <p class="ct-note"><b>Local prospecting files.</b> Run <code>node scripts/build-marketing-import.mjs</code> in <code>C:\dev\tes-portal</code>. It reads the contact index, the registry, the hot list, the report cards, the chat drafts and the style rules, and writes <code>marketing-import.json</code>. Pick that file here. Running it again adds nothing new and never overwrites what you have typed.</p>
       <label for="mkImportFile">Import file</label>
       <input type="file" id="mkImportFile" accept="application/json,.json">
@@ -8208,6 +8216,22 @@
 
     // Business-line calls the AI receptionist filed on a file (Worker: callsFor). A row
     // opens the call in the Inbox reader, with its recording and transcript.
+    // Email from Proton, a line each: the text is not kept, so the link finds the original.
+    function mailRows(host, list, who) {
+      list.forEach(function (m) {
+        var bits = [];
+        if (who) bits.push(who(m)); else if (m.name || m.address) bits.push(m.name || m.address);
+        bits.push(m.summary || m.subject || 'No subject');
+        var right = el('div', 'cust-badges');
+        right.appendChild(badge(m.direction === 'out' ? 'Sent' : 'Received', m.direction === 'out' ? '#8aa48d' : '#4aac65'));
+        var a = el('a', 'ct-btn sm', 'In Proton'); a.href = m.proton_url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        a.title = 'Subject: ' + (m.subject || '(none)');
+        right.appendChild(a);
+        if (who) { var f = el('a', 'ct-btn sm', 'Their file'); f.href = m.account_id ? '#c=' + m.account_id : '#o=' + m.org_id; right.appendChild(f); }
+        host.appendChild(row(fmt(m.at), bits.join(' · '), right, null));
+      });
+    }
+
     function callHistoryRows(host, list) {
       if (!list.length) { host.appendChild(el('div', 'row-sub', 'No calls yet.')); return; }
       list.forEach(function (c) {
@@ -13082,6 +13106,8 @@
       var lc = (d.calls || [])[0];
       if (lc) fact('Last call', (CL_OUTCOME[lc.outcome] || lc.outcome) + (lc.summary ? ' · ' + lc.summary : ''),
         ago(lc.started_at) + (lc.callback_done_at ? ' · called back' : ''), function () { openInboxCall(lc.id); });
+      var le = (d.emails || [])[0];
+      if (le) fact('Last email', (le.direction === 'out' ? 'You: ' : 'Them: ') + (le.summary || le.subject || 'No subject'), ago(le.at));
       var appts = d.appointments || [];
       var next = appts.filter(function (a) { return a.status === 'booked' && a.starts_at > nowS; })
         .sort(function (a, b) { return a.starts_at - b.starts_at; })[0];
@@ -13342,7 +13368,7 @@
       var allInv = c.all_invoices || c.invoices || [];
       // A Calls tab once the AI receptionist has filed a call on them.
       var custCalls = c.calls || [];
-      var tabs = paneTabs(wrap, ['Overview', 'Quotes', 'Invoices', 'Tickets', 'Appointments'].concat(custCalls.length ? ['Calls'] : [], ['Equipment', 'Files', 'Notes', 'Activity']), 'cust:' + c.account.id);
+      var tabs = paneTabs(wrap, ['Overview', 'Quotes', 'Invoices', 'Tickets', 'Appointments'].concat(custCalls.length ? ['Calls'] : [], (c.emails || []).length ? ['Email'] : [], ['Equipment', 'Files', 'Notes', 'Activity']), 'cust:' + c.account.id);
       tabs.count('Appointments', (c.appointments || []).length);
       (function () {
         var ap = sec('Appointments (' + (c.appointments || []).length + ')');
@@ -13358,9 +13384,15 @@
         callHistoryRows(cc, custCalls);
         tabs.pane('Calls').appendChild(cc);
       }
+      if ((c.emails || []).length) {
+        tabs.count('Email', c.emails.length);
+        var ce = sec('Email from Proton (' + c.emails.length + ')');
+        mailRows(ce, c.emails);
+        tabs.pane('Email').appendChild(ce);
+      }
       tabs.count('Quotes', (c.quotes || []).length);
       var pOverview = tabs.pane('Overview');
-      pOverview.appendChild(recapCard(tabs, { tickets: c.tickets || [], invoices: allInv, quotes: c.quotes || [], appointments: c.appointments || [], calls: custCalls, activity: c.activity || [] }));
+      pOverview.appendChild(recapCard(tabs, { tickets: c.tickets || [], invoices: allInv, quotes: c.quotes || [], appointments: c.appointments || [], calls: custCalls, emails: c.emails || [], activity: c.activity || [] }));
       var pInv = tabs.pane('Invoices');
       var pTk = tabs.pane('Tickets');
       tabs.count('Invoices', allInv.length);
@@ -14358,7 +14390,7 @@
       var oDocs = extra.documents || [];
       // Calls from the office phone and from the company's people.
       var oCalls = extra.calls || [];
-      var otabs = paneTabs(wrap, ['Overview', 'Quotes', 'Invoices', 'Tickets', 'Appointments'].concat(oCalls.length ? ['Calls'] : [], ['Equipment', 'Files', 'Notes', 'Activity']), 'org:' + o.id);
+      var otabs = paneTabs(wrap, ['Overview', 'Quotes', 'Invoices', 'Tickets', 'Appointments'].concat(oCalls.length ? ['Calls'] : [], (extra.emails || []).length ? ['Email'] : [], ['Equipment', 'Files', 'Notes', 'Activity']), 'org:' + o.id);
       otabs.count('Appointments', ((extra || {}).appointments || []).length);
       (function () {
         var list = (extra || {}).appointments || [];
@@ -14375,9 +14407,15 @@
         callHistoryRows(oc, oCalls);
         otabs.pane('Calls').appendChild(oc);
       }
+      if ((extra.emails || []).length) {
+        otabs.count('Email', extra.emails.length);
+        var oe = sec('Email from Proton (' + extra.emails.length + ')');
+        mailRows(oe, extra.emails);
+        otabs.pane('Email').appendChild(oe);
+      }
       otabs.count('Quotes', (extra.quotes || []).length);
       var oOverview = otabs.pane('Overview');
-      oOverview.appendChild(recapCard(otabs, { tickets: oTk, invoices: oInv, quotes: extra.quotes || [], appointments: extra.appointments || [], calls: oCalls, activity: extra.activity || [] }));
+      oOverview.appendChild(recapCard(otabs, { tickets: oTk, invoices: oInv, quotes: extra.quotes || [], appointments: extra.appointments || [], calls: oCalls, emails: extra.emails || [], activity: extra.activity || [] }));
       otabs.count('Invoices', oInv.length);
       otabs.count('Tickets', oTk.length);
       otabs.count('Files', oDocs.length);
@@ -19187,6 +19225,7 @@
       else if (hash === '#campaigns') { if (mkMode !== 'camp') mkSetMode('camp', true); suppressHashPush = true; showView('marketing'); suppressHashPush = false; }
       else if (hash === '#trends') { if (mkMode !== 'trends') mkSetMode('trends', true); suppressHashPush = true; showView('marketing'); suppressHashPush = false; }
       else if (hash === '#calls') { if (mkMode !== 'calls') mkSetMode('calls', true); suppressHashPush = true; showView('marketing'); suppressHashPush = false; }
+      else if (hash === '#mail') { if (mkMode !== 'mail') mkSetMode('mail', true); suppressHashPush = true; showView('marketing'); suppressHashPush = false; }
       else if (hash === '#inbox') showView('inbox');
       else if (hash === '#keys') showView('keys');
       else if (hash === '#customers') showView('customers');
@@ -26068,7 +26107,7 @@
       f.text().then(function (txt) {
         var data;
         try { data = JSON.parse(txt); } catch (x) { out.textContent = 'That is not a JSON file.'; return; }
-        if (data && data.kind === 'tes-mail-sync') { mkMailSync(data, out, e.target); return; }
+        if (data && data.kind === 'tes-mail-sync') { mkMailSync(data, out, { input: e.target }); return; }
         var n = (data.leads || []).length, rn = (data.rules || []).length;
         if (!window.confirm('Import ' + n + ' leads and ' + rn + ' style rules? Existing leads are matched by website and only their blank fields are filled.')) { out.textContent = ''; e.target.value = ''; return; }
         out.textContent = 'Importing ' + n + ' leads…';
@@ -26082,41 +26121,224 @@
       });
     });
 
-    // The file from C:\dev\tes-mail-sync. Sent in batches so one request never carries
-    // hundreds of emails; the Worker skips what it already has, so a batch that fails
-    // can simply be uploaded again.
-    function mkMailSync(data, out, input) {
-      var msgs = Array.isArray(data.messages) ? data.messages : [];
-      if (!msgs.length) { out.textContent = 'That sync file has no emails for any lead.'; input.value = ''; return; }
-      var sent = msgs.filter(function (m) { return m.direction === 'out'; }).length;
-      var leadsN = {}; msgs.forEach(function (m) { leadsN[m.lead_id] = 1; });
+    // The emails from C:\dev\tes-mail-sync, by the button or as a file: for leads, for
+    // customers, and people who match neither. Sent in batches so one request never carries
+    // hundreds of emails; the Worker skips what it already has, so a batch that fails can
+    // simply be sent again.
+    // o.input: the file picker (asks first). o.done(): called once the site has them all.
+    function mkMailSync(data, out, o) {
+      var input = o.input || {};
+      var msgs = data.messages || [], cust = data.customers || [], people = data.contacts || [];
       var plural = function (n, one, many) { return n + ' ' + (n === 1 ? one : many); };
-      if (!window.confirm('Import ' + plural(msgs.length, 'email', 'emails') + ' (' + sent + ' sent, ' + plural(msgs.length - sent, 'reply', 'replies') + ') for ' + plural(Object.keys(leadsN).length, 'lead', 'leads') + '? Emails already here are skipped.')) { out.textContent = ''; input.value = ''; return; }
-      var tot = { added: 0, sent: 0, replies: 0, automatic: 0, enriched: 0, already: 0, filled_in: 0, merged: 0, skipped: 0 };
-      var BATCH = 100, i = 0;
-      (function next() {
-        if (i >= msgs.length) {
-          input.value = '';
-          out.textContent = 'Added ' + plural(tot.sent, 'sent email', 'sent emails') + ' and ' + plural(tot.replies, 'reply', 'replies') +
-            (tot.enriched ? ', added the text to ' + tot.enriched + ' earlier entries' : '') +
-            (tot.filled_in ? ', filled in contact details on ' + plural(tot.filled_in, 'lead', 'leads') : '') +
-            (tot.automatic ? ', logged ' + plural(tot.automatic, 'automatic reply', 'automatic replies') + ' (out of office, form confirmations, bounces) as notes' : '') +
-            (tot.merged ? ', removed ' + plural(tot.merged, 'duplicate entry', 'duplicate entries') : '') +
-            '. ' + tot.already + ' were already here' + (tot.skipped ? ', ' + tot.skipped + ' skipped (lead no longer exists)' : '') + '.';
-          loadMarketing();
-          if (mkId) mkOpen(mkId, true);
-          return;
-        }
-        out.textContent = 'Importing emails ' + (i + 1) + '–' + Math.min(i + BATCH, msgs.length) + ' of ' + msgs.length + '…';
-        api('/admin/leads/mail-sync', { method: 'POST', body: { kind: 'tes-mail-sync', messages: msgs.slice(i, i + BATCH) } }).then(function (r) {
-          if (!r.ok) { input.value = ''; out.textContent = 'Stopped at email ' + (i + 1) + ': ' + mkErr(r) + '. Upload the file again to finish; nothing is added twice.'; return; }
-          ['added', 'sent', 'replies', 'automatic', 'enriched', 'already', 'filled_in', 'merged'].forEach(function (k) { tot[k] += r[k] || 0; });
-          tot.skipped += (r.skipped || []).length;
-          i += BATCH;
-          next();
+      var finish = function (ok) { input.value = ''; var f = ok ? o.done : o.fail; if (f) f(); };
+      if (!msgs.length && !cust.length && !people.length) { out.textContent = 'Nothing new in Proton since the last sync.'; finish(true); return; }
+      if (o.input && !window.confirm('Import ' + plural(msgs.length, 'email', 'emails') + ' for leads and ' + cust.length + ' with customers, and look at ' + plural(people.length, 'other person', 'other people') + '? Emails already here are skipped.')) { out.textContent = ''; input.value = ''; return; }
+      var tot = { added: 0, sent: 0, replies: 0, automatic: 0, enriched: 0, already: 0, filled_in: 0, merged: 0, skipped: 0 }, replied = [];
+      var cu = { added: 0, unsummarized: 0 }, pe = { suggested: 0, undecided: 0 }, added = [];
+      // Three requests at a time; the first failure stops the rest.
+      var batches = function (list, size, label, path, make, take) {
+        var parts = [], doneN = 0, i = 0;
+        for (var k = 0; k < list.length; k += size) parts.push(list.slice(k, k + size));
+        var lane = function () {
+          if (i >= parts.length) return Promise.resolve();
+          var part = parts[i++];
+          return api(path, { method: 'POST', body: make(part) }).then(function (r) {
+            if (!r.ok) { i = parts.length; throw new Error(label + ' stopped: ' + mkErr(r)); }
+            take(r); doneN += part.length;
+            out.textContent = label + ': ' + doneN + ' of ' + list.length + '…';
+            return lane();
+          });
+        };
+        if (parts.length) out.textContent = label + ': 0 of ' + list.length + '…';
+        return Promise.all([lane(), lane(), lane()]);
+      };
+      // Leads one request at a time: an email's place in the log depends on the ones before it.
+      var leadMail = function (list, label) {
+        var i = 0;
+        return (function next() {
+          if (i >= list.length) return Promise.resolve();
+          out.textContent = label + ': ' + i + ' of ' + list.length + '…';
+          return api('/admin/leads/mail-sync', { method: 'POST', body: { kind: 'tes-mail-sync', messages: list.slice(i, i + 100) } }).then(function (r) {
+            if (!r.ok) throw new Error(label + ' stopped: ' + mkErr(r));
+            ['added', 'sent', 'replies', 'automatic', 'enriched', 'already', 'filled_in', 'merged'].forEach(function (k) { tot[k] += r[k] || 0; });
+            tot.skipped += (r.skipped || []).length;
+            (r.replied || []).forEach(function (l) { if (!replied.some(function (x) { return x.id === l.id; })) replied.push(l); });
+            i += 100;
+            return next();
+          });
+        })();
+      };
+      leadMail(msgs, 'Emails with leads').then(function () {
+        return batches(cust, 20, 'Emails with customers', '/admin/leads/mail/customers', function (p) { return { messages: p }; },
+          function (r) { cu.added += r.added || 0; cu.unsummarized += r.unsummarized || 0; });
+      }).then(function () {
+        // The first and the latest few emails are enough to tell what someone is.
+        return batches(people, 12, 'Other people', '/admin/leads/mail/contacts', function (p) {
+          return { contacts: p.map(function (c) {
+            var m = c.messages || [], some = m.length > 5 ? m.slice(0, 2).concat(m.slice(-3)) : m;
+            return { address: c.address, name: c.name, sent: c.sent, received: c.received, first_at: c.first_at, last_at: c.last_at,
+              messages: some.map(function (x) { return { direction: x.direction, at: x.at, subject: x.subject, text: String(x.text || '').slice(0, 900) }; }) };
+          }) };
+        }, function (r) { pe.suggested += r.suggested || 0; pe.undecided += r.undecided || 0; added = added.concat(r.added || []); });
+      }).then(function () {
+        var theirs = [];
+        added.forEach(function (l) {
+          people.filter(function (c) { return c.address === l.address; }).forEach(function (c) {
+            c.messages.forEach(function (m) { theirs.push(Object.assign({}, m, { lead_id: l.id })); });
+          });
         });
-      })();
+        theirs.sort(function (a, b) { return a.at - b.at; });
+        return leadMail(theirs, 'Emails with the new leads');
+      }).then(function () {
+        var links = function (label, list) {
+          if (!list.length) return;
+          var d = el('div'); d.appendChild(document.createTextNode(label));
+          list.forEach(function (l, n) {
+            if (n) d.appendChild(document.createTextNode(', '));
+            var a = el('a', null, l.company || l.number); a.href = '#l=' + l.id; d.appendChild(a);
+            if (l.archived) d.appendChild(document.createTextNode(' (in the archive)'));
+          });
+          out.appendChild(d);
+        };
+        out.textContent = '';
+        out.appendChild(el('div', null, 'Leads: ' + plural(tot.sent, 'sent email', 'sent emails') + ' and ' + plural(tot.replies, 'reply', 'replies') + ' added' +
+          (tot.enriched ? ', text added to ' + plural(tot.enriched, 'earlier entry', 'earlier entries') : '') +
+          (tot.automatic ? ', ' + plural(tot.automatic, 'automatic reply', 'automatic replies') + ' logged as notes' : '') +
+          '. Customers: ' + plural(cu.added, 'email', 'emails') + ' recorded.'));
+        var fresh = added.filter(function (l) { return l.created; });
+        links(plural(fresh.length, 'new lead', 'new leads') + ' from your mailbox: ', fresh);
+        links('Replied: ', replied.filter(function (l) { return !fresh.some(function (x) { return x.id === l.id; }); }));
+        if (pe.suggested) {
+          var d = el('div'), a = el('a', null, plural(pe.suggested, 'person', 'people') + ' to decide on'); a.href = '#mail';
+          d.appendChild(a); out.appendChild(d);
+        }
+        if (cu.unsummarized || pe.undecided) out.appendChild(el('div', null, 'Claude did not finish ' + (cu.unsummarized + pe.undecided) + '. Sync again to complete them.'));
+        finish(true);
+        if (mkMode === 'mail') mmLoad(); else loadMarketing();
+        if (mkId) mkOpen(mkId, true);
+      }).catch(function (e) {
+        out.textContent = (e && e.message ? e.message.replace(/[.\s]+$/, '') : 'The import stopped') + '. ' + (o.input ? 'Pick the file' : 'Sync') + ' again to finish; nothing is added twice.';
+        finish(false);
+      });
     }
+
+    // ---- email: people to decide on, and every email with a customer ----
+    var MM_KIND = { prospect: 'May want work', unclear: 'Unclear', outreach: 'You wrote first, no answer' };
+    function mmDecide(addresses, action) {
+      return api('/admin/leads/mail/contacts/decide', { method: 'POST', body: { addresses: addresses, action: action } }).then(function (r) {
+        if (!r.ok) { toast(mkErr(r)); return; }
+        toast(action === 'add' ? (r.added.length === 1 ? 'Added ' + r.added[0].number : 'Added ' + r.added.length + ' leads') + '. Their emails come in with the next sync.' : 'Will not be suggested again');
+        return mmLoad();
+      });
+    }
+    function mmLoad() {
+      var w = document.getElementById('mkMail');
+      return api('/admin/leads/mail').then(function (r) {
+        w.textContent = '';
+        if (!r.ok) { w.appendChild(el('div', 'state', 'Could not load the email log.')); return; }
+        ['prospect', 'unclear', 'outreach'].forEach(function (k) {
+          var list = r.contacts.filter(function (c) { return c.kind === k; });
+          if (!list.length) return;
+          var d = el('details', 'ct-q-add'); d.open = k !== 'outreach';
+          d.appendChild(el('summary', null, MM_KIND[k] + ' (' + list.length + ')'));
+          if (list.length > 1) {
+            var bar = el('div', 'reply-row'), all = list.map(function (c) { return c.address; });
+            [['Add all as leads', 'add'], ['None are leads', 'dismiss']].forEach(function (x) {
+              var b = el('button', 'ct-btn sm', x[0]); b.type = 'button';
+              b.addEventListener('click', function () { if (window.confirm(x[0] + '? ' + list.length + ' people.')) { b.disabled = true; mmDecide(all, x[1]); } });
+              bar.appendChild(b);
+            });
+            d.appendChild(bar);
+          }
+          list.forEach(function (c) {
+            var right = el('div', 'cust-badges');
+            if (c.quoted) right.appendChild(badge('Quoted', '#c89830'));
+            if (c.referred) right.appendChild(badge('Referred', '#4aac65'));
+            [['Add lead', 'add'], ['Not a lead', 'dismiss']].forEach(function (x) {
+              var b = el('button', 'ct-btn sm', x[0]); b.type = 'button';
+              b.addEventListener('click', function (e) { e.stopPropagation(); b.disabled = true; mmDecide([c.address], x[1]); });
+              right.appendChild(b);
+            });
+            d.appendChild(row((c.company || c.name || c.address) + (c.company && c.name ? ' · ' + c.name : ''),
+              [c.address, c.last_at ? fmtDate(c.last_at) : '', c.summary].filter(Boolean).join(' · '), right, null));
+          });
+          w.appendChild(d);
+        });
+        var h = el('h3', 'mk-sub-h', 'Email with customers (' + r.emails.length + (r.emails.length === 500 ? ', the latest' : '') + ')');
+        w.appendChild(h);
+        if (!r.emails.length) { w.appendChild(el('div', 'state', 'No customer email yet. Use Sync Proton email on the Leads tab.')); return; }
+        mailRows(w, r.emails, function (m) { return m.company || m.person || m.name || m.address; });
+      });
+    }
+
+    // ---- Sync Proton email ----
+    // Bridge only answers on Tyler's PC, so a small helper there (server.mjs in
+    // C:\dev\tes-mail-sync, 127.0.0.1 only) reads it and hands this page the emails that
+    // belong to a lead. If the helper is not running, the tes-mail-sync: link starts it.
+    var MK_HELPER = 'http://127.0.0.1:47823';
+    function mkHelper(path, method, ms) {
+      var ac = new AbortController(), t = setTimeout(function () { ac.abort(); }, ms || 15000);
+      return fetch(MK_HELPER + path, { method: method || 'GET', headers: { 'X-TES-Mail-Sync': '1' }, credentials: 'omit', cache: 'no-store', signal: ac.signal })
+        .then(function (r) { return r.json(); })
+        .catch(function () { return null; })
+        .then(function (j) { clearTimeout(t); return j; });
+    }
+    function mkWait(ms) { return new Promise(function (res) { setTimeout(res, ms); }); }
+    function mkHelperBlocked() {
+      if (!navigator.permissions) return Promise.resolve(false);
+      return Promise.all(['loopback-network', 'local-network-access'].map(function (n) {
+        try { return navigator.permissions.query({ name: n }).then(function (p) { return p.state === 'denied'; }, function () { return false; }); }
+        catch (x) { return false; }
+      })).then(function (a) { return a.some(Boolean); });
+    }
+    function mkHelperUp(out) {
+      return mkHelper('/health', 'GET', 30000).then(function (h) {
+        if (h && h.ok) return true;
+        return mkHelperBlocked().then(function (no) {
+          if (no) { out.textContent = 'Chrome is blocking this page from reaching the mail reader on this PC. Click the icon left of the address, allow local network access, then sync again.'; return false; }
+          out.textContent = 'Starting the mail reader on this PC. If the browser asks, choose Open.';
+          location.href = 'tes-mail-sync:start';
+          var until = Date.now() + 25000;
+          return (function poll() {
+            return mkWait(600).then(function () { return mkHelper('/health', 'GET', 5000); }).then(function (x) {
+              if (x && x.ok) return true;
+              if (Date.now() < until) return poll();
+              out.textContent = 'The mail reader did not start. It only runs on the PC with Proton Mail Bridge. First time on this PC: double-click install.bat in C:\\dev\\tes-mail-sync, then sync again.';
+              return false;
+            });
+          })();
+        });
+      });
+    }
+    document.getElementById('mkSyncHide').addEventListener('click', function () { document.getElementById('mkSync').hidden = true; });
+    document.getElementById('mkSyncBtn').addEventListener('click', function () {
+      var btn = this, out = document.getElementById('mkSyncOut');
+      var end = function () { btn.disabled = false; };
+      btn.disabled = true;
+      document.getElementById('mkSync').hidden = false;
+      out.textContent = 'Looking for the mail reader on this PC…';
+      mkHelperUp(out).then(function (up) {
+        if (!up) { end(); return; }
+        return mkHelper('/sync', 'POST').then(function () {
+          var misses = 0;
+          return (function poll() {
+            return mkHelper('/status').then(function (s) {
+              if (!s || !s.ok) {
+                if (++misses < 4) return mkWait(800).then(poll);
+                out.textContent = 'The mail reader stopped answering. Sync again.'; end(); return;
+              }
+              misses = 0;
+              if (s.state === 'running') { out.textContent = s.line || 'Reading Proton…'; return mkWait(600).then(poll); }
+              if (s.state !== 'ready') { out.textContent = s.error || 'The sync did not finish. Sync again.'; end(); return; }
+              return mkHelper('/result', 'GET', 60000).then(function (data) {
+                if (!data || !data.ok) { out.textContent = 'The emails could not be read from the helper. Sync again.'; end(); return; }
+                mkMailSync(data, out, { done: function () { mkHelper('/done', 'POST'); end(); }, fail: end });
+              });
+            });
+          })();
+        });
+      }).catch(function () { out.textContent = 'The sync did not finish. Sync again.'; end(); });
+    });
 
     // ---- one lead ----
     function mkOpen(id, replace) {
@@ -27003,7 +27225,7 @@
     // Four views share the tab: Leads, New businesses, Campaigns, Trends.
     var MK_MODES = { leads: { btn: 'mkModeLeads', hash: '#marketing' }, sos: { btn: 'mkModeSos', hash: '#sos' },
       camp: { btn: 'mkModeCamp', hash: '#campaigns' }, trends: { btn: 'mkModeTrends', hash: '#trends' },
-      calls: { btn: 'mkModeCalls', hash: '#calls' } };
+      calls: { btn: 'mkModeCalls', hash: '#calls' }, mail: { btn: 'mkModeMail', hash: '#mail' } };
     function mkSetMode(mode, quiet) {
       if (!MK_MODES[mode]) mode = 'leads';
       mkMode = mode;
@@ -27016,8 +27238,10 @@
       document.getElementById('mkCamp').hidden = mode !== 'camp';
       document.getElementById('mkTrends').hidden = mode !== 'trends';
       document.getElementById('mkCalls').hidden = mode !== 'calls';
+      document.getElementById('mkMail').hidden = mode !== 'mail';
       ['mkStages', 'mkList', 'mkImport'].forEach(function (id) { document.getElementById(id).hidden = !leads; });
       document.querySelector('#viewMarketing > .ct-bar').hidden = !leads;
+      if (!leads) document.getElementById('mkSync').hidden = true;
       if (!leads) { document.getElementById('mkNew').hidden = true; document.getElementById('mkRules').hidden = true; if (mkId) mkClose(); }
       if (!quiet) history.replaceState(null, '', MK_MODES[mode].hash);
       mkLoadMode();
@@ -27029,6 +27253,7 @@
       if (mkMode === 'camp') return mcLoad();
       if (mkMode === 'trends') return mtLoad();
       if (mkMode === 'calls') return clLoad();
+      if (mkMode === 'mail') return mmLoad();
       return loadMarketing();
     }
     Object.keys(MK_MODES).forEach(function (k) {
