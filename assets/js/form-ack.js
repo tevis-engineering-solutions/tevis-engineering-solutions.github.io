@@ -1,7 +1,7 @@
 /*
  * form-ack.js: email the visitor a copy of a Formspree form they just sent.
  *
- * Opt a form in with data-ack="<form key>" (engineering, shingleai, shed, crash, geo,
+ * Opt a form in with data-ack="<form key>" (engineering, pcb, shingleai, shed, crash, geo,
  * billing). On submit the form's fields go to the portal Worker, which emails the
  * address on the form a branded copy, and then the form is submitted to Formspree
  * exactly as before. Formspree is always submitted, whatever the Worker says, after
