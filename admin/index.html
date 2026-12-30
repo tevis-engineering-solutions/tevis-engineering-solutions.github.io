@@ -1126,6 +1126,69 @@
     .fwide textarea:focus { outline:none; border-color:var(--green); }
     .custpick-sel[hidden] { display:none; }
     @media (max-width:480px) { #invtFilters { flex-wrap:wrap; } #invtFilters .fpill { padding:0.4rem 0.6rem; font-size:0.66rem; letter-spacing:0.02em; } }
+    /* ---- 3D printing: filament on the shelf ---- */
+    .fl-dots { display:flex; flex-direction:column; }
+    .fl-fam { all:unset; box-sizing:border-box; display:grid; grid-template-columns:4.6rem minmax(0,1fr) auto; gap:0.6rem; align-items:center; min-height:38px; padding:0.25rem 0.4rem; border-radius:8px; cursor:pointer; }
+    .fl-fam + .fl-fam { border-top:1px solid rgba(44,66,50,0.6); }
+    .fl-fam:hover { background:rgba(74,172,101,0.08); }
+    .fl-fam:focus-visible { outline:2px solid var(--gold); outline-offset:-2px; }
+    .fl-fam.on { background:rgba(200,152,48,0.14); box-shadow:inset 3px 0 0 var(--gold); }
+    .fl-fam b { font-family:"Montserrat",sans-serif; font-size:0.8rem; }
+    .fl-fam small { font-size:0.74rem; color:var(--muted); font-variant-numeric:tabular-nums; }
+    .fl-sws { display:flex; flex-wrap:wrap; gap:0.3rem; }
+    .fl-sw { flex:0 0 auto; display:inline-block; width:20px; height:20px; border-radius:50%; border:1px solid rgba(255,255,255,0.45); }
+    .fl-sw.low { box-shadow:0 0 0 2px var(--card), 0 0 0 4px var(--gold); }
+    .fl-ord { display:flex; align-items:center; gap:0.6rem; padding:0.45rem 0; flex-wrap:wrap; }
+    .fl-ord + .fl-ord { border-top:1px solid rgba(44,66,50,0.6); }
+    .fl-ord-t { flex:1 1 9rem; min-width:0; font-size:0.84rem; line-height:1.35; }
+    .fl-ord-t small { display:block; color:var(--muted); font-size:0.74rem; }
+    .fl-btn { display:inline-flex; align-items:center; justify-content:center; min-height:36px; padding:0 0.75rem; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); font:inherit; font-size:0.78rem; font-weight:600; cursor:pointer; text-decoration:none; white-space:nowrap; }
+    .fl-btn:hover { border-color:var(--green); }
+    .fl-btn:focus-visible { outline:2px solid var(--gold); outline-offset:1px; }
+    .fl-btn:disabled { opacity:0.5; cursor:wait; }
+    .fl-said { display:flex; align-items:center; gap:0.7rem; flex-wrap:wrap; margin:0 0 0.8rem; padding:0.45rem 0.8rem; border:1px solid rgba(74,172,101,0.45); border-radius:8px; background:rgba(74,172,101,0.08); font-size:0.84rem; }
+    .fl-said[hidden] { display:none; }
+    .fl-h { display:flex; align-items:baseline; gap:0.3rem 0.7rem; flex-wrap:wrap; margin:1.2rem 0 0.6rem; }
+    .fl-h h3 { font-family:"Montserrat",sans-serif; font-size:1rem; }
+    .fl-h span { font-size:0.78rem; color:var(--muted); }
+    .fl-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(245px,1fr)); gap:0.6rem; }
+    .fl-card { display:flex; flex-direction:column; border:1px solid var(--line); border-radius:12px; background:var(--card); overflow:hidden; }
+    .fl-card.low { border-color:rgba(200,152,48,0.65); }
+    .fl-card.out { border-style:dashed; background:none; }
+    .fl-open { all:unset; box-sizing:border-box; flex:1; display:flex; gap:0.8rem; padding:0.75rem 0.8rem 0.6rem; cursor:pointer; min-width:0; }
+    .fl-open:hover { background:rgba(255,255,255,0.025); }
+    .fl-open:focus-visible { outline:2px solid var(--gold); outline-offset:-2px; border-radius:12px; }
+    .fl-open svg { flex:0 0 72px; width:72px; height:72px; }
+    .fl-t { flex:1; min-width:0; }
+    .fl-t > b { display:block; font-size:0.95rem; color:#f0f4f0; line-height:1.25; overflow-wrap:anywhere; }
+    .fl-t > small { display:block; font-size:0.76rem; color:var(--muted); margin-bottom:0.35rem; }
+    .fl-m { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0.45rem; align-items:center; font-size:0.74rem; font-variant-numeric:tabular-nums; }
+    .fl-m i { display:block; height:6px; border-radius:3px; background:var(--line); overflow:hidden; }
+    .fl-m i s { display:block; height:100%; border-radius:3px; background:var(--green); }
+    .fl-m.low i s { background:var(--gold); }
+    .fl-chips { display:flex; flex-wrap:wrap; gap:0.3rem; margin-top:0.35rem; }
+    .fl-chip { font-size:0.68rem; font-weight:700; padding:0.1rem 0.45rem; border-radius:5px; border:1px solid var(--line); color:var(--muted); }
+    .fl-chip.low { color:#e6bd62; border-color:rgba(200,152,48,0.6); }
+    .fl-chip.out { color:#f0907a; border-color:rgba(224,138,104,0.6); }
+    .fl-chip.ord { color:#8fd6a3; border-color:rgba(74,172,101,0.55); }
+    .fl-acts { display:flex; border-top:1px solid var(--line); }
+    .fl-acts button { flex:1; min-height:40px; border:0; border-left:1px solid var(--line); background:none; color:var(--muted); font:inherit; font-size:0.78rem; font-weight:600; cursor:pointer; }
+    .fl-acts button:first-child { border-left:0; color:var(--text); }
+    .fl-acts button:hover { background:rgba(74,172,101,0.1); color:var(--text); }
+    .fl-acts button:focus-visible { outline:2px solid var(--gold); outline-offset:-2px; }
+    .fl-acts button:disabled { opacity:0.5; cursor:wait; }
+    .fl-d h3 { font-family:"Montserrat",sans-serif; font-size:0.72rem; text-transform:uppercase; letter-spacing:0.05em; color:var(--muted); margin:1rem 0 0.4rem; }
+    .fl-sp { display:flex; flex-wrap:wrap; align-items:center; gap:0.5rem; padding:0.5rem 0; border-top:1px solid rgba(44,66,50,0.6); font-size:0.84rem; }
+    .fl-sp > span { flex:1 1 7rem; font-variant-numeric:tabular-nums; }
+    .fl-sp input, .fl-sp select { min-height:36px; box-sizing:border-box; padding:0 0.5rem; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); font:inherit; font-size:0.82rem; }
+    .fl-sp input { width:4.6rem; }
+    .fl-row { display:flex; flex-wrap:wrap; gap:0.5rem; }
+    .fl-log { max-height:220px; overflow:auto; font-size:0.8rem; }
+    .fl-log > div { display:flex; align-items:center; gap:0.6rem; min-height:36px; border-top:1px solid rgba(44,66,50,0.6); }
+    .fl-log > div.undone { opacity:0.55; text-decoration:line-through; }
+    .fl-log span { flex:1; min-width:0; overflow-wrap:anywhere; }
+    .fl-log b { font-variant-numeric:tabular-nums; }
+    .fgrid input.fl-color { padding:0.2rem; cursor:pointer; }
     /* ---- finance ---- */
     /* ---- finance and reports: one toolbar across the width. The period and its arrows
        on the left, the Month / Quarter / Year switch and Export on the right. Squared
@@ -3438,6 +3501,7 @@
       <button type="button" class="mk-mode on" data-smode="equipment" role="tab" aria-selected="true">Equipment</button>
       <button type="button" class="mk-mode" data-smode="catalog" role="tab" aria-selected="false">Store catalog</button>
       <button type="button" class="mk-mode" data-smode="orders" role="tab" aria-selected="false">Store orders</button>
+      <button type="button" class="mk-mode" data-smode="filament" role="tab" aria-selected="false">3D printing</button>
     </div>
     <div id="invtEquip">
     <div class="tiles" id="invtTiles"></div>
@@ -3633,6 +3697,29 @@
       <p class="row-sub st-help">An order opens when a quote with catalog hardware converts. It cannot be placed with the vendor until its invoice is paid, unless you give a reason. Received items go into Equipment as the customer's.</p>
       <div id="soDetail"></div>
       <div id="soList"></div>
+    </section>
+
+    <section id="invtFilament" aria-label="3D printing filament" hidden>
+      <div class="tiles" id="flTiles"></div>
+      <div class="charts">
+        <div class="chart-panel"><h3>In stock by material</h3><div class="fl-dots" id="flFams"></div></div>
+        <div class="chart-panel"><h3>Order soon</h3><div id="flOrder"></div></div>
+      </div>
+      <div class="cu-top">
+        <div class="filters" id="flFilters">
+          <button type="button" class="fpill on" data-view="all">All</button>
+          <button type="button" class="fpill" data-view="in">In stock</button>
+          <button type="button" class="fpill" data-view="low">Low or out</button>
+          <button type="button" class="fpill" data-view="archived">Archived</button>
+        </div>
+        <button type="button" class="cu-add" id="flAdd">+ Add filament</button>
+        <div class="invt-filt">
+          <div class="cu-q"><label for="flQ" class="sr-only">Search filament</label><input type="search" id="flQ" placeholder="What did they ask for? Try: black petg" autocomplete="off"></div>
+          <button type="button" class="fl-btn" id="flCopy">Copy what is in stock</button>
+        </div>
+      </div>
+      <div class="fl-said" id="flSaid" role="status" hidden></div>
+      <div id="flList"><div class="state">Loading filament&hellip;</div></div>
     </section>
   </main>
 
@@ -15519,12 +15606,16 @@
     function storeSetMode(m) {
       storeMode = m;
       try { localStorage.setItem('tes_invt_mode', m); } catch (e) { /* private window */ }
-      document.querySelectorAll('[data-smode]').forEach(function (b) { var on = b.dataset.smode === m; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false'); });
+      document.querySelectorAll('[data-smode]').forEach(function (b) { var on = b.dataset.smode === m; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+        // On a phone the strip scrolls sideways; keep the open tab in sight, once its font is in.
+        if (on) document.fonts.ready.then(function () { b.parentNode.scrollLeft = b.offsetLeft - b.parentNode.offsetLeft - (b.parentNode.clientWidth - b.offsetWidth) / 2; }); });
       document.getElementById('invtEquip').hidden = m !== 'equipment';
       document.getElementById('invtCatalog').hidden = m !== 'catalog';
       document.getElementById('invtOrders').hidden = m !== 'orders';
       if (m === 'catalog') loadCatalog();
+      document.getElementById('invtFilament').hidden = m !== 'filament';
       if (m === 'orders') loadStoreOrders();
+      if (m === 'filament') loadFilament();
     }
     document.querySelectorAll('[data-smode]').forEach(function (b) { b.addEventListener('click', function () { storeSetMode(b.dataset.smode); }); });
 
@@ -15800,6 +15891,360 @@
       });
     }
     document.querySelectorAll('#soFilters .fpill').forEach(function (b) { b.addEventListener('click', function () { soView = b.dataset.view; document.querySelectorAll('#soFilters .fpill').forEach(function (x) { x.classList.toggle('on', x === b); }); loadStoreOrders(); }); });
+
+    // ---- 3D printing: filament on the shelf (src/filament.js) ----------------------
+    // One card per filament, one meter per spool. Amounts are grams, the figure Bambu
+    // Studio shows after slicing, with percent of a spool beside them.
+    var flItems = [], flSum = null, flFamilies = [], flSlots = [], flView = 'all', flFam = '', flQ = '';
+    var FL_HINT = { PLA: 'rigid, indoor; softens in heat', PETG: 'tougher; brackets and covers', ABS: 'takes heat and knocks', ASA: 'like ABS, for outdoors', TPU: 'flexible', Nylon: 'strong and wear-resistant; keep it dry', PET: 'stiff and heat-resistant', PC: 'very strong, high heat', Support: 'support interface only, not for parts' };
+    function flName(i) { return i.brand + ' ' + i.material + ', ' + i.color; }
+    function flG(g) { return g >= 1000 ? (Math.round(g / 10) / 100) + ' kg' : Math.round(g) + ' g'; }
+    function flSlotName(s) { var p = s.split(':'); return p[0] + (p[1] === 'ext' ? ' external spool' : ' slot ' + p[1]); }
+    function flCount(n, one, many) { return n + ' ' + (n === 1 ? one : many || one + 's'); }
+
+    function flSwatch(i) {
+      var s = el('span', 'fl-sw' + (i.state === 'low' ? ' low' : ''));
+      s.style.background = i.hex2 ? 'linear-gradient(135deg,' + i.hex + ' 50%,' + i.hex2 + ' 50%)' : i.look === 'silk' ? 'linear-gradient(135deg,' + i.hex + ',#fff 45%,' + i.hex + ' 60%)' : i.look === 'clear' ? 'repeating-linear-gradient(45deg,' + i.hex + ' 0 3px,transparent 3px 6px)' : i.hex;
+      s.title = i.color + ' \u00b7 ' + i.brand + ' ' + i.material + ' \u00b7 ' + flG(i.total_g);
+      return s;
+    }
+
+    // A spool seen from the side. The wound area is the share left, so half looks like half.
+    function flSpool(i) {
+      var NS = 'http://www.w3.org/2000/svg';
+      var svg = document.createElementNS(NS, 'svg');
+      svg.setAttribute('viewBox', '0 0 80 80'); svg.setAttribute('aria-hidden', 'true');
+      function add(tag, at, to) { var n = document.createElementNS(NS, tag); Object.keys(at).forEach(function (k) { n.setAttribute(k, at[k]); }); (to || svg).appendChild(n); return n; }
+      var full = i.spools.length ? i.spools[i.spools.length - 1] : null;
+      if (i.spools.length > 1) add('circle', { cx: 46, cy: 36, r: 32, fill: '#22342a', stroke: '#4d6957', 'stroke-width': 1.5 });
+      var cx = i.spools.length > 1 ? 35 : 40, cy = i.spools.length > 1 ? 43 : 40, R = 33, r0 = 11;
+      add('circle', { cx: cx, cy: cy, r: 35, fill: '#1c2e22', stroke: '#4d6957', 'stroke-width': 1.5, 'stroke-dasharray': full ? 'none' : '4 4' });
+      if (full) {
+        var share = Math.max(0, Math.min(1, full.remaining_g / full.full_g));
+        var r = Math.sqrt(r0 * r0 + share * (R * R - r0 * r0)), paint = i.hex;
+        if (i.look === 'silk') {
+          paint = 'url(#flg' + i.id + ')';
+          var g = add('linearGradient', { id: 'flg' + i.id, x1: 0, y1: 0, x2: 1, y2: 1 }, add('defs', {}));
+          [[0, i.hex], [0.42, '#ffffff'], [0.58, i.hex2 || i.hex], [1, i.hex2 || i.hex]].forEach(function (s) { add('stop', { offset: s[0], 'stop-color': s[1] }, g); });
+        }
+        add('circle', { cx: cx, cy: cy, r: r, fill: paint, 'fill-opacity': i.look === 'clear' ? 0.45 : 1, stroke: 'rgba(255,255,255,0.55)', 'stroke-width': 1 });
+        for (var w = r0 + 5; w < r - 2; w += 5) add('circle', { cx: cx, cy: cy, r: w, fill: 'none', stroke: 'rgba(128,128,128,0.4)', 'stroke-width': 0.7 });
+        if (i.look === 'marble') for (var k = 0; k < 26; k++) {
+          var a = k * 2.4, d = r0 + 2 + ((k * 7) % 20) / 20 * (r - r0 - 4);
+          if (r - r0 > 4) add('circle', { cx: cx + d * Math.cos(a), cy: cy + d * Math.sin(a), r: 0.9, fill: i.hex2 || '#777777' });
+        }
+      }
+      add('circle', { cx: cx, cy: cy, r: r0, fill: '#0d1710', stroke: '#4d6957', 'stroke-width': 1.5 });
+      return svg;
+    }
+
+    function loadFilament() {
+      return api('/admin/filament').then(function (r) {
+        var list = document.getElementById('flList');
+        if (!r.ok) { list.textContent = ''; list.appendChild(el('div', 'state', r.message || 'Could not load the filament list.')); return; }
+        flItems = r.items; flSum = r.summary; flFamilies = r.families; flSlots = r.slots;
+        flRender();
+      });
+    }
+    function flById(id) { return flItems.filter(function (i) { return i.id === id; })[0]; }
+    // One change: post it, say what went wrong, and redraw from what the server now holds.
+    function flSend(path, body, method) {
+      document.getElementById('flSaid').hidden = true;
+      return api('/admin/filament' + path, { method: method || 'POST', body: body }).then(function (r) {
+        if (!r.ok) { toast(r.message || 'That did not save.'); return loadFilament().then(function () { return null; }); }
+        return loadFilament().then(function () { return r; });
+      });
+    }
+    function flSay(text, logId) {
+      var s = document.getElementById('flSaid');
+      s.textContent = ''; s.hidden = false; s.appendChild(el('span', null, text));
+      if (!logId) return;
+      s.appendChild(licAction('Undo', 'fl-btn', function (e) {
+        e.target.disabled = true;
+        flSend('/log/' + logId + '/undo').then(function (r) { if (r) flSay('Undone.'); else s.hidden = true; });
+      }));
+    }
+
+    function flTile(label, value, sub, warn) {
+      var t = el('div', 'tile'); t.appendChild(el('s', null, label)); t.appendChild(el('b', warn ? 'warn' : null, String(value))); t.appendChild(el('div', 'sub', sub)); return t;
+    }
+
+    function flRender() {
+      var live = flItems.filter(function (i) { return !i.archived_at; });
+      var tiles = document.getElementById('flTiles'); tiles.textContent = '';
+      tiles.appendChild(flTile('Spools', flSum.spools, flCount(flSum.in_stock, 'filament') + ' in stock'));
+      tiles.appendChild(flTile('On the shelf', flG(flSum.total_g), 'all spools together'));
+      tiles.appendChild(flTile('Running low', flSum.low, 'at the reorder point', flSum.low > 0));
+      tiles.appendChild(flTile('Out of stock', flSum.out, 'still on the list', flSum.out > 0));
+      tiles.appendChild(flTile('On order', flSum.on_order, flSum.on_order === 1 ? 'spool' : 'spools'));
+      tiles.appendChild(flTile('Used', flG(flSum.used_90d_g), 'last 90 days'));
+
+      var fams = document.getElementById('flFams'); fams.textContent = '';
+      flFamilies.forEach(function (f) {
+        var all = live.filter(function (i) { return i.family === f; }).sort(function (a, b) { return a.color.localeCompare(b.color); });
+        if (!all.length) return;
+        var here = all.filter(function (i) { return i.state !== 'out'; });
+        var b = el('button', 'fl-fam' + (flFam === f ? ' on' : '')); b.type = 'button';
+        b.setAttribute('aria-pressed', flFam === f ? 'true' : 'false');
+        b.setAttribute('aria-label', f + ': ' + (here.length ? here.map(function (i) { return i.color; }).join(', ') : 'none in stock'));
+        b.appendChild(el('b', null, f));
+        var d = el('span', 'fl-sws'); here.forEach(function (i) { d.appendChild(flSwatch(i)); });
+        if (!here.length) d.appendChild(el('small', null, 'none in stock'));
+        b.appendChild(d);
+        b.appendChild(el('small', null, flG(all.reduce(function (a, i) { return a + i.total_g; }, 0))));
+        b.addEventListener('click', function () { flFam = flFam === f ? '' : f; flRender(); });
+        fams.appendChild(b);
+      });
+      if (!live.length) fams.appendChild(el('div', 'row-sub', 'Nothing on the list yet.'));
+
+      flRenderOrder(live);
+      flRenderList();
+    }
+
+    function flRenderOrder(live) {
+      var box = document.getElementById('flOrder'); box.textContent = '';
+      var rank = { out: 0, low: 1, ok: 2 };
+      var need = live.filter(function (i) { return i.to_order || i.ordered_qty; }).sort(function (a, b) { return !!a.ordered_qty - !!b.ordered_qty || rank[a.state] - rank[b.state] || a.total_g - b.total_g; });
+      if (!need.length) { box.appendChild(el('div', 'row-sub', 'Nothing to order. A filament shows here when it reaches its reorder point.')); return; }
+      need.forEach(function (i) {
+        var r = el('div', 'fl-ord');
+        r.appendChild(flSwatch(i));
+        var t = el('div', 'fl-ord-t', flName(i));
+        t.appendChild(el('small', null, i.ordered_qty ? flCount(i.ordered_qty, 'spool') + ' ordered ' + fmtDate(i.ordered_at) : i.state === 'out' ? 'Out of stock' : flG(i.total_g) + ' left'));
+        r.appendChild(t);
+        if (i.ordered_qty) r.appendChild(licAction('Arrived', 'fl-btn', function () { flArrive(i); }));
+        else {
+          if (i.buy_url) { var a = el('a', 'fl-btn', 'Buy'); a.href = i.buy_url; a.target = '_blank'; a.rel = 'noopener noreferrer'; r.appendChild(a); }
+          r.appendChild(licAction('Mark ordered', 'fl-btn', function () { flOrdered(i); }));
+        }
+        box.appendChild(r);
+      });
+    }
+
+    function flShown() {
+      var words = flQ.toLowerCase().split(/\s+/).filter(Boolean);
+      return flItems.filter(function (i) {
+        if (!!i.archived_at !== (flView === 'archived')) return false;
+        if (flView === 'in' && i.state === 'out') return false;
+        if (flView === 'low' && i.state === 'ok') return false;
+        if (flFam && i.family !== flFam) return false;
+        var hay = [i.brand, i.material, i.family, i.color, i.look].join(' ').toLowerCase().replace(/grey/g, 'gray');
+        return words.every(function (w) { return hay.indexOf(w.replace(/grey/g, 'gray')) >= 0; });
+      });
+    }
+
+    function flRenderList() {
+      var list = document.getElementById('flList'); list.textContent = '';
+      var shown = flShown();
+      if (!shown.length) {
+        var no = el('div', 'state', !flItems.length ? 'No filament yet. Use + Add filament.' : flView === 'archived' ? 'Nothing archived.' : 'Nothing matches, so it is not on the shelf.');
+        list.appendChild(no);
+        if (flQ || flFam) no.appendChild(licAction('Clear the search', 'fl-btn', function () { flQ = ''; flFam = ''; document.getElementById('flQ').value = ''; flRender(); }));
+        return;
+      }
+      flFamilies.forEach(function (f) {
+        var here = shown.filter(function (i) { return i.family === f; });
+        if (!here.length) return;
+        var h = el('div', 'fl-h'); h.appendChild(el('h3', null, f));
+        h.appendChild(el('span', null, [flCount(here.length, 'filament'), FL_HINT[f]].filter(Boolean).join(' \u00b7 ')));
+        list.appendChild(h);
+        var g = el('div', 'fl-grid');
+        // Same colors sit together, and what has run out goes last.
+        here.sort(function (a, b) { return (a.state === 'out') - (b.state === 'out') || a.color.localeCompare(b.color) || a.material.localeCompare(b.material); })
+          .forEach(function (i) { g.appendChild(flCard(i)); });
+        list.appendChild(g);
+      });
+    }
+
+    function flCard(i) {
+      var c = el('div', 'fl-card ' + i.state);
+      var o = el('button', 'fl-open'); o.type = 'button';
+      o.appendChild(flSpool(i));
+      var t = el('span', 'fl-t');
+      t.appendChild(el('b', null, i.color));
+      t.appendChild(el('small', null, i.brand + ' \u00b7 ' + i.material));
+      i.spools.forEach(function (s) {
+        var m = el('span', 'fl-m' + (i.state === 'low' ? ' low' : ''));
+        var tr = el('i'), fill = el('s'); fill.style.width = s.pct + '%'; tr.appendChild(fill); m.appendChild(tr);
+        m.appendChild(el('span', null, s.pct + '% \u00b7 ' + flG(s.remaining_g)));
+        t.appendChild(m);
+      });
+      var ch = el('span', 'fl-chips');
+      if (i.state === 'out') ch.appendChild(el('span', 'fl-chip out', 'Out of stock'));
+      if (i.state === 'low') ch.appendChild(el('span', 'fl-chip low', 'Low'));
+      if (i.ordered_qty) ch.appendChild(el('span', 'fl-chip ord', i.ordered_qty + ' on order'));
+      i.spools.forEach(function (s) { if (s.loaded_in) ch.appendChild(el('span', 'fl-chip', 'In ' + flSlotName(s.loaded_in))); });
+      if (ch.childNodes.length) t.appendChild(ch);
+      o.appendChild(t);
+      o.addEventListener('click', function () { flDetail(i.id); });
+      c.appendChild(o);
+      var acts = el('div', 'fl-acts');
+      function act(label, title, fn) { var b = licAction(label, null, function () { fn(b); }); b.setAttribute('aria-label', title + ': ' + flName(i)); acts.appendChild(b); }
+      if (i.archived_at) act('Put back on the list', 'Put back', function (b) { b.disabled = true; flSend('/' + i.id, { archived: false }, 'PATCH'); });
+      else if (i.state === 'out') {
+        act('Add a spool', 'Add a spool', function () { flArrive(i); });
+        if (!i.ordered_qty) act('Mark ordered', 'Mark ordered', function () { flOrdered(i); });
+      } else {
+        act('Use\u2026', 'Record filament used', function () { flUse(i); });
+        act('\u221210%', 'Take 10 percent of a spool off', function (b) {
+          var s = flNext(i); b.disabled = true;
+          flTake(i, s, s.full_g / 10);
+        });
+        act('Out', 'Mark out of stock', function () { flOut(i); });
+      }
+      c.appendChild(acts);
+      return c;
+    }
+
+    // The spool a print would come off: the one in a printer, else the one closest to empty.
+    function flNext(i) { return i.spools.filter(function (s) { return s.loaded_in; })[0] || i.spools[0]; }
+    function flTake(i, s, grams, note) {
+      return flSend('/spools/' + s.id + '/use', { grams: grams, note: note || '' }).then(function (r) {
+        if (r) flSay('Took ' + flG(-r.delta_g) + ' off ' + flName(i) + '.', r.log_id);
+        return r;
+      });
+    }
+
+    function flUse(i) {
+      var body = el('div', 'fgrid');
+      var g = formField(body, 'flUseG', 'Grams used', 'number', 'From Bambu Studio, after slicing'); g.min = '0'; g.step = '0.1';
+      var note = formField(body, 'flUseN', 'For (optional)', 'text', 'Job or customer');
+      var pick = null;
+      if (i.spools.length > 1) {
+        pick = formField(body, 'flUseS', 'From', 'select');
+        i.spools.forEach(function (s) { var o = el('option', null, s.pct + '% spool, ' + flG(s.remaining_g) + (s.loaded_in ? ', in ' + flSlotName(s.loaded_in) : '')); o.value = s.id; pick.appendChild(o); });
+        pick.value = String(flNext(i).id);
+      }
+      askDialog({ title: 'Use ' + flName(i), lead: i.spools.length > 1 ? null : flG(i.total_g) + ' left on the spool.', body: body, buttons: [
+        { label: 'Cancel', value: null },
+        { label: 'Take it off', value: true, cls: 'prim', act: function () {
+          var s = pick ? i.spools.filter(function (x) { return x.id === Number(pick.value); })[0] : i.spools[0], n = Number(g.value);
+          if (!(n > 0)) return { error: 'Enter the grams used, more than 0.' };
+          if (n > s.remaining_g) return { error: 'That spool only has ' + flG(s.remaining_g) + ' left. If it ran out, enter that and take the rest off another spool.' };
+          return flTake(i, s, n, note.value).then(function (r) { return r || { error: 'That did not save.' }; });
+        } }] });
+    }
+    function flOut(i) {
+      askDialog({ title: 'Mark ' + flName(i) + ' out of stock?', lead: (i.spools.length > 1 ? 'All ' + i.spools.length + ' spools go' : 'The spool goes') + ' to zero. It stays on the list so you can reorder it.', buttons: [
+        { label: 'Cancel', value: null },
+        { label: 'Out of stock', value: true, cls: 'prim', act: function () { return flSend('/' + i.id + '/empty').then(function (r) { if (r) flSay(flName(i) + ' is out of stock.'); return r || { error: 'That did not save.' }; }); } }] });
+    }
+    function flQtyAsk(i, title, label, start, fn) {
+      var body = el('div', 'fgrid');
+      var q = formField(body, 'flQty', 'Spools', 'number', '1'); q.min = '1'; q.max = '50'; q.value = String(start || 1);
+      var pct = null;
+      if (label === 'Add to the shelf') { pct = formField(body, 'flPct', 'How full (%)', 'number', '100'); pct.min = '1'; pct.max = '100'; pct.value = '100'; }
+      return askDialog({ title: title, body: body, buttons: [{ label: 'Cancel', value: null }, { label: label, value: true, cls: 'prim', act: function () {
+        var n = Number(q.value), p = pct ? Number(pct.value) : 100;
+        if (!(n >= 1 && n <= 50 && n === Math.floor(n))) return { error: 'Enter a whole number of spools, up to 50.' };
+        if (!(p > 0 && p <= 100)) return { error: 'Enter a percentage from 1 to 100.' };
+        return fn(n, p).then(function (r) { return r || { error: 'That did not save.' }; });
+      } }] });
+    }
+    function flOrdered(i) { return flQtyAsk(i, 'Ordered ' + flName(i), 'Mark ordered', 1, function (n) { return flSend('/' + i.id, { ordered_qty: n }, 'PATCH'); }); }
+    function flArrive(i) { return flQtyAsk(i, 'Add ' + flName(i), 'Add to the shelf', i.ordered_qty, function (n, p) { return flSend('/' + i.id + '/spools', { qty: n, pct: p }); }); }
+
+    function flDetail(id) {
+      var body = el('div', 'fl-d');
+      function draw() {
+        var i = flById(id); body.textContent = '';
+        if (!i) return;
+        if (i.notes) body.appendChild(el('p', 'adlg-meta', i.notes));
+        body.appendChild(el('h3', null, i.spools.length ? 'Spools' : 'Out of stock'));
+        i.spools.forEach(function (s) {
+          var r = el('div', 'fl-sp');
+          r.appendChild(el('span', null, flG(s.remaining_g) + ' of ' + flG(s.full_g)));
+          var p = document.createElement('input'); p.type = 'number'; p.min = '0'; p.max = '100'; p.value = s.pct; p.setAttribute('aria-label', 'Percent left');
+          r.appendChild(p); r.appendChild(document.createTextNode('%'));
+          r.appendChild(licAction('Set', 'fl-btn', function () {
+            if (p.value === '' || !(Number(p.value) >= 0 && Number(p.value) <= 100)) return toast('Enter a percentage from 0 to 100.');
+            flSend('/spools/' + s.id + '/set', { pct: Number(p.value) }).then(draw);
+          }));
+          if (!i.archived_at) {
+            var sel = document.createElement('select'); sel.setAttribute('aria-label', 'Where the spool is');
+            var sh = el('option', null, 'On the shelf'); sh.value = ''; sel.appendChild(sh);
+            flSlots.forEach(function (k) { var o = el('option', null, flSlotName(k)); o.value = k; sel.appendChild(o); });
+            sel.value = s.loaded_in || '';
+            sel.addEventListener('change', function () { flSend('/spools/' + s.id + '/load', { slot: sel.value || null }).then(draw); });
+            r.appendChild(sel);
+          }
+          body.appendChild(r);
+        });
+        var acts = el('div', 'fl-row'); acts.style.marginTop = '0.6rem';
+        if (!i.archived_at) {
+          acts.appendChild(licAction('Add a spool', 'fl-btn', function () { flArrive(i).then(draw); }));
+          acts.appendChild(i.ordered_qty ? licAction('Cancel the order of ' + i.ordered_qty, 'fl-btn', function () { flSend('/' + i.id, { ordered_qty: 0 }, 'PATCH').then(draw); })
+            : licAction('Mark ordered', 'fl-btn', function () { flOrdered(i).then(draw); }));
+        }
+        acts.appendChild(licAction('Edit details', 'fl-btn', function () { flEdit(i).then(function () { var n = flById(id), h = body.parentNode && body.parentNode.querySelector('h2'); if (n && h) h.textContent = flName(n); draw(); }); }));
+        acts.appendChild(licAction(i.archived_at ? 'Put back on the list' : 'Archive', 'fl-btn', function () { flSend('/' + i.id, { archived: !i.archived_at }, 'PATCH').then(function (r) { if (r) toast(i.archived_at ? 'Back on the list.' : 'Archived. Find it under Archived.'); draw(); }); }));
+        body.appendChild(acts);
+        body.appendChild(el('h3', null, 'History'));
+        var log = el('div', 'fl-log'); body.appendChild(log);
+        api('/admin/filament/' + id + '/log').then(function (r) {
+          if (!r.ok) { log.appendChild(el('div', null, 'Could not load the history.')); return; }
+          var WHAT = { added: 'Spool added', used: 'Used', set: 'Amount corrected', empty: 'Marked empty' };
+          r.log.forEach(function (l) {
+            var d = el('div', l.undone_at ? 'undone' : null);
+            d.appendChild(el('span', null, [fmt(l.at), WHAT[l.kind] || l.kind, l.note].filter(Boolean).join(' \u00b7 ')));
+            d.appendChild(el('b', null, (l.delta_g > 0 ? '+' : '\u2212') + flG(Math.abs(l.delta_g))));
+            if (!l.undone_at && l.kind !== 'added') d.appendChild(licAction('Undo', 'fl-btn', function () { flSend('/log/' + l.id + '/undo').then(draw); }));
+            log.appendChild(d);
+          });
+        });
+      }
+      draw();
+      askDialog({ title: flName(flById(id)), body: body });
+    }
+
+    function flEdit(i) {
+      var body = el('div', 'fgrid');
+      var brand = formField(body, 'flfBrand', 'Brand', 'text', 'Bambu');
+      var mat = formField(body, 'flfMat', 'Material, as on the box', 'text', 'PETG Basic');
+      var fam = formField(body, 'flfFam', 'List it under', 'select');
+      flFamilies.forEach(function (f) { var o = el('option', null, f); o.value = f; fam.appendChild(o); });
+      var color = formField(body, 'flfColor', 'Color', 'text', 'Orange');
+      var hex = formField(body, 'flfHex', 'Swatch', 'color'); hex.className = 'fl-color'; hex.value = '#4aac65';
+      var look = formField(body, 'flfLook', 'Look', 'select');
+      [['solid', 'Solid'], ['silk', 'Silk'], ['marble', 'Marble'], ['clear', 'Transparent']].forEach(function (k) { var o = el('option', null, k[1]); o.value = k[0]; look.appendChild(o); });
+      var size = formField(body, 'flfSize', 'Filament on a full spool (g)', 'number', '1000'); size.value = '1000';
+      var re = formField(body, 'flfRe', 'Reorder at (% of a spool, 0 = never)', 'number', '30'); re.value = '30';
+      var url = formField(body, 'flfUrl', 'Where to buy (optional)', 'url', 'https://');
+      var notes = formField(body, 'flfNotes', 'Notes (optional)', 'text', 'Dry it first, nozzle size, temperature');
+      var qty = null, pct = null;
+      if (i) {
+        brand.value = i.brand; mat.value = i.material; fam.value = i.family; color.value = i.color; hex.value = i.hex; look.value = i.look;
+        size.value = i.spool_g; re.value = i.reorder_pct; url.value = i.buy_url || ''; notes.value = i.notes || '';
+      } else {
+        if (flFam) fam.value = flFam;
+        qty = formField(body, 'flfQty', 'Spools you have', 'number', '1'); qty.value = '1'; qty.min = '0'; qty.max = '50';
+        pct = formField(body, 'flfPct', 'How full (%)', 'number', '100'); pct.value = '100';
+      }
+      return askDialog({ title: i ? 'Edit ' + flName(i) : 'Add filament', body: body, buttons: [{ label: 'Cancel', value: null }, { label: i ? 'Save' : 'Add filament', value: true, cls: 'prim', act: function () {
+        var b = { brand: brand.value, material: mat.value, family: fam.value, color: color.value, hex: hex.value, look: look.value, spool_g: size.value, reorder_pct: re.value, buy_url: url.value, notes: notes.value };
+        if (qty) {
+          var n = Number(qty.value);
+          if (!(n >= 0 && n <= 50 && n === Math.floor(n))) return { error: 'Enter a whole number of spools, up to 50.' };
+          b.spools = []; while (n--) b.spools.push(Number(pct.value));
+        }
+        return api('/admin/filament' + (i ? '/' + i.id : ''), { method: i ? 'PATCH' : 'POST', body: b }).then(function (r) {
+          return r.ok ? loadFilament().then(function () { return r; }) : { error: r.message || 'That did not save.' };
+        });
+      } }] });
+    }
+
+    document.getElementById('flAdd').addEventListener('click', function () { flEdit(null); });
+    document.getElementById('flQ').addEventListener('input', function (e) { flQ = e.target.value.trim(); flRenderList(); });
+    document.querySelectorAll('#flFilters .fpill').forEach(function (b) { b.addEventListener('click', function () { flView = b.dataset.view; document.querySelectorAll('#flFilters .fpill').forEach(function (x) { x.classList.toggle('on', x === b); }); flRenderList(); }); });
+    // The in-stock list as text, for a reply to somebody asking. It follows the search.
+    document.getElementById('flCopy').addEventListener('click', function () {
+      var here = flShown().filter(function (i) { return i.state !== 'out' && !i.archived_at && i.family !== 'Support'; });
+      if (!here.length) return toast('Nothing in stock matches.');
+      var by = {};
+      here.forEach(function (i) { (by[i.material] = by[i.material] || []).push(i.color.toLowerCase()); });
+      var text = Object.keys(by).sort().map(function (m) { return m + ': ' + by[m].filter(function (c, n, a) { return a.indexOf(c) === n; }).join(', '); }).join('\n');
+      navigator.clipboard.writeText(text).then(function () { toast('Copied ' + flCount(here.length, 'filament') + '.'); }, function () { toast('The browser did not allow copying.'); });
+    });
 
     function loadInventory() {
       // The store views keep their place across visits; the equipment list always loads,
@@ -18570,6 +19015,7 @@
       else if (type === 'paypal') { showView('finance'); }
       else if (type === 'store_order') { showStoreOrder(Number(id)); }
       else if (type === 'catalog') { showView('inventory'); storeSetMode('catalog'); }
+      else if (type === 'filament') { storeMode = 'filament'; showView('inventory'); }
       else if (type === 'project') { routeHash('#p=' + id, true); }
       else if (type === 'lead') { routeHash('#l=' + id, true); }
       // A business-line call opens in the Inbox reader; a demo-line one in the Calls view.
@@ -19334,6 +19780,7 @@
       else if (hash === '#keys') showView('keys');
       else if (hash === '#customers') showView('customers');
       else if (hash === '#inventory') showView('inventory');
+      else if (hash === '#filament') { storeMode = 'filament'; showView('inventory'); }
       else if (hash === '#invoices') showView('invoices');
       else if (hash === '#quotes') { showView('invoices'); setDocTab('quotes'); }
       else if (hash === '#tickets') showView('tickets');
@@ -29414,7 +29861,7 @@
     // second, redundant history entry.
     var HASH_OF = {
       home: /^(#home|#|)$/, inbox: /^#(inbox|m=)/, tickets: /^#(tickets|t=)/, customers: /^#(customers|c=|o=)/,
-      invoices: /^#(invoices|quotes|inv=|q=)/, calendar: /^#(cal|a=|r=)/, inventory: /^#(inventory|i=)/, finance: /^#finance/,
+      invoices: /^#(invoices|quotes|inv=|q=)/, calendar: /^#(cal|a=|r=)/, inventory: /^#(inventory|filament|i=)/, finance: /^#finance/,
       reports: /^#reports/, keys: /^#keys/, contracting: /^#(contracting|b=)/, projects: /^#(projects|p=)/, marketing: /^#(marketing|l=|sos|campaigns|trends)/,
     };
 
