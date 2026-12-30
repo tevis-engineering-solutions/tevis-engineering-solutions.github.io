@@ -1243,7 +1243,11 @@
     .fl-print { border-top:1px solid rgba(44,66,50,0.6); }
     .fl-print small { display:block; color:var(--muted); font-size:0.74rem; }
     .fl-print .fl-row { margin-top:0.4rem; }
-    .fl-prints { max-height:480px; overflow:auto; color-scheme:dark; display:grid; grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr)); gap:0 1.2rem; }
+    /* The list scrolls inside its box. A soft fade marks an edge with more past it. */
+    .fl-prints { max-height:min(420px,60vh); overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:var(--line) transparent; padding-right:0.7rem; --t:0px; --b:0px; -webkit-mask-image:linear-gradient(transparent,#000 var(--t),#000 calc(100% - var(--b)),transparent); mask-image:linear-gradient(transparent,#000 var(--t),#000 calc(100% - var(--b)),transparent); }
+    .fl-prints.up { --t:28px; } .fl-prints.dn { --b:28px; }
+    .fl-prints:focus-visible { outline:2px solid var(--gold); outline-offset:3px; border-radius:4px; }
+    .fl-prints > .fl-print:first-child { border-top:0; padding-top:0.1rem; }
     .fl-tabs { display:flex; gap:0.2rem; border-bottom:1px solid var(--line); margin-bottom:0.4rem; }
     .fl-tabs button { background:none; border:0; border-bottom:2px solid transparent; color:var(--muted); font:inherit; font-size:0.82rem; font-weight:600; min-height:38px; padding:0 0.7rem; cursor:pointer; }
     .fl-tabs button.on { color:var(--text); border-bottom-color:var(--gold); }
@@ -3778,7 +3782,7 @@
         <div class="fl-ps" id="flPrinters"></div>
       </div>
       <div class="charts">
-        <div class="chart-panel"><h3 id="flPrintsH">Prints</h3><div class="fl-prints" id="flPrints"></div></div>
+        <div class="chart-panel"><h3 id="flPrintsH">Prints</h3><div class="fl-prints" id="flPrints" tabindex="0" role="region" aria-labelledby="flPrintsH"></div></div>
         <div class="chart-panel">
           <h3>Order soon</h3>
           <div class="fl-tabs" role="tablist" aria-label="Order soon">
@@ -16198,8 +16202,15 @@
       var x = it.spool_id && flItems.filter(function (i) { return i.spools.some(function (s) { return s.id === it.spool_id; }); })[0];
       return x && it.taken_g != null ? flName(x) : (it.slot ? flSlotName(p.printer + ':' + it.slot) : p.printer) + (it.type ? ', ' + it.type : '');
     }
+    var flPrintsEl = document.getElementById('flPrints');
+    function flEdges() {
+      var b = flPrintsEl; b.classList.toggle('up', b.scrollTop > 2);
+      b.classList.toggle('dn', b.scrollTop + b.clientHeight < b.scrollHeight - 2);
+    }
+    flPrintsEl.addEventListener('scroll', flEdges, { passive: true });
+    if (window.ResizeObserver) new ResizeObserver(flEdges).observe(flPrintsEl);
     function flRenderPrints() {
-      var box = document.getElementById('flPrints'), open = flPrints.open || []; box.textContent = '';
+      var box = document.getElementById('flPrints'), open = flPrints.open || [], at = box.scrollTop; box.textContent = '';
       document.getElementById('flPrintsH').textContent = 'Prints' + (open.length ? ' (' + open.length + ' to settle)' : '');
       open.forEach(function (p) {
         var d = el('div', 'fl-print'); d.appendChild(el('b', null, p.name));
@@ -16221,6 +16232,7 @@
         box.appendChild(d);
       });
       if (!open.length && !done.length) box.appendChild(el('div', 'row-sub', 'Prints from the X1E and P1S show here when they end.'));
+      box.scrollTop = at; flEdges();
     }
     function flSettle(p, it, n) {
       var body = el('div', 'fgrid'), here = p.printer + ':' + it.slot, sid = 0, sw = el('div'); body.appendChild(sw);
