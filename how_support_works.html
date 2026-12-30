@@ -4,30 +4,28 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Managed IT Services in Cleveland, Ohio | Tevis Engineering Solutions</title>
-  <meta name="description" content="Managed IT services in Cleveland, Ohio: 30-day onboarding, five levels of service, and a plan sizer that estimates the monthly hours your business needs.">
+  <meta name="description" content="Managed IT support in Cleveland, Ohio: monitoring, updates, tested backups and scheduled visits. See a month of the work, build your office, and get an estimate.">
   <meta name="author" content="Tyler Tevis, Tevis Engineering Solutions">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tevis Engineering Solutions">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://tevisengineering.com/how_support_works.html">
   <meta property="og:title" content="Managed IT Services in Cleveland, Ohio | Tevis Engineering Solutions">
-  <meta property="og:description" content="Onboarding, service levels, standing blocks of hours versus per-ticket support, and a plan sizer that estimates the hours your business needs.">
+  <meta property="og:description" content="Nothing happened this month. Turn the calendar over to see the work that kept it quiet, then build your office and see your number.">
   <meta property="og:image" content="https://tevisengineering.com/assets/og-image.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Cleveland IT Support &amp; Custom Engineering | Tevis Engineering Solutions">
+  <meta property="og:image:alt" content="Tevis Engineering Solutions, Cleveland, Ohio">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Managed IT Services in Cleveland, Ohio | Tevis Engineering Solutions">
-  <meta name="twitter:description" content="Onboarding, service levels, standing blocks of hours versus per-ticket support, and a plan sizer that estimates the hours your business needs.">
+  <meta name="twitter:description" content="Nothing happened this month. Turn the calendar over to see the work that kept it quiet, then build your office and see your number.">
   <meta name="twitter:image" content="https://tevisengineering.com/assets/og-image.png">
   <link rel="canonical" href="https://tevisengineering.com/how_support_works.html">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png?v=2">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <meta name="theme-color" content="#0d1710">
-  <!-- S5: partial coverage via <meta> — full headers require Cloudflare/CDN (see /_headers) -->
   <meta http-equiv="X-Content-Type-Options" content="nosniff">
   <meta name="referrer" content="strict-origin-when-cross-origin">
-  <!-- S3/S4: CDN fonts/icons send visitor IPs to Google/Cloudflare. Self-host long-term. -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700;800&display=swap" media="print" data-async-css><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700;800&display=swap"></noscript>
@@ -35,386 +33,136 @@
   <script>document.querySelectorAll('link[data-async-css]').forEach(function (l) { function on() { l.media = 'all'; } if (l.sheet) on(); else l.addEventListener('load', on); });</script>
   <style>
     :root {
-      --bg: #0d1710;
-      --card: #142019;
-      --card-2: #1c2e22;
-      --panel-soft: #111b15;
-      --text: #e4ede5;
-      --muted: #8aa48d;
-      --line: #2c4232;
-      --border: #2c4232;
-      --blue: #4aac65;
-      --blue-deep: #1d5c38;
-      --accent: #c89830;
-      --accent-hi: #e0b840;
+      --bg:#0d1710; --card:#142019; --card-2:#1c2e22; --line:#2c4232; --text:#e4ede5; --muted:#8aa48d;
+      --blue:#4aac65; --green:#4aac65; --gold:#c89830; --accent:#c89830; --gold3:#e0b840; --soft:#b9ccbc; --ink:#122117;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
-      color: var(--text);
-      background:
-        radial-gradient(circle at 10% 4%, rgba(74,172,101,0.13), transparent 40%),
-        radial-gradient(circle at 92% 10%, rgba(200,152,48,0.10), transparent 34%),
-        radial-gradient(circle at 55% 92%, rgba(74,172,101,0.07), transparent 40%),
-        linear-gradient(180deg, #0d1710 0%, #080d09 100%);
-      line-height: 1.65;
-    }
-    .container { width: min(1160px, 92%); margin: 0 auto; }
-    .sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0; }
+    /* the system font at Montserrat's width, so nothing re-wraps when the web font arrives */
+    @font-face { font-family:"Mont Arial"; src:local("Arial Bold"),local("Arial-BoldMT"); font-weight:500 800; size-adjust:112%; ascent-override:86.6%; descent-override:22.4%; line-gap-override:0%; }
+    @font-face { font-family:"Mont Roboto"; src:local("Roboto Bold"),local("Roboto-Bold"),local("Roboto"); font-weight:500 800; size-adjust:115%; ascent-override:84.3%; descent-override:21.8%; line-gap-override:0%; }
+    *, *::before, *::after { box-sizing:border-box; } * { margin:0; padding:0; }
+    html { scroll-behavior:smooth; scroll-padding-top:110px; }
+    body { font-family:"Inter","Segoe UI",system-ui,sans-serif; color:var(--text); background:#0d1710; line-height:1.65; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; }
+    [hidden] { display:none !important; }
+    .in { width:100%; max-width:1280px; margin:0 auto; padding-inline:min(5vw,72px); }
+    .big-h { font-family:"Montserrat","Mont Arial","Mont Roboto",sans-serif; font-weight:800; letter-spacing:-.03em; font-size:clamp(2rem,4.6vw,3.7rem); line-height:1.04; color:#fff; text-wrap:balance; }
+    .say { font-size:1.12rem; line-height:1.65; color:#d3e0d5; max-width:60ch; }
+    .say a { color:var(--gold3); text-underline-offset:3px; }
+    main > section[id] { scroll-margin-top:-38px; }
+    .sect { padding-block:clamp(4.2rem,8.5vw,7.5rem); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; text-decoration:none; border-radius:999px; padding:.8rem 1.6rem; font:700 .92rem "Montserrat","Mont Arial","Mont Roboto",sans-serif; text-transform:uppercase; letter-spacing:.04em; border:0; cursor:pointer; color:#0d1710; background:linear-gradient(135deg,#c89830,#e0b840); transition:filter .2s; }
+    .btn:hover { filter:brightness(1.08); } .btn[disabled] { opacity:.6; cursor:default; }
+    .more-link { display:inline-flex; align-items:center; gap:.6rem; min-height:44px; font:700 1rem "Montserrat","Mont Arial","Mont Roboto",sans-serif; color:var(--gold3); text-decoration:none; }
+    .more-link::after { content:"\2192"; transition:transform .25s; }
+    .more-link:hover { text-decoration:underline; text-underline-offset:5px; } .more-link:hover::after { transform:translateX(5px); }
+    main a:focus-visible, main button:focus-visible { outline:3px solid var(--gold3); outline-offset:3px; }
+    .breadcrumbs { padding-top:1rem; font-size:.8rem; color:#a3b8a7; } .breadcrumbs a { color:inherit; text-decoration:none; } .breadcrumbs a:hover { color:var(--gold3); }
+    main ~ .newsletter-section { margin-top:0; }
 
-    /* =====================================================================
-       "How Support Works" visual language  (.hs-*)
-       Squared plates with corner registration ticks, hairline rules and
-       chamfered buttons. Deliberately NOT the rounded-pane / pill-button
-       vocabulary used elsewhere on the site.
-       ===================================================================== */
+    .say, main p { text-wrap:pretty; }
+    /* ---- hero: a wall calendar of a quiet month, and what is on the back of it ---- */
+    .hero { position:relative; overflow:clip; padding-bottom:clamp(2.4rem,4vw,4rem); background:radial-gradient(60% 70% at 72% 50%,#2a6a45 0%,rgba(22,54,36,.75) 48%,rgba(11,20,14,0) 100%),#0a120c; }
+    .hero .in, .hero-g { max-width:1440px; }
+    .hero-g { display:grid; grid-template-columns:minmax(0,25rem) minmax(0,1fr); gap:clamp(1.6rem,3.4vw,3.6rem); align-items:start; margin-top:clamp(.8rem,2vw,1.6rem); }
+    .hero-l { min-height:41rem; } .hero h1 { font:800 clamp(2.5rem,4vw,3.7rem)/1.0 "Montserrat","Mont Arial","Mont Roboto",sans-serif; letter-spacing:-.045em; color:#fff; }
+    .hero .geo { font:700 clamp(1rem,1.3vw,1.15rem)/1.35 "Montserrat","Mont Arial","Mont Roboto",sans-serif; color:var(--gold3); margin-top:1rem; }
+    .hero .say { margin-top:.9rem; }
+    .hero-act { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem 1.5rem; margin-top:1.4rem; }
+    .cal { perspective:1700px; }
+    .cal-w, .cal-g { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:clamp(4px,.55vw,8px); }
+    .cal-w span { font:700 .85rem "Montserrat","Mont Arial","Mont Roboto",sans-serif; color:#d9e8dc; padding:0 0 .5rem .2rem; }
+    .d { display:block; position:relative; height:clamp(76px,min(11.4svh,8.4vw),116px); padding:0; border:0; background:none; cursor:pointer; color:inherit; font:inherit; text-align:left; transition:opacity .3s; }
+    .fl { position:absolute; inset:0; transform-style:preserve-3d; transition:transform .75s cubic-bezier(.3,.75,.25,1); transition-delay:calc(var(--dl,0) * var(--i) * 65ms); }
+    .fr, .bk { position:absolute; inset:0; display:flex; flex-direction:column; justify-content:space-between; padding:.5rem .6rem; border-radius:4px; backface-visibility:hidden; -webkit-backface-visibility:hidden; overflow:hidden; }
+    .fr { background:linear-gradient(180deg,#fffaf0,#efe8d6); color:#1c2a21; box-shadow:0 6px 14px rgba(0,0,0,.3); } .d:nth-child(7n) .fr, .d:nth-child(7n-1) .fr { background:linear-gradient(180deg,#e4dfcd,#d6d0bc); }
+    .d b { font:800 clamp(1.05rem,1.7vw,1.5rem)/1 "Montserrat","Mont Arial","Mont Roboto",sans-serif; letter-spacing:-.03em; } .d em { font:600 .8rem/1.2 "Inter",sans-serif; font-style:normal; } .fr em { color:#4c5a50; }
+    .bk { transform:rotateY(180deg); background:#0f2a1b; box-shadow:inset 0 0 0 1px #2d5a40; color:#9fbba7; } .bk em { font:700 .82rem/1.18 "Montserrat","Mont Arial","Mont Roboto",sans-serif; letter-spacing:-.01em; } .bk .qt { font-weight:500; color:#8fae98; } .bk i { position:absolute; right:.6rem; top:.6rem; font-size:.95rem; }
+    .kw .bk { background:#e0b840; color:#1b1604; box-shadow:none; } .ku .bk { background:#2f8a55; color:#fff; box-shadow:none; } .kb .bk { background:#9fdcb2; color:#0c2415; box-shadow:none; } .kv .bk { background:#fff; color:#122117; box-shadow:none; } .kh .bk { background:#1d5c3d; color:#eaf6ee; box-shadow:inset 0 0 0 2px #9fdcb2; } .kr .bk { background:#f4efdf; color:#122117; box-shadow:inset 0 0 0 3px #e0b840; } .ku .bk { background:#23794a; }
+    .cal.on .fl { transform:rotateY(180deg); } .cal.wave { --dl:1; } .d.one .fl { transform:rotateY(180deg); } .cal.on .d.one .fl { transform:rotateY(180deg); }
+    .d:hover .fr { filter:brightness(1.05); } .d.peek .fl { transform:rotateY(38deg); }
+    .d.sel { z-index:2; } .cal.on .d.sel .bk { outline:3px solid #fff; outline-offset:1px; }
+    .cal.dim .d:not(.hit) { opacity:.22; }
+    .turn { grid-column:span 5; display:flex; align-items:center; justify-content:center; gap:.8rem; min-height:64px; border-radius:4px; font-size:clamp(.95rem,1.4vw,1.2rem); text-transform:none; letter-spacing:-.01em; } .turn i { transition:transform .7s; } .cal.on .turn i { transform:rotate(180deg); }
+    .now { display:none; } .is-on .now { display:block; } .is-on .was { display:none; }
+    .rd { margin-top:1.1rem; min-height:12.6rem; border-top:3px solid var(--gold3); padding-top:.9rem; } .rd h2 { font:800 1.5rem/1.15 "Montserrat","Mont Arial","Mont Roboto",sans-serif; letter-spacing:-.02em; color:#fff; } .rd time { display:block; color:var(--gold3); font-weight:600; font-size:.95rem; } .rd p { margin-top:.4rem; line-height:1.55; color:#e3efe6; } .rd .wo { color:#b9ccbc; } .rd .wo b { color:#fff; }
+    .keys { display:flex; flex-wrap:wrap; gap:0 1.2rem; margin-top:.4rem; margin-left:-.2rem; } .key { display:inline-flex; align-items:center; gap:.5rem; min-height:44px; padding:0 .2rem; border:0; background:none; color:#e3efe6; font:600 .95rem "Inter",sans-serif; cursor:pointer; border-bottom:2px solid transparent; } .key i { width:14px; height:14px; border-radius:3px; background:#e0b840; } .key.ku i { background:#2f9a5d; } .key.kb i { background:#9fdcb2; } .key.kv i { background:#fff; } .key.kh i { background:#1d5c3d; box-shadow:inset 0 0 0 2px #9fdcb2; } .key[aria-pressed="true"] { border-color:var(--gold3); color:#fff; }
+    .smp { font-size:.88rem; color:#b0c5b5; margin-top:.8rem; }
 
-    /* --- plates ------------------------------------------------------- */
-    .hs-plate {
-      position: relative;
-      background: linear-gradient(158deg, rgba(20,32,25,0.92), rgba(12,20,15,0.94));
-      border: 1px solid var(--line);
-      border-radius: 0;
-      padding: 1.5rem;
-    }
-    .hs-plate::before,
-    .hs-plate::after {
-      content: "";
-      position: absolute;
-      width: 14px; height: 14px;
-      border: 2px solid var(--accent);
-      opacity: 0.75;
-      pointer-events: none;
-    }
-    .hs-plate::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
-    .hs-plate::after { bottom: -1px; right: -1px; border-left: 0; border-top: 0; }
-    .hs-plate--green::before, .hs-plate--green::after { border-color: var(--blue); }
+    /* ---- four promises, each drawn doing its job ---- */
+    .pm { background:#f4efdf; color:var(--ink); } .pm .big-h { color:var(--ink); max-width:17ch; } .pm-g { display:grid; grid-template-columns:1fr 1fr; gap:clamp(2.6rem,5vw,4.6rem) clamp(2rem,6vw,6rem); margin-top:clamp(2.2rem,4.5vw,4rem); }
+    .pm svg { display:block; width:100%; height:auto; } .pm h3 { font:800 clamp(1.4rem,2.3vw,1.95rem)/1.1 "Montserrat","Mont Arial","Mont Roboto",sans-serif; letter-spacing:-.025em; margin-top:1.1rem; } .pm p { color:#33443a; margin-top:.4rem; max-width:46ch; }
+    .pm text { font:700 13px "Montserrat","Mont Arial","Mont Roboto",sans-serif; fill:#122117; } .pm .lt { fill:#f4efdf; }
+    .beat { stroke-dasharray:1; } .run .beat { animation:beat 6s linear 2 both; } @keyframes beat { 0% { stroke-dashoffset:1; } 70%,100% { stroke-dashoffset:0; } }
+    .hitp { transform-origin:200px 62px; } .run .hitp { animation:hitp 6s 2 both; } @keyframes hitp { 0%,34% { transform:scale(0); } 38% { transform:scale(1.35); } 42%,100% { transform:scale(1); } }
+    .pc { fill:#23794a; } .run .pc { animation:pc 7s 2 both; animation-delay:calc(var(--n) * .16s + min(var(--n),1) * 1.1s); } .pc-s { stroke:#122117; stroke-width:4; } @keyframes pc { 0%,8% { fill:#c3bda9; } 13%,100% { fill:#23794a; } }
+    .run .fold { animation:fold 6s cubic-bezier(.5,0,.3,1) 2 both; } @keyframes fold { 0%,12% { transform:none; opacity:1; } 24%,48% { transform:translate(-26px,40px) rotate(-16deg); opacity:0; } 49% { transform:translate(178px,0); opacity:0; } 56% { transform:translate(178px,0); opacity:1; } 76%,100% { transform:none; opacity:1; } }
+    .van { offset-path:path("M20 118 C80 118 92 62 152 62 S236 104 292 70"); offset-rotate:0deg; offset-distance:100%; } .run .van { animation:van 7s cubic-bezier(.4,0,.3,1) 2 both; } @keyframes van { 0%,6% { offset-distance:0%; } 58%,100% { offset-distance:100%; } }
 
-    /* --- buttons ------------------------------------------------------ */
-    .hs-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      text-decoration: none;
-      font-family: "Montserrat", sans-serif;
-      font-weight: 800;
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.09em;
-      padding: 0.9rem 1.5rem;
-      border: 1px solid transparent;
-      border-radius: 0;
-      cursor: pointer;
-      transition: transform 0.18s ease, filter 0.18s ease, background 0.18s ease, color 0.18s ease;
-    }
-    .hs-btn--gold {
-      background: linear-gradient(120deg, var(--accent), var(--accent-hi));
-      color: #0d1710;
-      clip-path: polygon(0 0, 100% 0, 100% calc(100% - 13px), calc(100% - 13px) 100%, 0 100%);
-    }
-    .hs-btn--gold:hover { transform: translateY(-2px); filter: brightness(1.07); }
-    .hs-btn--ghost {
-      background: rgba(74,172,101,0.07);
-      border-color: rgba(74,172,101,0.42);
-      color: #d6ecdb;
-      box-shadow: inset 3px 0 0 0 var(--accent);
-    }
-    .hs-btn--ghost:hover { background: rgba(74,172,101,0.16); transform: translateY(-2px); color: #fff; }
-    .hs-btn--dark {
-      background: rgba(9,16,11,0.7);
-      border-color: rgba(200,152,48,0.4);
-      color: #e8d6a8;
-      box-shadow: inset 3px 0 0 0 var(--blue);
-    }
-    .hs-btn--dark:hover { background: rgba(200,152,48,0.14); transform: translateY(-2px); }
-    .hs-btn-row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.6rem; }
+    /* ---- build your office ---- */
+    .bo { background:#0b150f; } .bo .say { margin-top:1rem; }
+    .bo-g { display:grid; grid-template-columns:minmax(0,23rem) minmax(0,1fr); gap:clamp(1.6rem,4vw,4rem); margin-top:clamp(1.8rem,3.4vw,3rem); align-items:start; }
+    .bo-stage { position:relative; } .bo canvas { display:block; width:100%; height:clamp(300px,calc(100svh - 24rem),540px); } .bo-v { position:sticky; top:88px; }
+    .r span { display:flex; justify-content:space-between; align-items:baseline; font-weight:600; color:#fff; } .r output { font:800 1.7rem/1 "Montserrat","Mont Arial","Mont Roboto",sans-serif; color:var(--gold3); }
+    .r input { width:100%; height:44px; background:none; -webkit-appearance:none; appearance:none; cursor:pointer; } .r input::-webkit-slider-runnable-track { height:6px; border-radius:3px; background:linear-gradient(90deg,var(--gold3) var(--p,30%),#33503e var(--p,30%)); } .r input::-webkit-slider-thumb { -webkit-appearance:none; width:26px; height:26px; margin-top:-10px; border-radius:50%; background:#fff; border:5px solid var(--gold3); } .r input::-moz-range-track { height:6px; border-radius:3px; background:#33503e; } .r input::-moz-range-progress { height:6px; border-radius:3px; background:var(--gold3); } .r input::-moz-range-thumb { width:18px; height:18px; border-radius:50%; background:#fff; border:5px solid var(--gold3); }
+    .r input:focus-visible { outline:3px solid var(--gold3); outline-offset:0; border-radius:6px; }
+    .bo fieldset { border:0; margin-top:1rem; } .bo legend { font-weight:600; color:#fff; margin-bottom:.3rem; } .bo legend small { font-weight:400; } .bo fieldset label { display:flex; align-items:center; gap:.7rem; min-height:44px; cursor:pointer; color:#dbe8de; } .bo fieldset input { width:20px; height:20px; accent-color:#e0b840; flex:none; } .bo fieldset small { display:block; color:#a9bfae; font-size:.88rem; line-height:1.35; }
+    .bo-out { margin-top:.9rem; } .bo-n { border-top:3px solid var(--gold3); padding-top:.9rem; display:flex; align-items:baseline; flex-wrap:wrap; gap:.2rem 1.1rem; font:800 clamp(2rem,3.6vw,3.2rem)/1 "Montserrat","Mont Arial","Mont Roboto",sans-serif; letter-spacing:-.05em; color:#fff; } .bo-n small { flex-basis:100%; font:800 clamp(1.05rem,1.9vw,1.6rem)/1.1 "Montserrat","Mont Arial","Mont Roboto",sans-serif; letter-spacing:-.025em; color:var(--gold3); } .bo-t { color:#d3e0d5; } .bo-t b { display:block; color:#fff; font:800 1.2rem/1.25 "Montserrat","Mont Arial","Mont Roboto",sans-serif; margin-bottom:.2rem; } .bo-a { display:flex; flex-wrap:wrap; align-items:center; gap:.6rem 1.6rem; margin-top:.8rem; } .bo-a span { color:#b0c5b5; font-size:.92rem; flex:1 1 18rem; }
 
-    /* --- hero --------------------------------------------------------- */
-    .hs-hero { padding: 3.6rem 0 1rem; display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 2.6rem; align-items: center; }
-    .hs-eyebrow {
-      display: inline-flex; align-items: center; gap: 0.6rem;
-      font-family: "Montserrat", sans-serif;
-      font-size: 0.68rem; font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 1rem;
-    }
-    .hs-eyebrow::before { content: ""; width: 26px; height: 2px; background: linear-gradient(90deg, var(--accent), transparent); }
-    h1 {
-      font-family: "Montserrat", sans-serif;
-      text-transform: uppercase;
-      letter-spacing: 0.005em;
-      font-size: clamp(2.05rem, 5.6vw, 3.35rem);
-      line-height: 1.08;
-      margin-bottom: 1.1rem;
-      background: linear-gradient(118deg, #ffffff 0%, #8ad6a0 46%, #e0b840 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      background-clip: text;
-    }
-    .hs-lede { color: #b9cdbd; font-size: 1.06rem; max-width: 60ch; }
-    .hs-lede strong { color: #e4ede5; font-weight: 600; }
+    /* ---- the same broken Tuesday, two ways ---- */
+    .tu { background:linear-gradient(170deg,#1c6a43,#124029 70%); } .tu .say { margin-top:1rem; color:#e3f1e7; }
+    .tk { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); margin-top:.9rem; } .tk li { list-style:none; position:relative; padding:2.4rem .9rem 0 0; font-weight:600; line-height:1.35; color:#fff; } .tk li::before { content:""; position:absolute; left:0; right:0; top:13px; height:4px; background:rgba(255,255,255,.28); } .tk li::after { content:""; position:absolute; left:0; top:4px; width:22px; height:22px; border-radius:50%; background:#0f2a1b; border:4px solid rgba(255,255,255,.55); }
+    .tk li.fix::before { display:none; } .tk li.fix { font:800 1.25rem/1.2 "Montserrat","Mont Arial","Mont Roboto",sans-serif; color:#f6d873; } .tk li.fix::after { background:#f6d873; border-color:#f6d873; } .tk li.back { grid-column:span 2; color:#dff0e4; font-weight:500; } .tk li.back::before { background:repeating-linear-gradient(90deg,#f6d873 0 10px,transparent 10px 18px); left:-50%; margin-left:22px; } .tk li.back::after { display:none; }
+    .way { margin-top:clamp(2.2rem,4.4vw,3.6rem); } .way h3 { font:800 clamp(1.4rem,2.3vw,1.95rem)/1.1 "Montserrat","Mont Arial","Mont Roboto",sans-serif; letter-spacing:-.025em; color:#fff; } .way > p { margin-top:1.3rem; color:#dcebe0; max-width:78ch; } .way > p b { color:#fff; } .way > p a { color:var(--gold3); text-underline-offset:3px; }
+    .tu.go .tk li { animation:step .45s calc(var(--s) * .55s) both; } .tu.wait .tk li { opacity:.16; } @keyframes step { from { opacity:.16; } to { opacity:1; } }
 
-    /* the hero's right-hand spec rail: rows on a hairline, not boxes */
-    .hs-spec { border-left: 2px solid var(--accent); padding-left: 1.25rem; }
-    .hs-spec-row { display: flex; align-items: baseline; gap: 0.9rem; padding: 0.75rem 0; border-bottom: 1px solid rgba(74,172,101,0.16); }
-    .hs-spec-row:last-child { border-bottom: 0; }
-    .hs-spec-row b {
-      font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 1.3rem;
-      color: #fff; line-height: 1; min-width: 4.3rem; flex-shrink: 0;
-    }
-    .hs-spec-row span { font-size: 0.85rem; color: #a7bfab; line-height: 1.4; }
+    /* ---- the first month: a knot of cables gets sorted ---- */
+    .fm { background:#0b150f; } .fm-g { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:clamp(2rem,5vw,5rem); margin-top:clamp(1rem,3vw,2.4rem); } .fm .say { margin-top:1rem; }
+    .fm-p { position:sticky; top:104px; align-self:start; } .fm-p svg { display:block; width:100%; height:auto; max-height:72svh; } .fm-p path { fill:none; stroke-width:7; stroke-linecap:round; } .fm-p text { font:600 15px "Inter",sans-serif; fill:#e4ede5; }
+    .fm ol { list-style:none; } .fm li { padding:clamp(2.2rem,8svh,5rem) 0; opacity:.72; transition:opacity .4s; } .fm li.on { opacity:1; } .fm li b { font:700 1rem "Montserrat","Mont Arial","Mont Roboto",sans-serif; color:var(--gold3); } .fm h3 { font:800 clamp(1.5rem,2.6vw,2.2rem)/1.1 "Montserrat","Mont Arial","Mont Roboto",sans-serif; letter-spacing:-.03em; color:#fff; margin:.2rem 0 .5rem; } .fm li p { color:#d3e0d5; font-size:1.08rem; max-width:46ch; }
 
-    /* --- section rhythm ----------------------------------------------- */
-    .hs-band { margin-top: 3.6rem; }
-    .hs-head { margin-bottom: 1.5rem; }
-    .hs-head-rail { display: flex; align-items: center; gap: 0.85rem; margin-bottom: 0.9rem; }
-    .hs-idx {
-      font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 0.82rem;
-      letter-spacing: 0.1em; color: var(--accent);
-      border: 1px solid rgba(200,152,48,0.45); padding: 0.15rem 0.5rem; line-height: 1.4;
-    }
-    .hs-kicker {
-      font-family: "Montserrat", sans-serif; font-size: 0.68rem; font-weight: 800;
-      letter-spacing: 0.18em; text-transform: uppercase; color: #8aa48d; white-space: nowrap;
-    }
-    .hs-rule { flex: 1; height: 1px; background: linear-gradient(90deg, rgba(200,152,48,0.55), rgba(74,172,101,0.22) 40%, transparent); }
-    .hs-head h2 {
-      font-family: "Montserrat", sans-serif; text-transform: uppercase; letter-spacing: 0.01em;
-      font-size: clamp(1.5rem, 3.4vw, 2.05rem); line-height: 1.15; color: #f4faf5; margin-bottom: 0.6rem;
-    }
-    .hs-head p { color: var(--muted); max-width: 78ch; font-size: 0.99rem; }
-    .hs-sub {
-      font-family: "Montserrat", sans-serif; font-size: 0.78rem; font-weight: 800;
-      letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent);
-      margin: 2rem 0 0.9rem;
-    }
+    /* ---- the report ---- */
+    .rp { background:#e0b840; color:#1b1604; } .rp-g { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:clamp(2rem,6vw,6rem); align-items:center; } .rp .big-h { color:#1b1604; } .rp ul { list-style:none; margin-top:1.4rem; } .rp li { padding:.75rem 0; border-top:1px solid rgba(27,22,4,.3); font-size:1.08rem; line-height:1.5; } .rp li b { font-weight:700; }
+    .pg { background:#fffdf6; color:#1c2a21; padding:clamp(1.3rem,3.2vw,2.6rem); transform:rotate(1.2deg); box-shadow:0 26px 50px rgba(70,50,0,.38); } .pg h3 { font:800 1.5rem/1.2 "Montserrat","Mont Arial","Mont Roboto",sans-serif; letter-spacing:-.02em; } .pg .sb { color:#55645a; } .pg table { width:100%; border-collapse:collapse; margin-top:1.1rem; } .pg th, .pg td { text-align:left; padding:.5rem .4rem .5rem 0; border-bottom:1px solid #ddd6c2; font-weight:500; font-size:1rem; line-height:1.35; } .pg thead th { font-size:.88rem; color:#55645a; } .pg td, .pg thead th:not(:first-child) { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; } .pg tfoot th, .pg tfoot td { font-weight:800; border-bottom:0; border-top:2px solid #1c2a21; } .pg .nx { margin-top:1rem; line-height:1.55; }
 
-    fieldset { border: 0; min-width: 0; }
-    .hs-inline { color: var(--accent); text-decoration: none; font-weight: 600; border-bottom: 1px solid rgba(200,152,48,0.4); }
-    .hs-inline:hover { color: var(--accent-hi); border-bottom-color: var(--accent-hi); }
+    /* ---- questions and the two doors ---- */
+    .faq-g { display:grid; grid-template-columns:minmax(0,.7fr) minmax(0,1.4fr); gap:2rem clamp(2rem,6vw,6rem); align-items:start; }
+    .faq details { border-top:1px solid rgba(143,214,163,.24); } .faq details:last-of-type { border-bottom:1px solid rgba(143,214,163,.24); } .faq summary { cursor:pointer; padding:1.1rem 0; font:700 1.08rem/1.4 "Montserrat","Mont Arial","Mont Roboto",sans-serif; color:#fff; list-style:none; display:flex; justify-content:space-between; gap:1.4rem; } .faq summary::-webkit-details-marker { display:none; } .faq summary::after { content:"+"; flex:none; font-size:1.5rem; line-height:1; color:var(--gold3); } .faq details[open] summary::after { content:"\2212"; } .faq summary:focus-visible { outline:3px solid var(--gold3); outline-offset:3px; } .faq-a { padding:0 0 1.4rem; color:#c9d8cc; max-width:72ch; } .faq-a a { color:var(--gold3); text-underline-offset:3px; }
+    .end { text-align:center; background:radial-gradient(60% 100% at 50% 100%,#2a6a45,rgba(18,42,28,.6) 55%,rgba(11,20,14,0)),#0a120c; } .end .big-h { font-size:clamp(2.4rem,6vw,5rem); } .end .say { margin:1.2rem auto 0; } .end .hero-act { justify-content:center; margin-top:1.8rem; } .end .now-b { margin-top:1.6rem; color:#c9d8cc; } .end .now-b a { color:var(--gold3); text-underline-offset:3px; }
 
-    /* --- lists -------------------------------------------------------- */
-    .hs-list { list-style: none; }
-    .hs-list li { position: relative; padding-left: 1.4rem; margin-bottom: 0.6rem; color: #c2d5c6; font-size: 0.95rem; }
-    .hs-list li::before { content: ""; position: absolute; left: 0; top: 0.62em; width: 7px; height: 7px; background: var(--accent); }
-    .hs-list--green li::before { background: var(--blue); }
-    .hs-list b { color: #eef7ef; font-weight: 600; }
+    @media (min-width:1001px) { .hero h1 .now { font-size:.84em; } }
+    @media (min-width:1001px) and (max-width:1200px) { .hero-g { grid-template-columns:minmax(0,20rem) minmax(0,1fr); gap:1.6rem; } .bk em { font-size:.74rem; } .fr, .bk { padding-inline:.45rem; } }
+    @media (max-width:1000px) {
+      .hero-g { display:flex; flex-direction:column; align-items:stretch; } .hero-l { display:contents; } .hl-1 { order:1; } .cal { order:2; } .hl-2 { order:3; } .hero h1 { min-height:2em; } .is-on .hl-2 .now { display:flex; flex-direction:column; } .hl-2 .rd { order:-1; margin-top:0; min-height:11rem; }
+      .bo-c input, .bo-out a { scroll-margin-top:calc(32svh + 180px); scroll-margin-bottom:20px; }
+      .bo-g, .fm-g, .rp-g, .faq-g { grid-template-columns:minmax(0,1fr); }
+      .bo-g { display:flex; flex-direction:column; align-items:stretch; } .bo-v { display:contents; } .bo-stage { order:1; position:sticky; top:66px; z-index:3; background:#0b150f; margin-inline:calc(min(5vw,72px) * -1); padding:.3rem min(5vw,72px) .7rem; border-bottom:1px solid #2c4232; } .bo canvas { height:clamp(190px,32svh,340px); } .bo-c { order:2; } .bo-out { order:3; margin:0; } .fm-p { top:66px; z-index:2; background:#0b150f; margin-inline:calc(min(5vw,72px) * -1); padding:.4rem min(5vw,72px); } .fm-p svg { max-height:34svh; } .fm ol { position:relative; }
+    }
+    @media (max-width:1000px) and (max-height:600px) {
+      .bo-stage { display:contents; } .bo canvas, .bo-n { order:1; } .bo-n { position:sticky; top:66px; z-index:3; background:#0b150f; padding-bottom:.5rem; font-size:1.6rem; } .fm-p { position:static; } .bo-c input, .bo-out a { scroll-margin-top:150px; }
+    }
+    @media (max-width:640px) {
+      .hero h1 { font-size:clamp(2.2rem,10.4vw,3.2rem); min-height:3em; }
+      .d { height:clamp(46px,13.4vw,64px); } .d em { display:none; } .fr, .bk { padding:.35rem .4rem; } .bk i { right:auto; left:50%; top:auto; bottom:.4rem; transform:translateX(-50%); font-size:1rem; } .bk b { font-size:.8rem; opacity:.85; } .bk .qt { display:none; } .cal-w span { font-size:.78rem; }
+      .turn { min-height:0; padding:.4rem .6rem; font-size:.98rem; } .keys { gap:0 .9rem; }
+      .pm-g { grid-template-columns:minmax(0,1fr); gap:2rem; } .bo-a .btn, .hero-act .btn { width:100%; }
+      .tk { grid-template-columns:minmax(0,1fr); } .tk li, .tk li.back { grid-column:auto; padding:0 0 1.25rem 2.3rem; } .tk li::before { left:9px; right:auto; top:8px; bottom:-8px; width:4px; height:auto; } .tk li::after { top:0; } .tk li.back { padding-bottom:0; } .tk li.back::before { left:9px; margin:0; top:-14px; bottom:0; background:repeating-linear-gradient(180deg,#f6d873 0 8px,transparent 8px 14px); }
+      .pg { transform:none; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } main *, main *::before, main *::after { animation:none !important; transition:none !important; } }
 
-    /* --- 01 onboarding track ------------------------------------------ */
-    .hs-track { position: relative; margin-top: 0.5rem; padding-left: 2.1rem; }
-    .hs-track::before {
-      content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px;
-      background: linear-gradient(180deg, var(--accent), var(--blue) 55%, rgba(74,172,101,0.15));
-    }
-    .hs-stop { position: relative; padding: 0 0 1.7rem; }
-    .hs-stop:last-child { padding-bottom: 0; }
-    .hs-stop::before {
-      content: ""; position: absolute; left: -2.1rem; top: 0.35rem;
-      width: 14px; height: 14px; background: #0d1710;
-      border: 2px solid var(--accent); transform: rotate(45deg);
-    }
-    .hs-stop-when {
-      display: inline-block; font-family: "Montserrat", sans-serif; font-size: 0.63rem;
-      font-weight: 800; letter-spacing: 0.15em; text-transform: uppercase;
-      color: #0d1710; background: linear-gradient(120deg, var(--accent), var(--accent-hi));
-      padding: 0.16rem 0.6rem; margin-bottom: 0.5rem;
-    }
-    .hs-stop h3 { font-family: "Montserrat", sans-serif; font-size: 1.05rem; color: #eef7ef; margin-bottom: 0.35rem; }
-    .hs-stop p { color: #b4c8b8; font-size: 0.95rem; }
 
-    /* --- 02 service tiers --------------------------------------------- */
-    .hs-tiers { border-top: 1px solid var(--line); }
-    .hs-tier {
-      display: grid; grid-template-columns: 62px 1.15fr 1.35fr 0.8fr;
-      gap: 1.3rem; align-items: start;
-      padding: 1.35rem 0.4rem; border-bottom: 1px solid var(--line);
-      transition: background 0.2s ease;
-    }
-    .hs-tier:hover { background: rgba(74,172,101,0.05); }
-    .hs-meter { display: flex; gap: 3px; align-items: flex-end; height: 26px; padding-top: 0.35rem; }
-    .hs-meter i { display: block; width: 8px; background: rgba(74,172,101,0.18); }
-    .hs-meter i:nth-child(1) { height: 30%; }
-    .hs-meter i:nth-child(2) { height: 48%; }
-    .hs-meter i:nth-child(3) { height: 66%; }
-    .hs-meter i:nth-child(4) { height: 83%; }
-    .hs-meter i:nth-child(5) { height: 100%; }
-    .hs-meter i.on { background: linear-gradient(180deg, var(--accent-hi), var(--accent)); }
-    .hs-tier h3 { font-family: "Montserrat", sans-serif; font-size: 1.06rem; color: #f2faf3; margin-bottom: 0.25rem; }
-    .hs-tier-for { font-size: 0.88rem; color: var(--muted); }
-    .hs-tier-what { font-size: 0.93rem; color: #c2d5c6; }
-    .hs-tier-rate {
-      font-family: "Montserrat", sans-serif; font-size: 0.92rem; font-weight: 800;
-      color: var(--accent); line-height: 1.35; text-align: right;
-    }
-    .hs-tier-rate small { display: block; font-family: "Inter", sans-serif; font-size: 0.76rem; font-weight: 500; color: var(--muted); letter-spacing: 0; margin-top: 0.2rem; }
-    .hs-tier--flag { background: linear-gradient(90deg, rgba(200,152,48,0.09), transparent 65%); box-shadow: inset 3px 0 0 0 var(--accent); }
-
-    /* --- 03 block vs ticket ------------------------------------------- */
-    .hs-versus { display: grid; grid-template-columns: 1fr 46px 1fr; align-items: stretch; margin-top: 0.4rem; }
-    .hs-vs-mark { display: grid; place-items: center; position: relative; }
-    .hs-vs-mark::before { content: ""; position: absolute; top: 0; bottom: 0; width: 1px; background: linear-gradient(180deg, transparent, rgba(200,152,48,0.5), transparent); }
-    .hs-vs-mark span {
-      position: relative; z-index: 1; background: #0d1710; border: 1px solid rgba(200,152,48,0.5);
-      color: var(--accent); font-family: "Montserrat", sans-serif; font-size: 0.62rem; font-weight: 800;
-      letter-spacing: 0.12em; padding: 0.4rem 0.32rem; writing-mode: vertical-rl;
-    }
-    .hs-vs-col { padding: 1.5rem; }
-    .hs-vs-col h3 { font-family: "Montserrat", sans-serif; font-size: 1.1rem; color: #f2faf3; margin-bottom: 0.5rem; }
-    .hs-vs-tag {
-      display: inline-block; font-family: "Montserrat", sans-serif; font-size: 0.62rem; font-weight: 800;
-      letter-spacing: 0.14em; text-transform: uppercase; padding: 0.2rem 0.55rem; margin-bottom: 0.7rem;
-    }
-    .hs-vs-tag--gold { background: rgba(200,152,48,0.16); border: 1px solid rgba(200,152,48,0.45); color: #e8cf95; }
-    .hs-vs-tag--green { background: rgba(74,172,101,0.16); border: 1px solid rgba(74,172,101,0.45); color: #8ad6a0; }
-    .hs-vs-col > p { color: #b4c8b8; font-size: 0.95rem; margin-bottom: 0.9rem; }
-    .hs-fit { margin-top: 1rem; padding-top: 0.9rem; border-top: 1px solid rgba(255,255,255,0.08); font-size: 0.88rem; color: #a7bfab; }
-    .hs-fit b { color: var(--accent); font-weight: 700; }
-
-    .hs-rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); margin-top: 1.6rem; border: 1px solid var(--line); }
-    .hs-rule-cell { padding: 1.15rem 1.2rem; border-right: 1px solid var(--line); }
-    .hs-rule-cell:last-child { border-right: 0; }
-    .hs-rule-cell h4 { font-family: "Montserrat", sans-serif; font-size: 0.8rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--accent); margin-bottom: 0.4rem; }
-    .hs-rule-cell p { font-size: 0.9rem; color: #b4c8b8; }
-
-    /* --- 04 the plan sizer -------------------------------------------- */
-    .hs-sizer {
-      position: relative; overflow: hidden;
-      border: 1px solid rgba(200,152,48,0.34);
-      background:
-        radial-gradient(120% 150% at 4% 0%, rgba(200,152,48,0.13), transparent 55%),
-        radial-gradient(110% 140% at 97% 100%, rgba(74,172,101,0.16), transparent 55%),
-        linear-gradient(162deg, #16261d 0%, #0e1712 100%);
-      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
-    }
-    .hs-sizer::before {
-      content: ""; position: absolute; top: 0; left: -38%; width: 38%; height: 2px;
-      background: linear-gradient(90deg, transparent, var(--accent-hi), transparent);
-      animation: hsSweep 6s linear infinite;
-    }
-    @keyframes hsSweep { 0% { left: -38%; } 100% { left: 100%; } }
-    @media (prefers-reduced-motion: reduce) { .hs-sizer::before { animation: none; opacity: 0.4; } }
-
-    .hs-sizer-grid { display: grid; grid-template-columns: 1.08fr 0.92fr; }
-    .hs-sizer-in { padding: 2rem; border-right: 1px solid rgba(200,152,48,0.22); }
-    .hs-sizer-out { padding: 2rem; background: rgba(6,12,8,0.55); }
-
-    .hs-field { margin-bottom: 1.5rem; }
-    .hs-field-top { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 0.55rem; }
-    .hs-field label {
-      font-family: "Montserrat", sans-serif; font-size: 0.72rem; font-weight: 800;
-      letter-spacing: 0.12em; text-transform: uppercase; color: #c8dccc;
-    }
-    .hs-val {
-      font-family: "Montserrat", sans-serif; font-weight: 800; font-size: 1.05rem; color: var(--accent-hi);
-      border-bottom: 2px solid rgba(200,152,48,0.4); padding: 0 0.35rem 0.05rem; min-width: 2.5rem; text-align: center;
-    }
-    input[type="range"].hs-range {
-      -webkit-appearance: none; appearance: none; width: 100%; height: 40px;
-      background: transparent; cursor: pointer; display: block;
-    }
-    input[type="range"].hs-range::-webkit-slider-runnable-track { height: 4px; background: rgba(255,255,255,0.12); border: 0; }
-    input[type="range"].hs-range::-moz-range-track { height: 4px; background: rgba(255,255,255,0.12); border: 0; }
-    input[type="range"].hs-range::-webkit-slider-thumb {
-      -webkit-appearance: none; appearance: none; width: 16px; height: 18px; margin-top: -7px;
-      background: linear-gradient(180deg, var(--accent-hi), var(--accent)); border: 0; border-radius: 0;
-      box-shadow: 0 0 0 1px rgba(0,0,0,0.45);
-    }
-    input[type="range"].hs-range::-moz-range-thumb {
-      width: 16px; height: 18px; background: linear-gradient(180deg, var(--accent-hi), var(--accent));
-      border: 0; border-radius: 0;
-    }
-    input[type="range"].hs-range:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-    .hs-scale { display: flex; justify-content: space-between; font-size: 0.72rem; color: #6f8a75; margin-top: 0.1rem; }
-
-    .hs-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.2rem; }
-    .hs-chip { position: relative; display: inline-flex; cursor: pointer; }
-    .hs-chip input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-    .hs-chip span {
-      display: inline-flex; align-items: center; gap: 0.45rem;
-      font-family: "Montserrat", sans-serif; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.04em;
-      padding: 0.55rem 0.8rem; border: 1px solid rgba(74,172,101,0.3); color: #a7bfab;
-      background: rgba(9,16,11,0.5); transition: border-color 0.18s ease, color 0.18s ease, background 0.18s ease; min-height: 40px;
-    }
-    .hs-chip span::before { content: ""; width: 9px; height: 9px; border: 1px solid rgba(74,172,101,0.55); flex-shrink: 0; }
-    .hs-chip input:checked + span { border-color: var(--accent); color: #f1e3c2; background: rgba(200,152,48,0.12); }
-    .hs-chip input:checked + span::before { background: var(--accent); border-color: var(--accent); }
-    .hs-chip input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-    .hs-modes { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; margin-top: 0.2rem; }
-    .hs-mode { position: relative; cursor: pointer; }
-    .hs-mode input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-    .hs-mode span {
-      display: block; padding: 0.75rem 0.9rem; border: 1px solid rgba(74,172,101,0.3);
-      background: rgba(9,16,11,0.5); transition: border-color 0.18s ease, background 0.18s ease; height: 100%;
-    }
-    .hs-mode b { display: block; font-family: "Montserrat", sans-serif; font-size: 0.78rem; color: #d6ecdb; letter-spacing: 0.04em; }
-    .hs-mode em { display: block; font-style: normal; font-size: 0.76rem; color: #8aa48d; margin-top: 0.15rem; line-height: 1.45; }
-    .hs-mode input:checked + span { border-color: var(--accent); background: rgba(200,152,48,0.12); box-shadow: inset 3px 0 0 0 var(--accent); }
-    .hs-mode input:checked + span b { color: #f1e3c2; }
-    .hs-mode input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-    .hs-readout-label {
-      font-family: "Montserrat", sans-serif; font-size: 0.66rem; font-weight: 800;
-      letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent);
-    }
-    .hs-readout-num {
-      font-family: "Montserrat", sans-serif; font-weight: 800; line-height: 0.95;
-      font-size: clamp(3rem, 8vw, 4.4rem); color: #fff; margin: 0.5rem 0 0.15rem;
-    }
-    .hs-readout-num small { font-size: 0.9rem; font-weight: 700; color: var(--muted); letter-spacing: 0.08em; text-transform: uppercase; }
-    .hs-readout-band { font-size: 0.86rem; color: #8aa48d; }
-    .hs-verdict { margin-top: 1.4rem; padding: 1.05rem 1.15rem; border: 1px solid rgba(200,152,48,0.4); background: rgba(200,152,48,0.08); }
-    .hs-verdict h3 { font-family: "Montserrat", sans-serif; font-size: 1.02rem; color: #f3e6c6; margin-bottom: 0.35rem; }
-    .hs-verdict p { font-size: 0.92rem; color: #ddcfae; }
-    .hs-breakdown { margin-top: 1.2rem; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 0.9rem; list-style: none; }
-    .hs-breakdown li { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.86rem; color: #a7bfab; padding: 0.32rem 0; }
-    .hs-breakdown li b { color: #d8ecdc; font-family: "Montserrat", sans-serif; font-weight: 700; white-space: nowrap; }
-    .hs-caveat { margin-top: 1.1rem; font-size: 0.8rem; color: #7f9784; line-height: 1.6; }
-
-    /* --- close -------------------------------------------------------- */
-    .hs-close { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 0.4rem; }
-    .hs-close h3 { font-family: "Montserrat", sans-serif; font-size: 1.15rem; color: #f2faf3; margin-bottom: 0.45rem; }
-    .hs-close p { color: #b4c8b8; font-size: 0.95rem; margin-bottom: 1.1rem; }
-    .hs-close .hs-btn-row { margin-top: 0; }
-    .hs-callout {
-      margin-top: 1.2rem; padding: 1rem 1.15rem;
-      border: 1px solid rgba(200,152,48,0.32); background: rgba(200,152,48,0.07);
-      box-shadow: inset 3px 0 0 0 var(--accent);
-      color: #e7dcc2; font-size: 0.94rem;
-    }
-    .hs-callout b { color: #f3e6c6; }
-    .hs-split { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 0.4rem; }
-    .hs-split h3 { font-family: "Montserrat", sans-serif; font-size: 1.05rem; color: #eef7ef; margin-bottom: 0.6rem; }
-
-    /* --- responsive --------------------------------------------------- */
-    @media (max-width: 960px) {
-      .hs-hero { grid-template-columns: 1fr; gap: 1.8rem; padding-top: 2.8rem; }
-      .hs-sizer-grid { grid-template-columns: 1fr; }
-      .hs-sizer-in { border-right: 0; border-bottom: 1px solid rgba(200,152,48,0.22); }
-      .hs-tier { grid-template-columns: 46px 1fr; gap: 0.9rem 1rem; }
-      .hs-tier-what { grid-column: 2; }
-      .hs-tier-rate { grid-column: 2; text-align: left; }
-    }
-    @media (max-width: 820px) {
-      .hs-versus { grid-template-columns: 1fr; }
-      .hs-vs-mark { padding: 0.9rem 0; }
-      .hs-vs-mark::before { top: auto; bottom: auto; left: 0; right: 0; width: auto; height: 1px; background: linear-gradient(90deg, transparent, rgba(200,152,48,0.5), transparent); }
-      .hs-vs-mark span { writing-mode: horizontal-tb; padding: 0.25rem 0.7rem; }
-      .hs-close, .hs-split { grid-template-columns: 1fr; }
-      .hs-rule-cell { border-right: 0; border-bottom: 1px solid var(--line); }
-      .hs-rule-cell:last-child { border-bottom: 0; }
-    }
-    @media (max-width: 560px) {
-      .hs-band { margin-top: 2.6rem; }
-      .hs-plate { padding: 1.15rem; }
-      .hs-sizer-in, .hs-sizer-out { padding: 1.25rem; }
-      .hs-vs-col { padding: 1.2rem; }
-      .hs-btn { width: 100%; justify-content: center; }
-      .hs-modes { grid-template-columns: 1fr; }
-      .hs-kicker { display: none; }
-    }
-
-    /* ===== TES NAV ===== */
+    .newsletter-section { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 3.5rem 5%; margin-top: 4rem; }
+    .newsletter-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+    .newsletter-heading { font-family: "Montserrat", sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--text); margin: 0 0 0.5rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .newsletter-sub { color: var(--muted); font-size: 0.95rem; margin: 0 0 1.75rem; }
+    .newsletter-form { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
+    .newsletter-input { flex: 1 1 220px; max-width: 320px; padding: 0.7rem 1rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font-size: 0.95rem; font-family: "Inter", sans-serif; outline: none; transition: border-color 0.2s; }
+    .newsletter-input:focus { border-color: var(--blue); }
+    .newsletter-btn { padding: 0.7rem 1.5rem; border-radius: 8px; border: none; background: var(--blue); color: #0d1710; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 0.9rem; cursor: pointer; text-transform: uppercase; letter-spacing: 0.05em; transition: opacity 0.2s; }
+    .newsletter-btn:hover { opacity: 0.85; }
+    .newsletter-fine { margin-top: 1rem; font-size: 0.78rem; color: var(--muted); }
+    .newsletter-fine a { color: var(--muted); text-decoration: underline; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
     .tnav-bar { position:sticky; top:0; z-index:50; background:rgba(9,18,12,0.9); backdrop-filter:blur(12px); border-bottom:1px solid rgba(74,172,101,0.22); }
     .tnav-inner { display:flex; align-items:center; gap:1.25rem; padding:0.8rem 5%; max-width:1280px; margin:0 auto; }
     .tnav-brand { display:flex; align-items:center; gap:0.8rem; cursor:pointer; text-decoration:none; }
@@ -470,56 +218,17 @@
     .tfoot-veteran { display:inline-flex; align-items:center; gap:0.45rem; font-family:'Montserrat','Segoe UI',system-ui,sans-serif; font-size:0.78rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; padding:6px 12px; border-radius:999px; line-height:1; background:linear-gradient(135deg,#2d6a3f,#3d8a55); border:1px solid rgba(255,255,255,0.18); color:#fff; }
     @media (max-width:780px) { .tfoot-grid { grid-template-columns:1fr 1fr; } }
     @media (max-width:480px) { .tfoot-grid { grid-template-columns:1fr; } }
-    /* Newsletter signup */
-    .newsletter-section { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 3.5rem 5%; margin-top: 4rem; }
-    .newsletter-inner { max-width: 640px; margin: 0 auto; text-align: center; }
-    .newsletter-heading { font-family: "Montserrat", sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--text); margin: 0 0 0.5rem; text-transform: uppercase; letter-spacing: 0.04em; }
-    .newsletter-sub { color: var(--muted); font-size: 0.95rem; margin: 0 0 1.75rem; }
-    .newsletter-form { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
-    .newsletter-input { flex: 1 1 220px; max-width: 320px; padding: 0.7rem 1rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font-size: 0.95rem; font-family: "Inter", sans-serif; outline: none; transition: border-color 0.2s; }
-    .newsletter-input:focus { border-color: var(--blue); }
-    .newsletter-btn { padding: 0.7rem 1.5rem; border-radius: 8px; border: none; background: var(--blue); color: #0d1710; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 0.9rem; cursor: pointer; text-transform: uppercase; letter-spacing: 0.05em; transition: opacity 0.2s; }
-    .newsletter-btn:hover { opacity: 0.85; }
-    .newsletter-fine { margin-top: 1rem; font-size: 0.78rem; color: var(--muted); }
-    .newsletter-fine a { color: var(--muted); text-decoration: underline; }
-    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
-      .svc-faq { margin-top: 1.5rem; background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.1); border-radius: 16px; padding: 1.5rem; }
-    .svc-faq > h2 { font-family:"Montserrat",sans-serif; text-transform:uppercase; letter-spacing:0.03em; font-size:1.3rem; margin:0 0 1rem; color:#fff; }
-    .svc-faq details { border:1px solid rgba(255,255,255,0.12); border-radius:12px; background:rgba(255,255,255,0.02); margin-bottom:0.6rem; overflow:hidden; }
-    .svc-faq summary { cursor:pointer; padding:0.9rem 1rem; font-family:"Montserrat",sans-serif; font-weight:700; font-size:0.98rem; color:#f0f4f0; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:1rem; }
-    .svc-faq summary::-webkit-details-marker { display:none; }
-    .svc-faq summary::after { content:"+"; color:#c89830; font-weight:800; font-size:1.2rem; }
-    .svc-faq details[open] summary::after { content:"\2212"; }
-    .svc-faq details[open] summary { border-bottom:1px solid rgba(255,255,255,0.1); }
-    .svc-faq .a { padding:0.9rem 1rem; color:#c3cec6; font-size:0.95rem; line-height:1.7; }
-    .svc-faq-guides { margin:1.2rem 0 0; padding-top:1rem; border-top:1px solid rgba(255,255,255,0.1); font-size:0.92rem; color:#9fb0a3; }
-    .svc-faq-guides a { color:#c89830; text-decoration:none; font-weight:600; }
-    .svc-faq-guides a:hover { text-decoration:underline; }
-    /* --- squared overrides for the shared FAQ + newsletter blocks ------ */
-    .svc-faq, .svc-faq details, .newsletter-input, .newsletter-btn { border-radius: 0; }
-    .svc-faq { background: rgba(20,32,25,0.6); border-color: var(--line); }
-    .svc-faq details { border-color: var(--line); }
   </style>
+  <noscript><style>.fl { transform:rotateY(180deg); } #turn, .fm-p, #boC, #bo, .js-on { display:none; } .fm li { opacity:1; }</style></noscript>
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "name": "Managed IT Support — Cleveland, Ohio",
-    "description": "Flat-rate monthly managed IT services for small businesses in Cleveland and Northeast Ohio. Remote and on-site support, network monitoring, help desk, patch management.",
-    "provider": {"@id": "https://tevisengineering.com/#business"},
-    "areaServed": "Cleveland, Ohio",
-    "url": "https://tevisengineering.com/how_support_works.html",
-    "serviceType": "Managed IT Services",
-    "termsOfService": "https://tevisengineering.com/privacy_policy.html"
-  }
+  {"@context": "https://schema.org", "@type": "Service", "name": "Managed IT Support in Cleveland, Ohio", "description": "Monthly managed IT support for small businesses in Cleveland and Northeast Ohio: monitoring, updates and patching, tested backups, scheduled on-site visits and help when something breaks.", "provider": {"@id": "https://tevisengineering.com/#business"}, "areaServed": "Cleveland, Ohio", "url": "https://tevisengineering.com/how_support_works.html", "serviceType": "Managed IT Services", "termsOfService": "https://tevisengineering.com/privacy_policy.html"}
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://tevisengineering.com/"},{"@type":"ListItem","position":2,"name":"How Support Works","item":"https://tevisengineering.com/how_support_works.html"}]}
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How fast do you respond?", "acceptedAnswer": {"@type": "Answer", "text": "Within one business day as standard, and plan clients go ahead of everyone else. Many remote problems are fixed the same day. When your whole business is down, we do everything we can to get you working fast."}}, {"@type": "Question", "name": "Does somebody answer at 2 AM?", "acceptedAnswer": {"@type": "Answer", "text": "The monitoring runs all night and records the problem the moment it happens. A person picks it up in business hours, which is often before you open. If you need overnight response, ask us and we will quote it."}}, {"@type": "Question", "name": "Do I have to sign a long contract?", "acceptedAnswer": {"@type": "Answer", "text": "No. Plans run month to month. To cancel, tell us in writing at least 5 days before the end of the month. You can also work with us by the hour with no plan at all."}}, {"@type": "Question", "name": "What does a plan cover, and what costs extra?", "acceptedAnswer": {"@type": "Answer", "text": "A plan covers keeping what you have running: help, repairs, updates, security, accounts and backups, up to your included hours. New builds, such as a new server or an office move, get their own written quote before any work starts. Hardware and software licenses are separate."}}, {"@type": "Question", "name": "What happens if we run out of hours?", "acceptedAnswer": {"@type": "Answer", "text": "We ask before we use more. Extra hours are $80 each and are never added without your approval. Unused hours reset each month and do not carry over."}}, {"@type": "Question", "name": "Is the first month extra?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Learning and cleaning up your setup is one-time work, quoted in writing before it starts. A simple office is quick. A network with no records and no backups takes longer, and we tell you that up front."}}, {"@type": "Question", "name": "Do you work on site or remotely?", "acceptedAnswer": {"@type": "Answer", "text": "Both. Remote is faster for most problems, and we come on site across the Cleveland area for planned visits and anything that needs hands."}}, {"@type": "Question", "name": "How do billing and payment work?", "acceptedAnswer": {"@type": "Answer", "text": "Monthly plans are due 15 days after the invoice, and one-time work is due in 7. Pay by bank transfer, check, or PayPal, which also takes cards. A balance more than 14 days past due carries a 1.5% monthly charge (18% APR). Service can be paused at that point too, and we tell you first. The details are in our terms."}}]}
   </script>
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the difference between a standing block of hours and paying per ticket?","acceptedAnswer":{"@type":"Answer","text":"A standing block commits you to a set number of hours each month and reserves them on the calendar, which buys you priority response and means proactive maintenance actually gets done. Per ticket has no commitment at all: you pay $80 an hour only when you need something, and you get scheduled after plan clients. Both come with the same work and the same session notes."}},{"@type":"Question","name":"How do you decide how many hours my business needs?","acceptedAnswer":{"@type":"Answer","text":"Four drivers: how many people you support, how many locations they work from, how much equipment sits behind them, and how many services have to be kept current. The sizer on this page gives you the same starting estimate we would. The committed number on your agreement comes out of the discovery step during onboarding, and we re-baseline it at day 90 against what you actually used."}},{"@type":"Question","name":"Do unused hours roll over to the next month?","acceptedAnswer":{"@type":"Answer","text":"No. Included hours are an allowance for that service period and reset at the start of the next one. That is what pays for the reserved service window and the priority response. If you are consistently finishing months well under the block, we tell you at the account review and size the plan down."}},{"@type":"Question","name":"What happens during onboarding, and is it extra?","acceptedAnswer":{"@type":"Answer","text":"Onboarding runs about 30 days: discovery and inventory, a written findings document, a stabilization pass that closes the obvious gaps, then agreeing service terms and going live. It is scoped and quoted separately as one-time work, not folded into a monthly cost. A simple single-location environment is quick. An undocumented network with no working backups takes longer, and we tell you that up front."}},{"@type":"Question","name":"How does your IT support billing work?","acceptedAnswer":{"@type":"Answer","text":"You can choose a flat-rate monthly managed plan or pay as you go by the hour. Our standard rate is $80 per hour with a one-hour minimum, then 10-minute increments. Every engagement is scoped and quoted up front, so there are no surprise bills."}},{"@type":"Question","name":"How fast do you respond?","acceptedAnswer":{"@type":"Answer","text":"Standard response is within one business day. Managed-plan clients get priority, and many remote issues are resolved the same day. For a business-down emergency we do everything we can to get you working again fast."}},{"@type":"Question","name":"Do I have to sign a long-term contract?","acceptedAnswer":{"@type":"Answer","text":"No. Managed plans are month-to-month with 30 days notice to cancel, and you can also work with us hourly with no plan at all."}},{"@type":"Question","name":"Do you support both remote and on-site work?","acceptedAnswer":{"@type":"Answer","text":"Yes. We are remote-first for speed and come on-site across the Cleveland area whenever hardware needs hands-on attention."}},{"@type":"Question","name":"What if I only have a one-time problem?","acceptedAnswer":{"@type":"Answer","text":"That is fine. You can hire us hourly for a single issue without committing to a plan."}}]}
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tevisengineering.com/"}, {"@type": "ListItem", "position": 2, "name": "How Support Works", "item": "https://tevisengineering.com/how_support_works.html"}]}
   </script>
-  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
 </head>
 <body>
 <!-- ===== NAV ===== -->
@@ -573,495 +282,182 @@
   </div>
 </div>
 
-  <main class="container">
-
-    <!-- ===== HERO ===== -->
-    <section class="hs-hero">
-      <div>
-        <span class="hs-eyebrow">Support scoped before it starts</span>
-        <h1>Managed IT Services in Cleveland</h1>
-        <p class="hs-lede">
-          Two ways to work with us, and you are never locked into either. Commit <strong>a standing block of hours</strong> every month and get a reserved service window plus priority response, or <strong>pay per ticket</strong> at the hourly rate and use us only when something needs doing. Everything is scoped, quoted, and agreed before the first hour is spent.
-        </p>
-        <div class="hs-btn-row">
-          <a class="hs-btn hs-btn--gold" href="#sizer"><i class="fa-solid fa-sliders"></i> Size My Plan</a>
-          <a class="hs-btn hs-btn--ghost" href="contact.html">Book a Free 15-Minute Call</a>
-          <a class="hs-btn hs-btn--dark" href="pricing_sheet.html">Full Rate Card</a>
+  <main>
+<section class="hero" id="top" aria-labelledby="h1"><div class="in">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> &rsaquo; <span aria-current="page">How Support Works</span></nav>
+    <div class="hero-g" id="hero">
+      <div class="hero-l">
+        <div class="hl-1">
+          <h1 id="h1"><span class="was">Nothing happened this month.</span><span class="now">Five problems caught before you noticed.</span></h1>
+          <p class="geo">Managed IT support in Cleveland, Ohio</p>
+        </div>
+        <div class="hl-2">
+          <div class="was"><p class="say">No outage in working hours. No lost files. No afternoon on hold. That takes work. We do it for you every month, and it is all on the back of this calendar.</p>
+            <div class="hero-act"><a class="btn" href="#sizer">What would mine cost?</a><a class="more-link" href="book.html">Book a free call</a></div></div>
+          <div class="now"><div class="keys" role="group" aria-label="Show one kind of work"><button type="button" class="key kw" data-f="w" aria-pressed="false"><i aria-hidden="true"></i>Caught early <b>5</b></button><button type="button" class="key ku" data-f="u" aria-pressed="false"><i aria-hidden="true"></i>Updates <b>5</b></button><button type="button" class="key kb" data-f="b" aria-pressed="false"><i aria-hidden="true"></i>Backups <b>3</b></button><button type="button" class="key kv" data-f="v" aria-pressed="false"><i aria-hidden="true"></i>Visits <b>2</b></button><button type="button" class="key kh" data-f="h" aria-pressed="false"><i aria-hidden="true"></i>Help <b>3</b></button></div>
+            <div class="rd" id="rd" aria-live="polite"><time id="rdW"></time><h2 id="rdT"></h2><p id="rdS"></p><p class="wo" id="rdN"></p></div>
+            <div class="hero-act"><a class="btn" href="#sizer">What would mine cost?</a></div></div>
+          <p class="smp">A sample month for a 12-person office: 10 hours, about $800.</p>
         </div>
       </div>
-      <div class="hs-spec">
-        <div class="hs-spec-row"><b>1 day</b><span>Standard response. Block-hour clients get priority ahead of it.</span></div>
-        <div class="hs-spec-row"><b>$80/hr</b><span>Per-use rate. One-hour minimum, then 10-minute increments.</span></div>
-        <div class="hs-spec-row"><b>30 days</b><span>Notice to cancel a plan. Month to month, no annual contract.</span></div>
+      <div class="cal" id="cal" role="group" aria-label="A sample month, one button per day">
+        <div class="cal-w" aria-hidden="true"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+        <div class="cal-g"><button type="button" class="d kb" data-k="b" style="--i:0" data-t="Backup checked" data-w="8:10 AM" data-s="Last night&#x27;s copy is complete and opens cleanly." data-n="You would find out on the day you needed it." aria-label="Day 1. Backup checked"><span class="fl"><span class="fr"><b>1</b><em></em></span><span class="bk"><b>1</b><i class="fa-solid fa-box-archive" aria-hidden="true"></i><em>Backup checked</em></span></span></button>
+        <button type="button" class="d ku" data-k="u" style="--i:1" data-t="Windows updates" data-w="After closing" data-s="One computer goes first. When it comes back healthy, the other eleven follow." data-n="A pop-up restarts the front desk in the middle of a customer." aria-label="Day 2. Windows updates"><span class="fl"><span class="fr"><b>2</b><em>Payroll went out</em></span><span class="bk"><b>2</b><i class="fa-solid fa-rotate" aria-hidden="true"></i><em>Windows updates</em></span></span></button>
+        <button type="button" class="d kw" data-k="w" style="--i:2" data-t="Drive failing" data-w="10:32 AM" data-s="The server reports the first bad spots on a drive. A new one is ordered while the old one still works." data-n="The server stops in the middle of a workday." aria-label="Day 3. Drive failing"><span class="fl"><span class="fr"><b>3</b><em></em></span><span class="bk"><b>3</b><i class="fa-solid fa-bell" aria-hidden="true"></i><em>Drive failing</em></span></span></button>
+        <button type="button" class="d kv" data-k="v" style="--i:3" data-t="Drive replaced" data-w="On site" data-s="The new drive goes in and the files are checked. Nobody has to stop working." data-n="A rushed repair, with everyone watching." aria-label="Day 4. Drive replaced"><span class="fl"><span class="fr"><b>4</b><em></em></span><span class="bk"><b>4</b><i class="fa-solid fa-location-dot" aria-hidden="true"></i><em>Drive replaced</em></span></span></button>
+        <button type="button" class="d kq" data-k="q" style="--i:4" data-t="A quiet day" data-w="" data-s="The systems were watched all day. Nothing needed a hand." data-n="" aria-label="Day 5. Quiet day"><span class="fl"><span class="fr"><b>5</b><em></em></span><span class="bk"><b>5</b><em class="qt">Quiet</em></span></span></button>
+        <button type="button" class="d kw" data-k="w" style="--i:5" data-t="Internet dropped" data-w="Saturday, 2:14 AM" data-s="The alert goes out by itself. The line is back in six minutes, and the drop goes in the log." data-n="On Monday it is &quot;slow again,&quot; with nothing to show the provider." aria-label="Day 6. Internet dropped"><span class="fl"><span class="fr"><b>6</b><em>Closed</em></span><span class="bk"><b>6</b><i class="fa-solid fa-bell" aria-hidden="true"></i><em>Internet dropped</em></span></span></button>
+        <button type="button" class="d kq" data-k="q" style="--i:6" data-t="A quiet day" data-w="" data-s="The systems were watched all day. Nothing needed a hand." data-n="" aria-label="Day 7. Quiet day"><span class="fl"><span class="fr"><b>7</b><em>Closed</em></span><span class="bk"><b>7</b><em class="qt">Quiet</em></span></span></button>
+        <button type="button" class="d kh" data-k="h" style="--i:1" data-t="Locked out" data-w="9:05 AM" data-s="A password reset at the front desk, done over the phone." data-n="The first customer of the week waits." aria-label="Day 8. Locked out"><span class="fl"><span class="fr"><b>8</b><em></em></span><span class="bk"><b>8</b><i class="fa-solid fa-headset" aria-hidden="true"></i><em>Locked out</em></span></span></button>
+        <button type="button" class="d kw" data-k="w" style="--i:2" data-t="Backup failed" data-w="2:14 AM" data-s="The nightly backup stops early. The alert is waiting in the morning, and a good copy is done before lunch." data-n="Your last good backup gets a day older, every day, in silence." aria-label="Day 9. Backup failed"><span class="fl"><span class="fr"><b>9</b><em></em></span><span class="bk"><b>9</b><i class="fa-solid fa-bell" aria-hidden="true"></i><em>Backup failed</em></span></span></button>
+        <button type="button" class="d ku" data-k="u" style="--i:3" data-t="Router update" data-w="After closing" data-s="The router gets its security update while the office is dark." data-n="A known hole stays open on your front door." aria-label="Day 10. Router update"><span class="fl"><span class="fr"><b>10</b><em></em></span><span class="bk"><b>10</b><i class="fa-solid fa-rotate" aria-hidden="true"></i><em>Router update</em></span></span></button>
+        <button type="button" class="d kv" data-k="v" style="--i:4" data-t="Monthly visit" data-w="On site" data-s="The planned visit: network closet checked, the jamming printer fixed, questions answered at the desk." data-n="Small annoyances pile up because none is worth a call." aria-label="Day 11. Monthly visit"><span class="fl"><span class="fr"><b>11</b><em>Coffee with IT</em></span><span class="bk"><b>11</b><i class="fa-solid fa-location-dot" aria-hidden="true"></i><em>Monthly visit</em></span></span></button>
+        <button type="button" class="d kb" data-k="b" style="--i:5" data-t="Restore test" data-w="1:30 PM" data-s="A real folder is brought back from the backup and opened, to prove it works." data-n="A backup nobody has tested is a guess." aria-label="Day 12. Restore test"><span class="fl"><span class="fr"><b>12</b><em></em></span><span class="bk"><b>12</b><i class="fa-solid fa-box-archive" aria-hidden="true"></i><em>Restore test</em></span></span></button>
+        <button type="button" class="d kq" data-k="q" style="--i:6" data-t="A quiet day" data-w="" data-s="The systems were watched all day. Nothing needed a hand." data-n="" aria-label="Day 13. Quiet day"><span class="fl"><span class="fr"><b>13</b><em>Closed</em></span><span class="bk"><b>13</b><em class="qt">Quiet</em></span></span></button>
+        <button type="button" class="d kq" data-k="q" style="--i:7" data-t="A quiet day" data-w="" data-s="The systems were watched all day. Nothing needed a hand." data-n="" aria-label="Day 14. Quiet day"><span class="fl"><span class="fr"><b>14</b><em>Closed</em></span><span class="bk"><b>14</b><em class="qt">Quiet</em></span></span></button>
+        <button type="button" class="d kh" data-k="h" style="--i:2" data-t="New hire ready" data-w="8:00 AM" data-s="Computer, email and logins are ready before the first day begins." data-n="Day one is spent waiting for a password." aria-label="Day 15. New hire ready"><span class="fl"><span class="fr"><b>15</b><em>New hire starts</em></span><span class="bk"><b>15</b><i class="fa-solid fa-headset" aria-hidden="true"></i><em>New hire ready</em></span></span></button>
+        <button type="button" class="d ku" data-k="u" style="--i:3" data-t="Windows updates" data-w="After closing" data-s="The second round of the month, one test computer first." data-n="Twelve computers on twelve different versions." aria-label="Day 16. Windows updates"><span class="fl"><span class="fr"><b>16</b><em></em></span><span class="bk"><b>16</b><i class="fa-solid fa-rotate" aria-hidden="true"></i><em>Windows updates</em></span></span></button>
+        <button type="button" class="d kw" data-k="w" style="--i:4" data-t="Server filling up" data-w="3:20 PM" data-s="The server passes 92 percent full. Old files are moved off before it stops saving." data-n="Invoices stop saving at 4 PM on a Friday." aria-label="Day 17. Server filling up"><span class="fl"><span class="fr"><b>17</b><em></em></span><span class="bk"><b>17</b><i class="fa-solid fa-bell" aria-hidden="true"></i><em>Server filling up</em></span></span></button>
+        <button type="button" class="d kq" data-k="q" style="--i:5" data-t="A quiet day" data-w="" data-s="The systems were watched all day. Nothing needed a hand." data-n="" aria-label="Day 18. Quiet day"><span class="fl"><span class="fr"><b>18</b><em>Busy day</em></span><span class="bk"><b>18</b><em class="qt">Quiet</em></span></span></button>
+        <button type="button" class="d ku" data-k="u" style="--i:6" data-t="Browser patched" data-w="Same day, after closing" data-s="A serious hole in the browser is announced. One computer is patched first, then the other eleven." data-n="One wrong click is all it takes." aria-label="Day 19. Browser patched"><span class="fl"><span class="fr"><b>19</b><em></em></span><span class="bk"><b>19</b><i class="fa-solid fa-rotate" aria-hidden="true"></i><em>Browser patched</em></span></span></button>
+        <button type="button" class="d kq" data-k="q" style="--i:7" data-t="A quiet day" data-w="" data-s="The systems were watched all day. Nothing needed a hand." data-n="" aria-label="Day 20. Quiet day"><span class="fl"><span class="fr"><b>20</b><em>Closed</em></span><span class="bk"><b>20</b><em class="qt">Quiet</em></span></span></button>
+        <button type="button" class="d kq" data-k="q" style="--i:8" data-t="A quiet day" data-w="" data-s="The systems were watched all day. Nothing needed a hand." data-n="" aria-label="Day 21. Quiet day"><span class="fl"><span class="fr"><b>21</b><em>Closed</em></span><span class="bk"><b>21</b><em class="qt">Quiet</em></span></span></button>
+        <button type="button" class="d kb" data-k="b" style="--i:3" data-t="Backup checked" data-w="8:10 AM" data-s="Complete, readable, and stored in two places." data-n="You would find out on the day you needed it." aria-label="Day 22. Backup checked"><span class="fl"><span class="fr"><b>22</b><em></em></span><span class="bk"><b>22</b><i class="fa-solid fa-box-archive" aria-hidden="true"></i><em>Backup checked</em></span></span></button>
+        <button type="button" class="d kq" data-k="q" style="--i:4" data-t="A quiet day" data-w="" data-s="The systems were watched all day. Nothing needed a hand." data-n="" aria-label="Day 23. Quiet day"><span class="fl"><span class="fr"><b>23</b><em></em></span><span class="bk"><b>23</b><em class="qt">Quiet</em></span></span></button>
+        <button type="button" class="d kh" data-k="h" style="--i:5" data-t="Email stuck" data-w="11:40 AM" data-s="A message that will not send, fixed on a short call." data-n="Somebody loses the afternoon to it." aria-label="Day 24. Email stuck"><span class="fl"><span class="fr"><b>24</b><em></em></span><span class="bk"><b>24</b><i class="fa-solid fa-headset" aria-hidden="true"></i><em>Email stuck</em></span></span></button>
+        <button type="button" class="d kw" data-k="w" style="--i:6" data-t="Battery worn out" data-w="6:02 AM" data-s="The battery behind the server now lasts two minutes. A new one is on order." data-n="The next power flicker takes the server with it." aria-label="Day 25. Battery worn out"><span class="fl"><span class="fr"><b>25</b><em></em></span><span class="bk"><b>25</b><i class="fa-solid fa-bell" aria-hidden="true"></i><em>Battery worn out</em></span></span></button>
+        <button type="button" class="d kq" data-k="q" style="--i:7" data-t="A quiet day" data-w="" data-s="The systems were watched all day. Nothing needed a hand." data-n="" aria-label="Day 26. Quiet day"><span class="fl"><span class="fr"><b>26</b><em></em></span><span class="bk"><b>26</b><em class="qt">Quiet</em></span></span></button>
+        <button type="button" class="d kq" data-k="q" style="--i:8" data-t="A quiet day" data-w="" data-s="The systems were watched all day. Nothing needed a hand." data-n="" aria-label="Day 27. Quiet day"><span class="fl"><span class="fr"><b>27</b><em>Closed</em></span><span class="bk"><b>27</b><em class="qt">Quiet</em></span></span></button>
+        <button type="button" class="d kq" data-k="q" style="--i:9" data-t="A quiet day" data-w="" data-s="The systems were watched all day. Nothing needed a hand." data-n="" aria-label="Day 28. Quiet day"><span class="fl"><span class="fr"><b>28</b><em>Closed</em></span><span class="bk"><b>28</b><em class="qt">Quiet</em></span></span></button>
+        <button type="button" class="d ku" data-k="u" style="--i:4" data-t="Old computer" data-w="2:15 PM" data-s="One computer is near the end of its updates. You get a date and a price now." data-n="You get the same news as an emergency." aria-label="Day 29. Old computer"><span class="fl"><span class="fr"><b>29</b><em></em></span><span class="bk"><b>29</b><i class="fa-solid fa-rotate" aria-hidden="true"></i><em>Old computer</em></span></span></button>
+        <button type="button" class="d kr" data-k="r" style="--i:5" data-t="Your report" data-w="End of month" data-s="Everything on this calendar, in plain English, with the hours beside it." data-n="You would be paying for a mystery." aria-label="Day 30. Your report"><span class="fl"><span class="fr"><b>30</b><em>Quiet month</em></span><span class="bk"><b>30</b><i class="fa-solid fa-file-lines" aria-hidden="true"></i><em>Your report</em></span></span></button>
+        <button type="button" class="btn turn" id="turn"><i class="fa-solid fa-rotate" aria-hidden="true"></i><span>Turn the month over</span></button></div>
       </div>
-    </section>
+    </div>
+  </div></section>
 
-    <!-- ===== 01 ONBOARDING ===== -->
-    <section class="hs-band" id="onboarding">
-      <header class="hs-head">
-        <div class="hs-head-rail">
-          <span class="hs-idx">01</span>
-          <span class="hs-kicker">Onboarding</span>
-          <span class="hs-rule"></span>
-        </div>
-        <h2>The First 30 Days</h2>
-        <p>Onboarding exists so that the first real emergency is not the first time we see your network. We inventory what you have, document how it is wired together, and fix the cheap things before they become the expensive things. It is the same process whether you end up on a standing block or on per-ticket support.</p>
-      </header>
+  <section class="pm sect" id="included" aria-labelledby="pmH"><div class="in">
+    <h2 class="big-h" id="pmH">Four things happen even if you never call</h2>
+    <div class="pm-g">
+      <div><svg viewBox="0 0 320 130" aria-hidden="true"><rect width="320" height="130" fill="#122117"/><rect x="214" width="106" height="130" fill="#23794a"/><path class="beat" pathLength="1" d="M0 82 H60 l8 -14 8 24 8 -10 H186 l8 -40 12 66 9 -26 H320" fill="none" stroke="#f4efdf" stroke-width="3"/><g class="hitp"><circle cx="200" cy="40" r="13" fill="#e0b840"/><path d="M200 33v8m0 4v1" stroke="#1b1604" stroke-width="3.4" stroke-linecap="round"/></g><text x="12" y="118" class="lt">2 AM</text><text x="224" y="118" class="lt">You open</text></svg>
+        <h3>Watched day and night</h3><p>Monitoring runs on your computers and network around the clock. When something fails or starts to, it tells us without waiting for you to notice.</p></div>
+      <div><svg viewBox="0 0 320 130" aria-hidden="true"><rect width="320" height="130" fill="#e2dbc5"/><rect class="pc" style="--n:0" x="16" y="18" width="38" height="28" rx="3"/><path class="pc-s" d="M28 52h14"/><rect class="pc" style="--n:1" x="66" y="18" width="38" height="28" rx="3"/><path class="pc-s" d="M78 52h14"/><rect class="pc" style="--n:2" x="116" y="18" width="38" height="28" rx="3"/><path class="pc-s" d="M128 52h14"/><rect class="pc" style="--n:3" x="166" y="18" width="38" height="28" rx="3"/><path class="pc-s" d="M178 52h14"/><rect class="pc" style="--n:4" x="216" y="18" width="38" height="28" rx="3"/><path class="pc-s" d="M228 52h14"/><rect class="pc" style="--n:5" x="266" y="18" width="38" height="28" rx="3"/><path class="pc-s" d="M278 52h14"/><rect class="pc" style="--n:6" x="16" y="74" width="38" height="28" rx="3"/><path class="pc-s" d="M28 108h14"/><rect class="pc" style="--n:7" x="66" y="74" width="38" height="28" rx="3"/><path class="pc-s" d="M78 108h14"/><rect class="pc" style="--n:8" x="116" y="74" width="38" height="28" rx="3"/><path class="pc-s" d="M128 108h14"/><rect class="pc" style="--n:9" x="166" y="74" width="38" height="28" rx="3"/><path class="pc-s" d="M178 108h14"/><rect class="pc" style="--n:10" x="216" y="74" width="38" height="28" rx="3"/><path class="pc-s" d="M228 108h14"/><rect class="pc" style="--n:11" x="266" y="74" width="38" height="28" rx="3"/><path class="pc-s" d="M278 108h14"/></svg>
+        <h3>Kept up to date</h3><p>Windows, your programs and your network gear get their updates outside working hours. One computer always goes first, in case an update is bad.</p></div>
+      <div><svg viewBox="0 0 320 130" aria-hidden="true"><rect width="320" height="130" fill="#9fdcb2"/><g fill="none" stroke="#0c2415" stroke-width="3"><path d="M36 38 h28 l8 9 h36 v50 h-72 z" stroke-dasharray="6 6"/><rect x="214" y="30" width="74" height="70" rx="4" fill="#0c2415"/><path d="M226 50h50M226 66h50M226 82h50" stroke="#9fdcb2"/></g><path d="M200 65 H124 m12 -9 -12 9 12 9" fill="none" stroke="#0c2415" stroke-width="3"/><g class="fold"><path d="M36 38 h28 l8 9 h36 v50 h-72 z" fill="#e0b840" stroke="#0c2415" stroke-width="3"/></g></svg>
+        <h3>Backups that come back</h3><p>We bring real files back from your backup on a schedule and open them. That is the only way to know it works.</p></div>
+      <div><svg viewBox="0 0 320 130" aria-hidden="true"><rect width="320" height="130" fill="#1c6a43"/><path d="M20 118 C80 118 92 62 152 62 S236 104 292 70" fill="none" stroke="#f4efdf" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><path d="M292 66 c-15 -18 -13 -34 0 -34 s15 16 0 34z" fill="#e0b840"/><circle cx="292" cy="44" r="4.5" fill="#1b1604"/><g class="van"><path d="M-20 -11 h23 l11 9 v9 h-34z" fill="#fff"/><path d="M5 -8 l7 6 h-7z" fill="#1c6a43"/><circle cx="-11" cy="8" r="4.5" fill="#122117"/><circle cx="7" cy="8" r="4.5" fill="#122117"/></g></svg>
+        <h3>A visit on the calendar</h3><p>We come by on a set schedule across the Cleveland area, while things still work. It is the same engineer every time.</p></div>
+    </div>
+  </div></section>
 
-      <div class="hs-plate">
-        <div class="hs-track">
-          <div class="hs-stop">
-            <span class="hs-stop-when">Day 0 &middot; Free</span>
-            <h3>Intro call</h3>
-            <p>Fifteen minutes, no cost and no pitch. We find out what you run, what keeps breaking, and whether we are the right fit. If a plan does not make sense for you yet, we say so.</p>
-          </div>
-          <div class="hs-stop">
-            <span class="hs-stop-when">Week 1</span>
-            <h3>Discovery and inventory</h3>
-            <p>Users, locations, workstations, servers, network gear, cloud tenants, backups, line-of-business software, and who currently holds which admin password. This is the step most businesses have never had done, and it is where the surprises surface.</p>
-          </div>
-          <div class="hs-stop">
-            <span class="hs-stop-when">Week 1&ndash;2</span>
-            <h3>Findings and plan sizing</h3>
-            <p>You get a written picture of your environment: what is healthy, what is at risk, and what is quietly costing you time. The recommended hours per month comes out of that document, not out of a price list.</p>
-          </div>
-          <div class="hs-stop">
-            <span class="hs-stop-when">Week 2&ndash;3</span>
-            <h3>Stabilize</h3>
-            <p>Before ongoing support begins we close the obvious gaps: verified backups, patching current, endpoint protection installed and reporting, admin accounts under control, and documentation written down where somebody other than us can read it.</p>
-          </div>
-          <div class="hs-stop">
-            <span class="hs-stop-when">Week 3&ndash;4</span>
-            <h3>Service terms and go live</h3>
-            <p>We agree the service level, the monthly hours, the recurring service window, and how those hours split between planned work and live help desk. Then support starts. Tickets come in through the portal and land on a real queue with a response clock on them.</p>
-          </div>
-          <div class="hs-stop">
-            <span class="hs-stop-when">Day 90</span>
-            <h3>Re-baseline</h3>
-            <p>Three months of real ticket volume beats any estimate. We review actual hours used against hours committed and adjust the plan up or down. Most clients move at least once, and moving down is a normal outcome.</p>
-          </div>
-        </div>
-        <div class="hs-callout">
-          <b>Onboarding is scoped and quoted separately.</b> It is one-time work with a defined deliverable, not a monthly cost. Simple single-location environments are quick. If we inherit an undocumented network with no backups and shared admin passwords, that gets quoted honestly up front rather than discovered on your invoice.
-        </div>
+  <section class="bo sect" id="sizer" aria-labelledby="boH"><div class="in">
+    <h2 class="big-h" id="boH">Build your office. See your number.</h2>
+    <p class="say js-on">Set it up like yours. The hours and the estimate change as you go.</p>
+    <noscript><p class="say">This is the estimate for 12 people, one location and one server. Tell us about yours and we will work it out.</p></noscript>
+    <div class="bo-g">
+      <form class="bo-c" id="bo">
+        <div class="r"><span><label for="boUsers">People</label><output id="boU" for="boUsers">12</output></span><input type="range" id="boUsers" min="1" max="75" value="12"></div>
+        <div class="r"><span><label for="boSites">Locations</label><output id="boS" for="boSites">1</output></span><input type="range" id="boSites" min="1" max="6" value="1"></div>
+        <div class="r"><span><label for="boServers">Servers and network closets</label><output id="boR" for="boServers">1</output></span><input type="range" id="boServers" min="0" max="10" value="1"></div>
+        <fieldset><legend>What we look after<small>Monitoring, updates, restore tests and visits come with every plan.</small></legend><label><input type="checkbox" class="bo-svc" value="1.0" data-name="Microsoft 365 or Google Workspace" checked><span>Microsoft 365 or Google Workspace</span></label><label><input type="checkbox" class="bo-svc" value="1.2" data-name="Backup and recovery" checked><span>Backup and recovery</span></label><label><input type="checkbox" class="bo-svc" value="1.0" data-name="Network and Wi-Fi" checked><span>Network and Wi-Fi</span></label><label><input type="checkbox" class="bo-svc" value="1.2" data-name="Endpoint security"><span>Computer security</span></label><label><input type="checkbox" class="bo-svc" value="0.8" data-name="Website and email deliverability"><span>Website and email delivery</span></label><label><input type="checkbox" class="bo-svc" value="1.4" data-name="Line-of-business applications"><span>Your business software</span></label><label><input type="checkbox" class="bo-svc" value="1.6" data-name="Compliance documentation"><span>Compliance documentation</span></label><label><input type="checkbox" class="bo-svc" value="1.0" data-name="Onboarding and offboarding staff"><span>People joining and leaving</span></label></fieldset>
+        <fieldset><legend>How we work</legend>
+          <label><input type="radio" name="boPosture" value="1" checked><span>Steady<small>The four promises above, plus help when you call</small></span></label>
+          <label><input type="radio" name="boPosture" value="1.35"><span>Hands-on<small>The same, with more time each month for improvements</small></span></label></fieldset>
+      </form>
+      <div class="bo-v">
+        <div class="bo-stage"><canvas id="boC" role="img" aria-label="Drawing of your office, which grows as you add people, locations and equipment"></canvas>
+          <p class="bo-n" id="boN" aria-live="polite">8 to 13 hours<small>about $640 to $1,040 a month</small></p></div>
+        <div class="bo-out"><p class="bo-t" id="boT"><b>A small monthly plan</b>Enough steady work to hold time for you every month.</p>
+          <div class="bo-a"><a class="btn" id="boQ" href="contact.html">Get this quoted</a><span id="boP">An estimate at our $80 hourly rate, which is the most a plan hour costs. The written price comes after we see your setup. First-month setup, hardware and software licenses are quoted separately.</span></div></div>
       </div>
-    </section>
+    </div>
+  </div></section>
 
-    <!-- ===== 02 LEVELS OF SERVICE ===== -->
-    <section class="hs-band" id="levels">
-      <header class="hs-head">
-        <div class="hs-head-rail">
-          <span class="hs-idx">02</span>
-          <span class="hs-kicker">Levels of service</span>
-          <span class="hs-rule"></span>
-        </div>
-        <h2>Five Ways to Engage</h2>
-        <p>These are not packages you have to grow into. They are different shapes of work, and most clients use more than one. A monthly partnership covers the day to day; a new server rollout inside that same relationship still goes through an engineering statement of work.</p>
-      </header>
+  <section class="tu sect" id="plan-or-not" aria-labelledby="tuH"><div class="in">
+    <h2 class="big-h" id="tuH">Tuesday morning. The internet is out.</h2>
+    <p class="say">Same engineer, same fix. What changes is how much stands between you and it.</p>
+    <div class="way"><h3>With a monthly plan</h3>
+      <ol class="tk"><li style="--s:0">The alert reaches us by itself</li><li style="--s:1">We already know your network</li><li style="--s:2">You go to the front of the line</li><li class="fix" style="--s:3">Fixed</li><li class="back" style="--s:4">Back to work</li></ol>
+      <p><b>One steady invoice.</b> Extra hours need your yes first. You go month to month, and if you keep having hours left over, we make the plan smaller.</p></div>
+    <div class="way"><h3>Without one</h3>
+      <ol class="tk"><li style="--s:0">Somebody notices</li><li style="--s:1">You send a ticket</li><li style="--s:2">We scope it, you approve it</li><li style="--s:3">We learn your network</li><li style="--s:4">Plan clients go first</li><li class="fix" style="--s:5">Fixed</li></ol>
+      <p><b>$80 an hour, only when you need it.</b> There is a one-hour minimum, then 10-minute steps. A quiet month costs nothing. With one or two people and no server, this is usually the right place to start. <a href="pricing_sheet.html">See every rate</a></p></div>
+  </div></section>
 
-      <div class="hs-tiers">
-        <article class="hs-tier">
-          <div class="hs-meter" role="img" aria-label="Commitment level 1 of 5"><i class="on"></i><i></i><i></i><i></i><i></i></div>
-          <div>
-            <h3>Intro Call</h3>
-            <p class="hs-tier-for">Anyone deciding whether to talk to us at all.</p>
-          </div>
-          <p class="hs-tier-what">Fifteen minutes on the phone. We hear the situation, tell you what kind of engagement fits, and answer questions straight. No obligation attached to it.</p>
-          <p class="hs-tier-rate">Free<small>15 minutes</small></p>
-        </article>
+  <section class="fm sect" id="first-month" aria-labelledby="fmH"><div class="in">
+    <h2 class="big-h" id="fmH">The first month untangles it</h2>
+    <p class="say">Most offices grew one cable at a time, and nobody wrote it down. We start there. This part is one-time work with its own written quote.</p>
+    <div class="fm-g">
+      <div class="fm-p"><svg id="knot" viewBox="0 0 560 440" role="img" aria-label="A knot of cables that straightens into neat rows as you read"></svg></div>
+      <ol id="steps">
+        <li><b>Day 0, free</b><h3>We talk</h3><p>What you have, what keeps breaking, and whether a plan makes sense yet. If it doesn&rsquo;t, we say so.</p></li>
+        <li><b>Week 1</b><h3>We find everything</h3><p>Every computer, account, cable and password. Most businesses have never had this list.</p></li>
+        <li><b>Week 2</b><h3>You see what we saw</h3><p>A written report: what is healthy, what is at risk, and the hours you really need.</p></li>
+        <li><b>Week 3</b><h3>We fix the risky parts</h3><p>Working backups, current updates, protected computers, and passwords under control.</p></li>
+        <li><b>Week 4</b><h3>The quiet months start</h3><p>After three of them we compare the plan with what you used, and move it up or down.</p></li>
+      </ol>
+    </div>
+  </div></section>
 
-        <article class="hs-tier">
-          <div class="hs-meter" role="img" aria-label="Commitment level 2 of 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></div>
-          <div>
-            <h3>Technical Consultation</h3>
-            <p class="hs-tier-for">You need a decision made before you spend money.</p>
-          </div>
-          <p class="hs-tier-what">Written options, scope summary, timeline and risk overview, and a deliverable-first proposal draft. The fee is credited in full against approved project work.</p>
-          <p class="hs-tier-rate">$50/hr<small>Credited to your project</small></p>
-        </article>
+  <section class="rp sect" id="report" aria-labelledby="rpH"><div class="in rp-g">
+    <div><h2 class="big-h" id="rpH">Then you get it in writing</h2>
+      <ul><li><b>Plain English.</b> What was done, what is still open, and what comes next.</li><li><b>Every hour shown.</b> It matches your invoice line by line.</li><li><b>The repeats.</b> If the same thing keeps breaking, we tell you what would end it.</li></ul></div>
+    <div class="pg" role="group" aria-label="Sample monthly report"><h3>Your month</h3><p class="sb">Sample report, the same month as the calendar above</p>
+      <table><thead><tr><th scope="col">Work</th><th scope="col">Times</th><th scope="col">Hours</th></tr></thead><tbody><tr><th scope="row">Problems caught early</th><td>5</td><td>2.25</td></tr><tr><th scope="row">Updates and patching</th><td>5</td><td>2.50</td></tr><tr><th scope="row">Backups checked and restored</th><td>3</td><td>1.00</td></tr><tr><th scope="row">On-site visits</th><td>2</td><td>2.75</td></tr><tr><th scope="row">Help when somebody asked</th><td>3</td><td>1.00</td></tr><tr><th scope="row">Monthly report</th><td>1</td><td>0.50</td></tr></tbody><tfoot><tr><th scope="row">Used, of 10 included</th><td></td><td>10.00</td></tr></tfoot></table>
+      <p class="nx"><b>Coming up:</b> fit the new server battery, and choose a replacement for one old computer before spring.</p></div>
+  </div></section>
 
-        <article class="hs-tier">
-          <div class="hs-meter" role="img" aria-label="Commitment level 3 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></div>
-          <div>
-            <h3>On-Demand Support</h3>
-            <p class="hs-tier-for">One-off fixes, setups, migrations. No plan.</p>
-          </div>
-          <p class="hs-tier-what">Submit a ticket, we scope it, you approve, we do it. Same-day availability when the calendar allows. Session notes included every time so the next person has a record.</p>
-          <p class="hs-tier-rate">$80/hr<small>1-hour min, then 10-min increments</small></p>
-        </article>
+  <section class="sect" id="faq" aria-labelledby="faqH"><div class="in faq-g">
+    <h2 class="big-h" id="faqH">Before you ask</h2>
+    <div class="faq">
+      <details><summary>How fast do you respond?</summary><div class="faq-a">Within one business day as standard, and plan clients go ahead of everyone else. Many remote problems are fixed the same day. When your whole business is down, we do everything we can to get you working fast.</div></details>
+      <details><summary>Does somebody answer at 2 AM?</summary><div class="faq-a">The monitoring runs all night and records the problem the moment it happens. A person picks it up in business hours, which is often before you open. If you need overnight response, ask us and we will quote it.</div></details>
+      <details><summary>Do I have to sign a long contract?</summary><div class="faq-a">No. Plans run month to month. To cancel, tell us in writing at least 5 days before the end of the month. You can also work with us by the hour with no plan at all.</div></details>
+      <details><summary>What does a plan cover, and what costs extra?</summary><div class="faq-a">A plan covers keeping what you have running: help, repairs, updates, security, accounts and backups, up to your included hours. New builds, such as a new server or an office move, get their own written quote before any work starts. Hardware and software licenses are separate.</div></details>
+      <details><summary>What happens if we run out of hours?</summary><div class="faq-a">We ask before we use more. Extra hours are $80 each and are never added without your approval. Unused hours reset each month and do not carry over.</div></details>
+      <details><summary>Is the first month extra?</summary><div class="faq-a">Yes. Learning and cleaning up your setup is one-time work, quoted in writing before it starts. A simple office is quick. A network with no records and no backups takes longer, and we tell you that up front.</div></details>
+      <details><summary>Do you work on site or remotely?</summary><div class="faq-a">Both. Remote is faster for most problems, and we come on site across the Cleveland area for planned visits and anything that needs hands.</div></details>
+      <details><summary>How do billing and payment work?</summary><div class="faq-a">Monthly plans are due 15 days after the invoice, and one-time work is due in 7. Pay by bank transfer, check, or PayPal, which also takes cards. A balance more than 14 days past due carries a 1.5% monthly charge (18% APR). Service can be paused at that point too, and we tell you first. The details are in our <a href="privacy_policy.html">terms</a>.</div></details>
+    </div>
+  </div></section>
 
-        <article class="hs-tier hs-tier--flag">
-          <div class="hs-meter" role="img" aria-label="Commitment level 4 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
-          <div>
-            <h3>Monthly Partnership</h3>
-            <p class="hs-tier-for">Ongoing IT for a business that depends on it working.</p>
-          </div>
-          <p class="hs-tier-what">A standing block of hours each month, up to 24. Priority scheduling, a recurring service window, proactive maintenance, and a period report showing what was done and where the hours went. Cancel with 30 days notice.</p>
-          <p class="hs-tier-rate">Monthly retainer<small>Quoted on included hours and scope</small></p>
-        </article>
+  <section class="end sect" aria-labelledby="endH"><div class="in">
+    <h2 class="big-h" id="endH">Ready for a month where nothing happens?</h2>
+    <p class="say">A free call with the engineer who would do the work.</p>
+    <div class="hero-act"><a class="btn" href="book.html">Book a free call</a><a class="more-link" href="tel:+12163028486">(216)&nbsp;302&#8209;8486</a></div>
+    <p class="now-b">Something broken right now? <a href="make_ticket.html">Send a ticket</a>. You don&rsquo;t need a plan.</p>
+  </div></section>
+</main>
 
-        <article class="hs-tier">
-          <div class="hs-meter" role="img" aria-label="Commitment level 5 of 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></div>
-          <div>
-            <h3>Weekly Sprint or Engineering SOW</h3>
-            <p class="hs-tier-for">Projects with deliverables, not maintenance.</p>
-          </div>
-          <p class="hs-tier-what">A focused weekly block of up to seven hours for structured delivery, or a milestone-based statement of work with acceptance criteria and a written change-order process for custom builds.</p>
-          <p class="hs-tier-rate">Flat weekly or milestone<small>Quoted per scope, SOW before work begins</small></p>
-        </article>
+  <script src="assets/js/support-page.js?v=1" defer></script>
+
+  <!-- NEWSLETTER SIGNUP -->
+  <section class="newsletter-section" aria-label="Email newsletter signup">
+    <div class="newsletter-inner">
+      <div class="newsletter-text">
+        <h2 class="newsletter-heading">Tools &amp; Tips from TES</h2>
+        <p class="newsletter-sub">Occasional updates on new software, features, and practical business technology. No spam. Unsubscribe anytime.</p>
       </div>
-
-      <div class="hs-callout">
-        <b>Where the line sits.</b> Support keeps existing infrastructure running: troubleshooting, maintenance, optimization, account and device administration, security hygiene. New builds, new integrations, and hardware design move to an engineering SOW. If scope changes midstream we stop, write the change order, and get your approval before continuing. That boundary is what keeps a support invoice from turning into a project invoice without you agreeing to it.
-      </div>
-    </section>
-
-    <!-- ===== 03 BLOCK VS TICKET ===== -->
-    <section class="hs-band" id="hours">
-      <header class="hs-head">
-        <div class="hs-head-rail">
-          <span class="hs-idx">03</span>
-          <span class="hs-kicker">How hours work</span>
-          <span class="hs-rule"></span>
-        </div>
-        <h2>Standing Block or Per Ticket</h2>
-        <p>Same engineer, same quality of work, same reporting. What changes is whether the time is reserved for you in advance or bought as you need it. This is the single biggest decision on this page, so here is the honest version of both.</p>
-      </header>
-
-      <div class="hs-plate hs-plate--green">
-        <div class="hs-versus">
-          <div class="hs-vs-col">
-            <span class="hs-vs-tag hs-vs-tag--gold">Committed</span>
-            <h3>Standing Block of Hours</h3>
-            <p>You commit to a set number of hours each month. Those hours are reserved on the calendar as one or two recurring service windows, and at kickoff we agree how they split between planned proactive work on your systems and on-call help desk time for live issues.</p>
-            <ul class="hs-list">
-              <li><b>Priority response</b> ahead of per-ticket requests.</li>
-              <li><b>Proactive work actually happens</b> because the time is already booked, instead of being the thing that always gets postponed.</li>
-              <li><b>One predictable invoice</b> at the same amount each month. Net 15.</li>
-              <li><b>Period reporting</b> with an executive summary, ticket counts by category, time per ticket, and an hours-billed breakdown.</li>
-              <li><b>Lower effective rate</b> than per-ticket, because we can schedule around you.</li>
-            </ul>
-            <p class="hs-fit"><b>Fits when:</b> your business stops when the computers stop, you have staff who need help regularly, or you are tired of hearing that everything is fine right up until it is not.</p>
-          </div>
-
-          <div class="hs-vs-mark"><span>OR</span></div>
-
-          <div class="hs-vs-col">
-            <span class="hs-vs-tag hs-vs-tag--green">Per use</span>
-            <h3>Per Ticket, Hourly</h3>
-            <p>No commitment at all. You submit a ticket when you need something, we scope and quote it, you approve, and we bill for the time actually spent at $80 an hour with a one-hour minimum and 10-minute increments after that.</p>
-            <ul class="hs-list hs-list--green">
-              <li><b>Pay only for what you use.</b> A quiet month costs nothing.</li>
-              <li><b>No contract, no notice period,</b> nothing to cancel.</li>
-              <li><b>Scoped and approved</b> before work starts, every time.</li>
-              <li><b>Session notes</b> on every ticket, same as plan clients get.</li>
-              <li><b>Scheduled around plan clients,</b> so a busy week means you wait behind them.</li>
-            </ul>
-            <p class="hs-fit"><b>Fits when:</b> you have a handful of machines, no server, an occasional problem, and someone in-house who handles the small stuff. Also the honest starting point for most businesses under five people.</p>
-          </div>
-        </div>
-
-        <div class="hs-rules">
-          <div class="hs-rule-cell">
-            <h4>Hours reset monthly</h4>
-            <p>Included hours are an allowance for that service period and do not roll over. That is what buys you the reserved window and the priority, and it is the standard retainer rule.</p>
-          </div>
-          <div class="hs-rule-cell">
-            <h4>Overage is approved first</h4>
-            <p>When a month runs past the committed block, we tell you before we spend the extra time. Overage is billed hourly, never silently.</p>
-          </div>
-          <div class="hs-rule-cell">
-            <h4>Split is yours to set</h4>
-            <p>At kickoff you decide how much of the block is planned execution and how much is held open as live help desk. It tracks your priorities, not a template.</p>
-          </div>
-          <div class="hs-rule-cell">
-            <h4>Reviewed, not renewed</h4>
-            <p>Recurring clients get periodic account reviews. If usage is running under the block, we say so and size it down. That conversation is part of the service.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 04 THE SIZER ===== -->
-    <section class="hs-band" id="sizer">
-      <header class="hs-head">
-        <div class="hs-head-rail">
-          <span class="hs-idx">04</span>
-          <span class="hs-kicker">Plan sizing</span>
-          <span class="hs-rule"></span>
-        </div>
-        <h2>How Many Hours Do You Actually Need?</h2>
-        <p>Plan size is driven by four things: how many people you support, how many places they work from, how much equipment sits behind them, and how many services have to be kept current. Move the sliders and this gives you the same starting estimate we would give you on the intro call.</p>
-      </header>
-
-      <div class="hs-sizer">
-        <div class="hs-sizer-grid">
-          <form class="hs-sizer-in" id="hsSizer">
-            <div class="hs-field">
-              <div class="hs-field-top">
-                <label for="hsUsers">People you support</label>
-                <output class="hs-val" id="hsUsersOut" for="hsUsers">12</output>
-              </div>
-              <input class="hs-range" type="range" id="hsUsers" min="1" max="75" step="1" value="12">
-              <div class="hs-scale"><span>1</span><span>75+</span></div>
-            </div>
-
-            <div class="hs-field">
-              <div class="hs-field-top">
-                <label for="hsSites">Locations</label>
-                <output class="hs-val" id="hsSitesOut" for="hsSites">1</output>
-              </div>
-              <input class="hs-range" type="range" id="hsSites" min="1" max="6" step="1" value="1">
-              <div class="hs-scale"><span>1</span><span>6+</span></div>
-            </div>
-
-            <div class="hs-field">
-              <div class="hs-field-top">
-                <label for="hsServers">Servers, NAS and network closets</label>
-                <output class="hs-val" id="hsServersOut" for="hsServers">1</output>
-              </div>
-              <input class="hs-range" type="range" id="hsServers" min="0" max="10" step="1" value="1">
-              <div class="hs-scale"><span>None</span><span>10+</span></div>
-            </div>
-
-            <fieldset class="hs-field">
-              <legend class="hs-sub">Services to maintain</legend>
-              <div class="hs-chips">
-                <label class="hs-chip"><input type="checkbox" class="hs-svc" value="1.0" checked><span>Microsoft 365 or Google Workspace</span></label>
-                <label class="hs-chip"><input type="checkbox" class="hs-svc" value="1.2" checked><span>Backup and recovery</span></label>
-                <label class="hs-chip"><input type="checkbox" class="hs-svc" value="1.0" checked><span>Network and Wi-Fi</span></label>
-                <label class="hs-chip"><input type="checkbox" class="hs-svc" value="1.2"><span>Endpoint security</span></label>
-                <label class="hs-chip"><input type="checkbox" class="hs-svc" value="0.8"><span>Website and email deliverability</span></label>
-                <label class="hs-chip"><input type="checkbox" class="hs-svc" value="1.4"><span>Line-of-business applications</span></label>
-                <label class="hs-chip"><input type="checkbox" class="hs-svc" value="1.6"><span>Compliance documentation</span></label>
-                <label class="hs-chip"><input type="checkbox" class="hs-svc" value="1.0"><span>Onboarding and offboarding staff</span></label>
-              </div>
-            </fieldset>
-
-            <fieldset class="hs-field">
-              <legend class="hs-sub">How you want us working</legend>
-              <div class="hs-modes">
-                <label class="hs-mode">
-                  <input type="radio" name="hsPosture" value="1" checked>
-                  <span><b>Reactive</b><em>Fix it when it breaks. Keep the lights on.</em></span>
-                </label>
-                <label class="hs-mode">
-                  <input type="radio" name="hsPosture" value="1.35">
-                  <span><b>Proactive</b><em>Stay ahead of it. Fewer surprises, more upkeep.</em></span>
-                </label>
-              </div>
-            </fieldset>
-          </form>
-
-          <div class="hs-sizer-out" aria-live="polite">
-            <span class="hs-readout-label">Estimated monthly hours</span>
-            <p class="hs-readout-num" id="hsHours">10 <small>hrs / mo</small></p>
-            <p class="hs-readout-band" id="hsBand">Typical range 8 to 13 hours depending on the month.</p>
-
-            <div class="hs-verdict">
-              <h3 id="hsPlan">Small standing block</h3>
-              <p id="hsWhy">A committed block starts paying for itself here.</p>
-            </div>
-
-            <ul class="hs-breakdown" id="hsBreak">
-              <li><span>Baseline account and admin time</span><b>2.0 hrs</b></li>
-            </ul>
-
-            <p class="hs-caveat">
-              This is an estimate, not a quote. It uses the same drivers we use on a real intake, but the number that ends up on your agreement comes from the discovery step, and it gets re-baselined at day 90 against what you actually used. Clicking through carries these numbers to the quote form so you do not have to retype them.
-            </p>
-
-            <div class="hs-btn-row">
-              <a class="hs-btn hs-btn--gold" id="hsQuote" href="contact.html"><i class="fa-solid fa-calendar-check"></i> Get This Quoted</a>
-              <a class="hs-btn hs-btn--dark" href="assessment.html">Take the IT Assessment</a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 05 DURING ACTIVE SUPPORT ===== -->
-    <section class="hs-band" id="cadence">
-      <header class="hs-head">
-        <div class="hs-head-rail">
-          <span class="hs-idx">05</span>
-          <span class="hs-kicker">Live service</span>
-          <span class="hs-rule"></span>
-        </div>
-        <h2>What a Month Looks Like</h2>
-        <p>Support time is planned around your operating rhythm rather than dropped on you at random. Here is the rhythm itself, and here is exactly what you get in writing at the end of every service period.</p>
-      </header>
-
-      <div class="hs-split">
-        <div class="hs-plate">
-          <h3>The rhythm</h3>
-          <ul class="hs-list">
-            <li><b>Recurring service windows.</b> One or two blocks each week, either reserved for proactive work on your systems or held open as an on-call help desk window for live issues.</li>
-            <li><b>Tickets on a real queue.</b> Requests come in through the client portal, get a ticket number, and carry a response clock. Nothing lives in somebody's inbox.</li>
-            <li><b>Updates while work is open,</b> especially on anything blocked and waiting on a vendor, a license, or a decision from you.</li>
-            <li><b>Approval before major changes</b> and before any overage hours are used. You are never surprised by either.</li>
-          </ul>
-        </div>
-        <div class="hs-plate hs-plate--green">
-          <h3>What lands in your inbox</h3>
-          <ul class="hs-list hs-list--green">
-            <li><b>Executive summary</b> for the period: top issues, business impact, what was completed, what is still open, what we recommend next.</li>
-            <li><b>Ticket detail:</b> count by category, resolution notes, and time spent per ticket.</li>
-            <li><b>Hours-billed breakdown</b> that maps line by line to the invoice, so you can see where the block went.</li>
-            <li><b>Pattern findings.</b> Repeat pain points and escalation trends, with recommendations for training, a process change, or a higher tier where it would actually reduce disruption.</li>
-          </ul>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===== 06 BILLING ===== -->
-    <section class="hs-band" id="billing">
-      <header class="hs-head">
-        <div class="hs-head-rail">
-          <span class="hs-idx">06</span>
-          <span class="hs-kicker">Billing</span>
-          <span class="hs-rule"></span>
-        </div>
-        <h2>Terms, In Plain Numbers</h2>
-      </header>
-
-      <div class="hs-plate">
-        <div class="hs-rules">
-          <div class="hs-rule-cell">
-            <h4>One-time work</h4>
-            <p>Net 7. Invoiced after the work is delivered, with a written description of what was done.</p>
-          </div>
-          <div class="hs-rule-cell">
-            <h4>Monthly support</h4>
-            <p>Net 15. Same amount each period unless approved overage was used, itemized against the hours report.</p>
-          </div>
-          <div class="hs-rule-cell">
-            <h4>Engineering milestones</h4>
-            <p>A 20% deposit at signing, then an invoice as each milestone gate is accepted (net 14; the final acceptance net 30), against acceptance criteria written into the SOW before work began.</p>
-          </div>
-          <div class="hs-rule-cell">
-            <h4>Past due</h4>
-            <p>Balances past 14 days carry a 1.5% monthly finance charge (18% APR). Service is suspended at 14+ days past due.</p>
-          </div>
-        </div>
-        <p class="hs-sub">Ways to pay</p>
-        <ul class="hs-list">
-          <li>PayPal, including credit card checkout through PayPal, from the invoice link or the <a class="hs-inline" href="pay_invoice.html">Pay an Invoice</a> page.</li>
-          <li>Direct bank transfer (ACH) or check, if that is simpler for your bookkeeping.</li>
-          <li>Every invoice carries the service period and a clear description of work performed. Plan clients can see their full billing history in the <a class="hs-inline" href="login.html">client portal</a>.</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- ===== FAQ ===== -->
-    <section class="hs-band svc-faq" aria-label="Frequently asked questions">
-      <h2>Managed IT Services: Common Questions</h2>
-      <details>
-        <summary>What is the difference between a standing block of hours and paying per ticket?</summary>
-        <div class="a">A standing block commits you to a set number of hours each month and reserves them on the calendar, which buys you priority response and means proactive maintenance actually gets done. Per ticket has no commitment at all: you pay $80 an hour only when you need something, and you get scheduled after plan clients. Both come with the same work and the same session notes.</div>
-      </details>
-      <details>
-        <summary>How do you decide how many hours my business needs?</summary>
-        <div class="a">Four drivers: how many people you support, how many locations they work from, how much equipment sits behind them, and how many services have to be kept current. The sizer on this page gives you the same starting estimate we would. The committed number on your agreement comes out of the discovery step during onboarding, and we re-baseline it at day 90 against what you actually used.</div>
-      </details>
-      <details>
-        <summary>Do unused hours roll over to the next month?</summary>
-        <div class="a">No. Included hours are an allowance for that service period and reset at the start of the next one. That is what pays for the reserved service window and the priority response. If you are consistently finishing months well under the block, we tell you at the account review and size the plan down.</div>
-      </details>
-      <details>
-        <summary>What happens during onboarding, and is it extra?</summary>
-        <div class="a">Onboarding runs about 30 days: discovery and inventory, a written findings document, a stabilization pass that closes the obvious gaps, then agreeing service terms and going live. It is scoped and quoted separately as one-time work, not folded into a monthly cost. A simple single-location environment is quick. An undocumented network with no working backups takes longer, and we tell you that up front.</div>
-      </details>
-      <details>
-        <summary>How does your IT support billing work?</summary>
-        <div class="a">You can choose a flat-rate monthly managed plan or pay as you go by the hour. Our standard rate is $80 per hour with a one-hour minimum, then 10-minute increments. Every engagement is scoped and quoted up front, so there are no surprise bills.</div>
-      </details>
-      <details>
-        <summary>How fast do you respond?</summary>
-        <div class="a">Standard response is within one business day. Managed-plan clients get priority, and many remote issues are resolved the same day. For a business-down emergency we do everything we can to get you working again fast.</div>
-      </details>
-      <details>
-        <summary>Do I have to sign a long-term contract?</summary>
-        <div class="a">No. Managed plans are month-to-month with 30 days notice to cancel, and you can also work with us hourly with no plan at all.</div>
-      </details>
-      <details>
-        <summary>Do you support both remote and on-site work?</summary>
-        <div class="a">Yes. We are remote-first for speed and come on-site across the Cleveland area whenever hardware needs hands-on attention.</div>
-      </details>
-      <details>
-        <summary>What if I only have a one-time problem?</summary>
-        <div class="a">That is fine. You can hire us hourly for a single issue without committing to a plan.</div>
-      </details>
-      <p class="svc-faq-guides"><strong>Related guides:</strong> <a href="blog/managed-it-vs-break-fix.html">Managed IT vs. Break-Fix</a> &middot; <a href="blog/how-much-should-a-cleveland-small-business-spend-on-it.html">How Much Should You Spend on IT?</a></p>
-    </section>
-
-    <!-- ===== CLOSE ===== -->
-    <section class="hs-band" id="get-started">
-      <header class="hs-head">
-        <div class="hs-head-rail">
-          <span class="hs-idx">07</span>
-          <span class="hs-kicker">Get started</span>
-          <span class="hs-rule"></span>
-        </div>
-        <h2>Two Doors In</h2>
-      </header>
-
-      <div class="hs-close">
-        <div class="hs-plate">
-          <h3>Something is broken right now</h3>
-          <p>Open a ticket. It goes on the queue with a number and a response clock, and you do not need a plan or an account to send one. If it turns out to be a five-minute fix, we tell you that instead of scoping a project around it.</p>
-          <div class="hs-btn-row">
-            <a class="hs-btn hs-btn--gold" href="make_ticket.html"><i class="fa-solid fa-headset"></i> Submit a Ticket</a>
-            <a class="hs-btn hs-btn--dark" href="tel:+12163028486">(216)&nbsp;302&#8209;8486</a>
-          </div>
-        </div>
-        <div class="hs-plate hs-plate--green">
-          <h3>You are weighing up ongoing support</h3>
-          <p>Start with the free 15-minute call. Bring your sizer number if you ran it. We will tell you which level fits, what onboarding would involve for your environment, and whether a standing block is worth it yet. Sometimes the answer is not yet.</p>
-          <div class="hs-btn-row">
-            <a class="hs-btn hs-btn--ghost" href="contact.html"><i class="fa-solid fa-calendar-check"></i> Book the Intro Call</a>
-            <a class="hs-btn hs-btn--dark" href="pricing_sheet.html">Read Full Pricing and Terms</a>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="newsletter-section" aria-label="Email newsletter signup">
-      <div class="newsletter-inner">
-        <div class="newsletter-text">
-          <h2 class="newsletter-heading">IT Tips for Individuals &amp; Small Businesses</h2>
-          <p class="newsletter-sub">Monthly practical advice — no spam, no upsells. Unsubscribe anytime.</p>
-        </div>
-        <form
-          action="https://buttondown.com/api/emails/embed-subscribe/tevisengineering"
-          method="post"
-          target="popupwindow"
-          class="newsletter-form"
-          id="newsletterForm"
-        >
-          <!-- BUTTONDOWN_USERNAME: replace tevisengineering in the action URL above -->
-          <input type="hidden" value="1" name="embed">
-          <label for="newsletterEmail" class="sr-only">Email address</label>
-          <input
-            type="email"
-            id="newsletterEmail"
-            name="email"
-            placeholder="your@email.com"
-            required
-            autocomplete="email"
-            class="newsletter-input"
-          >
-          <button type="submit" class="newsletter-btn">Subscribe</button>
-          <noscript><p class="newsletter-fine">To subscribe, visit <a href="https://buttondown.com/tevisengineering" target="_blank" rel="noopener noreferrer">buttondown.email</a> directly.</p></noscript>
-        </form>
-        <p class="newsletter-fine">
-          Powered by <a href="https://buttondown.com/refer/tevisengineering" target="_blank" rel="noopener noreferrer">Buttondown</a>.
-          Read our <a href="privacy_policy.html" rel="noopener">privacy policy</a>.
-        </p>
-      </div>
-    </section>
-
-  </main>
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/tevisengineering"
+        method="post"
+        target="popupwindow"
+        class="newsletter-form"
+        id="newsletterForm"
+      >
+        <input type="hidden" value="1" name="embed">
+        <label for="newsletterEmail" class="sr-only">Email address</label>
+        <input type="email" id="newsletterEmail" name="email" placeholder="your@email.com" required autocomplete="email" class="newsletter-input">
+        <button type="submit" class="newsletter-btn">Subscribe</button>
+        <noscript><p style="margin-top:0.75rem;font-size:0.85rem;">To subscribe, visit <a href="https://buttondown.com/tevisengineering" target="_blank" rel="noopener noreferrer">buttondown.email</a> directly.</p></noscript>
+      </form>
+      <p class="newsletter-fine">
+        Powered by <a href="https://buttondown.com/refer/tevisengineering" target="_blank" rel="noopener noreferrer">Buttondown</a>.
+        Read our <a href="privacy_policy.html" rel="noopener">privacy policy</a>.
+      </p>
+    </div>
+  </section>
 
   <!-- ===== FOOTER ===== -->
   <footer class="tfoot">
@@ -1095,6 +491,7 @@
         <a href="make_ticket.html">Make a Ticket</a>
         <a href="pay_invoice.html">Pay Invoice</a>
         <a href="assessment.html">IT Assessment</a>
+        <a href="office-setup.html">Plan an Office Setup</a>
         <a href="how_support_works.html">How Support Works</a>
       </div>
     </div>
@@ -1111,6 +508,7 @@
       </div>
     </div>
   </footer>
+
   <script>
     (function() {
       var wrap = document.getElementById('navWrap');
@@ -1128,183 +526,13 @@
       document.addEventListener('click', function(e) { if (!wrap.contains(e.target)) setOpen(false); });
       document.addEventListener('keydown', function(e) { if (e.key === 'Escape') setOpen(false); });
       mega.querySelectorAll('a').forEach(function(a) { a.addEventListener('click', function() { setOpen(false); }); });
-      // ---- Plan sizer -------------------------------------------------
-      // Client-side only. Same four drivers we use on a real intake:
-      // people, locations, equipment behind them, services to keep current.
-      // Deliberately an estimate, not a quote -- the page says so.
-      var sizer = document.getElementById('hsSizer');
-      if (sizer) {
-        var elUsers = document.getElementById('hsUsers');
-        var elSites = document.getElementById('hsSites');
-        var elServers = document.getElementById('hsServers');
-        var outUsers = document.getElementById('hsUsersOut');
-        var outSites = document.getElementById('hsSitesOut');
-        var outServers = document.getElementById('hsServersOut');
-        var outHours = document.getElementById('hsHours');
-        var outBand = document.getElementById('hsBand');
-        var outPlan = document.getElementById('hsPlan');
-        var outWhy = document.getElementById('hsWhy');
-        var outBreak = document.getElementById('hsBreak');
-
-        var BASE = 2.0;          // account admin, reporting, staying current
-        var PER_USER = 0.30;     // help desk load per person supported
-        var PER_SITE = 2.0;      // each location past the first
-        var PER_SERVER = 1.5;    // servers, NAS, network closets
-
-        function fmt(n) { return (Math.round(n * 10) / 10).toFixed(1); }
-
-        function row(label, hours) {
-          var li = document.createElement('li');
-          var s = document.createElement('span');
-          s.textContent = label;
-          var b = document.createElement('b');
-          b.textContent = fmt(hours) + ' hrs';
-          li.appendChild(s);
-          li.appendChild(b);
-          return li;
-        }
-
-        var lastResult = null;
-
-        // Plain-text version for the contact form's message box, so the estimate
-        // arrives with the enquiry instead of only in the Telegram alert.
-        function summary(d) {
-          var t = 'Plan sizer estimate: ' + d.hours + ' hrs/mo (' + d.plan + ').\n' +
-                  'People: ' + d.users + ' | Locations: ' + d.sites +
-                  ' | Servers and closets: ' + d.servers + ' | ' + d.posture + '.\n';
-          t += d.services.length
-            ? 'Services to maintain: ' + d.services.join(', ') + '.'
-            : 'No services selected.';
-          return t;
-        }
-
-        function recalc() {
-          var users = parseInt(elUsers.value, 10);
-          var sites = parseInt(elSites.value, 10);
-          var servers = parseInt(elServers.value, 10);
-          var posture = 1;
-          var pick = sizer.querySelector('input[name="hsPosture"]:checked');
-          if (pick) { posture = parseFloat(pick.value); }
-
-          var svc = 0;
-          var svcCount = 0;
-          var labels = [];
-          sizer.querySelectorAll('.hs-svc').forEach(function (c) {
-            if (!c.checked) return;
-            svc += parseFloat(c.value);
-            svcCount++;
-            var lbl = c.nextElementSibling;
-            if (lbl) { labels.push(lbl.textContent.trim()); }
-          });
-
-          outUsers.textContent = users >= 75 ? '75+' : String(users);
-          outSites.textContent = sites >= 6 ? '6+' : String(sites);
-          outServers.textContent = servers >= 10 ? '10+' : String(servers);
-
-          var userH = users * PER_USER;
-          var siteH = (sites - 1) * PER_SITE;
-          var svrH = servers * PER_SERVER;
-          var sub = BASE + userH + siteH + svrH + svc;
-          var total = sub * posture;
-          var uplift = total - sub;
-
-          var shown = Math.max(1, Math.round(total));
-          outHours.textContent = '';
-          outHours.appendChild(document.createTextNode(shown + ' '));
-          var small = document.createElement('small');
-          small.textContent = 'hrs / mo';
-          outHours.appendChild(small);
-
-          var lo = Math.max(1, Math.round(total * 0.78));
-          var hi = Math.round(total * 1.25);
-          outBand.textContent = 'Typical range ' + lo + ' to ' + hi + ' hours depending on the month.';
-
-          var plan, why;
-          if (total < 6) {
-            plan = 'Per ticket, hourly';
-            why = 'At this size a standing block is not worth committing to. Work with us on demand at $80 an hour, and revisit it if your ticket volume climbs.';
-          } else if (total < 12) {
-            plan = 'Small standing block';
-            why = 'A committed block starts paying for itself here. Enough recurring load to justify a reserved service window, well under the 24-hour monthly ceiling.';
-          } else if (total <= 24) {
-            plan = 'Monthly Partnership';
-            why = 'This is the shape the monthly plan was built for: a standing block up to 24 hours, priority scheduling, and proactive maintenance that actually gets done.';
-          } else {
-            plan = 'Weekly cadence or a custom block';
-            why = 'Past 24 hours a month you are into a reserved weekly day rather than a monthly block. That gets quoted directly, usually as a weekly sprint cadence plus project work.';
-          }
-          outPlan.textContent = plan;
-          outWhy.textContent = why;
-
-          outBreak.textContent = '';
-          outBreak.appendChild(row('Baseline account and admin time', BASE));
-          outBreak.appendChild(row(users + (users === 1 ? ' person supported' : ' people supported'), userH));
-          if (siteH > 0) {
-            outBreak.appendChild(row((sites - 1) + (sites === 2 ? ' extra location' : ' extra locations'), siteH));
-          }
-          if (svrH > 0) {
-            outBreak.appendChild(row(servers + (servers === 1 ? ' server or closet' : ' servers and closets'), svrH));
-          }
-          if (svc > 0) {
-            outBreak.appendChild(row(svcCount + (svcCount === 1 ? ' service maintained' : ' services maintained'), svc));
-          }
-          if (uplift > 0.05) {
-            outBreak.appendChild(row('Proactive uplift', uplift));
-          }
-
-          lastResult = {
-            users: users, sites: sites, servers: servers,
-            services: labels, posture: posture === 1 ? 'reactive' : 'proactive',
-            hours: shown, plan: plan
-          };
-        }
-
-        // Carry the sizing to the quote form, and send Tyler a copy.
-        //
-        // The copy matters because most people who size a plan never finish the
-        // contact form; without this the interest leaves no trace at all. The
-        // request sends only the raw inputs -- the Worker revalidates and
-        // recomputes them before it pages anyone, so the alert cannot be spoofed
-        // from here or from anywhere else.
-        //
-        // keepalive:true is load-bearing: the click navigates immediately, and a
-        // normal fetch would be cancelled by the page unload. Nothing waits on
-        // the response and nothing is shown if it fails -- this is our bookkeeping,
-        // not the visitor's deliverable, and it must never delay their click.
-        var quoteBtn = document.getElementById('hsQuote');
-        if (quoteBtn) {
-          quoteBtn.addEventListener('click', function () {
-            var d = lastResult;
-            if (!d) return;
-            try {
-              fetch('/portal-api/public/sizer', {
-                method: 'POST',
-                headers: { 'content-type': 'application/json' },
-                body: JSON.stringify({
-                  users: d.users, sites: d.sites, servers: d.servers,
-                  services: d.services, posture: d.posture
-                }),
-                keepalive: true
-              }).catch(function () {});
-            } catch (err) { /* never block the navigation */ }
-            quoteBtn.setAttribute('href', 'contact.html?sizer=' + encodeURIComponent(summary(d)));
-          });
-        }
-
-        sizer.addEventListener('input', recalc);
-        sizer.addEventListener('change', recalc);
-        sizer.addEventListener('submit', function (e) { e.preventDefault(); });
-        recalc();
-      }
-
-      // Newsletter popup
-      var form = document.getElementById('newsletterForm');
-      if (form) {
-        form.addEventListener('submit', function() {
-          window.open('https://buttondown.com/tevisengineering', 'popupwindow', 'scrollbars=yes,width=800,height=600');
-        });
-      }
     })();
+    var form = document.getElementById('newsletterForm');
+    if (form) {
+      form.addEventListener('submit', function() {
+        window.open('https://buttondown.com/tevisengineering', 'popupwindow', 'scrollbars=yes,width=800,height=600');
+      });
+    }
   </script>
 
 <script src="assets/js/tes-analytics.js" defer></script>
