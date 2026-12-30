@@ -125,6 +125,28 @@ MODELS.tire = { name: 'Tire', height: 0.9, c: () => 0, d(x, y, z) {
   const q = hypot(x, z), a = Math.atan2(z, x), h = abs(y - 0.45); const tread = cos(16 * a + (y > 0.45 ? 1.6 : 0) + h * 5) > 0.45 ? 0.09 : 0;
   return max(q - 1.08 + tread * (h < 0.36 ? 1 : 0.4) + h * h * 0.35, 0.56 - q); } };
 
+// The premium samples: a vented housing, a pipe clamp, a drone frame and a clamping knob.
+MODELS.housing = { name: 'Housing', height: 0.86, c: () => 0, d(x, y, z) {
+  const ax = abs(x), az = abs(z);
+  let d = max(box(x, y, z, 0, 0.5, 0, 1.05, 0.56, 0.72, 0.12), -box(x, y, z, 0, 0.68, 0, 0.95, 0.6, 0.62, 0.06));
+  d = min(d, hypot(ax - 0.86, az - 0.53) - 0.13); d = max(d, y > 0.4 ? 0.06 - hypot(ax - 0.86, az - 0.53) : -1);
+  for (const q of [-0.48, -0.24, 0, 0.24, 0.48]) d = max(d, -max(abs(x - q) - 0.055, abs(y - 0.46) - 0.2, 0.3 - z));
+  return max(d, -y); } };
+MODELS.clamp = { name: 'Pipe clamp', height: 0.86, c: () => 0, d(x, y, z) {
+  const q = hypot(x, y - 0.12), ax = abs(x);
+  let d = min(max(q - 0.74, abs(z) - 0.42), box(x, y, z, 0, 0.09, 0, 1.18, 0.1, 0.42, 0.05));
+  for (const k of [-0.3, 0.3]) d = min(d, max(abs(z - k) - 0.05, y - 0.62 + (ax - 0.6) * 1.05, ax - 1.1));
+  return max(d, 0.52 - q, 0.11 - hypot(ax - 0.94, z), -y); } };
+MODELS.frame = { name: 'Drone frame', height: 0.34, c: () => 0, d(x, y, z) {
+  const ax = abs(x), az = abs(z), u = (ax + az) * 0.7071, v = (ax - az) * 0.7071, m = hypot(ax - 0.86, az - 0.86);
+  let d = min(box(x, y, z, 0, 0.1, 0, 0.36, 0.12, 0.5, 0.08), max(abs(v) - 0.1, u - 1.12, y - 0.18), m - 0.27);
+  d = max(d, 0.13 - m, -max(abs(v) - 0.035, abs(u - 0.78) - 0.16), 0.05 - hypot(ax - 0.24, az - 0.36));
+  return max(d, 0.16 - hypot(x, z * 0.7), y > 0.22 ? 0.2 - m : -1, -y); } };
+MODELS.knob = { name: 'Clamping knob', height: 1.05, c: () => 0, d(x, y, z) {
+  const q = hypot(x, z), a = Math.atan2(z, x);
+  const top = q - (0.86 + 0.13 * cos(6 * a)) + 0.5 * Math.pow(clamp((y - 0.75) / 0.3), 2) * 0.4 + 0.3 * clamp((0.5 - y) / 0.15);
+  return max(min(y > 0.36 ? top * 0.8 : 1, q - 0.46), y > 0.7 ? 0.3 - q : 0.13 - q); } };
+
 // The worn-out original beside its replacement: the same gear with a bite out of it.
 MODELS.worn = { name: 'Worn gear', height: 0.8, c: () => 0, d(x, y, z) { return max(MODELS.gear.d(x, y, z), 0.5 + 0.05 * sin(y * 23 + z * 9) - hypot(x - 0.62, z - 0.85), 0.16 - hypot(x + 0.95, z - 0.2)); } };
 
