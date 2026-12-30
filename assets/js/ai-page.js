@@ -20,6 +20,17 @@ all('[data-wish]').forEach((b) => b.addEventListener('click', () => {
   $('get-started').scrollIntoView({ behavior: still ? 'auto' : 'smooth' }); wish.focus({ preventScroll: true });
 }));
 
+/** The spam check for the emailed copy is a big download, so it waits until someone is near the form or uses it. */
+let checking = false;
+function loadCheck() {
+  if (checking) return; checking = true;
+  const s = document.createElement('script'); s.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js'; s.async = true;
+  s.onerror = () => { s.remove(); checking = false; };   // the next focus in the form tries again
+  document.head.appendChild(s);
+}
+new IntersectionObserver((e, o) => { if (e.some((x) => x.isIntersecting)) { o.disconnect(); loadCheck(); } }, { rootMargin: '1200px 0px' }).observe(form);
+form.addEventListener('focusin', loadCheck);
+
 // ---- the pause button: the scene, and the scanner's first pass
 const pause = $('epPause'); let halted = false, scene = null;
 pause.addEventListener('click', () => {

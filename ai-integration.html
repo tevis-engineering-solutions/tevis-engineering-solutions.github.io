@@ -711,7 +711,7 @@
       <div class="req-success" id="reqSuccess" tabindex="-1" hidden>
         <strong>Thanks, your idea is in.</strong> We will reply within one business day. For anything urgent, call <a href="tel:+12163028486">(216)&nbsp;302&#8209;8486</a>.
       </div>
-      <form id="reqForm" class="req-form" action="https://formspree.io/f/maqvanal" method="POST" data-send-once data-sent-show="#reqSuccess">
+      <form id="reqForm" class="req-form" action="https://formspree.io/f/maqvanal" method="POST" data-send-once data-sent-show="#reqSuccess" data-ack="ai">
         <input type="hidden" name="_subject" value="AI Integration &mdash; Consult Request">
         <input type="hidden" name="_next" value="https://tevisengineering.com/ai-integration.html?requested=1#get-started">
         <input type="hidden" name="product" value="AI Integration">
@@ -756,12 +756,13 @@
           <label for="aiCompany">Company</label>
           <input id="aiCompany" type="text" name="company" autocomplete="organization">
         </div>
+        <div class="cf-turnstile full" data-sitekey="0x4AAAAAAEfjPSABvMOUzIl3" data-theme="dark" data-size="flexible"></div>
         <button type="submit" class="btn btn-primary">Send My Idea</button>
       </form>
       <p class="ex-start-alt">Prefer to talk first? <a href="book.html">Book a free call</a> or call <a href="tel:+12163028486">(216)&nbsp;302&#8209;8486</a>.</p>
     </section>
   </main>
-  <script type="module" src="assets/js/ai-page.js?v=1"></script>
+  <script type="module" src="assets/js/ai-page.js?v=2"></script>
 
 
   <!-- NEWSLETTER SIGNUP -->
@@ -866,6 +867,7 @@
     }
   </script>
 
+<script src="assets/js/form-ack.js" defer></script>
 <script src="assets/js/form-once.js" defer></script>
 <script src="assets/js/tes-analytics.js" defer></script>
 </body>
