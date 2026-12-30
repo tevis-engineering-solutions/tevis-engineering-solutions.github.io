@@ -51,14 +51,10 @@
       background: radial-gradient(circle at top, #172b1c 0%, #0d1710 45%, #060e08 100%);
       line-height: 1.65;
     }
-    .container { width: min(1120px, 92%); margin: 0 auto; }
-    .eyebrow { display:inline-flex; align-items:center; gap:0.4rem; border:1px solid rgba(74,172,101,0.45); border-radius:999px; padding:0.32rem 0.8rem; font-size:0.8rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; color:#cdeed6; background:rgba(74,172,101,0.12); margin-bottom:0.9rem; }
     h1 { font-family:"Montserrat",sans-serif; text-transform:uppercase; letter-spacing:0.02em; font-size:clamp(2rem,6vw,3.15rem); line-height:1.12; margin-bottom:0.9rem; }
-    h1 .grad { background:linear-gradient(90deg,#4aac65,#c89830); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent; }
     .cta-row { margin-top:1.4rem; display:flex; gap:0.8rem; flex-wrap:wrap; }
     .btn { text-decoration:none; border-radius:999px; padding:0.78rem 1.2rem; font-weight:700; border:1px solid transparent; font-size:0.9rem; font-family:"Montserrat",sans-serif; text-transform:uppercase; letter-spacing:0.03em; }
     .btn-primary { background:linear-gradient(135deg,#c89830,#e0b840); color:#0d1710; box-shadow:0 10px 20px rgba(200,152,48,0.25); }
-    .btn-secondary { border-color:rgba(74,172,101,0.4); background:rgba(74,172,101,0.1); color:#cdeed6; }
     .section { margin-top:1.25rem; background:rgba(20,32,25,0.74); border:1px solid var(--line); border-radius:16px; padding:1.5rem; }
     .section h2 { font-family:"Montserrat",sans-serif; text-transform:uppercase; letter-spacing:0.03em; font-size:1.3rem; margin-bottom:0.75rem; color:#f1f7f1; }
     .section p { color:var(--muted); margin-bottom:0.7rem; }
@@ -101,23 +97,8 @@
     @media (max-width:560px) { .req-form { grid-template-columns:1fr; } .req-form button { width:100%; min-width:0; } }
     .cta-band .cta-row { justify-content:center; }
     /* ===== Engineering page (ex-) ===== */
-    .ex-hero { display:grid; grid-template-columns:1fr 1.05fr; gap:2.5rem; align-items:center; padding:2.6rem 0 2.4rem; }
-    .ex-lede { font-size:1.2rem; color:#cfe0d2; max-width:30rem; line-height:1.55; }
-    .ex-hero-art { position:relative; }
-    .ex-hero-art::before { content:""; position:absolute; inset:8% 6%; background:radial-gradient(closest-side, rgba(200,152,48,0.22), transparent); filter:blur(20px); z-index:-1; }
 
     /* card visuals */
-    .frm { fill:#2a3a2f; } .bed { fill:#1d3b28; stroke:#4aac65; stroke-width:1.5; }
-    .gantry { fill:#36493c; } .hotend { fill:#2b362f; stroke:#c89830; stroke-width:1.5; } .nozzle { fill:#c89830; }
-    .hot { fill:#ffd36e; filter:drop-shadow(0 0 6px #ffb52e); }
-    .spool-out { fill:#16241b; stroke:#4aac65; stroke-width:2; }
-    .spool-fil { fill:none; stroke:#d9ab3a; stroke-width:9; }
-    .spool-hub { fill:#0b150e; stroke:#4aac65; stroke-width:1.5; }
-    .spool-spoke { stroke:#0b150e; stroke-width:2.5; stroke-linecap:round; }
-    .fil { fill:none; stroke:#e0b840; stroke-width:1.6; }
-    .feeder { fill:#2b362f; stroke:#c89830; stroke-width:1.5; } .feeder-gear { fill:#0b150e; stroke:#8aa48d; stroke-width:1.5; }
-    .tube { fill:none; stroke:#cfd8d1; stroke-opacity:0.5; stroke-width:3; stroke-linecap:round; }
-    .layer-glow { filter:drop-shadow(0 0 4px #ffcf6b); mix-blend-mode:screen; }
 
     /* live, pinned mode */
 
@@ -125,10 +106,8 @@
     .ex-guides a { color:var(--green); font-weight:600; text-decoration:none; }
     .ex-guides a:hover { text-decoration:underline; }
     @media (max-width:960px) {
-      .ex-hero { grid-template-columns:1fr; gap:1.8rem; }
     }
     @media (max-width:640px) {
-      .ex-lede { font-size:1.08rem; }
     }
     .breadcrumbs { padding:1.25rem 0 0; font-size:0.82rem; color:var(--muted); }
     .breadcrumbs a { color:var(--muted); text-decoration:none; }
@@ -205,52 +184,13 @@
     @media (max-width:780px) { .tfoot-grid { grid-template-columns:1fr 1fr; } }
     @media (max-width:480px) { .tfoot-grid { grid-template-columns:1fr; } }
     /* Replacement parts page */
-    .rp-sec { margin-top:2.6rem; }
-    .rp-sec a:not(.btn) { color:var(--green); }
-    .rp-sec > h2 { font-family:"Montserrat",sans-serif; text-transform:uppercase; letter-spacing:0.03em; font-size:1.45rem; color:#fff; margin:0 0 0.4rem; text-wrap:balance; }
-    .rp-sec .rp-sub { color:var(--muted); margin:0 0 1.2rem; max-width:680px; }
-    .rp-steps { list-style:none; padding:0; margin:0; display:grid; grid-template-columns:repeat(4,1fr); gap:0.9rem; counter-reset:rp; }
-    .rp-steps li { position:relative; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:2.6rem 1rem 1.1rem; counter-increment:rp; }
-    .rp-steps li::before { content:counter(rp,decimal-leading-zero); position:absolute; top:0.85rem; left:1rem; font:800 0.8rem "Montserrat",sans-serif; letter-spacing:0.12em; color:var(--gold); }
-    .rp-steps li::after { content:""; position:absolute; top:1.35rem; left:3rem; right:1rem; height:1px; background:linear-gradient(90deg,rgba(200,152,48,0.5),transparent); }
-    .rp-steps h3 { font:700 1rem "Montserrat",sans-serif; color:#fff; margin:0 0 0.3rem; }
-    .rp-steps p { margin:0; color:var(--muted); font-size:0.92rem; line-height:1.5; }
-    .rp-prices { display:grid; grid-template-columns:repeat(3,1fr); gap:0.9rem; }
-    .rp-price { border:1px solid var(--line); border-radius:14px; background:var(--card); padding:1.1rem; display:flex; flex-direction:column; gap:0.35rem; }
-    .rp-price h3 { font:700 1rem "Montserrat",sans-serif; color:#fff; margin:0; }
-    .rp-price .amt { font:800 1.35rem "Montserrat",sans-serif; color:var(--gold); font-variant-numeric:tabular-nums; }
-    .rp-price .amt small { font:600 0.8rem Inter,sans-serif; color:var(--muted); }
-    .rp-price p { margin:0; color:var(--muted); font-size:0.9rem; line-height:1.5; }
-    .rp-note { color:var(--muted); font-size:0.9rem; margin:0.9rem 0 0; }
-    .rp-bring { display:grid; grid-template-columns:repeat(2,1fr); gap:0.5rem 1.4rem; list-style:none; padding:0; margin:0; }
-    .rp-bring li { display:flex; gap:0.6rem; align-items:flex-start; color:var(--text); font-size:0.95rem; line-height:1.5; padding:0.35rem 0; }
-    .rp-bring li i { color:var(--green); margin-top:0.25rem; }
-    .rp-honest { margin-top:1.1rem; padding:0.9rem 1.1rem; border-left:3px solid var(--gold); background:rgba(200,152,48,0.06); border-radius:0 10px 10px 0; color:var(--text); font-size:0.95rem; }
-    .ex-hero-art .rp-hero-viz { border-radius:16px; overflow:hidden; border:1px solid #1f3427; background-color:#0b150e; background-image:radial-gradient(120% 90% at 50% 0%, rgba(74,172,101,0.14), transparent 60%), linear-gradient(rgba(74,172,101,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(74,172,101,0.07) 1px, transparent 1px); background-size:auto,18px 18px,18px 18px; box-shadow:0 30px 60px rgba(0,0,0,0.45); }
-    .ex-hero-art .rp-hero-viz svg { display:block; width:100%; height:auto; }
     @media (max-width:900px) { .rp-prices { grid-template-columns:1fr 1fr; } .rp-steps { grid-template-columns:1fr 1fr; } }
     @media (max-width:560px) { .rp-prices, .rp-steps, .rp-bring { grid-template-columns:1fr; } }
     /* 3D printing page */
-    .tp-specs { width:100%; border-collapse:separate; border-spacing:0; border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--card); }
-    .tp-specs th, .tp-specs td { text-align:left; vertical-align:top; padding:0.8rem 1.1rem; border-bottom:1px solid var(--line); font-size:0.98rem; }
-    .tp-specs tr:last-child th, .tp-specs tr:last-child td { border-bottom:0; }
-    .tp-specs th { width:13rem; font:700 0.9rem "Montserrat",sans-serif; color:#fff; background:rgba(74,172,101,0.07); }
-    .tp-specs td { color:#cfe0d2; }
-    .tp-mats { display:grid; grid-template-columns:repeat(3,1fr); gap:0.9rem; }
-    .tp-mat { border:1px solid var(--line); border-radius:14px; background:var(--card); padding:1.1rem; }
-    .tp-mat h3 { font:800 1.1rem "Montserrat",sans-serif; letter-spacing:0.06em; color:var(--gold); margin:0 0 0.5rem; }
-    .tp-mat p { color:#bcd0bf; font-size:0.94rem; line-height:1.55; margin:0 0 0.6rem; }
-    .tp-mat p:last-child { margin:0; }
-    .tp-mat b { display:block; font:700 0.72rem "Montserrat",sans-serif; text-transform:uppercase; letter-spacing:0.08em; color:#fff; }
-    .rp-steps.tp-steps { grid-template-columns:repeat(5,1fr); }
-    .tp-ai { border:1px solid rgba(200,152,48,0.35); border-radius:16px; padding:1.5rem; background:linear-gradient(180deg,rgba(200,152,48,0.07),transparent 70%), var(--card); }
-    .tp-ai > p { color:#cfe0d2; max-width:760px; }
-    .rp-bring.tp-one { grid-template-columns:1fr; margin-top:0.8rem; }
-    .rp-price .amt.tp-word { font-size:1.1rem; }
     .tp-photos { display:grid; grid-template-columns:repeat(3,1fr); gap:0.9rem; }
     .tp-photos img { width:100%; height:auto; display:block; border-radius:12px; }
     .tp-photos figcaption { color:var(--muted); font-size:0.88rem; margin-top:0.4rem; }
-    #quote, .rp-sec, #faq { scroll-margin-top:84px; }
+    #quote, #faq { scroll-margin-top:84px; }
     .req-form[hidden] { display:none; }
     .tp-field { min-width:0; }
     .req-form label span, .req-form .ex-opts legend { letter-spacing:0.04em; }
@@ -287,8 +227,130 @@
     .tp-problem { border:1px solid #e2735a; border-radius:12px; background:rgba(226,115,90,0.12); color:#ffd9cf; padding:0.9rem 1rem; font-size:0.95rem; }
     .req-form button[disabled] { opacity:0.6; cursor:default; }
     .req-form input[type="date"] { color-scheme:dark; }
-    @media (max-width:900px) { .tp-mats, .tp-photos { grid-template-columns:1fr; } .rp-steps.tp-steps { grid-template-columns:1fr 1fr; } }
-    @media (max-width:560px) { .rp-steps.tp-steps { grid-template-columns:1fr; } .tp-specs, .tp-specs tbody, .tp-specs tr, .tp-specs th, .tp-specs td { display:block; width:auto; } .tp-specs th { border-bottom:0; padding:0.6rem 0.9rem 0.1rem; background:none; color:var(--gold); font-size:0.8rem; } .tp-specs td { padding:0.1rem 0.9rem 0.6rem; } .req-form .tp-x { width:44px; min-width:44px; } .tp-ai { padding:1.1rem; } }
+    @media (max-width:900px) { .tp-photos { grid-template-columns:1fr; } }
+    /* 3D printing page. --f1 to --f4 are the four spools; the script changes them with the scene. */
+    .px { --f1:#fbf7ee; --f2:#ff3b2a; --f3:#12a5ff; --f4:#ffd400; --ink:#0d1a12; --paper:#f3efe3; overflow:clip; }
+    .px h2 { font:800 clamp(2.3rem,6vw,4.7rem)/0.98 "Montserrat",sans-serif; letter-spacing:-0.035em; text-transform:none; margin:0; text-wrap:balance; }
+    .px h3 { font:800 clamp(1.35rem,2.2vw,1.9rem)/1.08 "Montserrat",sans-serif; letter-spacing:-0.02em; margin:0; }
+    .px section, .px article { scroll-margin-top:67px; }
+    .px-wrap { width:min(1180px,90%); margin-inline:auto; }
+    .px-sub { font-size:clamp(1.05rem,1.5vw,1.25rem); color:#bcd0bf; max-width:36rem; margin-top:1rem; }
+
+    .px-hero { position:relative; min-height:min(calc(100svh - 68px),900px); display:grid; grid-template-rows:1fr auto; background:radial-gradient(60% 70% at 78% 40%,#1f4230 0%,transparent 70%),#0a130d; border-bottom:0; }
+    .px-hero::after { content:""; position:absolute; left:0; right:0; bottom:0; height:10px; background:linear-gradient(90deg,var(--f1) 25%,var(--f2) 0 50%,var(--f3) 0 75%,var(--f4) 0); }
+    .px-stage { position:absolute; inset:0; }
+    .px-stage canvas { width:100%; height:100%; display:block; opacity:0; transition:opacity .5s; }
+    .px-stage.is-live canvas { opacity:1; }
+    .px-stage::after { content:""; position:absolute; inset:0; pointer-events:none; background:linear-gradient(90deg,rgba(10,19,13,.94) 0,rgba(10,19,13,.8) 28%,rgba(10,19,13,0) 47%),linear-gradient(0deg,rgba(10,19,13,.8),transparent 26%); }
+    .px-still { display:none; position:absolute; right:4%; bottom:14%; width:52%; align-items:end; justify-content:center; }
+    .px-stage.is-still .px-still { display:flex; } .px-still img { width:50%; height:auto; }
+    .px-hero-in { position:relative; z-index:2; width:min(1280px,92%); margin-inline:auto; padding-bottom:1.5rem; display:flex; flex-direction:column; justify-content:center; pointer-events:none; }
+    .px-hero-in a { pointer-events:auto; }
+    .px-hero-in .breadcrumbs { position:absolute; top:0; }
+    .px-hero h1 { margin:3.4rem 0 0; color:#fff; text-transform:none; letter-spacing:-0.045em; line-height:.9; font-size:clamp(3.1rem,6vw,6rem); }
+    .px-say { display:block; }
+    .px-what { display:block; font-size:clamp(1.05rem,1.75vw,1.5rem); letter-spacing:-0.01em; line-height:1.25; font-weight:700; color:var(--f4); margin-top:1.3rem; }
+    .px-lede { font-size:clamp(1.05rem,1.35vw,1.2rem); line-height:1.5; color:#e4ede5; max-width:min(27rem,37vw); margin-top:.8rem; }
+    .px .btn-primary { background:var(--f4); color:#14110a; box-shadow:none; }
+    .px .btn-primary:hover { filter:brightness(1.08); }
+    .px-call { color:#fff; border-color:rgba(255,255,255,.5); }
+    .px-console { position:relative; z-index:3; width:min(1280px,92%); margin:0 auto 1.9rem; display:flex; flex-wrap:wrap; align-items:center; gap:.7rem 1.5rem; }
+    .px-console[hidden] { display:none; }
+    .px-k, .px-word label { font:700 .84rem "Montserrat",sans-serif; color:#d6e4d8; }
+    .px-ams, .px-picks, .px-word { display:flex; align-items:center; gap:.45rem; }
+    .px-ams .px-k, .px-word label { margin-right:.25rem; }
+    .px-spool { width:44px; height:44px; border-radius:50%; border:0; cursor:pointer; background:radial-gradient(circle,#0a130d 0 17%,#e9ecea 18% 27%,transparent 28%),repeating-radial-gradient(circle,rgba(0,0,0,.2) 0 1px,transparent 1px 4px),var(--c); box-shadow:0 0 0 3px #e9ecea; transition:transform .35s cubic-bezier(.2,1.6,.4,1); margin-inline:3px; }
+    .px-spool:hover { transform:rotate(60deg) scale(1.08); } .px-spool:active { transform:rotate(180deg) scale(.94); }
+    .px-picks button, .px-word button, .px-pause { min-height:44px; padding:0 .95rem; border-radius:999px; border:1.5px solid rgba(255,255,255,.4); background:rgba(10,19,13,.6); color:#fff; font:700 .9rem "Montserrat",sans-serif; cursor:pointer; }
+    .px-picks button:hover, .px-pause:hover { background:#fff; color:var(--ink); }
+    .px-word button { background:#fff; color:var(--ink); border-color:#fff; } .px-word button:hover { background:var(--f4); border-color:var(--f4); }
+    .px-word input { width:9.2rem; min-height:44px; padding:0 .9rem; border-radius:999px; border:1.5px solid rgba(255,255,255,.55); background:rgba(10,19,13,.75); color:#fff; font:700 1rem "Montserrat",sans-serif; }
+    .px-word input::placeholder { color:#a9bdac; opacity:1; }
+    .px-pause { width:44px; padding:0; margin-left:auto; }
+    .px-now { position:absolute; right:0; bottom:calc(100% + .6rem); text-align:right; color:#e4ede5; font:600 .86rem/1.5 "Inter",sans-serif; font-variant-numeric:tabular-nums; }
+    .px-now b { font-weight:700; color:#fff; } .px-now i { display:inline-block; width:.7em; height:.7em; border-radius:50%; margin-left:.45em; }
+    .px-want { flex-basis:100%; color:#fff; font-weight:600; } .px-want:empty { display:none; } .px-want a { color:var(--f4); }
+    .px a:focus-visible, .px button:focus-visible, .px summary:focus-visible, .px-word input:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+
+    .px-start { padding-top:clamp(4rem,9vw,8rem); }
+    .px-start > h2 { width:min(1180px,90%); margin:0 auto clamp(2rem,4vw,3.4rem); max-width:none; }
+    .px-mosaic { display:grid; grid-template-columns:5fr 7fr; }
+    .px-tile { position:relative; display:grid; align-content:end; min-height:clamp(30rem,46vw,40rem); padding:clamp(1.4rem,3.2vw,3rem); overflow:hidden; color:var(--ink); }
+    .px-tile > div:not(.px-morph) { position:relative; z-index:1; max-width:31rem; }
+    .px-tile p, .px-tile li { font-size:1.05rem; line-height:1.5; } .px-tile p { margin-top:.6rem; }
+    .px-tile a, .px-failed a { font-weight:800; color:inherit; text-underline-offset:.22em; text-decoration-thickness:2px; } .px-tile a { display:inline-block; padding:.5rem 0; margin-top:.4rem; }
+    .px-tile a:focus-visible { outline-color:var(--ink); }
+    .px-price { font:800 clamp(1.7rem,2.8vw,2.5rem)/1 "Montserrat",sans-serif !important; letter-spacing:-0.03em; margin-top:1rem !important; } .px-price small { font-size:.42em; letter-spacing:0; }
+    .px-tile > img { position:absolute; transition:transform .6s cubic-bezier(.2,.8,.2,1); height:auto; }
+    .px-tile:hover > img { transform:rotate(-5deg) scale(1.05); }
+    .t-file { background:#ffd400; } .t-file > img { width:min(98%,33rem); top:-9%; right:-15%; }
+    .t-ai { background:#ff5a47; grid-template-columns:minmax(0,1fr) minmax(0,.72fr); align-content:center; align-items:center; } .t-ai > img { position:relative; width:155%; max-width:none; grid-column:2; grid-row:1; margin-left:-24%; } .t-ai > div { grid-row:1; }
+    .t-ai ul { list-style:none; margin-top:.8rem; display:grid; gap:.55rem; } .px-fine { font-size:.88rem !important; }
+    .px-prompt { display:inline-block; background:#fff; border-radius:1.3rem 1.3rem 1.3rem .2rem; padding:.7rem 1.1rem; font-weight:600; margin:0 0 1.3rem !important; }
+    .t-sketch { background:var(--paper); grid-column:1; } .t-broke { background:#12a5ff; } .t-broke > img { width:min(68%,29rem); top:-7%; right:-3%; }
+    .t-sketch, .t-broke { min-height:clamp(30rem,42vw,37rem); }
+    .px-morph { position:absolute; top:3%; left:50%; width:min(92%,25rem); aspect-ratio:1; transform:translateX(-50%); }
+    .px-morph svg { position:absolute; left:19%; top:7%; width:62%; height:78%; color:#33453a; } .px-morph img { position:absolute; inset:0; width:100%; height:100%; animation:pxReveal 7s infinite cubic-bezier(.6,0,.3,1); }
+    @keyframes pxReveal { 0%,12% { clip-path:inset(100% 0 0 0); } 50%,88% { clip-path:inset(0); } 100% { clip-path:inset(0 0 100% 0); } }
+    .px-failed { width:min(1180px,90%); margin:1.6rem auto 0; font-size:1.1rem; color:#dfeadf; }
+
+    .px-how { padding:clamp(4.5rem,10vw,9rem) 0 clamp(3.5rem,7vw,6rem); }
+    .px-build { list-style:none; display:grid; grid-template-columns:repeat(5,1fr); margin-top:2.6rem; counter-reset:s; }
+    .px-build li { padding-right:1.3rem; } .px-build img { width:118%; margin-left:-9%; height:auto; display:block; border-bottom:0; }
+    .px-build h3 { padding-top:1rem; border-top:10px solid var(--b); margin-right:-1.3rem; }
+    .px-build li:nth-child(1) { --b:var(--f4); } .px-build li:nth-child(2) { --b:var(--f2); } .px-build li:nth-child(3) { --b:var(--f1); } .px-build li:nth-child(4) { --b:var(--f3); } .px-build li:nth-child(5) { --b:var(--green); }
+    .px-build p { color:#bcd0bf; margin-top:.5rem; font-size:1rem; line-height:1.5; }
+
+    .px-specs { background:var(--paper); color:var(--ink); padding:clamp(4rem,8vw,7rem) 0; }
+    .px-specs-in { display:grid; grid-template-columns:minmax(0,5fr) minmax(0,6fr); gap:clamp(2rem,5vw,5rem); align-items:center; }
+    .px-cube svg { width:100%; max-width:29rem; height:auto; display:block; margin:1.2rem 0 .4rem; } .px-cube p { font-size:1.05rem; line-height:1.55; max-width:27rem; }
+    .px .tp-specs { width:100%; border-collapse:collapse; border:0; border-radius:0; background:none; }
+    .px .tp-specs th, .px .tp-specs td { text-align:left; vertical-align:top; padding:1.05rem 0; border-bottom:2px solid rgba(13,26,18,.16); color:var(--ink); background:none; font-size:1.08rem; line-height:1.4; }
+    .px .tp-specs th { width:9.5rem; padding-right:1.2rem; font:800 1rem/1.5 "Montserrat",sans-serif; }
+
+    .px-mats { padding-top:clamp(4.5rem,9vw,8rem); }
+    .px-trio { display:grid; grid-template-columns:repeat(3,1fr); margin-top:clamp(2rem,4vw,3.2rem); color:var(--ink); }
+    .px-mat { padding:clamp(1.5rem,3vw,2.8rem); } .px-mat p { font-size:1.05rem; line-height:1.5; margin-top:.9rem; } .px-mat b { display:block; font:800 .95rem "Montserrat",sans-serif; }
+    .px-mat h3 { font-size:clamp(3rem,6.4vw,5.6rem); letter-spacing:-0.06em; line-height:.9; } .px .px-one { font:800 1.3rem/1.2 "Montserrat",sans-serif; letter-spacing:-0.02em; margin-top:.5rem; }
+    .m-pla { background:#ff5a47; } .m-petg { background:#ffd400; } .m-tpu { background:#12a5ff; }
+    .px-block { height:13rem; display:flex; flex-direction:column-reverse; margin-bottom:1.6rem; border-bottom:6px solid var(--ink); }
+    .px-block i { display:block; height:1.25rem; width:9.5rem; margin:-1px auto 0; border-radius:.62rem; background:linear-gradient(180deg,#fff,#e9e5d8 55%,#bcb7a6); transform-origin:50% 100%; }
+    .m-petg i { animation:pxTough 2.6s infinite cubic-bezier(.3,1.7,.5,1); } .m-tpu .px-block i { animation:none; } .m-tpu .px-block { transform-origin:50% 100%; }
+    .m-petg i:nth-child(2) { --n:1; } .m-petg i:nth-child(3) { --n:2; } .m-petg i:nth-child(4) { --n:3; } .m-petg i:nth-child(5) { --n:4; } .m-petg i:nth-child(6) { --n:5; } .m-petg i:nth-child(7) { --n:6; } .m-petg i:nth-child(8) { --n:7; }
+    @keyframes pxTough { 0%,58%,100% { transform:none; } 66% { transform:translateX(calc(var(--n,0) * .36rem)); } 76% { transform:translateX(calc(var(--n,0) * -.14rem)); } 86% { transform:none; } }
+    .m-tpu i { animation:pxSquishy 1.9s infinite cubic-bezier(.35,0,.25,1) !important; } .m-tpu i:nth-child(n+3):nth-child(-n+6) { --q:1.42; }
+    @keyframes pxSquishy { 0%,46%,100% { height:1.25rem; transform:none; } 20% { height:.62rem; transform:scaleX(var(--q,1.22)); } 58% { height:1.36rem; transform:scaleX(.95); } 72% { height:1.22rem; transform:scaleX(1.02); } }
+    .px-honest { padding:clamp(2rem,4vw,3.2rem) 0 0; font-size:clamp(1.05rem,1.6vw,1.3rem); line-height:1.5; color:#dfeadf; } .px-honest strong { color:#fff; }
+
+    .px-photo { padding-top:clamp(4rem,8vw,7rem); }
+    .px-faq { padding:clamp(4.5rem,9vw,8rem) 0; }
+    .px .faq { margin-top:2rem; } .px .faq details { border:0; border-top:2px solid var(--line); border-radius:0; background:none; margin:0; } .px .faq details:last-child { border-bottom:2px solid var(--line); }
+    .px .faq summary { padding:1.15rem 0; font-size:clamp(1.05rem,1.8vw,1.35rem); letter-spacing:-0.01em; color:#fff; } .px .faq details[open] summary { border-bottom:0; } .px .faq summary::after { color:var(--f4); font-size:1.7rem; line-height:1; }
+    .px .faq .faq-a { padding:0 3rem 1.4rem 0; max-width:46rem; font-size:1.05rem; color:#cfe0d2; }
+
+    .px #quote { margin:0; border:0; border-radius:0; padding:clamp(4rem,8vw,7rem) 5%; background:radial-gradient(70% 60% at 50% 0,#245238,transparent 75%),#0a130d; border-top:10px solid var(--f4); }
+    .px #quote .tp-drop { border:0; background:repeating-linear-gradient(90deg,rgba(40,22,0,.16) 0 1px,transparent 1px 2.2rem),repeating-linear-gradient(0deg,rgba(40,22,0,.16) 0 1px,transparent 1px 2.2rem),linear-gradient(160deg,#e9b44c,#b98028); box-shadow:0 9px 0 #20262a; }
+    .px #quote .tp-drop-t { color:#1d1204; font-size:1.15rem; font-weight:600; padding:2.9rem 1rem; } .px #quote .tp-drop-t i { color:#1d1204; font-size:1.5rem; }
+    .px #quote .tp-drop:hover, .px #quote .tp-drop.is-over { filter:brightness(1.1); } .px #quote .tp-drop:focus-within { box-shadow:0 9px 0 #20262a,0 0 0 4px #fff; } .px #quote .tp-drop.is-bad { box-shadow:0 9px 0 #20262a,0 0 0 4px #e2735a; } .px #quote #pqFilesHint { margin-top:1.1rem; }
+
+    @media (max-width:1100px) { .px-now { display:none; } }
+    @media (max-width:1023px) {
+      .px-hero { display:block; min-height:0; padding-bottom:1.4rem; }
+      .px-hero-in { padding:0; } .px-hero-in .breadcrumbs { position:static; } .px-hero h1 { margin-top:1.1rem; font-size:clamp(2.5rem,13.4vw,5.6rem); }
+      .px-stage { position:relative; inset:auto; height:min(104vw,30rem); } .px-stage::after { display:none; } .px-still { width:92%; bottom:4%; }
+      .px-hero { display:flex; flex-direction:column; } .px-hero-in { order:0; } .px-stage { order:1; margin-top:.6rem; } .px-console { order:2; gap:.8rem; }
+      .px-console > * { flex-wrap:wrap; } .px-word input { flex:1 1 8rem; } .px-word { flex:1 1 100%; } .px-word label, .px-ams .px-k { flex-basis:100%; } .px-pause { margin-left:0; } .px-picks { flex:1; }
+      .px-lede { max-width:34rem; }
+    }
+    @media (max-width:860px) {
+      .px-mosaic, .px-trio, .px-specs-in { grid-template-columns:minmax(0,1fr); }
+      .px-tile { min-height:0; padding-top:80vw; } .t-sketch { grid-column:auto; } .t-file > img { width:88%; top:-3%; right:-8%; } .t-broke > img { width:78%; top:-2%; right:4%; } .px-morph { width:72vw; top:1%; }
+      .t-ai { grid-template-columns:minmax(0,1fr); padding-top:1.6rem; } .t-ai > img { width:84%; grid-column:1; grid-row:1; margin:0 auto -8%; } .t-ai > div { grid-row:2; }
+      .px-build { grid-template-columns:1fr; gap:0; margin-top:1.5rem; } .px-build li { display:grid; grid-template-columns:7.5rem 1fr; column-gap:1.2rem; align-items:center; padding:.6rem 0; border-top:8px solid var(--b); } .px-build img { width:100%; margin:0; grid-row:1 / 3; } .px-build h3 { border:0; margin:0; padding:0; align-self:end; } .px-build p { align-self:start; }
+      .px-mat { display:grid; grid-template-columns:1fr; } .px-block { height:11.5rem; }
+    }
+    @media (max-width:560px) { .px-hero .cta-row { flex-wrap:nowrap; gap:.6rem; } .px-hero .cta-row .btn { flex:1 1 auto; width:auto; min-width:0; padding-inline:.7rem; font-size:.78rem; white-space:nowrap; } .px .tp-specs th, .px .tp-specs td { display:block; width:auto; } .px .tp-specs th { padding:1rem 0 0; border:0; width:auto; } .px .tp-specs td { padding:.1rem 0 1rem; } .px .faq .faq-a { padding-right:0; } .px-picks button { padding:0 .8rem; } }
+    @media (prefers-reduced-motion: reduce) { .px *, .px *::before { animation:none !important; transition:none !important; } .px-morph img { clip-path:inset(0 0 0 50%); } }
   </style>
   <script type="application/ld+json">
 {
@@ -297,7 +359,7 @@
   "@id": "https://tevisengineering.com/3d-printing-cleveland.html#service",
   "name": "3D Printing Service in Cleveland, Ohio",
   "serviceType": "3D Printing",
-  "description": "FDM 3D printing from a customer's STL, 3MF or STEP file on a Bambu Lab X1E, with a 256 x 256 x 256 mm build volume. Materials: PLA, PETG and TPU. Short runs of 5 to 25 quoted on request. From $40 plus material.",
+  "description": "FDM 3D printing from a customer's STL, 3MF or STEP file on a Bambu Lab X1E and a Bambu Lab P1S, with a 256 x 256 x 256 mm build volume. Materials: PLA, PETG and TPU, with multi-color prints from the AMS. Short runs of 5 to 25 quoted on request. From $40 plus material.",
   "url": "https://tevisengineering.com/3d-printing-cleveland.html",
   "provider": {
     "@type": [
@@ -449,6 +511,14 @@
     },
     {
       "@type": "Question",
+      "name": "Can you print in more than one color?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes. Both printers have an AMS that feeds four spools into one print, so a part can switch colors partway through. We do that in PLA or PETG. Tell us the colors you want on the form and the quote will confirm them."
+      }
+    },
+    {
+      "@type": "Question",
       "name": "Can you print something I designed with an AI tool?",
       "acceptedAnswer": {
         "@type": "Answer",
@@ -552,115 +622,131 @@
   </div>
 </div>
 
-  <main class="container">
-    <nav class="breadcrumbs" aria-label="Breadcrumb">
-      <a href="index.html">Home</a> &rsaquo; <a href="engineering-services-cleveland.html">Engineering Services</a> &rsaquo; <span>3D Printing</span>
-    </nav>
-
-    <section class="ex-hero">
-      <div class="ex-hero-text">
-        <span class="eyebrow"><i class="fa-solid fa-cube"></i> 3D Printing &middot; Cleveland, Ohio</span>
-        <h1>3D Printing Service in <span class="grad">Cleveland, Ohio</span></h1>
-        <p class="ex-lede">Send us your 3D file and we print the part. Tevis Engineering Solutions (TES) prints brackets, covers, enclosures, prototypes and short runs for people, shops and small businesses in Greater Cleveland. Choose pickup or shipping when you ask for a quote.</p>
+  <main class="px">
+    <section class="px-hero" id="top">
+      <div class="px-stage" id="pxStage">
+        <canvas id="pxCanvas" role="img" aria-label="Animation: a Bambu Lab X1E and a P1S print a rocket and a dinosaur side by side while the AMS units on top switch between four colors of filament"></canvas>
+        <div class="px-still" aria-hidden="true"><img src="assets/print/robot.webp" width="820" height="820" alt=""><img src="assets/print/rocket-5.webp" width="480" height="620" alt=""></div>
+      </div>
+      <div class="px-hero-in">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="index.html">Home</a> &rsaquo; <a href="engineering-services-cleveland.html">Engineering Services</a> &rsaquo; <span>3D Printing</span>
+        </nav>
+        <h1><span class="px-say">You dream it.<br>We print it.</span> <span class="px-what">3D printing service in Cleveland, Ohio</span></h1>
+        <p class="px-lede">Send a file, a sketch or the part that broke. Our Bambu Lab X1E and P1S build it up one layer at a time, switching colors as they go.</p>
         <div class="cta-row">
           <a class="btn btn-primary" href="#quote">Get a Print Quote</a>
-          <a class="btn btn-secondary" href="tel:+12163028486">Call (216) 302-8486</a>
+          <a class="btn px-call" href="tel:+12163028486">Call (216) 302-8486</a>
         </div>
       </div>
-      <div class="ex-hero-art">
-        <div class="rp-hero-viz">
-          <svg viewBox="0 0 360 270" role="img" aria-label="A 3D printer building the Cleveland skyline, Key Tower, 200 Public Square and Terminal Tower, one layer at a time">
-              <defs>
-                <linearGradient id="exPart" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#8a6620"/><stop offset="0.45" stop-color="#e0b840"/><stop offset="1" stop-color="#9c7424"/></linearGradient>
-                <pattern id="exLayers" width="8" height="4" patternUnits="userSpaceOnUse"><rect width="8" height="1" fill="#000" opacity="0.22"/></pattern>
-                <clipPath id="exBuild"><rect x="60" y="220" width="240" height="0">
-                  <animate attributeName="y" values="220;110;110" keyTimes="0;0.85;1" dur="8s" repeatCount="indefinite"/>
-                  <animate attributeName="height" values="0;110;110" keyTimes="0;0.85;1" dur="8s" repeatCount="indefinite"/>
-                </rect></clipPath>
-                <clipPath id="exVase"><path d="M104.0 219.6 L104.0 181.1 L109.8 181.1 L109.8 192.6 L115.0 192.6 L115.0 139.0 L116.8 137.6 L116.8 135.5 L118.5 133.2 L120.2 128.0 L123.1 122.2 L124.9 114.3 L126.6 122.2 L129.5 128.0 L131.3 133.2 L133.0 135.5 L133.0 137.6 L135.3 139.0 L135.3 197.0 L139.4 197.0 L139.4 185.4 L151.0 185.4 L151.0 197.0 L155.6 197.0 L155.6 156.4 L156.8 154.9 L156.8 152.9 L157.9 150.6 L157.9 148.3 L177.1 148.3 L177.1 150.6 L178.2 152.9 L178.2 154.9 L179.4 156.4 L179.4 188.9 L186.6 188.9 L186.6 196.4 L193.9 196.4 L193.9 192.6 L201.1 192.6 L201.1 156.4 L202.6 153.5 L202.6 150.6 L204.1 147.7 L204.1 141.3 L205.5 137.6 L206.7 132.6 L207.8 128.0 L208.4 126.8 L209.0 128.0 L210.1 132.6 L211.3 137.6 L212.8 141.3 L212.8 147.7 L214.2 150.6 L214.2 153.5 L215.6 156.4 L215.6 192.6 L231.0 192.6 L231.0 176.7 L233.3 173.8 L258.3 175.0 L258.3 219.6 Z"/></clipPath>
-                <linearGradient id="exGlowBand" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff2c4" stop-opacity="0"/><stop offset="0.5" stop-color="#fff2c4" stop-opacity="1"/><stop offset="1" stop-color="#ffb52e" stop-opacity="0"/></linearGradient>
-                <radialGradient id="exBedGlow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#e0b840" stop-opacity="0.45"/><stop offset="1" stop-color="#e0b840" stop-opacity="0"/></radialGradient>
-              </defs>
-              <rect x="40" y="18" width="280" height="10" rx="3" class="frm"/>
-              <rect x="40" y="18" width="10" height="226" rx="3" class="frm"/><rect x="310" y="18" width="10" height="226" rx="3" class="frm"/>
-              <rect x="320" y="67" width="16" height="6" rx="2" class="frm"/>
-              <path d="M330 50 C326 22 304 10 290 14" class="fil"/>
-              <g>
-                <animateTransform attributeName="transform" type="rotate" values="0 338 70;360 338 70" dur="9s" repeatCount="indefinite"/>
-                <circle cx="338" cy="70" r="19" class="spool-out"/>
-                <circle cx="338" cy="70" r="12.5" class="spool-fil"/>
-                <circle cx="338" cy="70" r="5" class="spool-hub"/>
-                <path d="M338 51 V57 M354.5 79.5 L349.3 76.5 M321.5 79.5 L326.7 76.5" class="spool-spoke"/>
-              </g>
-              <rect x="270" y="8" width="24" height="22" rx="3" class="feeder"/>
-              <circle cx="282" cy="19" r="4" class="feeder-gear"/>
-              <path class="tube" d="M282 30 C282 90 180 120 180 184"/>
-              <ellipse cx="180" cy="222" rx="80" ry="6" fill="url(#exBedGlow)"/>
-              <rect x="66" y="220" width="228" height="10" rx="2" class="bed"/>
-              <g clip-path="url(#exBuild)">
-                <path d="M104.0 219.6 L104.0 181.1 L109.8 181.1 L109.8 192.6 L115.0 192.6 L115.0 139.0 L116.8 137.6 L116.8 135.5 L118.5 133.2 L120.2 128.0 L123.1 122.2 L124.9 114.3 L126.6 122.2 L129.5 128.0 L131.3 133.2 L133.0 135.5 L133.0 137.6 L135.3 139.0 L135.3 197.0 L139.4 197.0 L139.4 185.4 L151.0 185.4 L151.0 197.0 L155.6 197.0 L155.6 156.4 L156.8 154.9 L156.8 152.9 L157.9 150.6 L157.9 148.3 L177.1 148.3 L177.1 150.6 L178.2 152.9 L178.2 154.9 L179.4 156.4 L179.4 188.9 L186.6 188.9 L186.6 196.4 L193.9 196.4 L193.9 192.6 L201.1 192.6 L201.1 156.4 L202.6 153.5 L202.6 150.6 L204.1 147.7 L204.1 141.3 L205.5 137.6 L206.7 132.6 L207.8 128.0 L208.4 126.8 L209.0 128.0 L210.1 132.6 L211.3 137.6 L212.8 141.3 L212.8 147.7 L214.2 150.6 L214.2 153.5 L215.6 156.4 L215.6 192.6 L231.0 192.6 L231.0 176.7 L233.3 173.8 L258.3 175.0 L258.3 219.6 Z" fill="url(#exPart)"/>
-                <path d="M104.0 219.6 L104.0 181.1 L109.8 181.1 L109.8 192.6 L115.0 192.6 L115.0 139.0 L116.8 137.6 L116.8 135.5 L118.5 133.2 L120.2 128.0 L123.1 122.2 L124.9 114.3 L126.6 122.2 L129.5 128.0 L131.3 133.2 L133.0 135.5 L133.0 137.6 L135.3 139.0 L135.3 197.0 L139.4 197.0 L139.4 185.4 L151.0 185.4 L151.0 197.0 L155.6 197.0 L155.6 156.4 L156.8 154.9 L156.8 152.9 L157.9 150.6 L157.9 148.3 L177.1 148.3 L177.1 150.6 L178.2 152.9 L178.2 154.9 L179.4 156.4 L179.4 188.9 L186.6 188.9 L186.6 196.4 L193.9 196.4 L193.9 192.6 L201.1 192.6 L201.1 156.4 L202.6 153.5 L202.6 150.6 L204.1 147.7 L204.1 141.3 L205.5 137.6 L206.7 132.6 L207.8 128.0 L208.4 126.8 L209.0 128.0 L210.1 132.6 L211.3 137.6 L212.8 141.3 L212.8 147.7 L214.2 150.6 L214.2 153.5 L215.6 156.4 L215.6 192.6 L231.0 192.6 L231.0 176.7 L233.3 173.8 L258.3 175.0 L258.3 219.6 Z" fill="url(#exLayers)"/>
-              </g>
-              <g clip-path="url(#exVase)">
-                <rect x="96" y="213" width="168" height="10" fill="url(#exGlowBand)" class="layer-glow">
-                  <animateTransform attributeName="transform" type="translate" values="0 0;0 -110;0 -110" keyTimes="0;0.85;1" dur="8s" repeatCount="indefinite"/>
-                </rect>
-              </g>
-              <g>
-                <animateTransform attributeName="transform" type="translate" values="0 0;0 -110;0 -110" keyTimes="0;0.85;1" dur="8s" repeatCount="indefinite"/>
-                <rect x="50" y="194" width="260" height="6" rx="2" class="gantry"/>
-                <g>
-                  <animateTransform attributeName="transform" type="translate" values="-70 0;70 0;-70 0" dur="1.4s" repeatCount="indefinite"/>
-                  <rect x="164" y="184" width="32" height="24" rx="4" class="hotend"/>
-                  <path d="M172 208 H188 L180 218 Z" class="nozzle"/>
-                  <circle cx="180" cy="219" r="3.2" class="hot"/>
-                </g>
-              </g>
-            </svg>
+      <div class="px-console" id="pxConsole" hidden>
+        <div class="px-ams" role="group" aria-label="Filament colors in the animation">
+          <span class="px-k">Swap the filament</span>
+          <button type="button" class="px-spool" data-slot="0"></button><button type="button" class="px-spool" data-slot="1"></button><button type="button" class="px-spool" data-slot="2"></button><button type="button" class="px-spool" data-slot="3"></button>
         </div>
+        <div class="px-picks" role="group" aria-label="What the X1E prints next">
+          <button type="button" data-print="rocket">Rocket</button><button type="button" data-print="dino">Dino</button><button type="button" data-print="robot">Robot</button><button type="button" data-print="gear">Gear</button>
+        </div>
+        <form class="px-word" id="pxWord">
+          <label for="pxText">Or print a word</label>
+          <input id="pxText" type="text" maxlength="10" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Your name">
+          <button type="submit">Print it</button>
+        </form>
+        <button type="button" class="px-pause" id="pxPause" aria-pressed="false"><i class="fa-solid fa-pause" aria-hidden="true"></i><span class="sr-only">Pause the animation</span></button>
+        <p class="px-now" id="pxNow" aria-hidden="true"></p>
+        <p class="px-want" id="pxWant" role="status"></p>
       </div>
     </section>
 
-    <section class="rp-sec" id="specs" aria-labelledby="tpSpecH">
-      <h2 id="tpSpecH">What We Print</h2>
-      <p class="rp-sub">Check your part against these before you send it. Not sure about one? Send it anyway and we will tell you.</p>
-      <!-- Not on the page until Tyler supplies them: typical tolerance, typical lead time,
-           pickup place, shipping area and cost, single parts. Each is one more row here. -->
-      <table class="tp-specs">
-        <caption class="sr-only">3D printing specifications at Tevis Engineering Solutions, Cleveland, Ohio</caption>
-        <tbody>
-          <tr><th scope="row">Process</th><td>FDM (fused deposition modeling): plastic, built up in layers</td></tr>
-          <tr><th scope="row">Printer</th><td>Bambu Lab X1E</td></tr>
-          <tr><th scope="row">Build volume</th><td>256 &times; 256 &times; 256&nbsp;mm (about 10 &times; 10 &times; 10&nbsp;in)</td></tr>
-          <tr><th scope="row">Materials</th><td>PLA, PETG and TPU</td></tr>
-          <tr><th scope="row">File formats</th><td>STL, 3MF, STEP and STP</td></tr>
-          <tr><th scope="row">Short runs</th><td>5 to 25 of the same part, quoted on request</td></tr>
-          <tr><th scope="row">Starting price</th><td>From $40 plus material, when you supply the file</td></tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section class="rp-sec" id="materials" aria-labelledby="tpMatH">
-      <h2 id="tpMatH">Which Material Fits Your Part</h2>
-      <p class="rp-sub">Where the part lives decides most of it. Pick &ldquo;Not sure&rdquo; on the form and we will recommend one.</p>
-      <div class="tp-mats">
-        <div class="tp-mat"><h3>PLA</h3><p><b>Suits</b> Rigid indoor parts that never see heat, such as models, holders and prototypes.</p><p><b>Limits</b> It softens in a hot car or a sunny window.</p></div>
-        <div class="tp-mat"><h3>PETG</h3><p><b>Suits</b> Working brackets and covers. It is tougher than PLA, slightly flexible, and handles heat and moisture better.</p><p><b>Limits</b> It is still a plastic. Parts near engine heat may need something else.</p></div>
-        <div class="tp-mat"><h3>TPU</h3><p><b>Suits</b> Gaskets, bumpers, feet and grips. It is rubbery and bends without snapping.</p><p><b>Limits</b> It flexes, so it is the wrong pick for a part that has to stay stiff.</p></div>
+    <section class="px-start" id="start" aria-labelledby="pxStartH">
+      <h2 id="pxStartH">Start with whatever you&rsquo;ve got</h2>
+      <div class="px-mosaic">
+        <article class="px-tile t-file">
+          <img src="assets/print/gear.webp" width="820" height="820" loading="lazy" alt="Illustration of a printed three-color helical gear">
+          <div><h3>A 3D file</h3><p>Upload an STL, 3MF or STEP. We check it, quote it and print it.</p><p class="px-price">From $40 <small>+ material</small></p><a href="#quote">Upload your file</a></div>
+        </article>
+        <article class="px-tile t-ai" id="ai-designs">
+          <img src="assets/print/dino.webp" width="820" height="820" loading="lazy" alt="Illustration of a printed blue dinosaur with yellow spines">
+          <div>
+            <p class="px-prompt" aria-hidden="true">&ldquo;Make me a blue dinosaur with yellow spines&rdquo;</p>
+            <h3>A design from Claude or another AI tool</h3>
+            <p>Ask the tool to export a <strong>3MF, STL or STEP</strong>, then upload that file here.</p>
+            <ul>
+              <li><strong>Send the file, not a link.</strong> A share link may not let us download the model.</li>
+              <li><strong>Give us one real measurement.</strong> An STL does not record its units.</li>
+              <li><strong>Say what it has to fit.</strong> We look for thin walls and gaps before we quote.</li>
+            </ul>
+            <p class="px-fine">Claude is made by Anthropic. TES is an independent shop, not affiliated with or endorsed by Anthropic or any other AI company.</p>
+          </div>
+        </article>
+        <article class="px-tile t-sketch" id="design-help">
+          <div class="px-morph">
+            <svg viewBox="0 0 300 360" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M150 52V30m-9-7c0-13 19-13 19 0s-19 12-19 0M88 56c40-5 84-4 124-1 5 28 4 52 1 76-42 5-84 4-125 0-4-26-4-50 0-75Z"/><path d="M124 88c0-14 20-14 20 0s-20 15-20 0M159 88c0-14 20-14 20 0s-20 14-20 0M126 116c16 3 34 3 49-1M137 133v13m28-13v13M76 148c48-6 100-5 148 0 5 34 5 64 1 94-50 6-100 5-149 0-5-30-5-62 0-94Z"/><path d="M118 176c20-3 44-2 65 0 2 14 2 24 0 36-22 3-44 2-65 0-2-12-2-24 0-36M75 158c-18 18-27 42-31 66m-11 14c1-19 26-17 24 2s-26 17-24-2M225 158c18 18 27 42 31 66m-13 14c1-19 26-17 24 2s-26 17-24-2M112 244v38m16-38v38M174 244v38m16-38v38M96 284c14-3 32-3 46 0 2 14 2 24 0 34-16 2-32 2-47 0-1-12-1-22 1-34M160 284c14-3 32-3 46 0 2 14 2 24 0 34-16 2-32 2-47 0-1-12-1-22 1-34"/><path d="M56 40l14 9M50 68h16M62 96l12-6M20 342c86-8 172-7 262 0" opacity=".45"/></g></svg>
+            <img src="assets/print/robot.webp" width="820" height="820" loading="lazy" alt="Illustration of a pencil sketch of a robot turning into the printed robot">
+          </div>
+          <div><h3>A sketch</h3><p>Napkin, notebook, whiteboard. We turn it into a 3D model, then into the real thing.</p><p class="px-price">From $200 <small>+ material</small></p><a href="engineering-services-cleveland.html#get-started">Describe your idea</a></div>
+        </article>
+        <article class="px-tile t-broke">
+          <img src="assets/print/worn.webp" width="820" height="820" loading="lazy" alt="Illustration of a worn gray gear with a piece broken out of it">
+          <div><h3>A broken part</h3><p>We measure it, model it and test the fit. Discontinued is fine.</p><p class="px-price">From $400 <small>+ material</small></p><a href="replacement-parts-cleveland.html">See replacement parts</a></div>
+        </article>
       </div>
-      <p class="rp-honest"><strong>If printing is the wrong answer, we will say so.</strong> Parts that carry real load, sit near engine heat or hold pressure may need a different material or a machined part. You hear that before you pay for anything.</p>
+      <p class="px-failed"><strong>Got a file that won&rsquo;t print?</strong> <a href="#quote">Send it anyway</a> and tell us what went wrong. We will tell you what it needs.</p>
     </section>
 
-    <section class="rp-sec" id="how" aria-labelledby="tpHowH">
-      <h2 id="tpHowH">How It Works</h2>
-      <p class="rp-sub">Nothing is printed until you have seen the price and said yes.</p>
-      <ol class="rp-steps tp-steps">
-        <li><h3>Send the file</h3><p>Upload an STL, 3MF or STEP file and tell us what the part does.</p></li>
-        <li><h3>Review and quote</h3><p>We check that it will print and suits the material, then reply within one business day.</p></li>
-        <li><h3>Approve</h3><p>You see the full quote before any work starts.</p></li>
-        <li><h3>Print</h3><p>We print and finish the part.</p></li>
-        <li><h3>Pick up or ship</h3><p>You choose on the form. The quote confirms the details.</p></li>
-      </ol>
+    <section class="px-how" id="how" aria-labelledby="pxHowH">
+      <div class="px-wrap">
+        <h2 id="pxHowH">Idea to liftoff</h2>
+        <p class="px-sub">Nothing is printed until you have seen the price and said yes.</p>
+        <ol class="px-build">
+          <li><img src="assets/print/rocket-1.webp" width="480" height="620" loading="lazy" alt=""><h3>Send it</h3><p>Upload the file and tell us what the part does.</p></li>
+          <li><img src="assets/print/rocket-2.webp" width="480" height="620" loading="lazy" alt=""><h3>Get a quote</h3><p>We check that it will print and suits the material, then reply within one business day.</p></li>
+          <li><img src="assets/print/rocket-3.webp" width="480" height="620" loading="lazy" alt=""><h3>Say go</h3><p>You approve the full price before any work starts.</p></li>
+          <li><img src="assets/print/rocket-4.webp" width="480" height="620" loading="lazy" alt=""><h3>We print</h3><p>Layer by layer, then we finish the part.</p></li>
+          <li><img src="assets/print/rocket-5.webp" width="480" height="620" loading="lazy" alt=""><h3>It&rsquo;s yours</h3><p>Pick up or ship. The quote confirms the details.</p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="px-specs" id="specs" aria-labelledby="tpSpecH">
+      <div class="px-wrap px-specs-in">
+        <div class="px-cube">
+          <h2 id="tpSpecH">A basketball fits.</h2>
+          <svg viewBox="0 0 420 400" role="img" aria-label="A basketball inside a cube 256 millimeters, about 10 inches, on each side">
+            <g fill="none" stroke="#17301f" stroke-width="2.5" stroke-linejoin="round"><path d="M210 208 60 294M210 208l150 86M210 208V36" stroke-dasharray="5 7" opacity=".45"/></g>
+            <ellipse cx="210" cy="296" rx="92" ry="34" fill="#17301f" opacity=".14"/>
+            <g><circle cx="210" cy="206" r="112" fill="#f0712c"/><path d="M98 206c74 26 150 26 224 0M210 94c-22 70-22 150 0 224M130 128c58 38 62 112 6 162M290 128c-58 38-62 112-6 162" fill="none" stroke="#3a1a0a" stroke-width="4.5"/><path d="M128 152c14-26 36-42 62-46" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".5"/></g>
+            <g fill="none" stroke="#17301f" stroke-width="3.5" stroke-linejoin="round"><path d="M210 36 60 122v172l150 86 150-86V122Z"/><path d="M60 122l150 86 150-86M210 208v172" opacity=".9"/></g>
+            <g font-family="Montserrat, sans-serif" font-weight="800" font-size="19" fill="#17301f"><text transform="translate(120 362) rotate(30)" text-anchor="middle">256 mm</text><text transform="translate(302 362) rotate(-30)" text-anchor="middle">256 mm</text><text transform="translate(44 208) rotate(-90)" text-anchor="middle">256 mm</text></g>
+          </svg>
+          <p>That is the space for one piece, on either printer. Bigger than that? Send it anyway. We will tell you whether it can be split.</p>
+        </div>
+        <!-- Not on the page until Tyler supplies them: typical tolerance, typical lead time,
+             pickup place, shipping area and cost, single parts. Each is one more row here. -->
+        <table class="tp-specs">
+          <caption class="sr-only">3D printing specifications at Tevis Engineering Solutions, Cleveland, Ohio</caption>
+          <tbody>
+            <tr><th scope="row">Printers</th><td>Bambu Lab X1E and Bambu Lab P1S</td></tr>
+            <tr><th scope="row">Process</th><td>FDM (fused deposition modeling): plastic, built up in layers</td></tr>
+            <tr><th scope="row">Build volume</th><td>256 &times; 256 &times; 256&nbsp;mm (about 10 &times; 10 &times; 10&nbsp;in)</td></tr>
+            <tr><th scope="row">Materials</th><td>PLA, PETG and TPU</td></tr>
+            <tr><th scope="row">Colors</th><td>Multi-color prints from the AMS, which feeds four spools into one print</td></tr>
+            <tr><th scope="row">File formats</th><td>STL, 3MF, STEP and STP</td></tr>
+            <tr><th scope="row">Short runs</th><td>5 to 25 of the same part, quoted on request</td></tr>
+            <tr><th scope="row">Starting price</th><td>From $40 plus material, when you supply the file</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="px-mats" id="materials" aria-labelledby="tpMatH">
+      <div class="px-wrap"><h2 id="tpMatH">Stiff, tough or squishy?</h2><p class="px-sub">Where the part lives decides most of it. Not sure? Say so on the form and we will recommend one.</p></div>
+      <div class="px-trio">
+        <div class="px-mat m-pla"><div class="px-block" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>PLA</h3><p class="px-one">Stiff and sharp.</p><p><b>Suits</b> Rigid indoor parts that never see heat, such as models, holders and prototypes.</p><p><b>Limits</b> It softens in a hot car or a sunny window.</p></div>
+        <div class="px-mat m-petg"><div class="px-block" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>PETG</h3><p class="px-one">Tough. Takes a hit.</p><p><b>Suits</b> Working brackets and covers. It is tougher than PLA, slightly flexible, and handles heat and moisture better.</p><p><b>Limits</b> It is still a plastic. Parts near engine heat may need something else.</p></div>
+        <div class="px-mat m-tpu"><div class="px-block" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><h3>TPU</h3><p class="px-one">Squish it. It comes back.</p><p><b>Suits</b> Gaskets, bumpers, feet and grips. It is rubbery and bends without snapping.</p><p><b>Limits</b> It flexes, so it is the wrong pick for a part that has to stay stiff.</p></div>
+      </div>
+      <p class="px-wrap px-honest"><strong>If printing is the wrong answer, we will say so.</strong> Parts that carry real load, sit near engine heat or hold pressure may need a different material or a machined part. You hear that before you pay for anything.</p>
     </section>
 
     <!-- PHOTO SLOTS. Hidden until there are real photos of TES prints. To use one: save the
@@ -668,7 +754,7 @@
            <img src="assets/prints/NAME.webp" width="800" height="600" loading="lazy" alt="what it shows">
          write the caption (part, material, what it was for), delete any figure still empty,
          then remove "hidden" from the section. -->
-    <section class="rp-sec" id="photos" aria-labelledby="tpPhotoH" hidden>
+    <section class="px-photo px-wrap" id="photos" aria-labelledby="tpPhotoH" hidden>
       <h2 id="tpPhotoH">Parts Off Our Printer</h2>
       <div class="tp-photos">
         <figure data-photo-slot="1"><!-- a finished functional part --><figcaption></figcaption></figure>
@@ -677,30 +763,10 @@
       </div>
     </section>
 
-    <section class="rp-sec tp-ai" id="ai-designs" aria-labelledby="tpAiH">
-      <h2 id="tpAiH">Designed It in Claude or Another AI Tool?</h2>
-      <p>We can print it. Ask the tool to export the model as a <strong>3MF, STL or STEP</strong> file, save that file, and upload it with the form below.</p>
-      <ul class="rp-bring tp-one">
-        <li><i class="fa-solid fa-check"></i><span><strong>Send the file, not a link.</strong> A share link may not let us download the model.</span></li>
-        <li><i class="fa-solid fa-check"></i><span><strong>Give us one real measurement.</strong> An STL does not record its units, so a known size tells us the scale is right.</span></li>
-        <li><i class="fa-solid fa-check"></i><span><strong>Say what it has to fit.</strong> A model can look right on screen and still have thin walls or gaps. We look for those before we quote.</span></li>
-      </ul>
-      <p class="rp-note">Claude is made by Anthropic. TES is an independent shop, not affiliated with or endorsed by Anthropic or any other AI company.</p>
-    </section>
-
-    <section class="rp-sec" id="design-help" aria-labelledby="tpHelpH">
-      <h2 id="tpHelpH">No File, or a File That Will Not Print?</h2>
-      <p class="rp-sub">TES also does the design work, so you do not need a finished model to start.</p>
-      <div class="rp-prices">
-        <div class="rp-price"><h3>Only a sketch</h3><div class="amt">From $200 <small>+ material</small></div><p>We design brackets, enclosures and mounts from your specs. <a href="engineering-services-cleveland.html#get-started">Describe your project</a>.</p></div>
-        <div class="rp-price"><h3>A broken part</h3><div class="amt">From $400 <small>+ material</small></div><p>We measure it, model it and test the fit. <a href="replacement-parts-cleveland.html">See replacement parts</a>.</p></div>
-        <div class="rp-price"><h3>A file that failed</h3><div class="amt tp-word">Send it over</div><p>Upload it below and tell us what went wrong. We will look and tell you what it needs.</p></div>
-      </div>
-    </section>
-
-    <section class="section" id="faq">
-      <h2>3D Printing Questions</h2>
-      <div class="faq">
+    <section class="px-faq" id="faq" aria-labelledby="pxFaqH">
+      <div class="px-wrap">
+        <h2 id="pxFaqH">Good questions</h2>
+        <div class="faq">
         <details>
           <summary>How much does 3D printing cost?</summary>
           <div class="faq-a">Printing from a file you supply starts at $40 plus material. The quote depends on the size of the part, the material and how many you need. You see the full price before any work starts.</div>
@@ -716,6 +782,10 @@
         <details>
           <summary>Which material should I choose?</summary>
           <div class="faq-a">PETG is our usual choice for working brackets and covers. PLA is good for rigid indoor parts that stay cool. TPU is flexible, for gaskets, feet and grips. If you are not sure, pick "Not sure, recommend one" and tell us where the part will live.</div>
+        </details>
+        <details>
+          <summary>Can you print in more than one color?</summary>
+          <div class="faq-a">Yes. Both printers have an AMS that feeds four spools into one print, so a part can switch colors partway through. We do that in PLA or PETG. Tell us the colors you want on the form and the quote will confirm them.</div>
         </details>
         <details>
           <summary>Can you print something I designed with an AI tool?</summary>
@@ -741,9 +811,10 @@
           <summary>Who can see the file I upload?</summary>
           <div class="faq-a">Only TES. Files go to private storage that needs a staff sign-in, and we use them to quote and print your part. You can ask us to delete them at any time. See our <a href="privacy_policy.html#part-files">privacy policy</a> and the <a href="privacy_policy.html#confidentiality">confidentiality terms</a>.</div>
         </details>
+        </div>
+        <p class="ex-guides">Related: <a href="replacement-parts-cleveland.html">Replacement parts</a> &middot; <a href="engineering-services-cleveland.html">All engineering services</a> &middot; <a href="blog/from-cad-to-physical-part-how-custom-3d-printing-works.html">How custom 3D printing works</a> &middot; <a href="blog/3d-printing-for-prototypes.html">3D printing for prototypes</a></p>
       </div>
     </section>
-    <p class="ex-guides">Related: <a href="replacement-parts-cleveland.html">Replacement parts</a> &middot; <a href="engineering-services-cleveland.html">All engineering services</a> &middot; <a href="blog/from-cad-to-physical-part-how-custom-3d-printing-works.html">How custom 3D printing works</a> &middot; <a href="blog/3d-printing-for-prototypes.html">3D printing for prototypes</a></p>
 
     <section class="cta-band ex-start" id="quote">
       <h2>Get a Print Quote</h2>
@@ -783,7 +854,7 @@
         </div>
         <div class="full tp-field" data-field="details">
           <label for="pqDetails">What does the part do, and which dimensions matter?</label>
-          <textarea id="pqDetails" name="details" rows="4" maxlength="3000" required aria-describedby="pqDetailsErr" placeholder="e.g. Holds a sensor on a shelf bracket, indoors. The two screw holes must be 40 mm apart."></textarea>
+          <textarea id="pqDetails" name="details" rows="4" maxlength="3000" required aria-describedby="pqDetailsErr" placeholder="e.g. Holds a sensor on a shelf bracket, indoors. The two screw holes must be 40 mm apart. Black, with a red logo."></textarea>
           <p class="tp-err" id="pqDetailsErr" hidden></p>
         </div>
         <fieldset class="full ex-opts tp-field" data-field="delivery">
@@ -825,30 +896,6 @@
       <p class="ex-start-alt">Prefer to talk first? <a href="book.html">Book a free consultation</a> or call <a href="tel:+12163028486">(216)&nbsp;302&#8209;8486</a>.</p>
     </section>
   </main>
-  <script>
-    (function () {
-      if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        document.querySelectorAll('.rp-hero-viz svg').forEach(function (s) { if (s.pauseAnimations) s.pauseAnimations(); });
-      }
-      // The feed tube runs from the feeder on the top bar to the moving print head.
-      var tube = document.querySelector('.tube');
-      var head = document.querySelector('.hotend');
-      if (!tube || !head || !head.getCTM) return;
-      var svg = head.ownerSVGElement, visible = false, raf = 0;
-      function draw() {
-        raf = 0;
-        if (!visible) return;
-        var p = svg.createSVGPoint(); p.x = 180; p.y = 184;
-        var q = p.matrixTransform(svg.getCTM().inverse().multiply(head.getCTM()));
-        var mid = (30 + q.y) / 2;
-        tube.setAttribute('d', 'M282 30 C282 ' + mid.toFixed(1) + ' ' + q.x.toFixed(1) + ' ' + mid.toFixed(1) + ' ' + q.x.toFixed(1) + ' ' + q.y.toFixed(1));
-        raf = requestAnimationFrame(draw);
-      }
-      if ('IntersectionObserver' in window) {
-        new IntersectionObserver(function (es) { visible = es[0].isIntersecting; if (visible && !raf) draw(); }).observe(svg);
-      } else { visible = true; draw(); }
-    })();
-  </script>
 
   <!-- NEWSLETTER SIGNUP -->
   <section class="newsletter-section" aria-label="Email newsletter signup">
@@ -959,6 +1006,7 @@
   </script>
 
 <script src="assets/js/print-quote.js" defer></script>
+<script src="assets/js/print-page.js" type="module"></script>
 <script src="assets/js/tes-analytics.js" defer></script>
 </body>
 </html>
