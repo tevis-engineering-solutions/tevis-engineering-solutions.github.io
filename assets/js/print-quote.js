@@ -36,6 +36,10 @@
     if (name === 'files') drop.classList.toggle('is-bad', !!text);
     return c[0];
   }
+  // Heard, not seen: the list changing is silent to a screen reader.
+  function tell(text) { $('pqSay').textContent = text; }
+  // Locked while sending, so nothing typed during a long upload is silently left out.
+  function lock(on) { Array.prototype.forEach.call(form.elements, function (x) { if (x !== send && !/^cf-/.test(x.name)) x.disabled = on; }); }
   function say(text, withElse) {
     problem.textContent = text || '';
     if (text && withElse) problem.insertAdjacentHTML('beforeend', ELSE);
@@ -58,7 +62,7 @@
         x.type = 'button'; x.className = 'tp-x'; x.textContent = '\u00d7'; x.setAttribute('aria-label', 'Remove ' + it.file.name);
         x.addEventListener('click', function () {
           var i = items.indexOf(it);
-          items.splice(i, 1); changed(); fieldError('files', ''); draw();
+          items.splice(i, 1); changed(); fieldError('files', ''); draw(); tell(it.file.name + ' removed. ' + count());
           var next = list.querySelectorAll('.tp-x')[Math.min(i, items.length - 1)];
           (next || input).focus();
         });
@@ -72,9 +76,10 @@
   }
   // A different set of files is a different draft, and the server checks that they match.
   function changed() { draft = null; items.forEach(function (it) { it.up = false; }); }
+  function count() { return items.length + (items.length === 1 ? ' file' : ' files') + ' to send.'; }
   function add(files) {
     if (busy || !files.length) return;
-    var why = '';
+    var why = '', was = items.length;
     Array.prototype.forEach.call(files, function (f) {
       var total = items.reduce(function (a, it) { return a + it.file.size; }, 0);
       if (items.some(function (it) { return it.file.name === f.name && it.file.size === f.size && it.file.lastModified === f.lastModified; })) return;
@@ -87,6 +92,7 @@
     });
     fieldError('files', why);
     draw(); start();
+    tell((items.length > was ? 'Added. ' : '') + (why ? why + ' ' : '') + count());
   }
   input.addEventListener('change', function () { add(input.files); input.value = ''; });
   ['dragenter', 'dragover'].forEach(function (e) { drop.addEventListener(e, function (ev) { ev.preventDefault(); drop.classList.add('is-over'); }); });
@@ -156,7 +162,8 @@
     network: 'The connection dropped before your request got through. Everything you entered is still here. Press Send to pick up where it stopped.',
     challenge_failed: 'The "are you human" check did not pass. Wait for it to finish, then press Send again.',
     rate_limited: 'There have been too many tries from this connection. Please wait an hour.',
-    expired: 'That upload timed out. Everything you entered is still here. Wait for the check above to finish, then press Send again.',
+    unsure: 'We could not confirm that your request arrived. Everything you entered is still here. Press Send and we will check.',
+    expired: 'We need to start that upload over. Everything you entered is still here. Wait for the check above to finish, then press Send again.',
   };
   function serverSaid(r) {
     if (r.field) {
@@ -184,6 +191,12 @@
       status.textContent = 'Uploading file ' + (i + 1) + ' of ' + items.length + '\u2026';
       var u;
       for (var n = 0; n < 3; n++) { u = await put(items[i], draft.uploads[i]); if (u.error !== 'network' && !(u.status >= 500)) break; await wait(1500 * (n + 1)); }
+      if (u.error === 'network') {
+        // A file saved again since it was picked cannot be read, and never will be.
+        try { await items[i].file.slice(0, 1).arrayBuffer(); } catch (e) {
+          return { ok: false, field: 'files', file: i, message: items[i].file.name + ' has changed or moved since you added it. Remove it and add it again.' };
+        }
+      }
       if (!u.ok) {
         if (u.error === 'not_a_model') u.file = i;
         return u;
@@ -194,6 +207,9 @@
     var body = Object.assign({}, v, { id: draft.id, token: draft.token });
     var r = await post('submit', body);
     if (r.error === 'network') { await wait(2000); r = await post('submit', body); }
+    var key = JSON.stringify(v);
+    if (r.ok) r.old = !!r.already && !!draft.tried && draft.tried !== key;   // an earlier version is what arrived
+    else if (!r.field) { draft.tried = draft.tried || key; if (r.error === 'network') r.error = 'unsure'; }
     return r;
   }
 
@@ -203,20 +219,20 @@
     say('');
     var v = values(), first = check(v);
     if (first) { first.focus(); return; }
-    busy = true; send.disabled = true; send.textContent = 'Sending\u2026'; draw();
+    busy = true; send.disabled = true; send.textContent = 'Sending\u2026'; lock(true); draw();
     form.setAttribute('aria-busy', 'true');
     var r;
     try { r = await run(v); } catch (err) { r = { ok: false }; }
-    busy = false; send.disabled = false; send.textContent = LABEL; status.textContent = '';
+    busy = false; lock(false); send.disabled = false; send.textContent = LABEL; status.textContent = '';
     form.removeAttribute('aria-busy');
     if (r.ok) {
       track('generate_lead');
       form.reset(); items = []; draft = null; draw();
-      form.hidden = true; $('pqIntro').hidden = true;
+      form.hidden = true; $('pqIntro').hidden = true; $('pqOld').hidden = !r.old;
       $('pqDone').hidden = false; $('pqDone').focus();
       return;
     }
-    if (r.error === 'expired' || r.error === 'files_missing' || r.error === 'already_sent') { changed(); r.error = 'expired'; }
+    if (r.error === 'expired' || r.error === 'files_missing' || r.error === 'already_sent' || r.error === 'too_many_tries') { changed(); r.error = 'expired'; }
     var c = serverSaid(r);
     draw();
     if (c) c.focus();

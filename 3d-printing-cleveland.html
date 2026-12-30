@@ -750,6 +750,7 @@
       <p id="pqIntro">Upload your file and tell us about the part. It goes straight to the engineer, with a reply within one business day.</p>
       <div class="req-success" id="pqDone" role="status" tabindex="-1" hidden>
         <strong>Thanks, we have your files and your request.</strong> We will reply by email within one business day. For anything urgent, call <a href="tel:+12163028486" class="success-tel">(216)&nbsp;302&#8209;8486</a>.
+        <span id="pqOld" hidden>Your first version is the one that arrived. If you changed anything after that, reply to our email with the change.</span>
       </div>
       <noscript><p class="tp-nojs">This form needs JavaScript to upload files. Email your file to <a href="mailto:sales@tevisengineering.com">sales@tevisengineering.com</a> or call <a href="tel:+12163028486">(216)&nbsp;302&#8209;8486</a> instead.</p></noscript>
       <form id="printForm" class="req-form" method="post" novalidate>
@@ -761,6 +762,7 @@
             <span class="tp-drop-t"><i class="fa-solid fa-cloud-arrow-up"></i> <b>Choose files</b> or drop them here</span>
           </div>
           <p class="tp-hint" id="pqFilesHint">STL, 3MF, STEP or STP. Up to 5 files, 50&nbsp;MB each, 100&nbsp;MB together.</p>
+          <span class="sr-only" id="pqSay" role="status"></span>
           <ul class="tp-files" id="pqList" aria-label="Files to send"></ul>
           <p class="tp-err" id="pqFilesErr" hidden></p>
         </div>
