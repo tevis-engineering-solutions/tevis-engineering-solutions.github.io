@@ -1318,6 +1318,68 @@
     .fl-log span { flex:1; min-width:0; overflow-wrap:anywhere; }
     .fl-log b { font-variant-numeric:tabular-nums; }
     .fgrid input.fl-color { padding:0.2rem; cursor:pointer; }
+    .fl-t > small.fl-nopr { margin:0.35rem 0 0; }
+    .fl-hint { grid-column:1 / -1; margin:-0.35rem 0 0; font-size:0.78rem; line-height:1.45; color:var(--muted); }
+    .fl-d .adlg-meta { overflow-wrap:anywhere; } .fl-d .adlg-meta a { color:var(--text); }
+    /* ---- the rough price on a print request (pe), and the rates behind it (pr) ---- */
+    .pe-req + .pe-req { margin-top:2.2rem; }
+    .pe { margin:0.7rem 0 0.8rem; }
+    .pe p { font-size:0.86rem; line-height:1.5; margin-top:0.4rem; overflow-wrap:anywhere; }
+    .pe .pe-lead { margin-top:0; font-size:1.08rem; font-weight:600; line-height:1.4; color:#f0f4f0; scroll-margin-top:9rem; }
+    .pe-lead:focus-visible, .pr-say:focus-visible { outline:2px solid var(--gold); outline-offset:4px; border-radius:4px; }
+    .pe-req > h3 { overflow-wrap:anywhere; }
+    .pe-why { margin:0.4rem 0 0; padding-left:1.1rem; font-size:0.86rem; line-height:1.5; } .pe-why li { margin-top:0.15rem; }
+    .pe p.pe-m { color:var(--muted); font-size:0.8rem; }
+    .lc-print { display:block; width:100%; min-height:40px; margin-top:0.9rem; padding:0.3rem 0; border:0; background:none; color:var(--text); font:inherit; font-size:0.95rem; line-height:1.45; text-align:left; cursor:pointer; overflow-wrap:anywhere; }
+    .lc-print u { text-underline-offset:3px; } .lc-print:hover u { color:var(--gold); } .lc-print:focus-visible { outline:2px solid var(--gold); outline-offset:2px; border-radius:4px; }
+    .fl-btn[hidden] { display:none; } .fl-addpr { margin:0.5rem 0 0.2rem; }
+    .pe p.pe-w { color:#e6bd62; }
+    .pe-err, .pr-e { color:#f0907a; }
+    .pe p.pe-err:empty, .pr-e:empty { display:none; }
+    .pe-acts { display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.7rem; }
+    .fl-btn.prim { background:linear-gradient(135deg,var(--gold),#e0b840); color:#0d1710; border-color:transparent; }
+    .pe-try { margin-top:0.7rem; padding:0.6rem 0.8rem 0.7rem; border-left:3px solid var(--gold); background:rgba(200,152,48,0.08); }
+    .pe-try p { margin-top:0; }
+    .pe-form { margin-top:0.8rem; padding-top:0.8rem; border-top:1px solid var(--line); }
+    .pe-form textarea { width:100%; box-sizing:border-box; min-height:6.5rem; padding:0.55rem 0.7rem; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); font:inherit; font-size:0.88rem; line-height:1.45; resize:vertical; }
+    .pe-form textarea:focus { outline:none; border-color:var(--green); }
+    .pe-form .pe-wide { grid-column:1 / -1; }
+    .pane .pe-form .fgrid select { min-height:40px !important; }
+    @media (min-width:641px) { .pe-form .fgrid { grid-template-columns:repeat(3,minmax(0,1fr)); } }
+    .pe-folds .sq-more .sq-more { margin-top:0.6rem; }
+    .pe-folds { margin-top:0.5rem; }
+    .pe-folds .sq-more > :not(summary) { margin-left:1.1rem; }
+    .pe-folds .sq-more > :last-child { margin-bottom:0.9rem; }
+    .pe-l { display:flex; justify-content:space-between; gap:1rem; padding:0.4rem 0; font-size:0.85rem; line-height:1.4; border-top:1px solid rgba(44,66,50,0.6); }
+    .pe-l:first-of-type { border-top:0; }
+    .pe-l > span { min-width:0; overflow-wrap:anywhere; } .pe-l small { display:block; color:var(--muted); font-size:0.77rem; }
+    .pe-l > b { flex:0 0 auto; font-weight:500; text-align:right; font-variant-numeric:tabular-nums; }
+    .pe-l.sum > span, .pe-l.sum > b { font-weight:700; color:#f0f4f0; }
+    .pe h4 { font-size:0.82rem; font-weight:700; margin-top:0.8rem; }
+    .pe-txt ul { margin:0.25rem 0 0; padding-left:1.1rem; font-size:0.86rem; line-height:1.5; overflow-wrap:anywhere; }
+    .pe-txt li { margin-top:0.2rem; }
+    .pr-say { margin:0.4rem 0 0; font-size:0.86rem; line-height:1.5; } .pr-say:empty { display:none; }
+    dialog.adlg.pr-dlg { color-scheme:dark; }
+    .pr-dlg h3 { font-size:0.94rem; font-weight:600; margin:0.9rem 0 0.2rem; }
+    .pr-dlg .sq-more > summary { font-size:0.94rem; color:var(--text); }
+    .pr-dlg .pr-n { margin:0.1rem 0 0.4rem; font-size:0.8rem; color:var(--muted); }
+    .pr-f { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:0 1rem; align-items:center; padding:0.45rem 0; border-top:1px solid rgba(44,66,50,0.6); }
+    .pr-f label { font-size:0.86rem; line-height:1.4; }
+    .pr-f small { display:block; color:var(--muted); font-size:0.77rem; line-height:1.4; }
+    .pr-i { display:grid; grid-template-columns:0.7rem 6rem 3.1rem; align-items:center; gap:0.35rem; font-size:0.82rem; color:var(--muted); }
+    .pr-i input { width:100%; min-height:40px; box-sizing:border-box; padding:0 0.6rem; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); font:inherit; font-size:0.88rem; text-align:right; font-variant-numeric:tabular-nums; }
+    .pr-i input:focus { outline:none; border-color:var(--green); }
+    .pr-i input[aria-invalid="true"], .pe-form [aria-invalid="true"] { border-color:#f0907a; }
+    .pr-b { display:block; background:none; border:0; padding:0; min-height:32px; font:inherit; font-size:0.77rem; color:var(--text); text-align:left; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+    .pr-b[hidden] { display:none; } .pr-b:hover { color:var(--gold); } .pr-b:focus-visible { outline:2px solid var(--gold); outline-offset:1px; border-radius:3px; }
+    .adlg .pr-e, .adlg .pr-w { grid-column:1 / -1; margin:0.3rem 0 0; font-size:0.8rem; line-height:1.45; } .pr-w { color:#e6bd62; }
+    @media (max-width:640px) {
+      .fl-btn, .fl-tabs button, .fl-sp input, .fl-sp select, .pr-b, .pe ~ .row button, .pe ~ .row .doclink { min-height:40px; }
+      .pe ~ .row .doclink { display:inline-flex; align-items:center; padding:0 0.5rem; }
+      .pe-folds .sq-more > :not(summary) { margin-left:0; }
+      .pr-i { grid-template-columns:0.6rem 4.8rem 2.6rem; gap:0.25rem; font-size:0.76rem; }
+      .pe-form textarea, .pe-form input, .pe-form select, .pr-i input { font-size:16px; }
+    }
     /* ---- finance ---- */
     /* ---- finance and reports: one toolbar across the width. The period and its arrows
        on the left, the Month / Quarter / Year switch and Export on the right. Squared
@@ -3937,6 +3999,7 @@
         <div class="invt-filt">
           <div class="cu-q"><label for="flQ" class="sr-only">Search filament</label><input type="search" id="flQ" placeholder="What did they ask for? Try: black petg" autocomplete="off"></div>
           <button type="button" class="fl-btn" id="flCopy">Copy what is in stock</button>
+          <button type="button" class="fl-btn" id="flRates">Print rates</button>
         </div>
       </div>
       <div class="fl-said" id="flSaid" role="status" hidden></div>
@@ -6741,6 +6804,8 @@
     // cannot be clicked. Resolves with the value of the button pressed, or null on
     // Escape. A button with `act` runs it first and stays open when it returns
     // {error}, so a refusal is read in place rather than losing what was chosen.
+    // {stay: fn} also stays open, says nothing itself, and calls fn for the focus.
+    // o.leave is asked before Escape closes it: false keeps it open.
     function askDialog(o) {
       return new Promise(function (resolve) {
         var dlg = document.createElement('dialog');
@@ -6780,6 +6845,11 @@
                 btns.forEach(function (x) { x.disabled = false; });
                 return;
               }
+              if (res && res.stay) {
+                btns.forEach(function (x) { x.disabled = false; });
+                res.stay(btn);
+                return;
+              }
               finish(b.value);
             });
           });
@@ -6789,8 +6859,10 @@
         dlg.appendChild(foot);
         dlg.addEventListener('cancel', function (e) {
           e.preventDefault();
-          if (!btns.some(function (x) { return x.disabled; })) finish(null);
+          if (!btns.some(function (x) { return x.disabled; }) && !(o.leave && o.leave() === false)) finish(null);
         });
+        // A browser may let a second Escape close it without asking.
+        dlg.addEventListener('close', function () { finish(null); });
         document.body.appendChild(dlg);
         dlg.showModal();
         var first = dlg.querySelector('input:not([disabled]), button.prim');
@@ -16607,11 +16679,15 @@
       var qty = formField(body, 'flnQty', 'Rolls', 'number', '1'); qty.value = '1'; qty.min = '1'; qty.max = '50';
       var ref = flRefillField(body, 'flnRef', 0);
       var url = formField(body, 'flnUrl', 'Where to buy (optional)', 'url', 'https://');
+      var priceOf = flPriceFields(body, 'fln', null, true);
       askDialog({ title: 'Ordered ' + m.color.toLowerCase() + ' ' + m.family, lead: 'This records an order you placed. It does not buy anything.', body: body, buttons: [{ label: 'Cancel', value: null }, { label: 'Mark ordered', value: true, cls: 'prim', act: function () {
         var n = Number(qty.value);
         if (!(n >= 1 && n <= 50 && n === Math.floor(n))) return { error: 'Enter a whole number of rolls, up to 50.' };
         if (!flRefillsOk(Number(ref.value), n)) return { error: FL_REF_ERR };
-        return api('/admin/filament', { method: 'POST', body: { brand: brand.value, material: mat.value, family: m.family, color: m.color, hex: FL_HEX[m.color], buy_url: url.value, ordered_qty: n, ordered_refills: Number(ref.value) } }).then(function (r) {
+        var pr = priceOf(), b = { brand: brand.value, material: mat.value, family: m.family, color: m.color, hex: FL_HEX[m.color], buy_url: url.value, ordered_qty: n, ordered_refills: Number(ref.value) };
+        if (pr.error) return pr;
+        if ('price_cents' in pr.b) b.price_cents = pr.b.price_cents;
+        return api('/admin/filament', { method: 'POST', body: b }).then(function (r) {
           if (!r.ok) return { error: r.message || 'That did not save.' };
           return loadFilament().then(function () { flSay(m.color + ' ' + m.family + ' is on order. It is under On Order until it arrives.'); return r; });
         });
@@ -16674,6 +16750,7 @@
         m.appendChild(el('span', null, s.pct + '% \u00b7 ' + flG(s.remaining_g)));
         t.appendChild(m);
       });
+      if (i.price_cents == null) t.appendChild(el('small', 'fl-nopr', 'No price'));
       var ch = el('span', 'fl-chips');
       if (i.state === 'out' && !i.ordered_qty) ch.appendChild(el('span', 'fl-chip out', 'Out of stock'));
       if (i.state === 'low') ch.appendChild(el('span', 'fl-chip low', 'Low'));
@@ -16757,9 +16834,16 @@
 
     function flDetail(id) {
       var body = el('div', 'fl-d');
+      var edit = null;
       function draw() {
         var i = flById(id); body.textContent = '';
         if (!i) return;
+        body.appendChild(flPriceLine(i));
+        if (i.price_cents == null) {
+          var pa = el('div', 'fl-row fl-addpr');
+          pa.appendChild(licAction('Add the price', 'fl-btn', function () { flPriceAsk(i).then(function (r) { if (r) { draw(); edit.focus(); } }); }));
+          body.appendChild(pa);
+        }
         if (i.notes) body.appendChild(el('p', 'adlg-meta', i.notes));
         body.appendChild(el('h3', null, i.spools.length ? 'Spools' : 'Out of stock'));
         i.spools.forEach(function (s) {
@@ -16791,7 +16875,8 @@
           acts.appendChild(i.ordered_qty ? licAction('Cancel the order of ' + i.ordered_qty, 'fl-btn', function () { flSend('/' + i.id, { ordered_qty: 0 }, 'PATCH').then(draw); })
             : licAction('Mark ordered', 'fl-btn', function () { flOrdered(i).then(draw); }));
         }
-        acts.appendChild(licAction('Edit details', 'fl-btn', function () { flEdit(i).then(function () { var n = flById(id), h = body.parentNode && body.parentNode.querySelector('h2'); if (n && h) h.textContent = flName(n); draw(); }); }));
+        edit = licAction('Edit details', 'fl-btn', function () { flEdit(i).then(function () { var n = flById(id), h = body.parentNode && body.parentNode.querySelector('h2'); if (n && h) h.textContent = flName(n); draw(); edit.focus(); }); });
+        acts.appendChild(edit);
         acts.appendChild(licAction(i.archived_at ? 'Put back on the list' : 'Archive', 'fl-btn', function () { flSend('/' + i.id, { archived: !i.archived_at }, 'PATCH').then(function (r) { if (r) toast(i.archived_at ? 'Back on the list.' : 'Archived. Find it under Archived.'); draw(); }); }));
         body.appendChild(acts);
         body.appendChild(el('h3', null, 'History'));
@@ -16812,6 +16897,72 @@
       askDialog({ title: flName(flById(id)), body: body });
     }
 
+    // The regular price of a new full spool, which print estimates are worked out from.
+    // A price read off a page is dated by the day, at midnight UTC.
+    function flPriceDay(at) { return at % 86400 ? fmtDate(at) : new Date(at * 1000).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC' }); }
+    function flPriceLine(i) {
+      var p = el('p', 'adlg-meta');
+      if (i.price_cents == null) { p.textContent = 'No regular price saved. Estimates use the highest price known for its type, or the one in Print rates if that is more.'; return p; }
+      p.appendChild(el('b', null, 'Regular price ' + money(i.price_cents)));
+      p.appendChild(document.createTextNode(' for a new full spool (' + flG(i.spool_g) + '). '));
+      var from = String(i.price_source || '').trim(), url = /https?:\/\/\S+/i.exec(from);
+      var said = (url ? from.replace(url[0], '') : from).replace(/[\s,;:.]+$/, '');
+      // "Regular price" says nothing about where it is from. The store's address does.
+      var site = '';
+      if (url && /^(the )?(regular( price)?)?$/i.test(said)) { said = ''; try { site = new URL(url[0]).hostname.replace(/^www\./, ''); } catch (x) { site = ''; } }
+      if (said || site) p.appendChild(document.createTextNode('Source: ' + (said ? said + '. ' : '')));
+      if (url) {
+        var a = el('a', null, site || 'Open the page'); a.href = url[0]; a.target = '_blank'; a.rel = 'noopener noreferrer';
+        p.appendChild(a); p.appendChild(document.createTextNode('. '));
+      }
+      if (i.price_at) p.appendChild(document.createTextNode('Saved ' + flPriceDay(i.price_at) + '.'));
+      return p;
+    }
+    // The price fields of a form. read() gives {error} or {b: what to send}, and only what changed.
+    function flPriceFields(body, id, i, short) {
+      var old = i && i.price_cents != null ? i.price_cents : null, was = (i && i.price_source) || '';
+      var price = formField(body, id + 'Price', 'Regular price ($), blank if not known', 'number', 'Not known'), source = null;
+      price.min = '1'; price.max = '1000'; price.step = '0.01'; price.value = old == null ? '' : (old / 100).toFixed(2);
+      if (!short) {
+        source = formField(body, id + 'From', 'Where that price is from', 'text', 'Store or web page'); source.value = was; source.maxLength = 300;
+        // A new price did not come from the old place.
+        price.addEventListener('input', function () {
+          var same = price.value !== '' && Math.round(Number(price.value) * 100) === old;
+          if (!same && was && source.value === was) source.value = '';
+          else if (same && !source.value) source.value = was;
+        });
+      }
+      var hint = el('p', 'fl-hint', 'The regular price of a new full spool. Never a sale price or the price of a refill.' + (i && i.price_at ? ' This one was saved ' + flPriceDay(i.price_at) + '.' : ''));
+      hint.id = id + 'Hint'; price.setAttribute('aria-describedby', hint.id); body.appendChild(hint);
+      return function () {
+        if (price.validity && price.validity.badInput) return { error: 'Enter the regular price in dollars, like 24.99, or leave it blank.' };
+        var from = source ? source.value.trim() : '', b = {};
+        if (price.value === '') {
+          if (from && from !== was) return { error: 'Enter the regular price too, or clear where it is from.' };
+          if (old != null) b.price_cents = null;
+          return { b: b };
+        }
+        var c = Math.round(Number(price.value) * 100);
+        if (c !== old) { b.price_cents = c; b.price_source = from; } else if (source && from !== was.trim()) b.price_source = from;
+        return { b: b };
+      };
+    }
+
+    // Only the price, for a filament that has none yet.
+    function flPriceAsk(i) {
+      var body = el('div', 'fgrid'), read = flPriceFields(body, 'flp', i);
+      // Blank is no answer here, so the field does not offer it.
+      body.querySelector('label').textContent = 'Regular price ($)'; body.querySelector('input').placeholder = '24.99';
+      return askDialog({ title: 'Regular price of ' + flName(i), body: body, buttons: [{ label: 'Cancel', value: null }, { label: 'Save the price', value: true, cls: 'prim', act: function () {
+        var pr = read();
+        if (pr.error) return pr;
+        if (!('price_cents' in pr.b)) return { error: 'Enter the regular price in dollars, like 24.99.' };
+        return api('/admin/filament/' + i.id, { method: 'PATCH', body: pr.b }).then(function (r) {
+          return r.ok ? loadFilament().then(function () { return r; }) : { error: r.message || 'That did not save.' };
+        });
+      } }] });
+    }
+
     function flEdit(i) {
       var body = el('div', 'fgrid');
       var brand = formField(body, 'flfBrand', 'Brand', 'text', 'Bambu');
@@ -16824,6 +16975,7 @@
       [['solid', 'Solid'], ['silk', 'Silk'], ['marble', 'Marble'], ['clear', 'Transparent']].forEach(function (k) { var o = el('option', null, k[1]); o.value = k[0]; look.appendChild(o); });
       var size = formField(body, 'flfSize', 'Filament on a full spool (g)', 'number', '1000'); size.value = '1000';
       var re = formField(body, 'flfRe', 'Reorder at (% of a spool, 0 = never)', 'number', '30'); re.value = '30';
+      var priceOf = flPriceFields(body, 'flf', i);
       var url = formField(body, 'flfUrl', 'Where to buy (optional)', 'url', 'https://');
       var notes = formField(body, 'flfNotes', 'Notes (optional)', 'text', 'Dry it first, nozzle size, temperature');
       var qty = null, pct = null, ref = null;
@@ -16838,6 +16990,9 @@
       }
       return askDialog({ title: i ? 'Edit ' + flName(i) : 'Add filament', body: body, buttons: [{ label: 'Cancel', value: null }, { label: i ? 'Save' : 'Add filament', value: true, cls: 'prim', act: function () {
         var b = { brand: brand.value, material: mat.value, family: fam.value, color: color.value, hex: hex.value, look: look.value, spool_g: size.value, reorder_pct: re.value, buy_url: url.value, notes: notes.value };
+        var pr = priceOf();
+        if (pr.error) return pr;
+        Object.keys(pr.b).forEach(function (k) { b[k] = pr.b[k]; });
         if (qty) {
           var n = Number(qty.value);
           if (!(n >= 0 && n <= 50 && n === Math.floor(n))) return { error: 'Enter a whole number of rolls, up to 50.' };
@@ -16849,6 +17004,126 @@
         });
       } }] });
     }
+
+    // ---- the rates print estimates are worked out from (/admin/print-rates) ----
+    // The server keeps money in cents. Everything here is shown and typed in dollars.
+    var PR_GROUPS = [
+      ['What you charge', '', [['setup_cents', 'File check and setup', '$'], ['included_hours', 'Print hours that setup covers', 'hours'], ['hour_cents', 'Each print hour after that', '$'], ['markup_pct', 'Markup on plastic from your shelf', '%']]],
+      ['Time to finish', 'Business days after the customer approves the price.', [['lead_low_days', 'Shortest', 'days'], ['lead_high_days', 'Longest', 'days'], ['spool_days', 'Added when a spool has to be ordered', 'days']]],
+      ['Extra charges and discounts', 'The batch discount comes off the print hours after the ones setup covers. It never comes off setup or plastic.', [['rush_pct', 'Added for a rush', '%'], ['batch_min', 'Parts that count as a batch', 'parts'], ['batch_pct', 'Batch discount', '%'], ['tax_pct', 'Sales tax you pay on a new spool', '%'], ['ship_cents', 'Shipping you pay on a new spool', '$']]],
+      ['How the weight is worked out', 'Infill is how much of the inside of a part is filled with plastic.', [['infill_pct', 'Infill', '%'], ['waste_pct', 'Added for waste and failed starts', '%']]],
+      ['Limits', 'Past the most parts or the longest print, a request comes to you and the customer text has no price.', [['max_quantity', 'Most parts', 'parts'], ['max_hours', 'Longest print', 'hours'], ['spread_pct', 'Smallest gap between the low and high price', '%'], ['hold_days', 'Plastic is set aside for an open request for', 'days']]],
+      ['Spool prices to use when none is saved', 'A filament with no regular price uses the highest price known for that plastic, or the one here if that is more. Enter the regular price of a new 1 kg spool, never a sale price.', [['kg_cents.pla', 'PLA', '$'], ['kg_cents.petg', 'PETG', '$'], ['kg_cents.tpu', 'TPU', '$'], ['kg_cents.abs', 'ABS', '$'], ['kg_cents.pla-cf', 'PLA-CF', '$'], ['kg_cents.petg-cf', 'PETG-CF', '$'], ['kg_cents.paht-cf', 'PAHT-CF', '$']]],
+    ];
+    function prGet(o, k) { var p = k.split('.'); return p[1] ? (o[p[0]] || {})[p[1]] : o[k]; }
+    function prShow(unit, v) { return v == null ? '' : unit !== '$' ? String(v) : v % 100 ? (v / 100).toFixed(2) : String(v / 100); }
+    function prSay(unit, v) { var n = prShow(unit, v); return unit === '$' ? '$' + n : unit === '%' ? n + '%' : n + ' ' + (v === 1 ? unit.replace(/s$/, '') : unit); }
+    // The server's limits, in the unit of the field.
+    function prError(unit, msg) {
+      var m = /must be a (whole )?number from (\d+) to (\d+)/.exec(msg || '');
+      if (!m) return msg || 'That did not save.';
+      if (unit === '$') return 'Enter an amount from $' + (Number(m[2]) / 100).toLocaleString('en-US') + ' to $' + (Number(m[3]) / 100).toLocaleString('en-US') + '.';
+      return 'Enter a ' + (m[1] || '') + 'number from ' + m[2] + ' to ' + Number(m[3]).toLocaleString('en-US') + '.';
+    }
+    function prField(host, f, r) {
+      var key = f[0], unit = f[2], id = 'pr_' + key.replace(/[^a-z]/g, '_'), x = { key: key, unit: unit, host: host };
+      var w = el('div', 'pr-f'), left = el('div'), right = el('span', 'pr-i');
+      var lab = el('label', null, f[1]); lab.setAttribute('for', id); left.appendChild(lab);
+      var guess = el('small', null, 'Not confirmed'); left.appendChild(guess);
+      var start = prGet(r.defaults, key), back = licAction('Back to the starting value, ' + prSay(unit, start), 'pr-b', function () { i.value = prShow(unit, start); x.fresh(); i.focus(); });
+      left.appendChild(back); w.appendChild(left);
+      var i = el('input'); i.type = 'number'; i.id = id; i.min = '0'; i.step = 'any'; i.inputMode = 'decimal'; i.value = prShow(unit, prGet(r.rates, key));
+      var u = el('span', null, unit === '$' ? '' : unit); u.id = id + '_u';
+      right.appendChild(el('span', null, unit === '$' ? '$' : '')); right.appendChild(i); right.appendChild(u); w.appendChild(right);
+      var e = el('p', 'pr-e'), n = el('p', 'pr-w'); e.id = id + '_e'; n.id = id + '_w'; n.hidden = true; w.appendChild(e); w.appendChild(n);
+      guess.id = id + '_g';
+      i.setAttribute('aria-describedby', [u.id, guess.id, e.id, n.id].join(' '));
+      x.input = i;
+      x.value = function () { return i.value === '' ? null : unit === '$' ? Math.round(Number(i.value) * 100) : Number(i.value); };
+      x.fresh = function () { var same = x.value() === start; back.hidden = same; guess.hidden = !same || r.guesses.indexOf(key.split('.')[0]) < 0; x.guess = !guess.hidden; if (host.count) host.count(); };
+      x.error = function (t) { e.textContent = t || ''; if (t) i.setAttribute('aria-invalid', 'true'); else i.removeAttribute('aria-invalid'); };
+      x.warn = function (t) { n.textContent = t || ''; n.hidden = !t; };
+      x.set = function (rates) { i.value = prShow(unit, prGet(rates, key)); x.fresh(); };
+      i.addEventListener('input', function () { x.error(''); x.fresh(); });
+      x.fresh(); host.appendChild(w);
+      return x;
+    }
+    // `opener` is the button that was pressed, so the keyboard comes back to it.
+    function prOpen(opener) {
+      opener.disabled = true;
+      return api('/admin/print-rates').then(function (r) {
+        opener.disabled = false; opener.focus();
+        if (!r.ok) { toast(r.message || 'Could not load the rates.'); return null; }
+        return prDialog(r);
+      });
+    }
+    // Counts the saves, so a result worked out with the old rates is not kept by mistake.
+    var prSaves = 0;
+    function prDialog(r) {
+      var body = el('div'), fields = [], rates = r.rates;
+      PR_GROUPS.forEach(function (g, n) {
+        var host = el(n ? 'details' : 'div', n ? 'sq-more' : null);
+        var head = el(n ? 'summary' : 'h3', null, g[0]); host.appendChild(head);
+        if (g[1]) host.appendChild(el('p', 'pr-n', g[1]));
+        var mine = g[2].map(function (f) { return prField(host, f, r); }); fields = fields.concat(mine);
+        // A closed group says how many of its values are still a guess.
+        host.count = function () { var c = mine.filter(function (x) { return x.guess; }).length; head.textContent = g[0] + (c ? ', ' + c + ' not confirmed' : ''); };
+        host.count();
+        if (n === PR_GROUPS.length - 1 && (r.spool_prices || []).length) {
+          host.appendChild(el('p', 'pr-n', 'Prices looked up in stores. They count toward the highest price known for a plastic.'));
+          r.spool_prices.forEach(function (p) { host.appendChild(el('p', 'pr-n', p.brand + ' ' + p.label + ', ' + money(p.price_cents) + ' for ' + flG(p.spool_g) + ', checked ' + p.checked_on + '.')); });
+        }
+        body.appendChild(host);
+      });
+      var say = el('p', 'pr-say'); say.tabIndex = -1; say.setAttribute('role', 'status'); body.appendChild(say);
+      function stay(text, bad, at) {
+        say.textContent = text; say.classList.toggle('pe-err', !!bad);
+        return { stay: function () {
+          if (!at) { say.focus(); return; }
+          if (at.host.tagName === 'DETAILS') at.host.open = true;
+          at.input.focus();
+        } };
+      }
+      // The first Close or Escape with something typed only says so.
+      var warned = false;
+      ['input', 'click'].forEach(function (t) { body.addEventListener(t, function () { warned = false; }); });
+      function leave() {
+        if (warned || !fields.some(function (x) { return x.value() !== prGet(rates, x.key); })) return true;
+        warned = true;
+        return stay('Your changes are not saved. Press Save to keep them, or Close again to drop them.', true);
+      }
+      return askDialog({ title: 'Print rates', cls: 'pr-dlg', lead: 'Estimates are worked out from these. "Not confirmed" marks a starting guess.', body: body, leave: function () { var x = leave(); if (x === true) return true; x.stay(); return false; }, buttons: [{ label: 'Close', value: null, act: function () { var x = leave(); return x === true ? null : x; } }, { label: 'Save', value: true, cls: 'prim', act: function () {
+        var b = {}, bad = null, any = false; warned = false;
+        fields.forEach(function (x) {
+          x.error('');
+          var v = x.value();
+          if (v === null || !isFinite(v)) { x.error('Enter a number.'); bad = bad || x; return; }
+          if (v === prGet(rates, x.key)) return;
+          any = true;
+          var p = x.key.split('.');
+          if (p[1]) { b[p[0]] = b[p[0]] || {}; b[p[0]][p[1]] = v; } else b[x.key] = v;
+        });
+        if (bad) return stay('Nothing was saved. One of the values needs a number.', true, bad);
+        if (!any) return stay('Nothing has changed.');
+        return api('/admin/print-rates', { method: 'PUT', body: b }).then(function (s) {
+          if (!s.ok) {
+            var at = fields.filter(function (x) { return x.key === s.field; })[0];
+            if (at) at.error(prError(at.unit, s.message));
+            return stay('Nothing was saved. ' + (at ? 'One of the values needs a change.' : s.message || 'Try again in a moment.'), true, at);
+          }
+          rates = s.rates; prSaves++; peStale();
+          fields.forEach(function (x) { x.set(rates); x.warn(''); });
+          var rest = [];
+          (s.warnings || []).forEach(function (t) {
+            var k = /short runs/i.test(t) ? 'max_quantity' : /prints start at/i.test(t) ? 'setup_cents' : '', at = fields.filter(function (x) { return x.key === k; })[0];
+            if (!at) { rest.push(t); return; }
+            at.warn(t); if (at.host.tagName === 'DETAILS') at.host.open = true;
+          });
+          return stay(['Saved. Estimates you already have keep their price until you work them out again.'].concat(rest).join(' '));
+        });
+      } }] });
+    }
+    document.getElementById('flRates').addEventListener('click', function (e) { prOpen(e.currentTarget); });
 
     ['flTabLow', 'flTabNew', 'flTabOrd'].forEach(function (t) { document.getElementById(t).addEventListener('click', function () { flOrderTab(t); }); });
     document.getElementById('flAdd').addEventListener('click', function () { flEdit(null); });
@@ -27388,6 +27663,8 @@
       if (!replace && location.hash !== '#l=' + mkId) history.replaceState(null, '', '#l=' + mkId);
       return api('/admin/leads/' + mkId).then(function (r) {
         if (!r.ok) { toast(mkErr(r)); mkClose(); return; }
+        // Read again: a request keeps what was open or typed in its estimate.
+        if (mkDetail && mkDetail.lead.id === r.lead.id) (mkDetail.prints || []).forEach(function (o) { (r.prints || []).forEach(function (n) { if (n.id === o.id) n.pe = o.pe; }); });
         mkDetail = r; mkRender();
       });
     }
@@ -27421,11 +27698,13 @@
         panel.appendChild(an);
       }
       panel.appendChild(mkTrack(d));
+      if ((d.prints || []).length) panel.appendChild(mkPrintLine(d.prints));
       panel.appendChild(mkActions(d));
       panel.appendChild(mkFacts(d));
       if (d.origin) panel.appendChild(mkOrigin(d.origin));
 
-      var tabs = paneTabs(panel, ['Timeline', 'Details', 'Report card', 'Emails', 'Quotes', 'Appointments'].concat((d.prints || []).length ? ['Prints'] : []), 'lead');
+      // A print request is what such a lead is about, so its tab comes first.
+      var tabs = paneTabs(panel, ((d.prints || []).length ? ['Prints'] : []).concat(['Timeline', 'Details', 'Report card', 'Emails', 'Quotes', 'Appointments']), 'lead');
       if ((d.prints || []).length) { tabs.count('Prints', d.prints.length); mkPrints(tabs.pane('Prints'), d); }
       tabs.count('Appointments', (d.appointments || []).length);
       (function () {
@@ -28174,15 +28453,299 @@
       list('Reworded', df.edited, function (a) { return '"' + a.draft + '" → "' + a.sent + '"'; });
     }
 
+    // ---- the rough price on a print request (tes-portal docs/PRINT-ESTIMATES.md) ----
+    // For Tyler only. The server works it out and words it; this only shows it, and nothing
+    // here sends anything. q.pe is what is open, typed or being tried, and goes when the lead is closed.
+    var PE_PLASTIC = [['unsure', 'Not sure, recommend one'], ['pla', 'PLA'], ['petg', 'PETG'], ['tpu', 'TPU'], ['abs', 'ABS'], ['pla-cf', 'PLA-CF'], ['petg-cf', 'PETG-CF'], ['paht-cf', 'PAHT-CF']];
+    // Each one follows "It".
+    var PE_WHY = { weapon: 'may be a weapon or meant for a crime', medical: 'is for medical use', safety: 'is for safety or for a child', food: 'touches food or drink', pressure: 'holds pressure or has to seal', heat: 'may get hot',
+      load: 'may carry a load', outdoor_structural: 'holds something up outdoors', step: 'is a STEP file, which cannot be measured here', hardware: 'needs screws or other hardware', electronics: 'has electronics in it', assembly: 'goes together from several parts',
+      moving: 'has parts that move or fit together', several_files: 'came as more than one file', several_bodies: 'has several pieces in one file', units: 'has a size that looks wrong', oversize: 'is too big to print in one piece', not_measurable: 'has a file that is not measured',
+      open_mesh: 'has gaps in the model', mesh_unchecked: 'has a model too detailed to check for gaps', quantity: 'is a larger quantity than your limit', multicolor: 'needs more than one color', long_print: 'takes longer to print than your limit', deadline: 'is wanted sooner than your normal time',
+      unread: 'has a description that could not be read' };
+    function peList(a) { return a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + (a.length > 2 ? ',' : '') + ' and ' + a[a.length - 1]; }
+    function peUsd(lo, hi) { var a = Math.floor(lo / 100), b = Math.max(a + 1, Math.ceil(hi / 100)); return '$' + a.toLocaleString('en-US') + ' to $' + b.toLocaleString('en-US'); }
+    function peSpan(lo, hi, unit) { return (lo === hi ? '' : lo.toLocaleString('en-US') + ' to ') + hi.toLocaleString('en-US') + ' ' + unit; }
+    function pePlastic(e) { return (e.stock && e.stock.name) || e.request.name; }
+    function pePrice(e) { var n = e.request.quantity; return peUsd(e.low_cents, e.high_cents) + (n > 1 ? ' for ' + n.toLocaleString('en-US') + ' parts' : '') + ' in ' + pePlastic(e); }
+    function peFigures(e) {
+      var h = function (n) { return n >= 10 ? Math.round(n) : n; };
+      return pePrice(e) + ', ' + peSpan(h(e.hours.low), h(e.hours.high), 'hours') + ', ' + peSpan(Math.round(e.grams.low), Math.round(e.grams.high), 'g');
+    }
+    function peShort(e) { return e.kind === 'cannot_print' ? 'that it cannot be printed' : e.kind === 'needs_person' ? 'that it needs you' : peFigures(e); }
+    // A reason as a line of a list, without its "It is" or "It has".
+    function peReason(x) { var t = (PE_WHY[x] || 'has something to check by hand').replace(/^(is|has) /, ''); return t.charAt(0).toUpperCase() + t.slice(1); }
+    // The stock line, and under it the same part in a color that is here.
+    function peStock(e) {
+      var s = e.stock, out = [], more = [], many = s.spools && s.spools.high > 1;
+      if (s.status === 'in_stock') out.push('In stock: ' + s.label + '.');
+      else if (s.on_the_way) out.push('On the way, not here yet: ' + s.label + '.');
+      else if (s.status === 'order_spool') {
+        // What the price counts for it, so nobody adds it a second time.
+        var l = e.lines.filter(function (x) { return /^New spool/.test(x.label); })[0], lo = l ? Math.round(l.low_cents / 100) : 0, hi = l ? Math.round(l.high_cents / 100) : 0;
+        out.push('Not enough in stock' + (s.label ? ': ' + s.label : '') + '. The price includes ' + (many ? peSpan(s.spools.low, s.spools.high, 'new spools') : 'a new spool') + (hi ? ', about $' + (lo === hi ? '' : lo.toLocaleString('en-US') + ' to $') + hi.toLocaleString('en-US') + ' with tax and shipping' : '') + '.');
+        if (e.lead_days) out.push('Ready ' + peSpan(e.lead_days.low, e.lead_days.high, 'business days') + ' after they approve it.');
+      } else if (e.reasons.indexOf('multicolor') >= 0) out.push('Stock was not checked, because it needs more than one color.');
+      else out.push('Check the color. They asked for "' + (e.request.color_text || '') + '", and it could not be matched to a spool.');
+      if (s.shade_check) out.push('Check the shade, they asked for "' + e.request.color_text + '".');
+      if (e.notes.indexOf('refill_needs_spool') >= 0) out.push('The stock includes a refill, which needs an empty spool.');
+      if (s.on_the_way || s.status === 'unknown') more.push('The low price counts only the plastic used. The high price allows for ' + (many ? 'whole spools.' : 'a whole spool.'));
+      var c = s.status === 'order_spool' && e.options.filter(function (x) { return x.type === 'color' && x.stock_status === 'in_stock'; })[0];
+      if (c) more.push('In stock instead: ' + (c.color ? c.color + ' ' : '') + c.name + ', ' + peUsd(c.low_cents, c.high_cents) + '.');
+      return [out.join(' ')].concat(more);
+    }
+    // What else went into it, for the closed part.
+    function peNotes(e) {
+      var out = [], has = function (n) { return e.notes.indexOf(n) >= 0; }, mm = e.request.size_mm;
+      if (e.request.recommended) out.push('They were not sure about the plastic, so this uses ' + pePlastic(e) + '.');
+      if (has('price_highest')) out.push('No regular price is saved for this plastic, so this uses the highest price known for its type and adds some at the high end.');
+      else if (has('price_guess')) out.push('No regular price is saved for this plastic, so this uses the spool price in your rates and adds some at the high end.');
+      // With a spool to buy, the stock line has said it.
+      if (e.lead_days && (e.stock.status !== 'order_spool' || e.stock.on_the_way)) out.push('Ready ' + peSpan(e.lead_days.low, e.lead_days.high, 'business days') + ' after they approve the price.');
+      if (has('units_assumed')) out.push(mm ? 'The file does not say its units. This reads it as ' + mm.join(' x ') + ' mm.' : 'A file does not say its units. This reads it as millimeters.');
+      if (has('sliced_used')) out.push('The file came with its own weight and print time, and they were counted in.');
+      if (has('sliced_ignored')) out.push('The file came with its own weight and print time. They were left out because they do not match the shape.');
+      if (has('fits_diagonally')) out.push('It only fits on the printer turned at an angle.');
+      if (has('bodies_overlap')) out.push('The model is drawn as pieces that overlap. This takes them as one part.');
+      if (has('parts_skipped')) out.push('Something in the file is not set to print, and it was left out.');
+      if (has('color_from_details')) out.push('The color was read from their description.');
+      if (has('outdoors')) out.push('They mention using it outdoors.');
+      return out;
+    }
+    function peMaterial(q) { var m = PE_PLASTIC.filter(function (x) { return x[1] === q.material || x[0] === q.material; })[0]; return m ? m[0] : 'unsure'; }
+    // What was asked for, with what was changed on top.
+    function peValues(q, e) {
+      var v = { material: peMaterial(q), color: q.color || '', quantity: q.quantity, details: q.details || '' }, c = (e && e.changed) || {};
+      Object.keys(v).forEach(function (k) { if (k in c) v[k] = c[k] == null ? '' : c[k]; });
+      return v;
+    }
+    function peChanges(c) {
+      if (!c) return '';
+      var out = [];
+      if ('quantity' in c) out.push('quantity ' + c.quantity);
+      if ('material' in c) out.push('plastic ' + (c.material === 'unsure' ? 'not chosen' : (PE_PLASTIC.filter(function (x) { return x[0] === c.material; })[0] || ['', 'changed'])[1]));
+      if ('color' in c) out.push(c.color ? 'color ' + c.color : 'any color');
+      if ('details' in c) out.push('a changed description');
+      return peList(out);
+    }
+    function peText(w, e) {
+      var out = [w.headline].concat(w.body || []).join('\n\n'), part = function (t, a) { if (a && a.length) out += '\n\n' + t + ':\n' + a.map(function (x) { return '- ' + x; }).join('\n'); };
+      part('Other choices', e.parts_only ? [] : (w.options || []).map(function (o) { return o.name + ', ' + o.price_range + '. ' + o.why; }));
+      part('Included', w.includes); part('Not included', w.not_included); part('Questions for you', w.questions);
+      return out + (w.next_step ? '\n\n' + w.next_step : '');
+    }
+
+    function peBlock(q) {
+      var box = el('div', 'chart-panel pe');
+      q.pe = q.pe || { folds: {}, tried: null, form: false, vals: null, moved: '' };
+      q.pe.box = box;
+      peDraw(box, q);
+      return box;
+    }
+    // The rates were saved: a result on screen that is not saved yet no longer holds.
+    function peStale() { ((mkDetail && mkDetail.prints) || []).forEach(function (q) { if (q.pe && q.pe.marks) q.pe.marks(); }); }
+    // Saving works it out once more, so what was kept can differ from what was looked at.
+    function peMoved(was, now) {
+      if (was.kind === now.kind && was.low_cents === now.low_cents && was.high_cents === now.high_cents) return '';
+      if (was.kind === now.kind && was.low_cents != null && now.low_cents != null) return 'The price changed while saving. It was ' + peUsd(was.low_cents, was.high_cents) + ' and is now ' + peUsd(now.low_cents, now.high_cents) + '.';
+      return 'The result changed while saving. What you looked at said ' + peShort(was) + '.';
+    }
+    function peLine(host, name, sub, amount, cls) {
+      var l = el('div', 'pe-l' + (cls ? ' ' + cls : '')), t = el('span', null, name);
+      if (sub) t.appendChild(el('small', null, sub));
+      l.appendChild(t); l.appendChild(el('b', null, amount)); host.appendChild(l);
+    }
+    // One request's estimate. `to` is where the keyboard goes: the result, or the change button.
+    function peDraw(box, q, to) {
+      var st = q.pe, now = st.tried || { estimate: q.estimate, wording: q.wording }, e = now.estimate;
+      box.textContent = '';
+      var p = function (cls, text, host) { var n = el('p', cls || null, text); (host || box).appendChild(n); return n; };
+      box.appendChild(el('h3', null, 'Rough estimate, only for you'));
+      var lead = p('pe-lead', ''); lead.tabIndex = -1;
+      if (!e) {
+        lead.textContent = 'No estimate yet.';
+        p(null, 'Either the file is not measured yet, or this request is older than the estimator. New files are measured on their own within a few minutes, and the estimate follows.');
+      } else if (e.kind === 'cannot_print') {
+        lead.textContent = 'This cannot be printed.';
+        p(null, 'It reads as a gun part, and TES does not print those. If that is wrong, change the details and work it out again.');
+      } else if (e.kind === 'needs_person') {
+        lead.textContent = 'This one needs you.';
+        // The server puts the serious ones first.
+        if (e.reasons.length < 3) p(null, 'It ' + peList(e.reasons.map(function (x) { return PE_WHY[x] || 'has something to check by hand'; })) + '.');
+        else { var why = el('ul', 'pe-why'); e.reasons.forEach(function (x) { why.appendChild(el('li', null, peReason(x))); }); box.appendChild(why); }
+        var here = q.files.filter(function (f) { return !f.deleted_at; }).length;
+        if (e.low_cents == null) p(null, 'No price could be worked out.' + (here ? ' Download the file' + (here > 1 ? 's' : '') + ' below and check ' + (here > 1 ? 'them' : 'it') + ' in Bambu Studio.' : ''));
+        else p(null, 'The printed parts alone: ' + peFigures(e) + '. That is not the price of the whole job, and the customer text leaves it out.');
+      } else lead.textContent = peFigures(e);
+      if (e && e.notes.indexOf('part_unsized') >= 0) p('pe-w', 'At least one file could not be sized, so the figures leave it out.');
+      if (e && e.low_cents != null) peStock(e).forEach(function (t) { p(null, t); });
+      if (st.moved) p('pe-w', st.moved);
+
+      var err = null, save = null, again = null, stale = null, base = '', read = function () { return {}; };
+      // Everything waits while the server works; an error gives it all back.
+      function send(changes, keep, btn, busy, done) {
+        var all = box.querySelectorAll('button, input, select, textarea'), was = btn.textContent, k = function (off) { Array.prototype.forEach.call(all, function (x) { x.disabled = off; }); };
+        var b = {}; Object.keys(changes).forEach(function (x) { b[x] = changes[x]; }); if (keep) b.save = true;
+        err.textContent = ''; if (stale) stale.textContent = ''; k(true); btn.textContent = busy;
+        api('/admin/print-quotes/' + q.id + '/estimate', { method: 'POST', body: b }).then(function (r) {
+          if (r.ok) return done(r);
+          k(false); btn.textContent = was; marks();
+          var at = r.field && box.querySelector('[data-pe="' + r.field + '"]'), text = r.error === 'not_found' ? 'This request is no longer there. Reload the page.' : r.message || 'That did not work. Try again.';
+          if (at) { at.setAttribute('aria-invalid', 'true'); at.pe.textContent = text; at.focus(); return; }
+          (keep ? stale : err).textContent = text; btn.focus();
+        });
+      }
+      function tryIt(btn) {
+        var c = st.form ? read() : st.tried ? st.tried.sent : {}, at = prSaves;
+        send(c, false, btn, 'Working it out…', function (r) { st.tried = { estimate: r.estimate, wording: r.wording, sent: c, base: JSON.stringify(c), rates: at }; st.moved = ''; peDraw(st.box, q, 'lead'); });
+      }
+      // Save works it out again on the server, so it waits when the form or the rates have moved on.
+      function marks() {
+        if (!save) return;
+        var moved = st.form && JSON.stringify(read()) !== base, rates = st.tried.rates !== prSaves;
+        save.disabled = moved || rates; again.hidden = !rates || st.form;
+        stale.textContent = rates ? 'The rates have changed. Work it out again before you save.' : moved ? 'The form has changed. Work it out again before you save.' : '';
+      }
+      st.marks = marks;
+
+      if (st.tried) {
+        var t = el('div', 'pe-try'), what = peChanges(e.changed);
+        p(null, 'Not saved yet.' + (what ? ' This is with ' + what + '.' : '') + (q.estimate ? ' The saved one says ' + peShort(q.estimate) + '.' : ''), t);
+        stale = p('pe-err', '', t); stale.setAttribute('role', 'alert');
+        var ta = el('div', 'pe-acts');
+        save = licAction('Save it', 'fl-btn prim', function () {
+          send(st.tried.sent, true, save, 'Saving…', function (r) {
+            st.moved = peMoved(st.tried.estimate, r.estimate);
+            [q].concat(((mkDetail && mkDetail.prints) || []).filter(function (x) { return x.id === q.id && x !== q; })).forEach(function (x) {
+              x.estimate = r.estimate; x.wording = r.wording; x.estimate_lines = r.estimate_lines; x.estimate_at = r.estimate.at;
+            });
+            st.tried = null; st.form = false; st.vals = null; toast(st.moved ? 'Saved, but the result changed. Check it.' : 'Estimate saved.'); mkPrintSay(); peDraw(st.box, q, 'lead');
+          });
+        });
+        ta.appendChild(save);
+        again = licAction('Work it out again', 'fl-btn', function () { tryIt(again); }); again.hidden = true; ta.appendChild(again);
+        ta.appendChild(licAction(q.estimate ? 'Go back to the saved one' : 'Do not keep it', 'fl-btn', function () { st.tried = null; st.form = false; st.vals = null; peDraw(box, q, 'lead'); }));
+        t.appendChild(ta); box.appendChild(t);
+      } else if (e && e.changed) p('pe-m', 'You worked this out with ' + peChanges(e.changed) + '. Their own request has not changed.');
+
+      if (!st.form) {
+        var acts = el('div', 'pe-acts'), change = null;
+        if (e) { change = licAction('Change and work it out again', 'fl-btn', function () { st.form = true; st.vals = null; st.moved = ''; if (st.tried) st.tried.base = ''; peDraw(box, q, 'form'); }); acts.appendChild(change); }
+        else { change = licAction('Work it out', 'fl-btn prim', function () { tryIt(change); }); acts.appendChild(change); }
+        box.appendChild(acts);
+      } else read = peForm(box, q, e, marks, tryIt, function () { st.form = false; st.vals = null; peDraw(box, q, 'change'); });
+      err = p('pe-err', ''); err.setAttribute('role', 'alert');
+      if (save) { if (!st.tried.base) st.tried.base = JSON.stringify(read()); base = st.tried.base; marks(); }
+      if (e) peFolds(box, q, now);
+      if (to === 'lead') lead.focus();
+      else if (to === 'change') change.focus();
+      else if (to === 'form') box.querySelector('[data-pe]').focus();
+    }
+
+    // Material, color, quantity and details. Returns a reader that gives only what differs from
+    // what the customer asked for: a field put back to theirs is no longer a change.
+    function peForm(box, q, e, onEdit, go, close) {
+      var f = el('form', 'pe-form'), g = el('div', 'fgrid'), v = q.pe.vals || peValues(q, e), asked = peValues(q, null), x = {};
+      f.noValidate = true; q.pe.vals = v;
+      function field(k, input) {
+        var er = el('p', 'pe-err'); er.id = input.id + 'E'; input.parentNode.appendChild(er); input.pe = er; input.setAttribute('data-pe', k); input.setAttribute('aria-describedby', er.id);
+        input.value = v[k]; x[k] = input;
+        input.addEventListener('input', function () { er.textContent = ''; input.removeAttribute('aria-invalid'); v[k] = input.value; onEdit(); });
+      }
+      var m = formField(g, 'peM' + q.id, 'Plastic', 'select');
+      PE_PLASTIC.forEach(function (o) { var n = el('option', null, o[1]); n.value = o[0]; m.appendChild(n); });
+      field('material', m);
+      var c = formField(g, 'peC' + q.id, 'Color, blank for any', 'text', 'Any'); c.maxLength = 40; field('color', c);
+      var n = formField(g, 'peQ' + q.id, 'Quantity', 'number', '1'); n.min = '1'; n.step = '1'; field('quantity', n);
+      var w = el('div', 'pe-wide'), l = el('label', null, 'What the part is for, and other details'), d = el('textarea');
+      d.id = 'peD' + q.id; l.setAttribute('for', d.id); d.maxLength = 3000; w.appendChild(l); w.appendChild(d); g.appendChild(w); field('details', d);
+      f.appendChild(g);
+      f.appendChild(el('p', 'pe-m', 'This does not change what the customer asked for.'));
+      var acts = el('div', 'pe-acts'), b = el('button', q.pe.tried ? 'fl-btn' : 'fl-btn prim', 'Work it out'); b.type = 'submit'; acts.appendChild(b);
+      acts.appendChild(licAction('Close', 'fl-btn', close));
+      f.appendChild(acts);
+      f.addEventListener('submit', function (ev) { ev.preventDefault(); if (!b.disabled) go(b); });
+      box.appendChild(f);
+      var tidy = function (s) { return String(s).replace(/\r\n?/g, '\n').trim(); };
+      return function () {
+        var out = {};
+        if (x.material.value !== asked.material) out.material = x.material.value;
+        if (tidy(x.color.value) !== tidy(asked.color)) out.color = tidy(x.color.value);
+        if (x.quantity.value === '' || Number(x.quantity.value) !== asked.quantity) out.quantity = Number(x.quantity.value);
+        if (tidy(x.details.value) !== tidy(asked.details)) out.details = tidy(x.details.value);
+        return out;
+      };
+    }
+
+    function peFolds(box, q, now) {
+      var e = now.estimate, w = now.wording, st = q.pe, host = el('div', 'pe-folds');
+      function fold(key, title, to) {
+        var d = el('details', 'sq-more'); d.appendChild(el('summary', null, title)); d.open = !!st.folds[key];
+        d.addEventListener('toggle', function () { st.folds[key] = d.open; });
+        (to || host).appendChild(d); return d;
+      }
+      var cents = function (lo, hi) { return lo === hi ? money(lo) : money(lo) + ' to ' + money(hi); };
+      if (e.lines.length) {
+        var a = fold('lines', 'How the price adds up');
+        e.lines.forEach(function (l) { peLine(a, l.label, '', cents(l.low_cents, l.high_cents)); });
+        peLine(a, e.parts_only ? 'Printed parts alone' : 'Total, shown in whole dollars above', '', cents(e.low_cents, e.high_cents), 'sum');
+        peNotes(e).concat(e.at ? ['Worked out ' + fmt(e.at) + '.'] : []).forEach(function (t) { a.appendChild(el('p', 'pe-m', t)); });
+        var ra = el('div', 'pe-acts'), rb = licAction('Print rates', 'fl-btn', function () { prOpen(rb); }); ra.appendChild(rb); a.appendChild(ra);
+      }
+      if (e.options.length) {
+        var o = fold('options', 'Other choices, priced');
+        if (e.parts_only) o.appendChild(el('p', 'pe-m', 'These cover the printed parts alone.'));
+        e.options.forEach(function (x) {
+          var name = x.type === 'quantity' ? peSpan(x.quantity, x.quantity, x.quantity === 1 ? 'part' : 'parts') : x.type === 'rush' ? 'Rush' : x.name + (x.color ? ', ' + x.color : '');
+          var sub = x.type === 'rush' ? 'Only if you can fit it in' : [x.stock_status === 'in_stock' ? 'In stock' : x.stock_status === 'order_spool' ? 'Needs plastic you do not have yet' : 'Color to check', x.lead_days ? peSpan(x.lead_days.low, x.lead_days.high, 'business days') : ''].filter(Boolean).join(', ');
+          peLine(o, name, sub, peUsd(x.low_cents, x.high_cents));
+        });
+      }
+      if (w) {
+        var c = fold('text', 'What the customer would read'), t = el('div', 'pe-txt');
+        c.appendChild(el('p', 'pe-w', 'Nothing has been sent to the customer.'));
+        var ca = el('div', 'pe-acts'); ca.appendChild(licAction('Copy the customer text', 'fl-btn', function () { mkCopy(peText(w, e), 'Customer text'); })); c.appendChild(ca);
+        var list = function (h, arr, to) { if (!arr || !arr.length) return; to.appendChild(el('h4', null, h)); var u = el('ul'); arr.forEach(function (s) { u.appendChild(el('li', null, s)); }); to.appendChild(u); };
+        t.appendChild(el('h4', null, w.headline));
+        (w.body || []).forEach(function (s) { t.appendChild(el('p', null, s)); });
+        list('Other choices', e.parts_only ? [] : (w.options || []).map(function (x) { return x.name + ', ' + x.price_range + '. ' + x.why; }), t);
+        list('Included', w.includes, t); list('Not included', w.not_included, t); list('Questions for you', w.questions, t);
+        if (w.next_step) t.appendChild(el('p', null, w.next_step));
+        c.appendChild(t);
+        if (w.for_assistants) {
+          var h = fold('ai', 'Instructions for the customer\u2019s AI assistant', c), ht = el('div', 'pe-txt'); h.appendChild(ht);
+          list('What it should do', w.for_assistants.instructions, ht); list('What it must never say', w.for_assistants.never_say, ht);
+        }
+      }
+      if (host.childNodes.length) box.appendChild(host);
+    }
+
+    // The newest request's answer in one line, high on the lead. It opens the Prints tab.
+    function mkPrintLine(prints) {
+      var b = licAction('', 'lc-print', function () { mkGoTab('Prints'); var x = document.querySelector('#mkOne .pe-lead'); if (x) x.focus(); });
+      b.id = 'mkPrintLine'; mkPrintSay(b, prints);
+      return b;
+    }
+    function mkPrintSay(b, prints) {
+      b = b || document.getElementById('mkPrintLine'); prints = prints || (mkDetail && mkDetail.prints) || [];
+      if (!b || !prints.length) return;
+      var e = prints[0].estimate; b.textContent = '';
+      b.appendChild(el('span', null, (prints.length > 1 ? 'Newest of ' + prints.length + ' print requests: ' : 'Their 3D print: ') + (!e ? 'no estimate yet' : e.kind === 'cannot_print' ? 'cannot be printed' : e.kind === 'needs_person' ? 'needs you' : 'about ' + pePrice(e)) + '.'));
+      b.appendChild(document.createTextNode(' ')); b.appendChild(el('u', null, 'See it'));
+    }
+
     // 3D print requests from 3d-printing-cleveland.html. The files are strangers' files:
     // they only ever download, and open in the slicer, never here.
     function mkPrints(p, d) {
       d.prints.forEach(function (q) {
-        var sec = el('section', 'cust-sec');
-        sec.appendChild(el('h3', null, 'Print request, ' + fmtDate(q.submitted_at)));
-        sec.appendChild(el('div', 'row-sub', ['Quantity ' + q.quantity, q.material, q.delivery + ' (' + q.zip + ')', q.deadline ? 'needed by ' + q.deadline : 'no deadline given'].join(' · ')));
+        var sec = el('section', 'cust-sec pe-req');
+        sec.appendChild(el('h3', null, 'Print request, ' + fmtDate(q.submitted_at) + (d.prints.length > 1 && q.files.length ? ', ' + q.files[0].filename + (q.files.length > 1 ? ' and ' + (q.files.length - 1) + ' more' : '') : '')));
+        sec.appendChild(el('div', 'row-sub', ['Quantity ' + q.quantity, q.material, q.color ? 'color: ' + q.color : '', q.delivery + ' (' + q.zip + ')', q.deadline ? 'needed by ' + q.deadline : 'no deadline given'].filter(Boolean).join(' · ')));
         sec.appendChild(el('div', 'row-sub', [q.name, q.email, q.phone].filter(Boolean).join(' · ')));
-        var note = el('div', 'row-main', q.details); note.style.whiteSpace = 'pre-wrap'; note.style.margin = '0.6rem 0';
+        sec.appendChild(peBlock(q));
+        // Under the estimate: it can be 3,000 characters long.
+        sec.appendChild(el('div', 'row-sub', 'What they wrote'));
+        var note = el('div', 'row-main', q.details); note.style.whiteSpace = 'pre-wrap'; note.style.overflowWrap = 'anywhere'; note.style.margin = '0.2rem 0 0.8rem';
         sec.appendChild(note);
         q.files.forEach(function (f) {
           var rw = el('div', 'row'), left = el('div');
@@ -31405,7 +31968,7 @@
         if (!on) { check.disabled = true; said.textContent = 'No engine can be checked right now. See "How each engine is checked" under Keywords.'; }
         if (any) { top.appendChild(el('h3', 'adlg-sub', 'Place by day, up is better')); sqLines(top, row.by); }
         var seen = G.terms.filter(function (x) { return x.id === id; })[0]; seen = seen && seen.bing_shown;
-        if (seen) top.appendChild(el('p', 'row-sub', 'Bing Webmaster Tools: shown ' + sqCount(seen.impressions, 'time') + ' on Bing in the last four weeks, with ' + sqCount(seen.clicks, 'click') + '.'));
+        if (seen) top.appendChild(el('p', 'row-sub', 'Bing Webmaster Tools: shown ' + sqCount(seen.impressions, 'time') + ' on Bing in the last four weeks, with ' + sqCount(seen.clicks, 'click') + (seen.position ? ' and an average place of ' + seen.position : '') + '.'));
       };
       draw();
       if (t.d28) {
