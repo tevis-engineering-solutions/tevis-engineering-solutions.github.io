@@ -251,7 +251,7 @@
     .px-tile > div:not(.px-morph) { position:relative; z-index:1; max-width:31rem; }
     .px-tile p, .px-tile li { font-size:1.05rem; line-height:1.5; } .px-tile p { margin-top:.6rem; }
     .px-tile a, .px-failed a { font-weight:800; color:inherit; text-underline-offset:.22em; text-decoration-thickness:2px; } .px-tile a { display:inline-block; padding:.5rem 0; margin-top:.4rem; }
-    .px-tile a:focus-visible { outline-color:var(--ink); }
+    .px-tile a:focus-visible { outline-color:var(--ink); } .px-tile .px-more { margin-top:0; }
     .px-price { font:800 clamp(1.7rem,2.8vw,2.5rem)/1 "Montserrat",sans-serif !important; letter-spacing:-0.03em; margin-top:1rem !important; } .px-price small { font-size:.42em; letter-spacing:0; }
     .px-tile > img { position:absolute; transition:transform .6s cubic-bezier(.2,.8,.2,1); height:auto; }
     .px-tile:hover > img { transform:rotate(-5deg) scale(1.05); }
@@ -310,6 +310,10 @@
     .px #quote > h2 { font-size:clamp(2.6rem,7vw,5.6rem); } .px #quote > p:not(.ex-start-alt) { font-size:clamp(1.05rem,1.5vw,1.25rem); color:#dfeadf; margin-block:1.1rem 2rem; }
     .px #quote label, .px #quote legend { font:700 1rem/1.3 "Montserrat",sans-serif; letter-spacing:0; text-transform:none; color:#fff; }
     .px #quote input:not([type=file]):not([type=radio]), .px #quote select, .px #quote textarea { border-width:2px; border-color:#7d9a85; background:#0d1a12; }
+    .px #quote input:not([type=file]):not([type=radio]), .px #quote select { min-height:3.4rem; }
+    .px #quote :is(input:not([type=file]):not([type=radio]),select,textarea):focus-visible { border-color:#ffd400; box-shadow:0 0 0 3px rgba(255,212,0,.55); }
+    .px #quote .tp-field [aria-invalid="true"]:not([type=file]):not([type=radio]) { border-color:#e2735a; }
+    .px #quote .ex-opt:not(:hover) input:not(:checked) + span { border-color:#7d9a85; }
     .px #quote .tp-drop { border:0; background:repeating-linear-gradient(90deg,rgba(40,22,0,.16) 0 1px,transparent 1px 2.2rem),repeating-linear-gradient(0deg,rgba(40,22,0,.16) 0 1px,transparent 1px 2.2rem),linear-gradient(160deg,#e9b44c,#b98028); box-shadow:0 9px 0 #20262a; }
     .px #quote .tp-drop-t { color:#1d1204; font-size:clamp(1.15rem,2.2vw,1.5rem); font-weight:700; padding:clamp(3.4rem,6vw,5rem) 1rem; } .px #quote .tp-drop-t i { color:#1d1204; font-size:1.5rem; }
     .px #quote .tp-drop:hover, .px #quote .tp-drop.is-over { filter:brightness(1.1); } .px #quote .tp-drop:focus-within { box-shadow:0 9px 0 #20262a,0 0 0 4px #fff; } .px #quote .tp-drop.is-bad { box-shadow:0 9px 0 #20262a,0 0 0 4px #e2735a; } .px #quote #pqFilesHint { margin-top:1.1rem; }
@@ -683,7 +687,7 @@
             <h3>A design from Claude or another AI tool</h3>
             <p>Ask the tool to export a <strong>3MF, STL or STEP</strong>, then upload it here. <strong>Send the file, not a link.</strong> A share link may not let us download the model.</p>
             <p><strong>Give us one real measurement.</strong> An STL does not record its units.</p>
-            <p class="px-price">From $40 <small>+ material</small></p><a href="#quote">Upload your AI design</a>
+            <p class="px-price">From $40 <small>+ material</small></p><a href="#quote">Upload your AI design</a><br><a class="px-more" href="3d-print-ai-designs.html">How to get a file that prints</a>
             <p class="px-fine">Claude is made by Anthropic. TES is an independent shop, not affiliated with or endorsed by Anthropic or any other AI company.</p>
           </div>
         </article>
@@ -831,7 +835,7 @@
           <div class="faq-a">Only TES. Files go to private storage that needs a staff sign-in, and we use them to quote and print your part. You can ask us to delete them at any time. See our <a href="privacy_policy.html#part-files">privacy policy</a> and the <a href="privacy_policy.html#confidentiality">confidentiality terms</a>.</div>
         </details>
         </div>
-        <p class="ex-guides">Related: <a href="replacement-parts-cleveland.html">Replacement parts</a> &middot; <a href="pcb-design-cleveland.html">PCB design</a> &middot; <a href="engineering-services-cleveland.html">All engineering services</a> &middot; <a href="blog/from-cad-to-physical-part-how-custom-3d-printing-works.html">How custom 3D printing works</a> &middot; <a href="blog/3d-printing-for-prototypes.html">3D printing for prototypes</a></p>
+        <p class="ex-guides">Related: <a href="3d-print-ai-designs.html">Printing AI designs</a> &middot; <a href="replacement-parts-cleveland.html">Replacement parts</a> &middot; <a href="pcb-design-cleveland.html">PCB design</a> &middot; <a href="engineering-services-cleveland.html">All engineering services</a> &middot; <a href="blog/from-cad-to-physical-part-how-custom-3d-printing-works.html">How custom 3D printing works</a> &middot; <a href="blog/3d-printing-for-prototypes.html">3D printing for prototypes</a></p>
       </div>
     </section>
 
@@ -1017,7 +1021,7 @@
     }
   </script>
 
-<script src="assets/js/print-quote.js?v=3" defer></script>
+<script src="assets/js/print-quote.js?v=4" defer></script>
 <script src="assets/js/print-page.js?v=2" type="module"></script>
 <script src="assets/js/tes-analytics.js" defer></script>
 </body>

@@ -162,7 +162,7 @@ var TES_TAGS = {
     [/^(how_support_works|service-areas|knowledge_transfer|it-support-.*)$/, 'service', 'it_support', 'it'],
     [/^engineering-services-cleveland$/, 'service', 'engineering', 'engineering'],
     [/^pcb-design-cleveland$/, 'service', 'pcb_design', 'engineering'],
-    [/^3d-printing-cleveland$/, 'service', '3d_printing', 'engineering'],
+    [/^(3d-printing-cleveland|3d-print-ai-designs)$/, 'service', '3d_printing', 'engineering'],
     [/^replacement-parts-cleveland$/, 'service', 'replacement_parts', 'engineering'],
     [/^blog(\/.*)?$/, '', '', 'blog'],
   ];
@@ -526,6 +526,7 @@ var TES_TAGS = {
     ['#osWrap button', 'office_setup_builder', 'start'],
     ['#pxConsole [data-print], .px-spool', 'nameplate_demo', 'start'],
     ['#copy', 'missed_call_calculator', 'copy'],
+    ['#aiCopy', 'ai_print_prompt', 'copy'],
     ['#tesPrint', 'website_report', 'print'],
   ];
   on(document, 'click', function (e) {

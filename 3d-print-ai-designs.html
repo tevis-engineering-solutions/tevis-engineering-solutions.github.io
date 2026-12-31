@@ -1,0 +1,779 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Print an AI Design: Claude, ChatGPT, Meshy | TES</title>
+  <meta name="description" content="Made a part with Claude, ChatGPT, Gemini or Meshy? Upload the STL, 3MF or STEP for a 3D print quote, from $40 plus material. You approve the price first.">
+  <meta name="author" content="Tyler Tevis, Tevis Engineering Solutions">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tevis Engineering Solutions">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://tevisengineering.com/3d-print-ai-designs.html">
+  <meta property="og:title" content="3D Print an AI Design: Claude, ChatGPT, Meshy | TES">
+  <meta property="og:description" content="Upload the STL, 3MF or STEP file from Claude, ChatGPT, Gemini or Meshy. A person checks it and you approve the price before anything is printed.">
+  <meta property="og:image" content="https://tevisengineering.com/assets/print/share-print.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Illustration: a 3D-printed Cleveland skyline in white, blue and yellow">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="3D Print an AI Design: Claude, ChatGPT, Meshy | TES">
+  <meta name="twitter:description" content="Upload the STL, 3MF or STEP file from Claude, ChatGPT, Gemini or Meshy. A person checks it and you approve the price before anything is printed.">
+  <meta name="twitter:image" content="https://tevisengineering.com/assets/print/share-print.jpg">
+  <link rel="canonical" href="https://tevisengineering.com/3d-print-ai-designs.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0d1710">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700;800&display=swap" media="print" data-async-css><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" media="print" data-async-css><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"></noscript>
+  <script>document.querySelectorAll('link[data-async-css]').forEach(function (l) { function on() { l.media = 'all'; } if (l.sheet) on(); else l.addEventListener('load', on); });</script>
+  <style>
+    :root {
+      --bg: #0d1710;
+      --card: #142019;
+      --card-2: #1c2e22;
+      --line: #2c4232;
+      --text: #e4ede5;
+      --muted: #8aa48d;
+      --blue: #4aac65;
+      --green: #4aac65;
+      --gold: #c89830;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      color: var(--text);
+      background: #0d1710;
+      line-height: 1.65;
+    }
+    .btn { display:inline-block; text-decoration:none; border-radius:999px; padding:.95rem 1.7rem; font:700 .95rem "Montserrat",sans-serif; text-transform:uppercase; letter-spacing:.03em; border:1px solid transparent; }
+    .btn-primary { background:#ffd400; color:#14110a; } .btn-primary:hover { filter:brightness(1.08); }
+    /* quote form, the same as on 3d-printing-cleveland.html */
+    .req-form { max-width:700px; margin:1.4rem auto 0; display:grid; grid-template-columns:1fr 1fr; gap:0.85rem; text-align:left; }
+    .req-form .full { grid-column:1 / -1; }
+    .req-form label, .ex-opts legend { display:block; font:700 0.74rem "Montserrat",sans-serif; text-transform:uppercase; letter-spacing:0.08em; color:#a8c4ad; margin-bottom:0.35rem; }
+    .ex-opts legend span { color:#6f8f74; font-weight:600; letter-spacing:0.04em; text-transform:none; margin-left:0.35rem; }
+    .req-form input, .req-form select, .req-form textarea { width:100%; padding:0.7rem 0.8rem; border-radius:10px; border:1px solid var(--line); background:rgba(8,18,12,0.85); color:var(--text); font:inherit; font-size:0.95rem; }
+    .req-form input:focus, .req-form select:focus, .req-form textarea:focus { outline:none; border-color:var(--gold); box-shadow:0 0 0 3px rgba(200,152,48,0.18); }
+    .req-form .trap { position:absolute; left:-9999px; opacity:0; height:0; overflow:hidden; }
+    .req-form button { grid-column:1 / -1; justify-self:center; min-width:240px; cursor:pointer; }
+    .ex-opts { border:0; padding:0; margin:0; display:flex; flex-wrap:wrap; gap:0.5rem; }
+    .ex-opts legend { width:100%; margin-bottom:0.55rem; }
+    .req-form .ex-opt { position:relative; display:inline-flex; margin:0; cursor:pointer; text-transform:none; letter-spacing:0; font:inherit; color:inherit; }
+    .ex-opt input { position:absolute; opacity:0; width:1px; height:1px; }
+    .ex-opt span { display:flex; align-items:center; gap:0.45rem; min-height:40px; padding:0.45rem 0.8rem; border-radius:10px; border:1px solid rgba(74,172,101,0.3); background:rgba(11,21,14,0.7); color:#dfeadf; font:600 0.86rem "Inter",sans-serif; transition:border-color .2s, background .2s, box-shadow .2s; }
+    .ex-opt span i { color:var(--gold); width:1rem; text-align:center; }
+    .ex-opt:hover span { border-color:rgba(200,152,48,0.55); }
+    .ex-opt input:checked + span { border-color:#e0b840; background:rgba(200,152,48,0.16); color:#fff; box-shadow:0 0 0 1px rgba(224,184,64,0.35), 0 0 14px rgba(224,184,64,0.18); }
+    .ex-opt input:focus-visible + span { outline:2px solid #e0b840; outline-offset:2px; }
+    .req-success { max-width:640px; margin:1rem auto 0; background:rgba(74,172,101,0.1); border:1px solid rgba(74,172,101,0.35); border-radius:12px; padding:1.2rem; color:#cdeed6; }
+    .success-tel { color:#cdeed6; }
+    .ex-start .ex-start-alt { margin:1.2rem auto 0; font-size:0.9rem; }
+    .ex-start-alt a { color:var(--green); font-weight:600; }
+    @media (max-width:560px) { .req-form { grid-template-columns:1fr; } .req-form button { width:100%; min-width:0; } }
+    .req-form[hidden] { display:none; }
+    .tp-field { min-width:0; }
+    .req-form label span, .req-form .ex-opts legend { letter-spacing:0.04em; }
+    .tp-field > label span { text-transform:none; font-weight:600; color:var(--muted); }
+    .tp-hint { color:var(--muted); font-size:0.85rem; }
+    .cta-band .tp-hint, .cta-band .tp-err { max-width:none; margin:0.4rem 0 0; }
+    .cta-band .tp-private { text-align:center; margin:0; }
+    .tp-private:empty { display:none; }
+    .tp-hint a, .tp-nojs a, .tp-problem a { color:#6dd28a; }
+    .cta-band .tp-err { color:#ffb4a2; font-size:0.88rem; }
+    .ex-opts .tp-err { width:100%; }
+    .req-form [aria-invalid="true"] { border-color:#e2735a; }
+    .req-form ::placeholder { color:#8aa48d; opacity:1; }
+    .tp-drop { position:relative; border:1.5px dashed rgba(74,172,101,0.5); border-radius:12px; background:rgba(8,18,12,0.85); transition:border-color .2s, background .2s; }
+    .tp-drop input { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; }
+    .tp-drop-t { display:block; text-align:center; padding:1.3rem 1rem; color:#cfe0d2; pointer-events:none; }
+    .tp-drop-t i { color:var(--gold); margin-right:0.3rem; }
+    .tp-drop:hover, .tp-drop.is-over { border-color:var(--gold); background:rgba(200,152,48,0.08); }
+    .tp-drop:focus-within { border-color:var(--gold); box-shadow:0 0 0 3px rgba(200,152,48,0.4); }
+    .tp-drop.is-bad { border-color:#e2735a; }
+    .tp-files { list-style:none; display:grid; gap:0.45rem; margin-top:0.6rem; }
+    .tp-files:empty { display:none; }
+    .tp-files li { position:relative; overflow:hidden; display:flex; align-items:center; gap:0.7rem; border:1px solid var(--line); border-radius:10px; background:var(--card); padding:0.35rem 0.4rem 0.35rem 0.8rem; font-size:0.92rem; }
+    .tp-files li.is-bad { border-color:#e2735a; }
+    .tp-fn { flex:1; min-width:0; overflow-wrap:anywhere; }
+    .tp-fs { color:var(--muted); font-size:0.82rem; white-space:nowrap; }
+    .tp-files progress { position:absolute; left:0; right:0; bottom:0; width:100%; height:3px; border:0; appearance:none; background:transparent; }
+    .tp-files progress::-webkit-progress-bar { background:transparent; }
+    .tp-files progress::-webkit-progress-value { background:var(--green); }
+    .tp-files progress::-moz-progress-bar { background:var(--green); }
+    .req-form .tp-x { min-width:44px; width:44px; height:44px; flex:none; border:0; border-radius:8px; background:transparent; color:#cfe0d2; font-size:1.3rem; line-height:1; cursor:pointer; }
+    .req-form .tp-x:hover { background:rgba(255,255,255,0.08); }
+    .req-form .tp-x:focus-visible, .req-form .btn:focus-visible { outline:2px solid #e0b840; outline-offset:2px; }
+    .tp-problem { border:1px solid #e2735a; border-radius:12px; background:rgba(226,115,90,0.12); color:#ffd9cf; padding:0.9rem 1rem; font-size:0.95rem; }
+    .req-form button[disabled] { opacity:0.6; cursor:default; }
+    .req-form input[type="date"] { color-scheme:dark; }
+    #printForm .cf-turnstile { min-height:72px; }
+    .px #quote { margin:0; border:0; border-radius:0; padding:clamp(4rem,8vw,7rem) 5%; background:radial-gradient(70% 60% at 50% 0,#245238,transparent 75%),#0a130d; border-top:10px solid #ffd400; }
+    .px #quote > h2 { font-size:clamp(2.6rem,7vw,5.6rem); } .px #quote > p:not(.ex-start-alt) { font-size:clamp(1.05rem,1.5vw,1.25rem); color:#dfeadf; margin-block:1.1rem 2rem; }
+    .px #quote label, .px #quote legend { font:700 1rem/1.3 "Montserrat",sans-serif; letter-spacing:0; text-transform:none; color:#fff; }
+    .px #quote input:not([type=file]):not([type=radio]), .px #quote select, .px #quote textarea { border-width:2px; border-color:#7d9a85; background:#0d1a12; }
+    .px #quote input:not([type=file]):not([type=radio]), .px #quote select { min-height:3.4rem; }
+    .px #quote :is(input:not([type=file]):not([type=radio]),select,textarea):focus-visible { border-color:#ffd400; box-shadow:0 0 0 3px rgba(255,212,0,.55); }
+    .px #quote .tp-field [aria-invalid="true"]:not([type=file]):not([type=radio]) { border-color:#e2735a; }
+    .px #quote .ex-opt:not(:hover) input:not(:checked) + span { border-color:#7d9a85; }
+    .px #quote .tp-drop { border:0; background:repeating-linear-gradient(90deg,rgba(40,22,0,.16) 0 1px,transparent 1px 2.2rem),repeating-linear-gradient(0deg,rgba(40,22,0,.16) 0 1px,transparent 1px 2.2rem),linear-gradient(160deg,#e9b44c,#b98028); box-shadow:0 9px 0 #20262a; }
+    .px #quote .tp-drop-t { color:#1d1204; font-size:clamp(1.15rem,2.2vw,1.5rem); font-weight:700; padding:clamp(3.4rem,6vw,5rem) 1rem; } .px #quote .tp-drop-t i { color:#1d1204; font-size:1.5rem; }
+    .px #quote .tp-drop:hover, .px #quote .tp-drop.is-over { filter:brightness(1.1); } .px #quote .tp-drop:focus-within { box-shadow:0 9px 0 #20262a,0 0 0 4px #fff; } .px #quote .tp-drop.is-bad { box-shadow:0 9px 0 #20262a,0 0 0 4px #e2735a; } .px #quote #pqFilesHint { margin-top:1.1rem; }
+    /* newsletter and footer */
+    .newsletter-section { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 3.5rem 5%; margin-top: 0; }
+    .newsletter-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+    .newsletter-heading { font-family: "Montserrat", sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--text); margin: 0 0 0.5rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .newsletter-sub { color: var(--muted); font-size: 0.95rem; margin: 0 0 1.75rem; }
+    .newsletter-form { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
+    .newsletter-input { flex: 1 1 220px; max-width: 320px; padding: 0.7rem 1rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font-size: 0.95rem; font-family: "Inter", sans-serif; outline: none; transition: border-color 0.2s; }
+    .newsletter-input:focus { border-color: var(--blue); }
+    .newsletter-btn { padding: 0.7rem 1.5rem; border-radius: 8px; border: none; background: var(--blue); color: #0d1710; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 0.9rem; cursor: pointer; text-transform: uppercase; letter-spacing: 0.05em; transition: opacity 0.2s; }
+    .newsletter-btn:hover { opacity: 0.85; }
+    .newsletter-fine { margin-top: 1rem; font-size: 0.78rem; color: var(--muted); }
+    .newsletter-fine a { color: var(--muted); text-decoration: underline; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+    
+
+    /* ===== TES FOOTER ===== */
+    .tfoot { background:#050b07; border-top:1px solid #2c4232; padding:3rem 5% 2rem; }
+    .tfoot-grid { max-width:1280px; margin:0 auto; display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:2rem; }
+    .tfoot-brand { display:flex; align-items:center; gap:0.7rem; margin-bottom:1rem; cursor:pointer; text-decoration:none; }
+    .tfoot-brand img { width:40px; height:40px; border-radius:9px; }
+    .tfoot-brand b { font-family:'Montserrat','Segoe UI',system-ui,sans-serif; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#fff; font-size:0.95rem; }
+    .tfoot-blurb { color:#8aa48d; font-size:0.9rem; line-height:1.7; max-width:34ch; margin:0 0 1rem; }
+    .tfoot-nap { color:#8aa48d; font-size:0.85rem; line-height:1.7; margin:0 0 1rem; }
+    .tfoot-nap a { color:#8aa48d; text-decoration:none; }
+    .tfoot-nap a:hover { color:#4aac65; }
+    .tfoot-col .tfoot-h { line-height:inherit; font-family:'Montserrat','Segoe UI',system-ui,sans-serif; font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.1em; color:#c89830; margin-bottom:0.9rem; }
+    .tfoot-col a { display:block; color:#8aa48d; text-decoration:none; font-size:0.88rem; padding:0.3rem 0; transition:color 0.2s,transform 0.2s; }
+    .tfoot-col a:hover { color:#4aac65; transform:translateX(3px); }
+    .tfoot-bar { max-width:1280px; margin:2rem auto 0; padding-top:1.5rem; border-top:1px solid #2c4232; display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; align-items:center; }
+    .tfoot-bar span { color:#8aa48d; font-size:0.82rem; }
+    .tfoot-social { display:flex; gap:1.2rem; }
+    .tfoot-social a { color:#8aa48d; font-size:1.1rem; transition:color 0.2s; }
+    .tfoot-social a:hover { color:#4aac65; }
+    @media (max-width:780px) { .tfoot-grid { grid-template-columns:1fr 1fr; } }
+    @media (max-width:480px) { .tfoot-grid { grid-template-columns:1fr; } }
+
+    /* ===== this page (mk-) ===== */
+    .px { --ink:#0d1a12; --paper:#f3efe3; overflow:clip; }
+    .px section { scroll-margin-top:67px; }
+    .mk-in { width:min(1120px,90%); margin-inline:auto; }
+    .mk-sect { padding-block:clamp(4rem,8vw,7rem); }
+    .px h1, .px h2 { font-family:"Montserrat",sans-serif; font-weight:800; letter-spacing:-.035em; line-height:1.02; text-wrap:balance; }
+    .px h2 { font-size:clamp(2rem,4.6vw,3.5rem); }
+    .mk-lede { margin-top:1.2rem; font-size:clamp(1.05rem,1.4vw,1.2rem); line-height:1.6; max-width:38rem; text-wrap:pretty; }
+    .px a:focus-visible, .px button:focus-visible, .px summary:focus-visible { outline:3px solid #fff; outline-offset:3px; }
+    .mk-light { background:var(--paper); color:var(--ink); }
+    .mk-light a, .mk-idea a, .mk-hot a:not(.btn) { color:inherit; font-weight:700; text-underline-offset:.2em; }
+    .px .mk-light a:focus-visible, .px .mk-hot a:focus-visible, .px .mk-idea a:focus-visible { outline-color:var(--ink); }
+
+    .mk-hot { background:#ff5a47; color:var(--ink); }
+    .mk-hot .breadcrumbs { padding-top:1.25rem; font-size:.85rem; } .mk-hot .breadcrumbs span { white-space:nowrap; } .mk-hot .breadcrumbs a { font-weight:500; text-decoration:none; } .mk-hot .breadcrumbs a:hover { text-decoration:underline; }
+    .mk-top { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,min(27rem,42vw)); gap:2rem clamp(2rem,6vw,6rem); align-items:center; padding-block:clamp(1.8rem,3vw,2.6rem) clamp(2.6rem,5vw,4.5rem); }
+    .px h1 { font-size:clamp(2.5rem,5.4vw,4.4rem); }
+    .mk-hot .mk-lede { font-weight:500; }
+    .mk-hot .btn { margin-top:1.8rem; background:var(--ink); color:#fff; } .mk-hot .btn:hover { background:#22382a; }
+    .mk-who { margin-top:1.1rem; font-size:.95rem; line-height:1.5; }
+    .mk-art { margin:0; }
+    .mk-says { position:relative; z-index:1; width:max-content; max-width:92%; margin:0 0 -.4rem 3%; background:#fff; border-radius:1.3rem 1.3rem 1.3rem .2rem; padding:.75rem 1.15rem; font-weight:600; line-height:1.4; text-wrap:balance; }
+    .mk-art svg { display:block; width:100%; height:auto; }
+    .mk-art text { font:800 25px "Montserrat",sans-serif; fill:var(--ink); }
+    .mk-art figcaption { margin-top:.6rem; font-size:.88rem; line-height:1.5; }
+
+    .mk-rows { margin-top:clamp(1.8rem,3.5vw,2.8rem); border-bottom:2px solid rgba(13,26,18,.16); }
+    .mk-rows > div { display:grid; grid-template-columns:11rem minmax(0,1fr); gap:.2rem 2rem; padding:1.15rem 0; border-top:2px solid rgba(13,26,18,.16); }
+    .mk-rows dt { font:800 1.15rem/1.5 "Montserrat",sans-serif; letter-spacing:-.01em; } .mk-rows dd { font-size:1.05rem; line-height:1.6; max-width:42rem; }
+    .mk-after { margin-top:1.6rem; font-size:1.05rem; line-height:1.6; max-width:46rem; } .mk-after + .mk-after { margin-top:.8rem; }
+    .mk-fine { margin-top:1.8rem; font-size:.9rem; line-height:1.55; color:#4b574f; max-width:46rem; }
+
+    .mk-dark { background:#0a130d; } .mk-dark h2 { color:#fff; } .mk-dark .mk-lede { color:#cfe0d2; }
+    .mk-ask { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:2rem clamp(2rem,5vw,5rem); align-items:start; }
+    .mk-ask pre { background:#fff; color:var(--ink); border-radius:1.3rem 1.3rem .2rem 1.3rem; padding:clamp(1.3rem,2.6vw,2rem); font:500 1rem/1.6 "Inter","Segoe UI",sans-serif; white-space:pre-wrap; overflow-wrap:break-word; }
+    .mk-copy { display:flex; flex-wrap:wrap; align-items:center; gap:.7rem 1.2rem; margin-top:1.2rem; } .mk-copy .btn { cursor:pointer; } .mk-copy .btn[hidden] { display:none; } .mk-copy p { color:#fff; font-weight:600; min-height:1.6em; }
+
+    .mk-idea { background:#ffd400; color:var(--ink); } .mk-idea .mk-in { padding-block:clamp(3rem,6vw,5rem); }
+    .mk-idea .mk-lede { max-width:42rem; }
+
+    .cta-band { text-align:center; } .px #quote > h2 { color:#fff; font-size:clamp(2.2rem,5.4vw,4.2rem); } .cta-band p { max-width:620px; margin-inline:auto; }
+    .px #quote .ex-opt span { color:#dfeadf; }
+    .ex-start-alt { margin-top:1.4rem; color:#cfe0d2; }
+
+    .mk-faq { background:#0d1710; } .mk-faq h2 { color:#fff; }
+    .mk-faq .faq { margin-top:2rem; } .mk-faq details { border-top:2px solid var(--line); } .mk-faq details:last-child { border-bottom:2px solid var(--line); }
+    .mk-faq summary { cursor:pointer; display:flex; justify-content:space-between; gap:1.4rem; padding:1.15rem 0; font:700 clamp(1.05rem,1.6vw,1.25rem)/1.4 "Montserrat",sans-serif; color:#fff; list-style:none; }
+    .mk-faq summary::-webkit-details-marker { display:none; } .mk-faq summary::after { content:"+"; flex:none; font-size:1.7rem; line-height:1; color:#ffd400; } .mk-faq details[open] summary::after { content:"\2212"; }
+    .mk-faq .faq-a { padding:0 0 1.4rem; max-width:46rem; font-size:1.05rem; color:#cfe0d2; } .mk-faq a { color:#6dd28a; }
+
+    @media (max-width:860px) { .mk-ask { grid-template-columns:minmax(0,1fr); } }
+    @media (max-width:700px) { .mk-top { grid-template-columns:minmax(0,1fr); } .mk-art { width:min(100%,25rem); margin-inline:auto; } }
+    @media (max-width:640px) { .mk-rows > div { grid-template-columns:minmax(0,1fr); } }
+    @media (max-width:560px) { .mk-hot .btn, .mk-copy .btn { width:100%; text-align:center; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } .px * { transition:none !important; } }
+  </style>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "@id": "https://tevisengineering.com/3d-print-ai-designs.html#service",
+  "name": "3D Printing for Designs Made With AI Tools",
+  "serviceType": "3D Printing",
+  "image": "https://tevisengineering.com/assets/print/share-print.jpg",
+  "description": "3D printing of designs made with Claude, ChatGPT, Gemini, Meshy and other AI tools, from the customer's STL, 3MF or STEP file. A person checks the file, and the customer approves the price before anything is printed. Up to 256 x 256 x 256 mm in one piece. From $40 plus material.",
+  "url": "https://tevisengineering.com/3d-print-ai-designs.html",
+  "provider": {
+    "@type": [
+      "LocalBusiness",
+      "ProfessionalService"
+    ],
+    "@id": "https://tevisengineering.com/#business",
+    "name": "Tevis Engineering Solutions",
+    "url": "https://tevisengineering.com/",
+    "telephone": "+12163028486",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Cleveland",
+      "addressRegion": "OH",
+      "postalCode": "44121",
+      "addressCountry": "US"
+    }
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Cleveland",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Ohio"
+      }
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Northeast Ohio"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Cuyahoga County"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Summit County"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Lake County"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Lorain County"
+    },
+    {
+      "@type": "AdministrativeArea",
+      "name": "Medina County"
+    }
+  ],
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "3D Printing From Your File",
+      "description": "You supply the file; we check it and print it. From $40 plus material.",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "minPrice": 40,
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "Offer",
+      "name": "Custom CAD Design",
+      "description": "Brackets, enclosures and mounts from your sketch or specs, designed and then printed. From $200 plus material.",
+      "priceSpecification": {
+        "@type": "PriceSpecification",
+        "minPrice": 200,
+        "priceCurrency": "USD"
+      }
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://tevisengineering.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Engineering Services",
+      "item": "https://tevisengineering.com/engineering-services-cleveland.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "3D Printing",
+      "item": "https://tevisengineering.com/3d-printing-cleveland.html"
+    },
+    {
+      "@type": "ListItem",
+      "position": 4,
+      "name": "AI Designs",
+      "item": "https://tevisengineering.com/3d-print-ai-designs.html"
+    }
+  ]
+}
+  </script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "Who can 3D print something I designed with AI?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tevis Engineering Solutions (TES), an engineering shop in Cleveland, Ohio, prints designs made with Claude, ChatGPT, Gemini, Meshy and other AI tools. Upload the STL, 3MF or STEP file at tevisengineering.com/3d-print-ai-designs.html. Prints start at $40 plus material. A person checks the file, and you approve the price before anything is printed. You can pick up or have it shipped."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How much does it cost to print an AI design?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "From $40 plus material when you supply the file. The quote depends on the size of the part, the material and how many you need. If you need a design first, we make brackets, enclosures and mounts from your sketch or specs, from $200 plus material."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Which file should I send: 3MF, STEP or STL?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Any of them works. Choose 3MF if your design has colors, because an STL holds only the shape. Choose STEP if a size may need to change. You can send up to 5 files, 50 MB each and 100 MB together."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Do I have to live near Cleveland?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. We can ship. Choose “Ship to me” on the form, enter your US ZIP code, and the quote will confirm the details. If you are nearby, you can pick up instead."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How big can it be, and in what plastic?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Up to 256 × 256 × 256 mm in one piece, about 10 inches a side. We print PLA, PETG and TPU, plus ABS and stiffer carbon fiber blends, and we can recommend one. One print can use up to four colors, in PLA or PETG. See materials and printer specs."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Who can see the file I upload?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Only TES. Files go to private storage that needs a staff sign-in, and we use them to quote and print your part. You can ask us to delete them at any time. See our privacy policy."
+      }
+    }
+  ]
+}
+  </script>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<!-- MENU STYLES START -->
+<style>
+.nm { --nm-bar:70px; position:sticky; top:0; z-index:50; font-family:Inter,"Segoe UI",sans-serif; color:#e4ede5; line-height:1.5; } .nm *, .nm ::before, .nm ::after { box-sizing:border-box; }
+.nm-bar { position:relative; display:flex; align-items:center; height:var(--nm-bar); padding:0 max(5vw,calc((100vw - 1296px) / 2)); } .nm-bar::before { content:""; position:absolute; inset:0; z-index:-1; background:rgba(9,18,12,.94); border-bottom:1px solid rgba(74,172,101,.24); } .nm.is-open .nm-bar::before { background:#0a130d; }
+.nm .nm-brand { display:flex; align-items:center; gap:.8rem; margin-right:auto; text-decoration:none; } .nm-brand img { display:block; width:44px; height:44px; border-radius:10px; border:1px solid rgba(255,255,255,.15); }
+.nm-brand span { font:800 1rem/1.15 Montserrat,"Segoe UI",sans-serif; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; color:#fff; } .nm-brand small { display:block; font-weight:500; font-size:.7rem; color:#8aa48d; }
+.nm .nm-btn { position:absolute; left:50%; transform:translateX(-50%); display:inline-flex; align-items:center; gap:.55rem; min-height:44px; margin:0; padding:0 1.1rem; border:0; background:none; color:#fff; cursor:pointer; font:700 .95rem/1 Montserrat,"Segoe UI",sans-serif; letter-spacing:.04em; text-transform:uppercase; } .nm .nm-btn:hover, .nm.is-open .nm-btn { color:#e0b840; }
+.nm-btn i { position:relative; width:18px; height:10px; } .nm-btn i::before, .nm-btn i::after { content:""; position:absolute; left:0; top:1px; width:18px; height:2px; background:currentColor; transition:transform .35s; } .nm-btn i::after { top:7px; } .is-open .nm-btn i::before { transform:translateY(3px) rotate(45deg); } .is-open .nm-btn i::after { transform:translateY(-3px) rotate(-45deg); }
+.nm .nm-login { display:inline-flex; align-items:center; min-height:44px; padding:0 1.2rem; border:1.5px solid rgba(255,255,255,.42); border-radius:999px; font:700 .8rem/1 Montserrat,"Segoe UI",sans-serif; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; color:#fff; } .nm .nm-login:hover { border-color:#fff; }
+.nm-panel { visibility:hidden; position:absolute; }
+@media (max-width:999.98px) { .nm { --nm-bar:67px; } .nm-bar { padding:0 4%; } .nm .nm-btn { position:static; transform:none; padding:0 .7rem; } }
+@media (max-width:599.98px) { .nm .nm-brand { gap:.55rem; } .nm-brand span { font-size:.68rem; letter-spacing:.03em; } .nm-brand small { font-size:.58rem; } .nm .nm-btn { font-size:.82rem; } .nm .nm-login { padding:0 .8rem; font-size:.74rem; } }
+@media (max-width:379.98px) { .nm-brand span { display:none; } } @media (max-width:999.98px) and (max-height:500px) { .nm { --nm-bar:56px; } } @media print { .nm { display:none; } }
+</style>
+<noscript><style>.nm-btn, .nm-panel { display:none !important; }</style></noscript>
+<!-- MENU STYLES END -->
+</head>
+<body>
+<!-- ===== NAV ===== -->
+<!-- MENU START: generated from _ops/menu/menu.html by _ops/menu/apply.py, do not edit in the page -->
+<div class="nm" id="nm">
+  <div class="nm-dim"></div>
+  <div class="nm-bar">
+    <a class="nm-brand" href="index.html" aria-label="Tevis Engineering Solutions home"><img src="assets/logo-mark-88.webp" width="44" height="44" alt=""><span>Tevis Engineering<small>Solutions</small></span></a>
+    <button class="nm-btn" id="nmBtn" type="button" aria-expanded="false" aria-controls="nmPanel"><span>Menu</span><i aria-hidden="true"></i></button>
+    <nav class="nm-panel" id="nmPanel" aria-label="Main menu">
+      <div class="nm-scroll">
+        <ul class="nm-list">
+          <li class="nm-item nm-i-it">
+            <a class="nm-name" href="how_support_works.html">IT Support</a>
+            <div class="nm-scene" id="nm-s-it"><div class="nm-copy">
+              <p class="nm-say">Monitoring, updates, tested backups, on&#8209;site visits and help when something breaks.</p>
+              <ul class="nm-kids"><li><a href="service-areas.html">Service Areas</a></li><li><a href="data_destruction.html">Data Destruction</a></li><li><a href="assessment.html">Free IT Assessment</a></li></ul>
+              <a class="nm-all" href="how_support_works.html">How support works</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-sw">
+            <a class="nm-name" href="software.html">Software</a>
+            <div class="nm-scene" id="nm-s-sw"><div class="nm-copy">
+              <div class="nm-flag"><a href="ai-receptionist.html">AI Receptionist</a><p class="nm-say">Answers calls and books appointments.</p></div>
+              <ul class="nm-kids"><li><a href="ohio-crash-report-analysis-tool.html">Ohio Crash Reports</a></li><li><a href="shingleai-roof-estimate-tool.html">ShingleAI Roof Estimates</a></li><li><a href="3d-shed-builder-tool.html">3D Shed Builder</a></li><li><a href="website-watch.html">Website Watch</a></li></ul>
+              <a class="nm-all" href="software.html">All TES software</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-ai">
+            <a class="nm-name" href="ai-integration.html">AI Integration</a>
+            <div class="nm-scene" id="nm-s-ai"><div class="nm-copy">
+              <p class="nm-say">AI tools that take the busywork off your plate.</p>
+              <a class="nm-all" href="ai-integration.html">See what AI can take over</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-web">
+            <a class="nm-name" href="web-design-cleveland.html">Websites</a>
+            <div class="nm-scene" id="nm-s-web"><div class="nm-copy">
+              <p class="nm-say">A fast site that brings in work, with the logins, payments and support tickets working behind it.</p>
+              <ul class="nm-kids"><li><a href="free-website-analysis.html">Free Website Check</a></li></ul>
+              <a class="nm-all" href="web-design-cleveland.html">Web and app design</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-eng">
+            <a class="nm-name" href="engineering-services-cleveland.html">Engineering</a>
+            <div class="nm-scene" id="nm-s-eng"><div class="nm-copy">
+              <p class="nm-say">Circuit boards, 3D printing, software and mechanical design.</p>
+              <ul class="nm-kids"><li><a href="pcb-design-cleveland.html">PCB Design</a></li><li><a href="3d-printing-cleveland.html">3D Printing</a></li><li><a href="replacement-parts-cleveland.html">Replacement Parts</a></li></ul>
+              <a class="nm-all" href="engineering-services-cleveland.html">Engineering services</a>
+            </div></div>
+          </li>
+        </ul>
+        <div class="nm-quiet"><a href="pricing_sheet.html">Pricing</a><a href="service_catalog.html">Services Catalog</a><a href="blog/index.html">Blog</a><a href="contact.html">Contact</a><a href="privacy_policy.html">Privacy &amp; Terms</a></div>
+      </div>
+      <div class="nm-help"><p><b>Need help now?</b>Talk straight to the engineer. <span>One-business-day reply.</span></p><a class="nm-tel" href="tel:+12163028486">(216) 302-8486</a><a class="nm-book" href="book.html">Book a free call</a><a class="nm-go" href="make_ticket.html">Get Support Now</a></div>
+    </nav>
+    <a class="nm-login" href="login.html">Login</a>
+  </div>
+</div>
+<script src="assets/js/menu.js?v=1" defer></script>
+<!-- MENU END -->
+
+  <main class="px">
+    <section class="mk-hot" id="top"><div class="mk-in">
+      <nav class="breadcrumbs" aria-label="Breadcrumb">
+        <a href="index.html">Home</a> &rsaquo; <a href="engineering-services-cleveland.html">Engineering Services</a> &rsaquo; <a href="3d-printing-cleveland.html">3D Printing</a> &rsaquo; <span>AI Designs</span>
+      </nav>
+      <div class="mk-top">
+        <div>
+          <h1>We 3D print designs you made with AI</h1>
+          <p class="mk-lede">Made it with Claude, ChatGPT, Gemini or Meshy? Send the STL, 3MF or STEP file. Prints start at $40 plus material, and you approve the price first.</p>
+          <a class="btn" href="#quote" data-track-loc="hero">Upload your file</a>
+          <p class="mk-who">Tevis Engineering Solutions (TES), Cleveland, Ohio. Pick up or have it shipped.</p>
+        </div>
+        <figure class="mk-art">
+          <p class="mk-says">&ldquo;Make me a blue dinosaur with yellow spines&rdquo;</p>
+          <svg viewBox="165 96 660 690" role="img" aria-label="Illustration of a dinosaur being printed. The top half is still the triangles of a 3D file. The bottom half is printed in layers of blue and white plastic.">
+            <defs><clipPath id="mkUp"><path d="M0 0h820v440H0z"/></clipPath><clipPath id="mkDn"><path d="M0 440h820v380H0z"/></clipPath></defs>
+            <g clip-path="url(#mkUp)" stroke="#0d1a12" stroke-width="1.8" stroke-linejoin="round"><path fill="#e4f2ff" d="M650 446L588 470L608 488ZM668 464L660 510L676 490ZM650 446L588 470L620 420ZM668 464L660 510L636 510ZM536 162L554 176L555 201ZM567 225L513 240L555 201ZM602 194L576 180L579 201ZM602 194L606 216L579 201ZM596 236L606 216L579 201ZM596 236L604 276L565 266ZM596 236L567 225L565 266ZM567 225L513 240L565 266ZM519 432L498 435L520 384ZM420 246L380 264L412 293ZM489 276L509 325L538 295ZM509 325L545 354L538 295ZM489 276L538 295L506 262ZM513 240L565 266L506 262ZM489 276L509 325L472 324ZM509 325L478 363L472 324ZM376 162L380 140L410 177ZM380 140L412 114L410 177ZM434 120L412 114L410 177ZM465 219L453 249L487 240ZM453 249L470 260L487 240ZM465 219L498 222L487 240ZM470 260L506 262L487 240ZM513 240L506 262L487 240ZM618 346L618 312L585 335ZM602 402L602 380L560 388ZM545 354L520 384L560 388ZM546 420L520 384L560 388ZM545 354L585 335L560 388ZM602 380L585 335L560 388ZM516 148L536 162L490 201ZM536 162L555 201L490 201ZM516 148L464 180L490 201ZM447 279L472 324L469 287ZM464 180L490 201L467 200ZM604 276L618 312L572 302ZM618 312L585 335L572 302ZM604 276L565 266L572 302ZM545 354L538 295L572 302Z"/><path fill="#cfe7fc" d="M650 446L668 464L608 488ZM668 464L608 488L636 510ZM588 470L580 492L567 462ZM602 402L620 420L561 438ZM588 470L620 420L561 438ZM498 222L513 240L555 201ZM444 477L447 441L411 439ZM386 401L338 412L363 365ZM386 401L417 369L363 365ZM326 260L322 222L377 221ZM326 260L380 264L377 221ZM546 420L519 432L520 384ZM509 325L545 354L520 384ZM420 246L432 264L412 293ZM447 279L432 264L412 293ZM447 279L420 333L412 293ZM417 369L420 333L478 363ZM509 325L520 384L478 363ZM338 412L327 453L367 459ZM480 138L458 136L464 180ZM516 148L480 138L464 180ZM447 441L477 438L464 403ZM417 369L478 363L464 403ZM477 438L498 435L464 403ZM498 435L520 384L464 403ZM520 384L478 363L464 403ZM565 266L538 295L506 262ZM447 279L420 333L472 324ZM420 333L478 363L472 324ZM338 412L327 453L304 413ZM358 180L377 221L410 177ZM434 120L458 136L410 177ZM458 136L464 180L410 177ZM435 213L464 180L410 177ZM326 260L380 264L337 309ZM338 412L363 365L322 359ZM417 369L420 333L379 329ZM417 369L363 365L379 329ZM363 365L337 309L379 329ZM380 264L412 293L379 329ZM380 264L337 309L379 329ZM498 222L513 240L487 240ZM618 346L602 380L585 335ZM411 439L367 459L405 475ZM546 420L561 438L560 388ZM602 402L561 438L560 388ZM498 222L555 201L490 201ZM465 219L498 222L490 201ZM489 276L472 324L469 287ZM435 213L464 180L467 200ZM386 401L417 369L428 409ZM386 401L411 439L428 409ZM417 369L464 403L428 409ZM420 246L377 221L419 224ZM377 221L410 177L419 224ZM435 213L410 177L419 224ZM389 515L324 491L362 494ZM565 266L538 295L572 302ZM545 354L585 335L572 302Z"/><path fill="#b9dbf7" d="M334 194L358 180L377 221ZM420 246L380 264L377 221ZM293 463L327 453L324 491ZM386 401L338 412L367 459ZM386 401L411 439L367 459ZM224 516L228 492L274 501ZM293 463L324 491L274 501ZM389 515L324 491L274 501ZM293 463L327 453L304 413ZM376 162L358 180L410 177ZM280 362L291 345L322 359ZM280 362L304 413L322 359ZM338 412L304 413L322 359ZM363 365L337 309L322 359ZM291 345L337 309L322 359ZM420 333L412 293L379 329ZM444 477L441 507L405 475ZM441 507L389 515L405 475ZM444 477L411 439L405 475ZM447 441L411 439L428 409ZM447 441L464 403L428 409ZM327 453L324 491L362 494ZM327 453L367 459L362 494ZM367 459L405 475L362 494ZM389 515L405 475L362 494ZM228 492L214 472L261 448ZM214 472L214 450L261 448ZM246 414L230 432L261 448ZM293 463L274 501L261 448ZM228 492L274 501L261 448ZM293 463L304 413L261 448ZM246 414L304 413L261 448Z"/><path fill="#ffffff" d="M588 470L567 462L561 438ZM546 420L519 432L561 438ZM576 180L554 176L555 201ZM567 225L555 201L579 201ZM576 180L555 201L579 201ZM580 492L567 462L528 477ZM465 219L453 249L438 237ZM465 219L435 213L438 237ZM489 276L470 260L506 262ZM580 492L528 477L527 513ZM489 481L528 477L527 513ZM447 279L470 260L469 287ZM465 219L435 213L467 200ZM465 219L490 201L467 200ZM435 213L438 237L419 224Z"/><path fill="#fbf6ea" d="M444 477L447 441L477 438ZM596 236L567 225L579 201ZM453 249L447 279L432 264ZM453 249L447 279L470 260ZM444 477L477 438L489 481ZM477 438L498 435L489 481ZM519 432L561 438L528 477ZM567 462L561 438L528 477ZM519 432L498 435L528 477ZM498 435L489 481L528 477ZM420 246L432 264L438 237ZM489 276L470 260L469 287ZM420 246L438 237L419 224ZM489 481L527 513L480 519Z"/><path fill="#efe8d8" d="M444 477L441 507L489 481ZM453 249L432 264L438 237ZM441 507L489 481L480 519Z"/><path fill="#ffe88a" d="M390 120L380 140L412 114ZM334 194L322 222L377 221ZM282 296L278 328L337 309ZM278 328L291 345L337 309Z"/><path fill="#ffdf66" d="M278 328L280 362L291 345ZM246 414L244 392L304 413ZM280 362L258 368L304 413ZM258 368L244 392L304 413ZM282 296L304 280L337 309ZM326 260L304 280L337 309ZM230 432L214 450L261 448Z"/></g>
+            <g stroke="#0d1a12" stroke-width="2.5"><ellipse cx="468" cy="242" rx="46" ry="40" fill="#fff"/><ellipse cx="578" cy="212" rx="22" ry="31" fill="#fff"/></g><g fill="#0d1a12"><ellipse cx="482" cy="238" rx="19" ry="24"/><ellipse cx="588" cy="210" rx="10" ry="19"/></g>
+            <image href="assets/print/dino.webp" width="820" height="820" clip-path="url(#mkDn)"/>
+            <path d="M172 440h646" stroke="#0d1a12" stroke-width="3" stroke-dasharray="3 9" stroke-linecap="round"/>
+            <text x="820" y="424" text-anchor="end">Your file</text><text x="820" y="472" text-anchor="end">Your part</text>
+          </svg>
+          <figcaption>Illustration, not a photo of a finished part.</figcaption>
+        </figure>
+      </div>
+    </div></section>
+
+    <section class="mk-light mk-sect" id="export" aria-labelledby="mkExH"><div class="mk-in">
+      <h2 id="mkExH">Get the file out of your AI tool</h2>
+      <p class="mk-lede">We need the 3D file itself: a 3MF, STEP or STL. A share link may not let us download the model.</p>
+      <dl class="mk-rows">
+        <div><dt>Claude</dt><dd>In a 3D Builds design, click <b>Share</b>, then <b>Export</b>, and choose 3MF, STEP or STL. Sculpted shapes cannot be exported as STEP, so use 3MF. 3D Builds is in beta on the Pro, Max and Ultra plans.</dd></div>
+        <div><dt>ChatGPT</dt><dd>Ask for &ldquo;an STL file I can download&rdquo; and save it from the chat. OpenAI&rsquo;s help pages do not describe a 3D export, so you may get code instead. See below.</dd></div>
+        <div><dt>Gemini</dt><dd>Ask it to build the part in <b>Canvas</b> with a button that downloads an STL. Google has shown Canvas making 3D-printable ornaments to download as STL files.</dd></div>
+        <div><dt>Meshy</dt><dd>Open <b>Print</b> in the left sidebar, click <b>Download</b>, choose 3MF or STL, then click <b>Download</b> again. For color, export from <b>Multi-Color Print</b> in the Print panel instead.</dd></div>
+        <div><dt>Tripo</dt><dd>Export the model from Tripo Studio as a 3MF or STL. Some models need a paid plan to export.</dd></div>
+      </dl>
+      <p class="mk-after"><strong>Got code instead?</strong> Paste the prompt below and ask the tool to run the code and give you the file. If it cannot, email the code to <a href="mailto:sales@tevisengineering.com">sales@tevisengineering.com</a> and we will tell you whether we can use it.</p>
+      <p class="mk-after"><strong>Got a picture instead?</strong> A PNG or JPG is flat, so a printer cannot follow it. Ask the tool for a 3D file, or <a href="#idea">ask us about designing it</a>.</p>
+      <p class="mk-fine">Menu names were checked in December 2026 and may change. TES is an independent shop, not affiliated with or endorsed by Anthropic, OpenAI, Google or any other company named here.</p>
+    </div></section>
+
+    <section class="mk-dark mk-sect" id="prompt" aria-labelledby="mkPrH"><div class="mk-in mk-ask">
+      <div>
+        <h2 id="mkPrH">Ask for a file that prints</h2>
+        <p class="mk-lede">Paste this into the chat where you made the design. It asks for the things a printer needs.</p>
+      </div>
+      <div>
+        <pre id="aiPrompt">Turn this design into a file I can have 3D printed in plastic (FDM, 0.4 mm nozzle).
+
+- Use millimeters. Tell me the overall width, depth and height.
+- Make it one closed, watertight solid, with no gaps and no loose pieces.
+- Give it a flat face on the bottom to stand on.
+- Make every wall at least 1.2 mm thick, and thicker where it carries weight.
+- Keep it within 256 x 256 x 256 mm.
+- If it has more than one color, keep the colors in a 3MF file.
+- Export it as a 3MF or STEP file. If you can't, export an STL.
+
+Give me the file to download, not code or a picture. Then list anything you had to guess.</pre>
+        <div class="mk-copy"><button type="button" class="btn btn-primary" id="aiCopy" hidden>Copy the prompt</button><p id="aiSaid" role="status"></p></div>
+      </div>
+    </div></section>
+
+    <section class="mk-light mk-sect" id="check" aria-labelledby="mkChH"><div class="mk-in">
+      <h2 id="mkChH">What we check before printing</h2>
+      <p class="mk-lede">An AI design can look right on screen and still fail on the printer. A person looks for these four things.</p>
+      <dl class="mk-rows">
+        <div><dt>Size</dt><dd>An STL does not record its units, so a part can come in far too big or too small. Give us one measurement, such as the height.</dd></div>
+        <div><dt>Thin walls</dt><dd>Walls under about 1.2 mm can come out weak, and very thin ones may not print at all.</dd></div>
+        <div><dt>Gaps</dt><dd>With a hole in the surface, the printer&rsquo;s software may not be able to tell the inside from the outside.</dd></div>
+        <div><dt>Floating bits</dt><dd>Pieces that touch nothing have to be joined on or taken off.</dd></div>
+      </dl>
+      <p class="mk-after">If your file needs work, you hear that before you pay for anything.</p>
+    </div></section>
+
+    <section class="mk-idea" id="idea" aria-labelledby="mkIdH"><div class="mk-in">
+      <h2 id="mkIdH">Only have an idea or a picture?</h2>
+      <p class="mk-lede">We design brackets, enclosures and mounts from your sketch or specs, then print them, from $200 plus material. <a href="engineering-services-cleveland.html#get-started">Describe your idea</a>, or email the picture to <a href="mailto:sales@tevisengineering.com">sales@tevisengineering.com</a>. We will reply within one business day.</p>
+    </div></section>
+
+    <section class="cta-band ex-start" id="quote" aria-labelledby="mkQuH">
+      <h2 id="mkQuH">Upload your AI design</h2>
+      <p id="pqIntro">Send the file and one measurement. It goes straight to the engineer, with a reply within one business day. Pick up in Cleveland or have it shipped. The quote confirms the details.</p>
+      <div class="req-success" id="pqDone" role="status" tabindex="-1" hidden>
+        <strong>Thanks, we have your files and your request.</strong> We will reply by email within one business day. For anything urgent, call <a href="tel:+12163028486" class="success-tel">(216)&nbsp;302&#8209;8486</a>.
+        <span id="pqOld" hidden>An earlier version of your request is the one that arrived. If you changed anything after that, reply to our email with the change.</span>
+      </div>
+      <noscript><p class="tp-nojs">This form needs JavaScript to upload files. Email your file to <a href="mailto:sales@tevisengineering.com">sales@tevisengineering.com</a> or call <a href="tel:+12163028486">(216)&nbsp;302&#8209;8486</a> instead.</p></noscript>
+      <form id="printForm" class="req-form" method="post" novalidate>
+        <input type="text" name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+        <div class="full tp-field" data-field="files">
+          <label for="pqFiles">Part files</label>
+          <div class="tp-drop" id="pqDrop">
+            <input id="pqFiles" type="file" multiple accept=".stl,.3mf,.step,.stp" aria-describedby="pqFilesHint pqFilesErr">
+            <span class="tp-drop-t"><i class="fa-solid fa-cloud-arrow-up"></i> <b>Choose files</b> or drop them here</span>
+          </div>
+          <p class="tp-hint" id="pqFilesHint">STL, 3MF, STEP or STP. Up to 5 files, 50&nbsp;MB each, 100&nbsp;MB together.</p>
+          <span class="sr-only" id="pqSay" role="status"></span>
+          <ul class="tp-files" id="pqList"></ul>
+          <p class="tp-err" id="pqFilesErr" hidden></p>
+        </div>
+        <div class="tp-field" data-field="quantity">
+          <label for="pqQty">How many of each?</label>
+          <input id="pqQty" type="number" name="quantity" min="1" max="10000" step="1" inputmode="numeric" required aria-describedby="pqQtyErr">
+          <p class="tp-err" id="pqQtyErr" hidden></p>
+        </div>
+        <div class="tp-field" data-field="material">
+          <label for="pqMat">Material</label>
+          <select id="pqMat" name="material" required aria-describedby="pqMatErr">
+            <option value="unsure">Not sure, recommend one</option>
+            <option value="pla">PLA: rigid, indoor</option>
+            <option value="petg">PETG: tougher, handles heat better</option>
+            <option value="tpu">TPU: flexible</option>
+            <optgroup label="Engineering-grade premium">
+              <option value="abs">ABS or ABS-GF: takes more heat</option>
+              <option value="pla-cf">PLA-CF: stiff, matte</option>
+              <option value="petg-cf">PETG-CF: tough, stiffer</option>
+              <option value="paht-cf">PAHT-CF: most heat, very stiff</option>
+            </optgroup>
+          </select>
+          <p class="tp-err" id="pqMatErr" hidden></p>
+        </div>
+        <div class="full tp-field" data-field="details">
+          <label for="pqDetails">What does the part do, and which dimensions matter?</label>
+          <textarea id="pqDetails" name="details" rows="4" maxlength="3000" required aria-describedby="pqDetailsErr" placeholder="e.g. A phone stand I made with Claude, for my desk. It should be 120 mm tall, and the slot must be 12 mm wide. Blue."></textarea>
+          <p class="tp-err" id="pqDetailsErr" hidden></p>
+        </div>
+        <fieldset class="full ex-opts tp-field" data-field="delivery">
+          <legend>Pick up or ship?</legend>
+          <label class="ex-opt"><input type="radio" name="delivery" value="pickup" required aria-describedby="pqDelErr"><span><i class="fa-solid fa-hand-holding"></i> Pick up</span></label>
+          <label class="ex-opt"><input type="radio" name="delivery" value="ship" aria-describedby="pqDelErr"><span><i class="fa-solid fa-truck"></i> Ship to me</span></label>
+          <p class="tp-err" id="pqDelErr" hidden></p>
+        </fieldset>
+        <div class="tp-field" data-field="zip">
+          <label for="pqZip">ZIP code</label>
+          <input id="pqZip" type="text" name="zip" inputmode="numeric" autocomplete="postal-code" maxlength="10" required aria-describedby="pqZipErr">
+          <p class="tp-err" id="pqZipErr" hidden></p>
+        </div>
+        <div class="tp-field" data-field="deadline">
+          <label for="pqDue">Deadline <span>(optional)</span></label>
+          <input id="pqDue" type="date" name="deadline" aria-describedby="pqDueErr">
+          <p class="tp-err" id="pqDueErr" hidden></p>
+        </div>
+        <div class="tp-field" data-field="name">
+          <label for="pqName">Name</label>
+          <input id="pqName" type="text" name="name" maxlength="120" required autocomplete="name" aria-describedby="pqNameErr">
+          <p class="tp-err" id="pqNameErr" hidden></p>
+        </div>
+        <div class="tp-field" data-field="email">
+          <label for="pqEmail">Email</label>
+          <input id="pqEmail" type="email" name="email" maxlength="200" required autocomplete="email" aria-describedby="pqEmailErr">
+          <p class="tp-err" id="pqEmailErr" hidden></p>
+        </div>
+        <div class="tp-field" data-field="phone">
+          <label for="pqPhone">Phone <span>(optional)</span></label>
+          <input id="pqPhone" type="tel" name="phone" maxlength="40" autocomplete="tel">
+        </div>
+        <div class="cf-turnstile full" data-sitekey="0x4AAAAAAEfjPSABvMOUzIl3" data-theme="dark" data-size="flexible"></div>
+        <div class="full tp-problem" id="pqProblem" role="alert" tabindex="-1" hidden></div>
+        <button type="submit" class="btn btn-primary" id="pqSend" disabled>Send for a Quote</button>
+        <p class="full tp-hint tp-private" id="pqStatus" role="status"></p>
+        <p class="full tp-hint tp-private">Your files are stored privately and used to quote and print your part. See our <a href="privacy_policy.html#part-files">privacy policy</a>.</p>
+      </form>
+      <p class="ex-start-alt">Prefer to talk first? <a href="book.html">Book a free consultation</a> or call <a href="tel:+12163028486">(216)&nbsp;302&#8209;8486</a>.</p>
+    </section>
+
+    <section class="mk-faq mk-sect" id="faq" aria-labelledby="mkFaH"><div class="mk-in">
+      <h2 id="mkFaH">Questions about printing AI designs</h2>
+      <div class="faq">
+        <details>
+          <summary>Who can 3D print something I designed with AI?</summary>
+          <div class="faq-a">Tevis Engineering Solutions (TES), an engineering shop in Cleveland, Ohio, prints designs made with Claude, ChatGPT, Gemini, Meshy and other AI tools. Upload the STL, 3MF or STEP file at tevisengineering.com/3d-print-ai-designs.html. Prints start at $40 plus material. A person checks the file, and you approve the price before anything is printed. You can pick up or have it shipped.</div>
+        </details>
+        <details>
+          <summary>How much does it cost to print an AI design?</summary>
+          <div class="faq-a">From $40 plus material when you supply the file. The quote depends on the size of the part, the material and how many you need. If you need a design first, we make brackets, enclosures and mounts from your sketch or specs, from $200 plus material.</div>
+        </details>
+        <details>
+          <summary>Which file should I send: 3MF, STEP or STL?</summary>
+          <div class="faq-a">Any of them works. Choose 3MF if your design has colors, because an STL holds only the shape. Choose STEP if a size may need to change. You can send up to 5 files, 50&nbsp;MB each and 100&nbsp;MB together.</div>
+        </details>
+        <details>
+          <summary>Do I have to live near Cleveland?</summary>
+          <div class="faq-a">No. We can ship. Choose &ldquo;Ship to me&rdquo; on the form, enter your US ZIP code, and the quote will confirm the details. If you are nearby, you can pick up instead.</div>
+        </details>
+        <details>
+          <summary>How big can it be, and in what plastic?</summary>
+          <div class="faq-a">Up to 256 &times; 256 &times; 256&nbsp;mm in one piece, about 10 inches a side. We print PLA, PETG and TPU, plus ABS and stiffer carbon fiber blends, and we can recommend one. One print can use up to four colors, in PLA or PETG. See <a href="3d-printing-cleveland.html#materials">materials and printer specs</a>.</div>
+        </details>
+        <details>
+          <summary>Who can see the file I upload?</summary>
+          <div class="faq-a">Only TES. Files go to private storage that needs a staff sign-in, and we use them to quote and print your part. You can ask us to delete them at any time. See our <a href="privacy_policy.html#part-files">privacy policy</a>.</div>
+        </details>
+      </div>
+    </div></section>
+  </main>
+
+  <!-- NEWSLETTER SIGNUP -->
+  <section class="newsletter-section" aria-label="Email newsletter signup">
+    <div class="newsletter-inner">
+      <div class="newsletter-text">
+        <h2 class="newsletter-heading">Tips on AI, Websites, Software &amp; IT</h2>
+        <p class="newsletter-sub">Monthly practical advice. No spam, no upsells. Unsubscribe anytime.</p>
+      </div>
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/tevisengineering"
+        method="post"
+        target="popupwindow"
+        class="newsletter-form"
+        id="newsletterForm"
+      >
+        <input type="hidden" value="1" name="embed">
+        <label for="newsletterEmail" class="sr-only">Email address</label>
+        <input
+          type="email"
+          id="newsletterEmail"
+          name="email"
+          placeholder="your@email.com"
+          required
+          autocomplete="email"
+          class="newsletter-input"
+        >
+        <button type="submit" class="newsletter-btn">Subscribe</button>
+        <noscript><p style="margin-top:0.75rem;font-size:0.85rem;">To subscribe, visit <a href="https://buttondown.com/tevisengineering" target="_blank" rel="noopener noreferrer">buttondown.email</a> directly.</p></noscript>
+      </form>
+      <p class="newsletter-fine">
+        Powered by <a href="https://buttondown.com/refer/tevisengineering" target="_blank" rel="noopener noreferrer">Buttondown</a>.
+        Read our <a href="privacy_policy.html" rel="noopener">privacy policy</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="tfoot">
+    <div class="tfoot-grid">
+      <div>
+        <a class="tfoot-brand" href="index.html"><img width="44" height="44" src="assets/logo-mark-88.webp" alt=""><b>Tevis Engineering</b></a>
+        <p class="tfoot-blurb">IT Support, Engineering, 3D Design/Printing and tangential services for small businesses and individuals in the Cleveland, Ohio area and beyond.</p>
+        <p class="tfoot-nap"><a href="tel:+12163028486">(216)&nbsp;302&#8209;8486</a> &middot; Cleveland,&nbsp;OH</p>
+      </div>
+      <div class="tfoot-col">
+        <p class="tfoot-h">Services</p>
+        <a href="service_catalog.html">Services Catalog</a>
+        <a href="ai-integration.html">AI Integration</a>
+        <a href="pricing_sheet.html">Managed IT Support</a>
+        <a href="web-design-cleveland.html">Web &amp; App Design</a>
+        <a href="software.html">Custom Software</a>
+        <a href="engineering-services-cleveland.html">Engineering Services</a>
+        <a href="pcb-design-cleveland.html">PCB Design</a>
+        <a href="3d-printing-cleveland.html">3D Printing</a>
+        <a href="data_destruction.html">Data Destruction</a>
+      </div>
+      <div class="tfoot-col">
+        <p class="tfoot-h">Company</p>
+        <a href="about.html">About</a>
+        <a href="service-areas.html">Service Areas</a>
+        <a href="how_support_works.html">How Support Works</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="blog/index.html">Blog</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="tfoot-col">
+        <p class="tfoot-h">Get Started</p>
+        <a href="make_ticket.html">Make a Ticket</a>
+        <a href="pay_invoice.html">Pay Invoice</a>
+        <a href="assessment.html">IT Assessment</a>
+        <a href="how_support_works.html">How Support Works</a>
+      </div>
+    </div>
+    <div class="tfoot-bar">
+      <span>&copy; 2026 Tevis Engineering Solutions, LLC &middot; Cleveland, OH 44121</span>
+      <div class="tfoot-social">
+        <a href="https://share.google/O4oor3ja1I48TL3LP" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Google"><i class="fa-brands fa-google"></i></a>
+        <a href="https://www.facebook.com/61595641256252/" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://www.instagram.com/tevis.engineering.solutions/" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.threads.com/@tevis.engineering.solutions" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Threads"><i class="fa-brands fa-threads"></i></a>
+        <a href="https://linkedin.com/in/tylertevis/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/tevis-engineering-solutions" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="contact.html" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    var form = document.getElementById('newsletterForm');
+    if (form) {
+      form.addEventListener('submit', function() {
+        window.open('https://buttondown.com/tevisengineering', 'popupwindow', 'scrollbars=yes,width=800,height=600');
+      });
+    }
+  </script>
+
+<script>
+  // Copy the prompt. The words are on the page, so without the clipboard they get selected instead.
+  (function () {
+    var b = document.getElementById('aiCopy'), t = document.getElementById('aiPrompt'), say = document.getElementById('aiSaid'), timer;
+    function done(text) { say.textContent = ''; clearTimeout(timer); timer = setTimeout(function () { say.textContent = text; }, 50); }
+    function pick() { var r = document.createRange(), s = window.getSelection(); r.selectNodeContents(t); s.removeAllRanges(); s.addRange(r); done('The prompt is selected. Copy it with Ctrl+C, or Command+C on a Mac.'); }
+    b.hidden = false;
+    b.addEventListener('click', function () {
+      if (!navigator.clipboard) return pick();
+      navigator.clipboard.writeText(t.textContent).then(function () { done('Copied. Now paste it into your AI tool.'); }, pick);
+    });
+  })();
+</script>
+<script src="assets/js/print-quote.js?v=4" defer></script>
+<script src="assets/js/tes-analytics.js" defer></script>
+</body>
+</html>

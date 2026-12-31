@@ -1,5 +1,6 @@
 /*
- * print-quote.js: the quote form on 3d-printing-cleveland.html.
+ * print-quote.js: the quote form on 3d-printing-cleveland.html and 3d-print-ai-designs.html.
+ * Both pages carry the same form with the same ids, so change the markup in both.
  *
  * Sends in three steps to the portal Worker (src/print_quotes.js in tes-portal): start,
  * one upload per file, then submit. Everything typed stays on the page until the last step
@@ -245,6 +246,8 @@
       if (window.tesFormSent) window.tesFormSent(form);   // so leaving now is not counted as giving up
       form.reset(); items = []; draft = null; draw();
       form.hidden = true; $('pqIntro').hidden = true; $('pqOld').hidden = !r.changed;   // an earlier version is what arrived
+      var box = form.closest('#quote');   // nothing around the thank-you still asks for a file
+      box.querySelector('h2').textContent = 'Your request is in'; box.querySelector('.ex-start-alt').hidden = true;
       $('pqDone').hidden = false; $('pqDone').focus();
       return;
     }
