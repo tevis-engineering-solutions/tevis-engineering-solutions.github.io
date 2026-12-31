@@ -1251,6 +1251,9 @@
     .fl-print { border-top:1px solid rgba(44,66,50,0.6); }
     .fl-print small { display:block; color:var(--muted); font-size:0.74rem; }
     .fl-print .fl-row { margin-top:0.4rem; }
+    .fl-used { display:flex; align-items:center; gap:0.6rem; } .fl-used small { flex:1 1 auto; min-width:0; }
+    .fl-fix { all:unset; flex:none; box-sizing:border-box; display:inline-flex; align-items:center; min-height:32px; padding:0 0.4rem; border-radius:6px; color:var(--green); font-size:0.76rem; font-weight:600; cursor:pointer; }
+    .fl-fix:hover { text-decoration:underline; } .fl-fix:focus-visible { outline:2px solid var(--gold); outline-offset:1px; }
     /* The list scrolls inside its box. A soft fade marks an edge with more past it. */
     .fl-prints { max-height:min(420px,60vh); overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:var(--line) transparent; padding-right:0.7rem; --t:0px; --b:0px; -webkit-mask-image:linear-gradient(transparent,#000 var(--t),#000 calc(100% - var(--b)),transparent); mask-image:linear-gradient(transparent,#000 var(--t),#000 calc(100% - var(--b)),transparent); }
     .fl-prints.up { --t:28px; } .fl-prints.dn { --b:28px; }
@@ -1374,7 +1377,7 @@
     .pr-b[hidden] { display:none; } .pr-b:hover { color:var(--gold); } .pr-b:focus-visible { outline:2px solid var(--gold); outline-offset:1px; border-radius:3px; }
     .adlg .pr-e, .adlg .pr-w { grid-column:1 / -1; margin:0.3rem 0 0; font-size:0.8rem; line-height:1.45; } .pr-w { color:#e6bd62; }
     @media (max-width:640px) {
-      .fl-btn, .fl-tabs button, .fl-sp input, .fl-sp select, .pr-b, .pe ~ .row button, .pe ~ .row .doclink { min-height:40px; }
+      .fl-btn, .fl-fix, .fl-tabs button, .fl-sp input, .fl-sp select, .pr-b, .pe ~ .row button, .pe ~ .row .doclink { min-height:40px; }
       .pe ~ .row .doclink { display:inline-flex; align-items:center; padding:0 0.5rem; }
       .pe-folds .sq-more > :not(summary) { margin-left:0; }
       .pr-i { grid-template-columns:0.6rem 4.8rem 2.6rem; gap:0.25rem; font-size:0.76rem; }
@@ -16564,7 +16567,7 @@
         var d = el('div', 'fl-print'); d.appendChild(el('b', null, p.name));
         d.appendChild(el('small', null, [p.printer, p.ended === 'failed' ? 'stopped' + (p.percent != null ? ' at ' + p.percent + '%' : '') : 'finished', fmt(p.ended_at)].join(' \u00b7 ')));
         p.items.forEach(function (it, n) {
-          if (it.taken_g != null) { d.appendChild(el('small', null, flItemName(p, it) + ': took ' + flG(it.taken_g))); return; }
+          flUses(d, p, it); if (it.taken_g != null) return;
           d.appendChild(el('div', null, flItemName(p, it) + (it.grams ? ', ' + flG(it.grams) + (it.why === 'stopped' ? ' for the whole job' : '') : '')));
           d.appendChild(el('small', null, FL_WHY[it.why] || 'This needs a look.'));
           var r = el('div', 'fl-row'); r.appendChild(licAction('Take it off a spool', 'fl-btn', function () { flSettle(p, it, n); })); d.appendChild(r);
@@ -16576,28 +16579,51 @@
       done.forEach(function (p) {
         var d = el('div', 'fl-print', p.name), took = p.items.filter(function (it) { return it.taken_g != null; });
         d.appendChild(el('small', null, p.printer + ' \u00b7 ' + fmt(p.ended_at) + (p.status === 'ignored' ? ' \u00b7 ignored' : '')));
-        took.forEach(function (it) { d.appendChild(el('small', null, flItemName(p, it) + ': ' + flG(it.taken_g))); });
+        (p.status === 'ignored' ? p.items : took).forEach(function (it) { flUses(d, p, it); });
         box.appendChild(d);
       });
       if (!open.length && !done.length) box.appendChild(el('div', 'row-sub', 'Prints from the X1E and P1S show here when they end.'));
       box.scrollTop = at; flEdges();
     }
-    function flSettle(p, it, n) {
-      var body = el('div', 'fgrid'), here = p.printer + ':' + it.slot, sid = 0, sw = el('div'); body.appendChild(sw);
+    // What one filament of a print came off, each with a way to say it was another spool.
+    function flUses(d, p, it) {
+      if (it.taken_g != null && !(it.uses || []).length) d.appendChild(el('small', null, flItemName(p, it) + ': ' + flG(it.taken_g)));
+      (it.uses || []).forEach(function (u) {
+        var r = el('div', 'fl-used'), b = licAction('Edit', 'fl-fix', function () { flSettle(p, it, 0, u); });
+        b.setAttribute('aria-label', 'Edit ' + p.name + ', ' + u.name);
+        r.appendChild(el('small', null, u.name + ': ' + flG(u.grams) + (u.undone ? ', undone' : ''))); r.appendChild(b); d.appendChild(r);
+      });
+    }
+    // Settles one filament of a print, or with fix (one of its uses) corrects what was taken.
+    function flSettle(p, it, n, fix) {
+      var body = el('div', 'fgrid'), here = p.printer + ':' + it.slot, sid = fix ? fix.spool_id : 0, sw = el('div'); body.appendChild(sw);
       function find(ok) { var m = null; flItems.forEach(function (i) { if (!i.archived_at) i.spools.forEach(function (s) { if (s.remaining_g > 0 && ok(s)) m = { i: i, s: s }; }); }); return m; }
-      var start = it.why !== 'loaded_after' && find(function (s) { return s.loaded_in === here; }); if (start) sid = start.s.id;
+      var start = !fix && it.why !== 'loaded_after' && find(function (s) { return s.loaded_in === here; }); if (start) sid = start.s.id;
       function drawSpool(focus) {
         var cur = sid ? find(function (s) { return s.id === sid; }) : null; sw.textContent = '';
         var l = el('label', null, 'Spool'); l.setAttribute('for', 'flSetS'); sw.appendChild(l);
-        var b = flPickButton(cur, 'Pick a spool'); b.id = 'flSetS';
-        b.setAttribute('aria-label', 'Spool: ' + (cur ? flName(cur.i) + ', ' + flG(cur.s.remaining_g) + ' left' : 'none picked') + '. Change');
+        var b = flPickButton(cur, fix && sid === fix.spool_id ? fix.name : 'Pick a spool'); b.id = 'flSetS';
+        b.setAttribute('aria-label', 'Spool: ' + (cur ? flName(cur.i) + ', ' + flG(cur.s.remaining_g) + ' left' : fix && sid === fix.spool_id ? fix.name : 'none picked') + '. Change');
         b.addEventListener('click', function () { flPick({ title: 'Which spool did it come off?', chosen: sid }).then(function (id) { if (id) sid = id; drawSpool(true); }); });
         sw.appendChild(b); if (focus) b.focus();
       }
       drawSpool();
       var g = formField(body, 'flSetG', 'Grams used', 'number', ''); g.min = '0'; g.step = '0.1';
       var guess = it.grams && it.why === 'stopped' ? (p.percent != null ? Math.round(it.grams * p.percent / 10) / 10 : '') : it.grams || '';
-      g.value = guess;
+      g.value = fix ? fix.grams : guess;
+      if (fix) return askDialog({ title: 'Correct ' + p.name, lead: 'Pick the spool it really came off. The grams go back on the other one.', body: body, buttons: [
+        { label: 'Cancel', value: null },
+        { label: 'Save', value: true, cls: 'prim', act: function () {
+          if (!(Number(g.value) > 0)) return { error: 'Enter the grams used, more than 0.' };
+          // Read here and not through flSend, so the reason a save failed shows in the dialog.
+          return api('/admin/filament/prints/' + p.id + '/correct', { method: 'POST', body: { log_id: fix.log_id, spool_id: sid, grams: Number(g.value) } }).then(function (r) {
+            if (!r.ok) return { error: r.message || 'That did not save.' };
+            return loadFilament().then(function () {
+              flSay(r.same ? 'Nothing was changed.' : 'Corrected ' + p.name + '.' + ((r.kept || []).length ? ' ' + r.kept.join(' and ') + ' kept the amount you set by hand after this print.' : ''));
+              return r;
+            });
+          });
+        } }] });
       askDialog({ title: 'Settle ' + p.name, lead: it.why === 'stopped' && guess !== '' ? 'It stopped at ' + p.percent + '%. The grams are that share of the job, which is only a guess.' : FL_WHY[it.why], body: body, buttons: [
         { label: 'Cancel', value: null },
         { label: 'Take it off', value: true, cls: 'prim', act: function () {
@@ -28803,7 +28829,7 @@
     }
     function pjDialog(r, lead) {
       var start = r.start || {}, sent = r.files || {}, key = lead + ':' + (start.print_quote_id || ''), kept = pjKept[key], j = JSON.parse(JSON.stringify(kept ? kept.job : start)), know = j.know || {}, uid = 'pj_';
-      var body = el('div', 'pj'), form = el('form'), x = {}, errs = {}, seq = 0, timer = null, last = null, saving = null, touched = !!kept, ticked = !!kept, noted = false, jobs = r.jobs || [];
+      var body = el('div', 'pj'), form = el('form'), x = {}, errs = {}, seq = 0, timer = null, last = null, saving = null, touched = !!kept, ticked = !!kept, sizeSet = !!kept, noted = false, jobs = r.jobs || [];
       form.noValidate = true; body.appendChild(form);
 
       function err(host, k) { var e = el('p', 'pe-err'); e.id = uid + k + '_e'; host.appendChild(e); errs[k] = e; return e; }
@@ -28975,6 +29001,8 @@
       form.addEventListener('input', function (e) {
         // A photo is enough to copy a part and not to print a file, so the tick follows the kind until somebody sets it.
         if (e.target === x.know_photos) ticked = true; else if (e.target.type === 'radio' && !ticked) x.know_photos.checked = sent.sent > 0 || (kind() !== 'print' && !!r.pictures);
+        // A size typed here is a size they gave, unless somebody says otherwise.
+        if (e.target === x.know_size) sizeSet = true; else if (sizes.indexOf(e.target) >= 0 && !sizeSet) x.know_size.checked = !!(start.know && start.know.size) || sizes.every(function (i) { return num(i) > 0; });
         touched = true; fresh(); later(e.target.type === 'radio' || e.target.type === 'checkbox' || e.target.tagName === 'SELECT' ? 60 : 400);
       });
       form.addEventListener('focusout', function (e) { if (sizes.indexOf(e.target) >= 0 && sizes.indexOf(e.relatedTarget) < 0 && !last && !timer && !done) work(); });
