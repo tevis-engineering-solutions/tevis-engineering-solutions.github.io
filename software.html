@@ -157,7 +157,7 @@
 
     /* ---- the answers people need first ---- */
     .an { background:#154028; } .an-g { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.6rem clamp(2rem,4vw,4rem); margin-top:clamp(2rem,4vw,3.4rem); }
-    .an h3 { font:800 1.28rem/1.2 "Montserrat","Mont Arial","Mont Roboto",sans-serif; letter-spacing:-.02em; color:#f3d679; } .an p { margin-top:.6rem; color:#e3efe6; } .an-g a { color:#fff; text-underline-offset:3px; }
+    .an h3 { font:800 1.28rem/1.2 "Montserrat","Mont Arial","Mont Roboto",sans-serif; letter-spacing:-.02em; color:#f3d679; } .an p { margin-top:.6rem; color:#e3efe6; } .an-g a, .an-more a { color:#fff; text-underline-offset:3px; } .an .an-more { margin-top:clamp(2rem,4vw,3rem); font-size:1.08rem; }
 
     /* ---- form ---- */
     .go { background:#0b130d; } .go .say { margin-top:1.2rem; }
@@ -182,7 +182,7 @@
       .map { top:66px; z-index:2; background:#0d1710; margin-inline:-5vw; padding:.4rem 5vw; } .map svg { max-height:36svh; }
     }
     @media (max-width:640px) {
-      .hero { --w:86vw; } .fan .scr:not([data-d="0"]) { animation:none; } .fan .scr[data-d="2"], .fan .scr[data-d="-2"] { display:none; } .hero h1 > span:not(.geo) { display:inline; } .hero h1 .geo { font-size:min(1rem,4vw); white-space:normal; } .hero h1 > span:nth-child(2)::before { content:"\A"; white-space:pre; } .hero h1 { font-size:clamp(2.3rem,11.6vw,3.4rem); } .q { min-height:2.4em; align-items:center; padding-inline:5vw; }
+      .hero { --w:86vw; } .fan .scr:not([data-d="0"]) { animation:none; } .fan .scr[data-d="2"], .fan .scr[data-d="-2"] { display:none; } .hero h1 > span:not(.geo) { display:inline; } .hero h1 .geo { font-size:min(1rem,3.75vw); white-space:normal; } .hero h1 > span:nth-child(2)::before { content:"\A"; white-space:pre; } .hero h1 { font-size:clamp(2.3rem,11.6vw,3.4rem); } .q { min-height:2.4em; align-items:center; padding-inline:5vw; }
       .ans-now { font-size:1rem; } .hero-act .btn { width:100%; } .hero-act { padding-inline:5vw; width:100%; }
       .map text { display:none; }
       .parts button { font-size:.9rem; padding:.5rem .85rem; min-height:44px; } .homes h3 button { flex-wrap:wrap; }
@@ -291,11 +291,11 @@
             </div></div>
           </li>
           <li class="nm-item nm-i-web">
-            <a class="nm-name" href="website_creation.html">Websites</a>
+            <a class="nm-name" href="web-design-cleveland.html">Websites</a>
             <div class="nm-scene" id="nm-s-web"><div class="nm-copy">
               <p class="nm-say">A fast site that brings in work, with the logins, payments and support tickets working behind it.</p>
               <ul class="nm-kids"><li><a href="free-website-analysis.html">Free Website Check</a></li></ul>
-              <a class="nm-all" href="website_creation.html">Web and app design</a>
+              <a class="nm-all" href="web-design-cleveland.html">Web and app design</a>
             </div></div>
           </li>
           <li class="nm-item nm-i-eng">
@@ -321,7 +321,7 @@
   <section class="hero" id="top" aria-labelledby="h1">
     <div class="in">
       <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> &rsaquo; <span aria-current="page">TES Software</span></nav>
-      <h1 id="h1"><span>From &ldquo;what if&rdquo;</span> <span>to &ldquo;it works.&rdquo;</span><span class="geo">Custom software built in Cleveland, Ohio</span></h1>
+      <h1 id="h1"><span>From &ldquo;what if&rdquo;</span> <span>to &ldquo;it works.&rdquo;</span><span class="geo">Custom software development in Cleveland</span></h1>
     </div>
     <p class="q" aria-hidden="true"><span>What if <b id="qText">the phone answered itself?</b><i></i><u id="qRest"></u></span></p>
     <div class="ring fan" id="ring" role="group" aria-label="Software we built">
@@ -343,7 +343,7 @@
     </div>
     <div class="ans">
       <a class="more-link ans-now" id="qAns" href="ai-receptionist.html"><span><b>It does.</b> <span>AI Receptionist</span></span></a>
-      <div class="hero-act"><a class="btn" href="#ask">Tell us your &ldquo;what if&rdquo;</a>
+      <div class="hero-act"><a class="btn" href="#ask" data-track="cta_click" data-track-label="tell_us_your_what_if" data-track-loc="hero">Tell us your &ldquo;what if&rdquo;</a>
         <div class="ctls">
           <button class="ctl" id="prev" type="button" aria-label="Previous software"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
           <button class="ctl" id="pp" type="button" data-s="on" aria-label="Pause"><svg class="i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg><svg class="i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
@@ -374,13 +374,13 @@
     </div>
     <div class="sk-r">
       <div class="win"><div class="win-bar"><span></span><span></span><span></span><input id="skName" type="text" maxlength="40" autocomplete="off" aria-label="Name your app" placeholder="Name your app"></div><div class="tiles" id="tiles" aria-hidden="true"><p class="none">Pick a part to start.</p></div></div>
-      <div class="sk-sum"><p id="skSum" aria-live="polite">Scheduling, payments and text and email alerts, in one app.</p><a class="btn" id="skSend" href="#ask">Send this sketch</a></div>
+      <div class="sk-sum"><p id="skSum" aria-live="polite">Scheduling, payments and text and email alerts, in one app.</p><a class="btn" id="skSend" href="#ask" data-track="cta_click" data-track-label="send_this_sketch" data-track-loc="body">Send this sketch</a></div>
     </div>
   </div></section>
 
   <section class="wh sect" id="where" aria-labelledby="whH"><div class="in">
     <h2 class="big-h" id="whH">Where should it live?</h2>
-    <p class="say wh-s">The gold block is your software. Each home suits a different job.</p>
+    <p class="say wh-s">The gold block is your software. Each home suits a different job, and our software development covers all six.</p>
     <div class="wh-g" id="homes" data-m="desk">
       <div class="map" aria-hidden="true"><svg viewBox="0 0 820 540">
         <path d="M20 498H800" stroke="#3c5a46" stroke-width="3"/>
@@ -396,11 +396,11 @@
       </svg></div>
       <div class="homes">
         <div class="on" data-m="desk"><h3><button type="button" aria-expanded="true" aria-controls="w1">On your own computer <small>Standalone</small></button></h3><div class="hm-t" id="w1"><div><p>Installed like any Windows program. Files can stay in the building, and it can be bought once instead of rented.</p><p><b>Good for</b> private records and heavy jobs at one desk.</p><p><b>We built</b> the <a href="ohio-crash-report-analysis-tool.html">Ohio Crash Report Analysis Tool</a>.</p></div></div></div>
-        <div data-m="cloud"><h3><button type="button" aria-expanded="false" aria-controls="w2">In the cloud <small>Web app</small></button></h3><div class="hm-t" id="w2"><div><p>Opens in any browser, at the shop or on the road. Everybody sees the same records, and an update reaches the whole team at once.</p><p><b>Good for</b> teams, and more than one location.</p><p><b>We built</b> our <a href="login.html">customer portal</a> for billing and support.</p></div></div></div>
+        <div data-m="cloud"><h3><button type="button" aria-expanded="false" aria-controls="w2">In the cloud <small>Web app</small></button></h3><div class="hm-t" id="w2"><div><p>Opens in any browser, at the shop or on the road. Everybody sees the same records, and an update reaches the whole team at once.</p><p><b>Good for</b> teams, and more than one location.</p><p><b>We built</b> our <a href="login.html">customer portal</a> for billing and support. More on <a href="customer-portals.html">customer portals</a>.</p></div></div></div>
         <div data-m="saas"><h3><button type="button" aria-expanded="false" aria-controls="w3">Sold to your customers <small>SaaS</small></button></h3><div class="hm-t" id="w3"><div><p>Your idea becomes a product. People sign up, pay by the month and get a private account of their own.</p><p><b>Good for</b> a fix other businesses would pay for too.</p><p><b>We built</b> <a href="website-watch.html">Website Watch</a>, sold by subscription.</p></div></div></div>
-        <div data-m="site"><h3><button type="button" aria-expanded="false" aria-controls="w4">Inside your website <small>Embedded</small></button></h3><div class="hm-t" id="w4"><div><p>A working tool on the site you already have, in your colors. Visitors use it and you get the lead.</p><p><b>Good for</b> quotes, bookings and calculators.</p><p><b>We built</b> the <a href="shingleai-roof-estimate-tool.html">roof estimator</a> and the <a href="3d-shed-builder-tool.html">3D shed builder</a>.</p></div></div></div>
+        <div data-m="site"><h3><button type="button" aria-expanded="false" aria-controls="w4">Inside your website <small>Embedded</small></button></h3><div class="hm-t" id="w4"><div><p>A working tool on the site you already have, in your colors. Visitors use it and you get the lead.</p><p><b>Good for</b> quotes, bookings and calculators.</p><p><b>We built</b> the <a href="shingleai-roof-estimate-tool.html">roof estimator</a> and the <a href="3d-shed-builder-tool.html">3D shed builder</a>. See how <a href="quote-calculators-for-contractors.html">quote calculators for contractors</a> work.</p></div></div></div>
         <div data-m="phone"><h3><button type="button" aria-expanded="false" aria-controls="w5">On a phone <small>Mobile app</small></button></h3><div class="hm-t" id="w5"><div><p>iPhone, Android or both, with the camera, location and notifications. It can keep working where there is no signal.</p><p><b>Good for</b> crews in the field and customers on the go.</p><p><b>Start with</b> a <a href="service_catalog.html">Discovery Sprint</a>, from $750: wireframes, a feature plan and an honest build or no-build call.</p></div></div></div>
-        <div data-m="back"><h3><button type="button" aria-expanded="false" aria-controls="w6">Behind the scenes <small>Automation</small></button></h3><div class="hm-t" id="w6"><div><p>No new screen to learn. It moves information between the programs you already use, on a schedule or the moment something happens.</p><p><b>Good for</b> anything your team types twice.</p><p><b>We built</b> the nightly refresh behind our <a href="cleveland-geo-visualizer.html">Cleveland map</a>. Small automations start at $200.</p></div></div></div>
+        <div data-m="back"><h3><button type="button" aria-expanded="false" aria-controls="w6">Behind the scenes <small>Automation</small></button></h3><div class="hm-t" id="w6"><div><p>No new screen to learn. It moves information between the programs you already use, on a schedule or the moment something happens.</p><p><b>Good for</b> anything your team types twice.</p><p><b>We built</b> the nightly refresh behind our <a href="cleveland-geo-visualizer.html">Cleveland map</a>. Small automations start at $200. See <a href="workflow-automation-cleveland.html">a workflow automation job, before and after</a>.</p></div></div></div>
         <p class="wh-note">Not sure? Tell us the job and we&rsquo;ll recommend the home. They mix, too.</p>
       </div>
     </div>
@@ -408,9 +408,9 @@
 
   <section class="pd sect" id="products" aria-labelledby="pdH"><div class="in">
     <h2 class="big-h" id="pdH">Or start with one we already built.</h2>
-    <p class="say">Try it, subscribe or buy it. You talk to the engineer who wrote it.</p>
+    <p class="say">Try it, subscribe or buy it. You talk to the developer who wrote it.</p>
     <ul class="pd-l">
-      <li><img src="assets/receptionist/card-thumb-640.webp" width="640" height="400" loading="lazy" alt="AI Receptionist call summary for an after-hours emergency"><div><h3><a href="ai-receptionist.html">AI Receptionist</a></h3><p>For trades, offices, salons and shops</p><button class="hear" id="hear" type="button" data-src="assets/receptionist/reel-booking.mp3"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Hear a sample call</span></button></div><p>Answers when you can&rsquo;t, books into your calendar and only interrupts you for a real emergency. <a class="pd-t" href="tel:+12162380505" data-demo-loc="software-spotlight">Call it: (216)&nbsp;238&#8209;0505</a></p><p class="how">Try it by phone<br>Quoted per business</p></li>
+      <li><img src="assets/receptionist/card-thumb-640.webp" width="640" height="400" loading="lazy" alt="AI Receptionist call summary for an after-hours emergency"><div><h3><a href="ai-receptionist.html">AI Receptionist</a></h3><p>For trades, offices, salons and shops</p><button class="hear" id="hear" type="button" data-src="assets/receptionist/reel-booking.mp3"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg><span>Hear a sample call</span></button></div><p>Answers when you can&rsquo;t, books into your calendar and only interrupts you for a real emergency. See <a href="missed-call-calculator.html" style="position:relative;z-index:1;color:inherit;font-weight:700;">what missed calls cost you</a>. <a class="pd-t" href="tel:+12162380505" data-demo-loc="software-spotlight">Call it: (216)&nbsp;238&#8209;0505</a></p><p class="how">Try it by phone<br>Quoted per business</p></li>
       <li><img src="assets/crash/lead-dashboard-640.webp" width="640" height="515" loading="lazy" alt="Ohio crash lead dashboard with a county map and charts"><div><h3><a href="ohio-crash-report-analysis-tool.html">Ohio Crash Report Analysis Tool</a></h3><p>For injury firms and injury-care practices</p></div><p>Turns Ohio crash reports into a clean list of injury leads. We run it for you, or you run it yourself.</p><p class="how">Free trial<br>Subscribe or own it</p></li>
       <li><img src="assets/shed/card-thumb-v2-640.webp" width="640" height="400" loading="lazy" alt="A red lofted barn drawn in 3D"><div><h3><a href="3d-shed-builder-tool.html">3D Shed Builder</a></h3><p>For shed, garage and outbuilding dealers</p></div><p>Buyers design a building in 3D with an itemized price that updates on every click. The design lands in your inbox.</p><p class="how">Live demo<br>Buy it once</p></li>
       <li><img src="assets/shingleai/card-thumb-640.webp" width="640" height="400" loading="lazy" alt="A roof outlined on a satellite view"><div><h3><a href="shingleai-roof-estimate-tool.html">ShingleAI Roof Estimator</a></h3><p>For roofing contractors, under your brand</p></div><p>A homeowner types an address, the roof is measured from the air, and they see a price range from your rate card.</p><p class="how">Live demo<br>Installed to quote</p></li>
@@ -431,13 +431,14 @@
       <div><h3>Who takes care of it afterward?</h3><p>We can host it, watch it and fix it, or hand it over to your own people. Either way you reach the engineer who built it, not a call center.</p></div>
       <div><h3>Is my idea too small, or too big?</h3><p>One tedious spreadsheet is a fine place to start. A big idea starts with a small first version you can put to work while the rest is built.</p></div>
     </div>
+    <p class="an-more">Want the longer version? Read <a href="blog/what-custom-software-costs-a-small-business.html">what custom software costs a small business</a>, or <a href="blog/custom-software-vs-spreadsheet.html">when to keep the spreadsheet</a>.</p>
   </div></section>
 
   <section class="go sect" id="ask" aria-labelledby="askH"><div class="in go-g">
     <div>
       <h2 class="big-h" id="askH">So, what if?</h2>
-      <p class="say">Finish the sentence. Rough is fine. You&rsquo;ll hear back from the engineer who would build it, within one business day.</p>
-      <p class="say">Prefer to talk? Call <a href="tel:+12163028486">(216)&nbsp;302&#8209;8486</a> or <a href="book.html">book a free call</a>.</p>
+      <p class="say">Finish the sentence. Rough is fine. You&rsquo;ll hear back within one business day from the software developer who would build it.</p>
+      <p class="say">Prefer to talk? Call <a href="tel:+12163028486">(216)&nbsp;302&#8209;8486</a> or <a href="book.html" data-track="cta_click" data-track-label="book_free_call" data-track-loc="footer">book a free call</a>.</p>
     </div>
     <div>
       <div class="ok-msg" id="reqSuccess" tabindex="-1" hidden><strong>Thanks, your idea is in.</strong> We&rsquo;ll reply within one business day. For anything urgent, call <a href="tel:+12163028486">(216)&nbsp;302&#8209;8486</a>.</div>
@@ -459,7 +460,7 @@
   </div></section>
 </main>
 
-  <script src="assets/js/software-page.js?v=2" defer></script>
+  <script src="assets/js/software-page.js?v=3" defer></script>
 
   <!-- NEWSLETTER SIGNUP -->
   <section class="newsletter-section" aria-label="Email newsletter signup">
@@ -501,7 +502,7 @@
         <a href="service_catalog.html">Services Catalog</a>
         <a href="ai-integration.html">AI Integration</a>
         <a href="pricing_sheet.html">Managed IT Support</a>
-        <a href="website_creation.html">Web &amp; App Design</a>
+        <a href="web-design-cleveland.html">Web &amp; App Design</a>
         <a href="software.html">Custom Software</a>
         <a href="engineering-services-cleveland.html">Engineering Services</a>
         <a href="pcb-design-cleveland.html">PCB Design</a>
@@ -510,6 +511,7 @@
       </div>
       <div class="tfoot-col">
         <p class="tfoot-h">Company</p>
+        <a href="about.html">About</a>
         <a href="service-areas.html">Service Areas</a>
         <a href="how_support_works.html">How Support Works</a>
         <a href="portfolio.html">Portfolio</a>

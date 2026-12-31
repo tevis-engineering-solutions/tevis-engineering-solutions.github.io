@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Receptionist for Dental Offices | Tevis Engineering</title>
+  <meta name="description" content="An AI receptionist for dental offices that books new patients, answers in English or Spanish, and leaves insurance to your team. Hear two recorded demo calls.">
+  <meta name="author" content="Tyler Tevis, Tevis Engineering Solutions">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tevis Engineering Solutions">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://tevisengineering.com/ai-receptionist-dental.html">
+  <meta property="og:title" content="AI Receptionist for Dental Offices | Tevis Engineering">
+  <meta property="og:description" content="Hear a new patient ask the price and get booked in 95 seconds, and a cleaning scheduled in Spanish.">
+  <meta property="og:image" content="https://tevisengineering.com/assets/receptionist/ai-receptionist-film-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The AI Receptionist by Tevis Engineering Solutions: call the live demo at (216) 238-0505">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Receptionist for Dental Offices | Tevis Engineering">
+  <meta name="twitter:description" content="Hear a new patient ask the price and get booked in 95 seconds, and a cleaning scheduled in Spanish.">
+  <meta name="twitter:image" content="https://tevisengineering.com/assets/receptionist/ai-receptionist-film-og.jpg">
+  <meta name="twitter:image:alt" content="The AI Receptionist by Tevis Engineering Solutions: call the live demo at (216) 238-0505">
+  <link rel="canonical" href="https://tevisengineering.com/ai-receptionist-dental.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0d1710">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700;800&display=swap" media="print" data-async-css><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" media="print" data-async-css><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"></noscript>
+  <script>document.querySelectorAll('link[data-async-css]').forEach(function (l) { function on() { l.media = 'all'; } if (l.sheet) on(); else l.addEventListener('load', on); });</script>
+  <style>
+    :root {
+      --bg:#0d1710; --card:#142019; --card-2:#1c2e22; --line:#2c4232; --text:#e4ede5; --muted:#8aa48d;
+      --blue:#4aac65; --green:#4aac65; --gold:#c89830; --accent:#c89830; --gold3:#e0b840; --soft:#b9ccbc; --ink:#122117; --paper:#f4efdf;
+    }
+    /* the system font at Montserrat's width, so nothing re-wraps when the web font arrives */
+    @font-face { font-family:"Mont Arial"; src:local("Arial Bold"),local("Arial-BoldMT"); font-weight:500 800; size-adjust:112%; ascent-override:86.6%; descent-override:22.4%; line-gap-override:0%; }
+    @font-face { font-family:"Mont Roboto"; src:local("Roboto Bold"),local("Roboto-Bold"),local("Roboto"); font-weight:500 800; size-adjust:115%; ascent-override:84.3%; descent-override:21.8%; line-gap-override:0%; }
+    *, *::before, *::after { box-sizing:border-box; } * { margin:0; padding:0; }
+    html { scroll-behavior:smooth; scroll-padding-top:90px; }
+    body { font-family:"Inter","Segoe UI",system-ui,sans-serif; color:var(--text); background:#0d1710; line-height:1.65; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; }
+    [hidden] { display:none !important; }
+    .in { width:100%; max-width:1280px; margin:0 auto; padding-inline:min(5vw,72px); }
+    .big-h { font-family:"Montserrat","Mont Arial","Mont Roboto",sans-serif; font-weight:800; letter-spacing:-.03em; font-size:clamp(1.85rem,3.9vw,3.1rem); line-height:1.06; color:#fff; text-wrap:balance; }
+    .say { font-size:1.12rem; line-height:1.65; color:#d3e0d5; max-width:60ch; margin-top:1rem; }
+    .say a, .an a { color:var(--gold3); text-underline-offset:3px; }
+    .fine { font-size:.95rem; color:#a3b8a7; margin-top:1rem; max-width:62ch; }
+    .sect { padding-block:clamp(3.6rem,7vw,6.2rem); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; text-decoration:none; border-radius:999px; padding:.8rem 1.6rem; font:700 .92rem "Montserrat","Mont Arial","Mont Roboto",sans-serif; text-transform:uppercase; letter-spacing:.04em; border:0; cursor:pointer; color:#0d1710; background:linear-gradient(135deg,#c89830,#e0b840); transition:filter .2s; }
+    .btn:hover { filter:brightness(1.08); }
+    .btn.line { background:none; color:#fff; box-shadow:inset 0 0 0 2px #7b9682; } .btn.line:hover { box-shadow:inset 0 0 0 2px var(--gold3); }
+    .acts { display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1.8rem; }
+    main a:focus-visible, main button:focus-visible, main .pl-box:focus-visible { outline:3px solid var(--gold3); outline-offset:3px; }
+    .breadcrumbs { padding-top:1rem; font-size:.8rem; color:#a3b8a7; } .breadcrumbs a { color:inherit; text-decoration:none; } .breadcrumbs a:hover { color:var(--gold3); }
+    .hero { background:radial-gradient(70% 90% at 80% 20%,#24573a 0%,rgba(18,42,28,.7) 48%,rgba(11,20,14,0) 100%),#0a120c; padding-bottom:clamp(3rem,6vw,5rem); }
+    .hero h1 { font:800 clamp(2.2rem,4.5vw,3.9rem)/1.04 "Montserrat","Mont Arial","Mont Roboto",sans-serif; letter-spacing:-.04em; color:#fff; text-wrap:balance; }
+    .gold { background:var(--gold3); color:var(--ink); } .paper { background:var(--paper); color:var(--ink); } .leaf { background:#154028; } .dark { background:#0b130d; }
+    .gold .big-h, .paper .big-h { color:var(--ink); } .gold .say { color:#2b3312; } .paper .say { color:#33443a; } .paper .fine { color:#4b5c51; } .gold .fine { color:#3b3d12; }
+    .paper .say a, .gold .say a { color:inherit; font-weight:700; }
+    .gold a:focus-visible, .gold button:focus-visible, .paper a:focus-visible, .paper button:focus-visible, .paper input:focus-visible { outline-color:var(--ink) !important; }
+
+    /* ---- the call player ---- */
+    .pl { background:#0b160f; color:#e4ede5; border-radius:16px; box-shadow:0 0 0 1px rgba(143,214,163,.22),0 30px 70px rgba(0,0,0,.45); overflow:hidden; min-width:0; }
+    .pl-tabs { display:flex; background:#101f16; border-bottom:1px solid #26402f; }
+    .pl-tab { flex:1 1 0; min-width:0; min-height:58px; padding:.5rem .7rem; border:0; border-right:1px solid #26402f; background:none; color:#b9ccbc; font:700 .88rem/1.25 "Inter",sans-serif; cursor:pointer; } .pl-tab:last-child { border-right:0; }
+    .pl-tab small { display:block; font-weight:500; color:#8fa995; } .pl-tab:hover { color:#fff; } .pl-tab.on { background:#0b160f; color:var(--gold3); box-shadow:inset 0 3px 0 var(--gold3); }
+    .pl .pl-tab:focus-visible { outline-offset:-4px; outline-color:var(--gold3) !important; }
+    .pl-top { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.6rem 1rem; align-items:center; padding:1.1rem 1.2rem .8rem; }
+    .pl-btn { display:grid; place-items:center; width:56px; height:56px; border:0; border-radius:50%; background:linear-gradient(135deg,#c89830,#e0b840); color:#0d1710; cursor:pointer; } .pl-btn:hover { filter:brightness(1.08); }
+    .pl-btn svg { width:26px; height:26px; fill:currentColor; } .i-s { display:none; } .playing .pl-btn .i-s { display:block; } .playing .pl-btn .i-p { display:none; }
+    .pl .pl-btn:focus-visible { outline-color:#fff !important; }
+    .pl-meta b { display:block; font:700 1.1rem/1.25 "Montserrat","Mont Arial","Mont Roboto",sans-serif; color:#fff; } .pl-time { font-size:.88rem; color:#a3b8a7; font-variant-numeric:tabular-nums; }
+    .pl-wave { grid-column:1 / -1; position:relative; height:46px; } .pl-bars { position:absolute; inset:0; display:flex; align-items:center; gap:2px; overflow:hidden; } .pl-bars i { flex:1; min-width:0; border-radius:2px; background:#33513d; } .pl-bars i.on { background:var(--gold3); }
+    .pl-seek { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; } .pl-wave:focus-within { outline:2px solid var(--gold3); outline-offset:3px; border-radius:6px; }
+    .pl-box { position:relative; height:340px; overflow-y:auto; padding:.2rem .7rem 1rem; scrollbar-width:thin; scrollbar-color:#3d5a46 transparent; border-top:1px solid #1d3326; }
+    .open .pl-box { height:auto; overflow:visible; }
+    .tn { padding:.6rem .7rem; border-radius:8px; cursor:pointer; line-height:1.55; font-size:.98rem; } .tn b { display:block; font:600 .8rem/1.5 "Inter",sans-serif; color:#9db5a3; } .tn.ai b { color:var(--gold3); } .tn.cl { color:#bfd2c3; }
+    .tn:hover { background:#13231a; } .tn.cur { background:#1f3526; box-shadow:inset 3px 0 0 var(--gold3); }
+    .pl-no { padding:0 1.2rem 1.2rem; } .pl-no a { color:var(--gold3); }
+    .pl-cap { font-size:.92rem; color:#a3b8a7; margin-top:.8rem; } .paper .pl-cap { color:#4b5c51; } .gold .pl-cap { color:#3b3d12; }
+    .jp { display:inline-flex; align-items:center; gap:.4rem; min-height:44px; padding:.35rem .85rem .35rem .65rem; border:2px solid currentColor; border-radius:999px; background:none; color:inherit; font:700 .92rem "Inter",sans-serif; font-variant-numeric:tabular-nums; cursor:pointer; } .jp svg { width:16px; height:16px; fill:currentColor; }
+    .gold .jp:hover, .paper .jp:hover { background:var(--ink); color:#f6d873; } .leaf .jp:hover, .dark .jp:hover, .hero .jp:hover { background:var(--gold3); color:var(--ink); }
+
+    /* ---- plain answers ---- */
+    .an-g { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.2rem clamp(2rem,5vw,5rem); margin-top:clamp(1.8rem,3.5vw,3rem); }
+    .an h3 { font:800 1.2rem/1.25 "Montserrat","Mont Arial","Mont Roboto",sans-serif; letter-spacing:-.02em; color:#f3d679; } .an p { margin-top:.5rem; color:#e3efe6; }
+    .go { text-align:left; } .go .more { margin-top:1.6rem; color:#c4d5c8; max-width:62ch; } .go .more a { color:var(--gold3); text-underline-offset:3px; }
+    .go-num { white-space:nowrap; font-weight:700; }
+    main ~ .newsletter-section { margin-top:0; }
+    @media (max-width:760px) { .an-g { grid-template-columns:minmax(0,1fr); gap:1.7rem; } }
+    @media (max-width:560px) { .acts .btn { width:100%; } .pl-top { padding:.9rem .9rem .6rem; } .pl-box { padding-inline:.3rem; } .pl-tab { font-size:.8rem; padding:.45rem .4rem; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } main *, main *::before, main *::after { animation:none !important; transition:none !important; } }
+
+    /* ---- this page ---- */
+    .d-top { display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr); gap:2.4rem clamp(2rem,5vw,5rem); align-items:center; padding-top:clamp(1.4rem,3.5vw,3rem); }
+    .slip { background:#fffdf4; color:var(--ink); padding:1.5rem 1.6rem 1.3rem; border-radius:4px; box-shadow:0 34px 70px rgba(0,0,0,.5); transform:rotate(1.2deg); } .slip h2 { font:800 1.15rem/1.2 "Montserrat","Mont Arial","Mont Roboto",sans-serif; padding-bottom:.8rem; border-bottom:3px solid var(--ink); }
+    .slip dl { display:grid; grid-template-columns:6.4rem minmax(0,1fr); } .slip dt, .slip dd { padding:.55rem 0; border-bottom:1px solid #d9d2b8; line-height:1.4; } .slip dt { color:#5a6656; } .slip dd { font-weight:600; } .slip .todo { margin-top:.9rem; font-weight:700; color:#8a3a22; } .slip label { display:block; }
+    .slip ul { list-style:none; } .slip li { display:flex; gap:.6rem; padding:.3rem 0; } .slip li::before { content:""; flex:none; width:17px; height:17px; margin-top:.25rem; border:2px solid var(--ink); border-radius:3px; }
+    .d-play { display:grid; grid-template-columns:minmax(0,1.35fr) minmax(0,1fr); gap:2.2rem clamp(2rem,4.5vw,4.5rem); align-items:start; } .d-play ul { list-style:none; margin-top:1.4rem; } .d-play li { display:grid; grid-template-columns:6.2rem minmax(0,1fr); gap:1rem; padding:1rem 0; border-top:2px solid var(--ink); align-items:start; } .d-play li p { line-height:1.5; }
+    .ask { width:100%; border-collapse:collapse; text-align:left; margin-top:clamp(1.6rem,3vw,2.6rem); } .ask th, .ask td { padding:1.1rem 1.4rem 1.1rem 0; vertical-align:top; border-bottom:1px solid #4a7a5f; width:33.33%; } .ask thead th { color:#f3d679; } .ask tbody th { font:800 1.15rem/1.3 "Montserrat","Mont Arial","Mont Roboto",sans-serif; color:#fff; } .ask td { color:#e3efe6; }
+    .es { margin-top:clamp(1.6rem,3vw,2.6rem); border-top:1px solid #35503f; } .es > div { display:grid; grid-template-columns:6.2rem minmax(0,1fr) minmax(0,1fr); gap:.4rem 2rem; padding:1.1rem 0; border-bottom:1px solid #35503f; align-items:start; } .es .jp { justify-self:start; } .es b { display:block; font-size:.85rem; color:var(--gold3); } .es p { line-height:1.5; } .es p + p { color:#b9ccbc; }
+    .day { margin-top:clamp(1.6rem,3vw,2.6rem); position:relative; } .day > div { display:grid; grid-template-columns:8.5rem minmax(0,1fr) minmax(0,1.1fr); gap:.3rem 2rem; padding:1.15rem 0; border-top:1px solid #b9b295; } .day > div:nth-child(3), .day > div:nth-child(5), .day > div:nth-child(6) { background:#e9dfbf; margin-inline:-1rem; padding-inline:1rem; } .day time, .day .t { font:800 1.1rem/1.3 "Montserrat","Mont Arial","Mont Roboto",sans-serif; } .day p + p { color:#33443a; }
+    .set { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2rem clamp(2rem,5vw,5rem); margin-top:clamp(1.6rem,3vw,2.6rem); } .set h3 { font:800 1.2rem/1.2 "Montserrat","Mont Arial","Mont Roboto",sans-serif; color:var(--gold3); } .set ul { margin-top:.6rem; padding-left:1.1rem; } .set li { padding:.3rem 0; color:#d3e0d5; }
+    .rule { margin-top:2.4rem; padding:1.3rem 0 0 0; border-top:3px solid var(--gold3); max-width:66ch; color:#e4ede5; }
+    @media (max-width:900px) { .d-top, .d-play { grid-template-columns:minmax(0,1fr); } .slip { transform:none; } }
+    @media (max-width:700px) { .set { grid-template-columns:minmax(0,1fr); } .es > div { grid-template-columns:minmax(0,1fr); } .day > div { grid-template-columns:minmax(0,1fr); }
+      .ask, .ask tbody, .ask tr, .ask td, .ask tbody th { display:block; width:auto; } .ask thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); } .ask tr { padding:1.1rem 0; border-top:1px solid #4a7a5f; } .ask th, .ask td { border:0; padding:.3rem 0; } .ask td::before { content:attr(data-h); display:block; font-weight:700; color:#f3d679; } }
+    .newsletter-section { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 3.5rem 5%; margin-top: 4rem; }
+    .newsletter-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+    .newsletter-heading { font-family: "Montserrat", sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--text); margin: 0 0 0.5rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .newsletter-sub { color: var(--muted); font-size: 0.95rem; margin: 0 0 1.75rem; }
+    .newsletter-form { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
+    .newsletter-input { flex: 1 1 220px; max-width: 320px; padding: 0.7rem 1rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font-size: 0.95rem; font-family: "Inter", sans-serif; outline: none; transition: border-color 0.2s; }
+    .newsletter-input:focus { border-color: var(--blue); }
+    .newsletter-btn { padding: 0.7rem 1.5rem; border-radius: 8px; border: none; background: var(--blue); color: #0d1710; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 0.9rem; cursor: pointer; text-transform: uppercase; letter-spacing: 0.05em; transition: opacity 0.2s; }
+    .newsletter-btn:hover { opacity: 0.85; }
+    .newsletter-fine { margin-top: 1rem; font-size: 0.78rem; color: var(--muted); }
+    .newsletter-fine a { color: var(--muted); text-decoration: underline; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+    /* ===== TES FOOTER ===== */
+    .tfoot { background:#050b07; border-top:1px solid #2c4232; padding:3rem 5% 2rem; }
+    .tfoot-grid { max-width:1280px; margin:0 auto; display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:2rem; }
+    .tfoot-brand { display:flex; align-items:center; gap:0.7rem; margin-bottom:1rem; cursor:pointer; text-decoration:none; }
+    .tfoot-brand img { width:40px; height:40px; border-radius:9px; }
+    .tfoot-brand b { font-family:'Montserrat','Segoe UI',system-ui,sans-serif; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#fff; font-size:0.95rem; }
+    .tfoot-blurb { color:#8aa48d; font-size:0.9rem; line-height:1.7; max-width:34ch; margin:0 0 1rem; }
+    .tfoot-nap { color:#8aa48d; font-size:0.85rem; line-height:1.7; margin:0 0 1rem; }
+    .tfoot-nap a { color:#8aa48d; text-decoration:none; }
+    .tfoot-nap a:hover { color:#4aac65; }
+    .tfoot-col .tfoot-h { line-height:inherit; font-family:'Montserrat','Segoe UI',system-ui,sans-serif; font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.1em; color:#c89830; margin-bottom:0.9rem; }
+    .tfoot-col a { display:block; color:#8aa48d; text-decoration:none; font-size:0.88rem; padding:0.3rem 0; transition:color 0.2s,transform 0.2s; }
+    .tfoot-col a:hover { color:#4aac65; transform:translateX(3px); }
+    .tfoot-bar { max-width:1280px; margin:2rem auto 0; padding-top:1.5rem; border-top:1px solid #2c4232; display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; align-items:center; }
+    .tfoot-bar span { color:#8aa48d; font-size:0.82rem; }
+    .tfoot-social { display:flex; gap:1.2rem; }
+    .tfoot-social a { color:#8aa48d; font-size:1.1rem; transition:color 0.2s; }
+    .tfoot-social a:hover { color:#4aac65; }
+    .tfoot-veteran { display:inline-flex; align-items:center; gap:0.45rem; font-family:'Montserrat','Segoe UI',system-ui,sans-serif; font-size:0.78rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; padding:6px 12px; border-radius:999px; line-height:1; background:linear-gradient(135deg,#2d6a3f,#3d8a55); border:1px solid rgba(255,255,255,0.18); color:#fff; }
+    @media (max-width:780px) { .tfoot-grid { grid-template-columns:1fr 1fr; } }
+    @media (max-width:480px) { .tfoot-grid { grid-template-columns:1fr; } }
+  </style>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "Service", "name": "AI Receptionist for Dental Offices", "serviceType": "AI phone answering service", "description": "An AI phone receptionist set up for a dental office. It answers calls the front desk misses, in English or Spanish, books new-patient visits and cleanings into open calendar times, says only the fees the office approves, and passes insurance questions to the team. Quoted per office.", "url": "https://tevisengineering.com/ai-receptionist-dental.html", "provider": {"@id": "https://tevisengineering.com/#business"}, "areaServed": {"@type": "Country", "name": "United States"}, "audience": {"@type": "BusinessAudience", "audienceType": "Dental offices"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tevisengineering.com/"}, {"@type": "ListItem", "position": 2, "name": "AI Receptionist", "item": "https://tevisengineering.com/ai-receptionist.html"}, {"@type": "ListItem", "position": 3, "name": "Dental Offices", "item": "https://tevisengineering.com/ai-receptionist-dental.html"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can it book a new patient on its own?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, into the open times your calendar offers. In the demo it takes the name and number, offers three times the next morning, and books the one she picks."}}, {"@type": "Question", "name": "Can it check whether insurance covers a visit?", "acceptedAnswer": {"@type": "Answer", "text": "No. It can say which plans you accept if you give it that list, and it passes along the plan the patient mentions. Your team verifies the coverage."}}, {"@type": "Question", "name": "What does it say to someone with a toothache?", "acceptedAnswer": {"@type": "Answer", "text": "It offers the earliest visit your calendar has and does not give medical or dental advice. You decide which symptoms count as an emergency and what it tells the caller to do first."}}, {"@type": "Question", "name": "Does it work with our practice management software?", "acceptedAnswer": {"@type": "Answer", "text": "It can if the software has an API, and we build that connection during setup. Tell us which system you use and we will check before we quote."}}, {"@type": "Question", "name": "What about patient privacy rules?", "acceptedAnswer": {"@type": "Answer", "text": "Ask the person who advises your practice on privacy before you put it on your line. Every call is recorded and transcribed. It runs on OpenAI’s models through Microsoft Azure, with the phone line on Twilio, so that person knows what to review."}}, {"@type": "Question", "name": "Will patients know it is an AI?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It says so at the start of every call, and again if anyone asks."}}, {"@type": "Question", "name": "Does it replace our front desk?", "acceptedAnswer": {"@type": "Answer", "text": "No. It picks up when your front desk cannot, such as at lunch, after closing or while both lines are busy."}}, {"@type": "Question", "name": "What does it cost to run?", "acceptedAnswer": {"@type": "Answer", "text": "About 11 to 14 cents for a three-minute call on the standard model, phone line included. Setup and support are quoted for your office. The cost page has the details."}}]}
+  </script>
+<!-- MENU STYLES START -->
+<style>
+.nm { --nm-bar:70px; position:sticky; top:0; z-index:50; font-family:Inter,"Segoe UI",sans-serif; color:#e4ede5; line-height:1.5; } .nm *, .nm ::before, .nm ::after { box-sizing:border-box; }
+.nm-bar { position:relative; display:flex; align-items:center; height:var(--nm-bar); padding:0 max(5vw,calc((100vw - 1296px) / 2)); } .nm-bar::before { content:""; position:absolute; inset:0; z-index:-1; background:rgba(9,18,12,.94); border-bottom:1px solid rgba(74,172,101,.24); } .nm.is-open .nm-bar::before { background:#0a130d; }
+.nm .nm-brand { display:flex; align-items:center; gap:.8rem; margin-right:auto; text-decoration:none; } .nm-brand img { display:block; width:44px; height:44px; border-radius:10px; border:1px solid rgba(255,255,255,.15); }
+.nm-brand span { font:800 1rem/1.15 Montserrat,"Segoe UI",sans-serif; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; color:#fff; } .nm-brand small { display:block; font-weight:500; font-size:.7rem; color:#8aa48d; }
+.nm .nm-btn { position:absolute; left:50%; transform:translateX(-50%); display:inline-flex; align-items:center; gap:.55rem; min-height:44px; margin:0; padding:0 1.1rem; border:0; background:none; color:#fff; cursor:pointer; font:700 .95rem/1 Montserrat,"Segoe UI",sans-serif; letter-spacing:.04em; text-transform:uppercase; } .nm .nm-btn:hover, .nm.is-open .nm-btn { color:#e0b840; }
+.nm-btn i { position:relative; width:18px; height:10px; } .nm-btn i::before, .nm-btn i::after { content:""; position:absolute; left:0; top:1px; width:18px; height:2px; background:currentColor; transition:transform .35s; } .nm-btn i::after { top:7px; } .is-open .nm-btn i::before { transform:translateY(3px) rotate(45deg); } .is-open .nm-btn i::after { transform:translateY(-3px) rotate(-45deg); }
+.nm .nm-login { display:inline-flex; align-items:center; min-height:44px; padding:0 1.2rem; border:1.5px solid rgba(255,255,255,.42); border-radius:999px; font:700 .8rem/1 Montserrat,"Segoe UI",sans-serif; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; color:#fff; } .nm .nm-login:hover { border-color:#fff; }
+.nm-panel { visibility:hidden; position:absolute; }
+@media (max-width:999.98px) { .nm { --nm-bar:67px; } .nm-bar { padding:0 4%; } .nm .nm-btn { position:static; transform:none; padding:0 .7rem; } }
+@media (max-width:599.98px) { .nm .nm-brand { gap:.55rem; } .nm-brand span { font-size:.68rem; letter-spacing:.03em; } .nm-brand small { font-size:.58rem; } .nm .nm-btn { font-size:.82rem; } .nm .nm-login { padding:0 .8rem; font-size:.74rem; } }
+@media (max-width:379.98px) { .nm-brand span { display:none; } } @media (max-width:999.98px) and (max-height:500px) { .nm { --nm-bar:56px; } } @media print { .nm { display:none; } }
+</style>
+<noscript><style>.nm-btn, .nm-panel { display:none !important; }</style></noscript>
+<!-- MENU STYLES END -->
+</head>
+<body>
+<!-- ===== NAV ===== -->
+<!-- MENU START: generated from _ops/menu/menu.html by _ops/menu/apply.py, do not edit in the page -->
+<div class="nm" id="nm">
+  <div class="nm-dim"></div>
+  <div class="nm-bar">
+    <a class="nm-brand" href="index.html" aria-label="Tevis Engineering Solutions home"><img src="assets/logo-mark-88.webp" width="44" height="44" alt=""><span>Tevis Engineering<small>Solutions</small></span></a>
+    <button class="nm-btn" id="nmBtn" type="button" aria-expanded="false" aria-controls="nmPanel"><span>Menu</span><i aria-hidden="true"></i></button>
+    <nav class="nm-panel" id="nmPanel" aria-label="Main menu">
+      <div class="nm-scroll">
+        <ul class="nm-list">
+          <li class="nm-item nm-i-it">
+            <a class="nm-name" href="how_support_works.html">IT Support</a>
+            <div class="nm-scene" id="nm-s-it"><div class="nm-copy">
+              <p class="nm-say">Monitoring, updates, tested backups, on&#8209;site visits and help when something breaks.</p>
+              <ul class="nm-kids"><li><a href="service-areas.html">Service Areas</a></li><li><a href="data_destruction.html">Data Destruction</a></li><li><a href="assessment.html">Free IT Assessment</a></li></ul>
+              <a class="nm-all" href="how_support_works.html">How support works</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-sw">
+            <a class="nm-name" href="software.html">Software</a>
+            <div class="nm-scene" id="nm-s-sw"><div class="nm-copy">
+              <div class="nm-flag"><a href="ai-receptionist.html">AI Receptionist</a><p class="nm-say">Answers calls and books appointments.</p></div>
+              <ul class="nm-kids"><li><a href="ohio-crash-report-analysis-tool.html">Ohio Crash Reports</a></li><li><a href="shingleai-roof-estimate-tool.html">ShingleAI Roof Estimates</a></li><li><a href="3d-shed-builder-tool.html">3D Shed Builder</a></li><li><a href="website-watch.html">Website Watch</a></li></ul>
+              <a class="nm-all" href="software.html">All TES software</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-ai">
+            <a class="nm-name" href="ai-integration.html">AI Integration</a>
+            <div class="nm-scene" id="nm-s-ai"><div class="nm-copy">
+              <p class="nm-say">AI tools that take the busywork off your plate.</p>
+              <a class="nm-all" href="ai-integration.html">See what AI can take over</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-web">
+            <a class="nm-name" href="web-design-cleveland.html">Websites</a>
+            <div class="nm-scene" id="nm-s-web"><div class="nm-copy">
+              <p class="nm-say">A fast site that brings in work, with the logins, payments and support tickets working behind it.</p>
+              <ul class="nm-kids"><li><a href="free-website-analysis.html">Free Website Check</a></li></ul>
+              <a class="nm-all" href="web-design-cleveland.html">Web and app design</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-eng">
+            <a class="nm-name" href="engineering-services-cleveland.html">Engineering</a>
+            <div class="nm-scene" id="nm-s-eng"><div class="nm-copy">
+              <p class="nm-say">Circuit boards, 3D printing, software and mechanical design.</p>
+              <ul class="nm-kids"><li><a href="pcb-design-cleveland.html">PCB Design</a></li><li><a href="3d-printing-cleveland.html">3D Printing</a></li><li><a href="replacement-parts-cleveland.html">Replacement Parts</a></li></ul>
+              <a class="nm-all" href="engineering-services-cleveland.html">Engineering services</a>
+            </div></div>
+          </li>
+        </ul>
+        <div class="nm-quiet"><a href="pricing_sheet.html">Pricing</a><a href="service_catalog.html">Services Catalog</a><a href="blog/index.html">Blog</a><a href="contact.html">Contact</a><a href="privacy_policy.html">Privacy &amp; Terms</a></div>
+      </div>
+      <div class="nm-help"><p><b>Need help now?</b>Talk straight to the engineer. <span>One-business-day reply.</span></p><a class="nm-tel" href="tel:+12163028486">(216) 302-8486</a><a class="nm-book" href="book.html">Book a free call</a><a class="nm-go" href="make_ticket.html">Get Support Now</a></div>
+    </nav>
+    <a class="nm-login" href="login.html">Login</a>
+  </div>
+</div>
+<script src="assets/js/menu.js?v=1" defer></script>
+<!-- MENU END -->
+
+  <main>
+    <section class="hero">
+      <div class="in">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> &rsaquo; <a href="ai-receptionist.html">AI Receptionist</a> &rsaquo; <span>Dental offices</span></nav>
+        <div class="d-top">
+          <div>
+            <h1>AI receptionist for dental offices</h1>
+            <p class="say">One patient is checking in, another is checking out, and line two is ringing. The receptionist takes the call your front desk cannot reach. It books the new patient and leaves the insurance work for your team.</p>
+            <div class="acts"><a class="btn" href="tel:+12162380505" data-demo-loc="hero">Call the demo: (216)&nbsp;238&#8209;0505</a><a class="btn line" href="book.html" data-track="cta_click" data-track-label="Dental: book a call" data-track-loc="hero">Book a free call</a></div>
+            <p class="fine">On the demo line, ask for the dental office and price a cleaning.</p>
+          </div>
+          <div class="slip">
+            <h2>New patient, booked by phone</h2>
+            <dl>
+              <dt>Name</dt><dd>Karen Mills</dd>
+              <dt>Call back</dt><dd>216-555-0122</dd>
+              <dt>Visit</dt><dd>New-patient exam and cleaning</dd>
+              <dt>When</dt><dd>Wednesday, 10:00 AM</dd>
+              <dt>Told her</dt><dd>$189 without insurance</dd>
+              <dt>Her plan</dt><dd>Delta Dental PPO</dd>
+            </dl>
+            <p class="todo">Left for your team</p>
+            <ul><li>Verify her coverage</li><li>Written estimate from the dentist</li></ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gold sect" aria-labelledby="hearH"><div class="in d-play">
+      <div>
+        <div class="pl" id="player">
+        <div class="pl-tabs"><button type="button" class="pl-tab on" data-call="new-patient" aria-pressed="true">New patient, asks the price <small>1:35</small></button><button type="button" class="pl-tab" data-call="spanish" aria-pressed="false">A cleaning, booked in Spanish <small>1:33</small></button></div>
+        <div class="pl-top">
+          <button class="pl-btn" type="button" aria-label="Play the call"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-p" d="M7 4.5v15l12.5-7.5z"/><path class="i-s" d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></button>
+          <div class="pl-meta"><b class="pl-title">New patient, asks the price</b><span class="pl-time">0:00 / 1:35</span></div>
+          <div class="pl-wave"><div class="pl-bars" aria-hidden="true"></div><input class="pl-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Position in the call"></div>
+        </div>
+        <div class="pl-box" tabindex="0" role="region" aria-label="Call transcript">
+          <div class="tx" data-call="new-patient" data-src="assets/receptionist/call-new-patient.mp3" data-seconds="95.3" data-title="New patient, asks the price" data-peaks="0.63,0.52,0.49,0.80,0.52,0.59,0.32,0.52,0.26,0.06,0.74,0.87,0.82,0.64,0.61,0.41,0.71,0.57,0.58,0.58,0.12,0.43,0.29,0.63,0.29,0.37,0.35,0.27,0.08,0.58,0.26,0.31,0.09,0.45,0.47,0.27,0.06,0.73,0.72,0.18,0.27,0.36,0.48,0.29,0.17,0.45,0.54,0.62,0.64,0.63,0.96,0.55,0.23,0.15,0.43,0.32,0.36,0.41,0.22,0.06,0.06,0.56,0.41,0.64,1.00,0.52,0.13,0.32,0.35,0.13,0.42,0.41,0.13,0.59,0.42,0.39,0.30,0.22,0.31,0.34,0.06,0.62,0.76,0.48,0.17,0.31,0.50,0.40,0.35,0.39,0.25,0.13,0.45,0.27,0.31,0.36,0.46,0.38,0.32,0.35,0.25,0.26,0.31,0.36,0.35,0.23,0.49,0.44,0.36,0.46,0.37,0.30,0.24,0.32,0.44,0.14,0.26,0.36,0.38,0.15">
+            <p class="tn ai" data-t0="0" data-t1="7.55"><b>Receptionist</b><span>Thank you for calling Maple Ridge Family Dental. I’m the AI assistant, and the call is recorded and transcribed. How can I help you today?</span></p>
+            <p class="tn cl" data-t0="8" data-t1="16.25"><b>Karen Mills</b><span>Hi, I just moved here and I'd like to book a new patient cleaning and exam. I have a Delta Dental PPO plan. What's the cost?</span></p>
+            <p class="tn ai" data-t0="16.75" data-t1="28.9"><b>Receptionist</b><span>Thanks for letting me know. The new-patient exam with cleaning and x-rays is $189 without insurance. For your Delta Dental PPO, the team will verify coverage. Let’s get you booked. Could I have your name, please?</span></p>
+            <p class="tn cl" data-t0="29.35" data-t1="31.18"><b>Karen Mills</b><span>Sure, it's Karen Mills.</span></p>
+            <p class="tn ai" data-t0="31.7" data-t1="35.65"><b>Receptionist</b><span>Thank you, Karen. Could you give me a callback number, so I can confirm it?</span></p>
+            <p class="tn cl" data-t0="36.1" data-t1="41.44"><b>Karen Mills</b><span>Yes, it's 216-555-0122.</span></p>
+            <p class="tn ai" data-t0="41.95" data-t1="47.95"><b>Receptionist</b><span>Thank you. That’s 216-555-0122, correct?</span></p>
+            <p class="tn cl" data-t0="48.42" data-t1="52.52"><b>Karen Mills</b><span>Yes, that's correct. When is the earliest available appointment?</span></p>
+            <p class="tn ai" data-t0="53.02" data-t1="63.97"><b>Receptionist</b><span>One moment while I check the availability. Here are the earliest available times: tomorrow, Wednesday, at 10:00 AM, or at 11:00 AM, or at 11:30 AM. Which one works best for you?</span></p>
+            <p class="tn cl" data-t0="64.42" data-t1="66.61"><b>Karen Mills</b><span>I'll take the 10:00 AM appointment tomorrow, please.</span></p>
+            <p class="tn ai" data-t0="67.12" data-t1="95.27"><b>Receptionist</b><span>Great. I'll go ahead and book you for tomorrow, Wednesday, at 10:00 AM for the new-patient exam and cleaning. Now, I’ll need to confirm your details: your name is Karen Mills, and your callback number is 216-555-0122. Once booked, the dentist will provide a written estimate. Let me book that now. Your appointment is confirmed for tomorrow, Wednesday, at 10:00 AM for the new-patient exam and cleaning. The team will follow up on the insurance details. You’ll be all set. Thank you for calling, and have a wonderful day!</span></p>
+          </div>
+          <div class="tx" data-call="spanish" data-src="assets/receptionist/call-spanish.mp3" data-seconds="93.4" data-title="A cleaning, booked in Spanish" data-peaks="0.51,0.52,0.34,0.42,0.52,0.42,0.50,0.38,0.11,0.37,0.06,0.50,0.87,0.74,0.68,0.60,0.54,0.64,0.39,0.06,0.22,0.20,0.35,0.24,0.32,0.12,0.06,0.83,0.49,0.06,0.20,0.26,0.24,0.40,0.24,0.32,0.27,0.13,0.06,0.77,0.84,0.25,0.66,0.50,0.80,0.31,0.06,0.21,0.30,0.35,0.24,0.20,0.25,0.17,0.32,0.27,0.19,0.32,0.07,0.27,0.31,0.16,0.30,0.29,0.19,0.25,0.29,0.23,0.24,0.27,0.13,0.41,0.11,0.23,0.88,0.77,0.73,0.78,0.50,0.19,0.12,0.20,0.42,0.29,0.23,0.29,0.19,0.31,0.31,0.21,0.28,0.17,0.30,0.34,0.21,0.14,0.06,0.54,1.00,0.55,0.06,0.77,0.55,0.06,0.79,0.80,0.59,0.06,0.18,0.30,0.27,0.30,0.27,0.18,0.31,0.30,0.23,0.25,0.35,0.06" hidden>
+            <p class="tn ai" data-t0="0" data-t1="8.2"><b>Receptionist</b><span>Thank you for calling Maple Ridge Family Dental, this is the AI assistant. Just a note, the call is recorded and transcribed. How can I help you today?</span></p>
+            <p class="tn cl" data-t0="8.7" data-t1="14.86"><b>Rosa Delgado</b><span lang="es">Hola, quisiera agendar una cita para una limpieza dental la próxima semana, por las mañanas si es posible.</span></p>
+            <p class="tn ai" data-t0="16.01" data-t1="20.51"><b>Receptionist</b><span lang="es">Claro, con gusto le ayudo con eso. Primero, su nombre, por favor.</span></p>
+            <p class="tn cl" data-t0="21.01" data-t1="22.76"><b>Rosa Delgado</b><span lang="es">Me llamo Rosa Delgado.</span></p>
+            <p class="tn ai" data-t0="23.73" data-t1="30.23"><b>Receptionist</b><span lang="es">Gracias, Rosa Delgado. Y el número de contacto, por favor. Voy a anotarlo y luego lo confirmaré.</span></p>
+            <p class="tn cl" data-t0="30.73" data-t1="35.79"><b>Rosa Delgado</b><span lang="es">Mi número es 216-555-0133.</span></p>
+            <p class="tn ai" data-t0="36.94" data-t1="56.99"><b>Receptionist</b><span lang="es">Perfecto. El número es 216-555-0133, es correcto. Ahora voy a buscar disponibilidad. Un momento, por favor. Aquí tiene algunas opciones: el viernes a las 8:00 de la mañana, a las 8:30, a las 9:30, a las 10:00, a las 11:00 o a las 11:30. ¿Cuál le gustaría reservar?</span></p>
+            <p class="tn cl" data-t0="57.49" data-t1="61.84"><b>Rosa Delgado</b><span lang="es">Me gustaría reservar para el viernes a las 9:30 de la mañana, por favor.</span></p>
+            <p class="tn ai" data-t0="62.99" data-t1="75.04"><b>Receptionist</b><span lang="es">Perfecto, voy a anotar la cita para el viernes a las 9:30 de la mañana. Ahora, confirmemos su número de contacto: 216-555-0133, ¿verdad?</span></p>
+            <p class="tn cl" data-t0="75.54" data-t1="83.28"><b>Rosa Delgado</b><span lang="es">Sí, ese es mi número correcto. Muchas gracias por su ayuda. Nos vemos el viernes a las 9:30.</span></p>
+            <p class="tn ai" data-t0="84.42" data-t1="93.42"><b>Receptionist</b><span lang="es">La cita ha quedado agendada para el viernes a las 9:30 de la mañana. El equipo revisará todo antes de su visita. Gracias por llamar, que tenga un buen día.</span></p>
+          </div>
+        </div>
+        <noscript><p class="pl-no">Listen: <a href="assets/receptionist/call-new-patient.mp3">New patient, asks the price</a> &middot; <a href="assets/receptionist/call-spanish.mp3">A cleaning, booked in Spanish</a></p></noscript>
+      </div>
+        <p class="pl-cap">These are demo calls. Maple Ridge Family Dental and its patients are made up. The receptionist&rsquo;s side is unedited.</p>
+      </div>
+      <div>
+        <h2 class="big-h" id="hearH">Hear Karen&rsquo;s call in 95 seconds</h2>
+        <ul>
+          <li><button class="jp" type="button" data-jump="new-patient:16.75" aria-label="Play from 0:17"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-p" d="M7 4.5v15l12.5-7.5z"/><path class="i-s" d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg><span>0:17</span></button><p><b>The price question.</b> It gives the one fee this office approved, and says the team will verify her PPO.</p></li>
+          <li><button class="jp" type="button" data-jump="new-patient:41.95" aria-label="Play from 0:42"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-p" d="M7 4.5v15l12.5-7.5z"/><path class="i-s" d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg><span>0:42</span></button><p><b>The number.</b> It reads it back and waits for her to confirm.</p></li>
+          <li><button class="jp" type="button" data-jump="new-patient:53.02" aria-label="Play from 0:53"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-p" d="M7 4.5v15l12.5-7.5z"/><path class="i-s" d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg><span>0:53</span></button><p><b>The calendar.</b> It checks for openings and offers three. It does not offer a time that is taken.</p></li>
+          <li><button class="jp" type="button" data-jump="new-patient:67.12" aria-label="Play from 1:07"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-p" d="M7 4.5v15l12.5-7.5z"/><path class="i-s" d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg><span>1:07</span></button><p><b>The recap.</b> Name, number, visit and time, plus what your team still owes her: coverage and a written estimate.</p></li>
+        </ul>
+      </div>
+    </div></section>
+
+    <section class="leaf sect" aria-labelledby="insH"><div class="in">
+      <h2 class="big-h" id="insH">Money questions, and who answers them</h2>
+      <p class="say">Dental callers ask about cost early. The receptionist can answer the parts you have settled and hand over the parts that need a person.</p>
+      <table class="ask">
+        <thead><tr><th scope="col">The caller asks</th><th scope="col">The receptionist can say</th><th scope="col">Your team handles</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Do you take my plan?</th><td data-h="The receptionist can say">Which plans you accept, from the list you give it</td><td data-h="Your team handles">Checking that this patient is covered</td></tr>
+          <tr><th scope="row">What will I pay?</th><td data-h="The receptionist can say">A fee you approve for a set visit, like the $189 in the demo</td><td data-h="Your team handles">The patient&rsquo;s share after insurance</td></tr>
+          <tr><th scope="row">How much is a crown?</th><td data-h="The receptionist can say">That the price depends on the exam, and here is the next opening</td><td data-h="Your team handles">The written estimate</td></tr>
+          <tr><th scope="row">Can I pay my bill now?</th><td data-h="The receptionist can say">That it cannot take a card number, and how your office does take payment</td><td data-h="Your team handles">The payment</td></tr>
+        </tbody>
+      </table>
+    </div></section>
+
+    <section class="dark sect" aria-labelledby="esH"><div class="in">
+      <h2 class="big-h" id="esH">Rosa calls in Spanish, and it answers in Spanish</h2>
+      <p class="say">The greeting is in English. Rosa replies in Spanish and the rest of the call follows her. Here are the main lines, with our English beside them.</p>
+      <div class="es">
+        <div><button class="jp" type="button" data-jump="spanish:8.7" aria-label="Play from 0:09"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-p" d="M7 4.5v15l12.5-7.5z"/><path class="i-s" d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg><span>0:09</span></button><p lang="es"><b lang="en">Rosa Delgado</b>Hola, quisiera agendar una cita para una limpieza dental la próxima semana, por las mañanas si es posible.</p><p><b>In English</b>Hello, I would like to schedule a dental cleaning next week, in the morning if possible.</p></div>
+        <div><button class="jp" type="button" data-jump="spanish:16.01" aria-label="Play from 0:16"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-p" d="M7 4.5v15l12.5-7.5z"/><path class="i-s" d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg><span>0:16</span></button><p lang="es"><b lang="en">Receptionist</b>Claro, con gusto le ayudo con eso. Primero, su nombre, por favor.</p><p><b>In English</b>Of course, I am happy to help you with that. First, your name, please.</p></div>
+        <div><button class="jp" type="button" data-jump="spanish:36.94" aria-label="Play from 0:37"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-p" d="M7 4.5v15l12.5-7.5z"/><path class="i-s" d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg><span>0:37</span></button><p lang="es"><b lang="en">Receptionist</b>Aquí tiene algunas opciones: el viernes a las 8:00 de la mañana, a las 8:30, a las 9:30, a las 10:00, a las 11:00 o a las 11:30. ¿Cuál le gustaría reservar?</p><p><b>In English</b>Here are some options: Friday at 8:00 in the morning, 8:30, 9:30, 10:00, 11:00 or 11:30. Which would you like to book?</p></div>
+        <div><button class="jp" type="button" data-jump="spanish:84.42" aria-label="Play from 1:24"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-p" d="M7 4.5v15l12.5-7.5z"/><path class="i-s" d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg><span>1:24</span></button><p lang="es"><b lang="en">Receptionist</b>La cita ha quedado agendada para el viernes a las 9:30 de la mañana. El equipo revisará todo antes de su visita. Gracias por llamar, que tenga un buen día.</p><p><b>In English</b>Your appointment is set for Friday at 9:30 in the morning. The team will review everything before your visit. Thank you for calling, and have a good day.</p></div>
+      </div>
+    </div></section>
+
+    <section class="paper sect" aria-labelledby="dayH"><div class="in">
+      <h2 class="big-h" id="dayH">Where the phone gets away from a front desk</h2>
+      <p class="say">These are common patterns, not call data from an office. The shaded rows are where a receptionist that never steps away helps most.</p>
+      <div class="day">
+        <div><p class="t">Before opening</p><p>Someone woke up with a toothache and wants to be first.</p><p>Offer the earliest problem visit you allow, or alert the dentist if it meets your emergency rule.</p></div>
+        <div><p class="t">Mid-morning</p><p>Check-ins and check-outs overlap, and the second line rings.</p><p>Pick up after a few rings so the person at the counter gets your full attention.</p></div>
+        <div><p class="t">Lunch</p><p>Working patients call on their own break, when your desk is on one too.</p><p>Book cleanings and new patients into open times.</p></div>
+        <div><p class="t">Afternoon</p><p>Parents call about children&rsquo;s visits and school schedules.</p><p>Answer what you have approved and take a message for the rest.</p></div>
+        <div><p class="t">After closing</p><p>A crown came off at dinner. Someone else remembered to schedule a cleaning.</p><p>Sort one from the other and tell both when you reopen.</p></div>
+        <div><p class="t">Weekend</p><p>A tooth is knocked out at a game.</p><p>Say your safety instruction first, get the number and alert whoever is on call.</p></div>
+      </div>
+      <p class="fine">Two busy stretches to plan for: the weeks before school starts, and late in the year when patients want to use benefits before they reset.</p>
+    </div></section>
+
+    <section class="dark sect" aria-labelledby="setH"><div class="in">
+      <h2 class="big-h" id="setH">What your office decides before it answers</h2>
+      <div class="set">
+        <div><h3>The schedule</h3><ul><li>How long are a new-patient exam, a cleaning and a problem visit?</li><li>Which of them may it book, and with which dentist or hygienist?</li><li>Do you hold time each day for toothaches?</li></ul></div>
+        <div><h3>Fees and plans</h3><ul><li>Which fees may it say out loud?</li><li>Which plans do you accept, and how should it word that?</li><li>Do you have a plan for patients without insurance?</li></ul></div>
+        <div><h3>Emergencies</h3><ul><li>Which symptoms should reach a dentist tonight?</li><li>When should it tell the caller to hang up and dial 911?</li><li>Who gets the alert, and who is the backup?</li></ul></div>
+        <div><h3>Privacy</h3><ul><li>What should it never ask for on the phone?</li><li>Who may read the summaries and hear the recordings?</li><li>Who reviews the setup for your practice before launch?</li></ul></div>
+      </div>
+      <p class="rule">Whatever you decide, some things do not change. It gives no medical advice, takes no Social Security or card numbers, guesses at no fees and never claims to be a person.</p>
+    </div></section>
+
+    <section class="leaf sect an" aria-labelledby="faqH"><div class="in">
+      <h2 class="big-h" id="faqH">Questions from dental offices</h2>
+      <div class="an-g">
+      <div><h3>Can it book a new patient on its own?</h3><p>Yes, into the open times your calendar offers. In the demo it takes the name and number, offers three times the next morning, and books the one she picks.</p></div>
+      <div><h3>Can it check whether insurance covers a visit?</h3><p>No. It can say which plans you accept if you give it that list, and it passes along the plan the patient mentions. Your team verifies the coverage.</p></div>
+      <div><h3>What does it say to someone with a toothache?</h3><p>It offers the earliest visit your calendar has and does not give medical or dental advice. You decide which symptoms count as an emergency and what it tells the caller to do first.</p></div>
+      <div><h3>Does it work with our practice management software?</h3><p>It can if the software has an API, and we build that connection during setup. Tell us which system you use and we will check before we quote.</p></div>
+      <div><h3>What about patient privacy rules?</h3><p>Ask the person who advises your practice on privacy before you put it on your line. Every call is recorded and transcribed. It runs on OpenAI&rsquo;s models through Microsoft Azure, with the phone line on Twilio, so that person knows what to review.</p></div>
+      <div><h3>Will patients know it is an AI?</h3><p>Yes. It says so at the start of every call, and again if anyone asks.</p></div>
+      <div><h3>Does it replace our front desk?</h3><p>No. It picks up when your front desk cannot, such as at lunch, after closing or while both lines are busy.</p></div>
+      <div><h3>What does it cost to run?</h3><p>About 11 to 14 cents for a three-minute call on the standard model, phone line included. Setup and support are quoted for your office. The <a href="ai-receptionist-cost.html">cost page</a> has the details.</p></div>
+    </div>
+    </div></section>
+
+    <section class="dark sect go" aria-labelledby="goH"><div class="in">
+      <h2 class="big-h" id="goH">Have your office manager call it</h2>
+      <p class="say">They know the calls that go wrong. Let them try the demo line, then send us your hours, your calendar system and the questions they hear all day. We reply within one business day.</p>
+      <div class="acts"><a class="btn" href="tel:+12162380505" data-demo-loc="footer">Call the demo: (216)&nbsp;238&#8209;0505</a><a class="btn line" href="contact.html" data-track="cta_click" data-track-label="Dental: ask for a quote" data-track-loc="footer">Ask for a quote</a></div>
+      <p class="more">See <a href="ai-receptionist.html">everything the AI Receptionist does</a>, or how it compares in <a href="blog/ai-receptionist-vs-answering-service.html">AI receptionist vs. answering service</a>.</p>
+    </div></section>
+  </main>
+  <script>
+    // The call player: one call at a time, transcript lines light up as they are spoken,
+    // and any [data-jump="call:seconds"] button on the page plays that moment.
+    (function () {
+      var pl = document.getElementById('player');
+      if (!pl) return;
+      var q = function (s) { return pl.querySelector(s); }, all = function (s, r) { return [].slice.call((r || pl).querySelectorAll(s)); };
+      var tabs = all('.pl-tab'), txs = all('.tx'), btn = q('.pl-btn'), seek = q('.pl-seek'), barsEl = q('.pl-bars'), time = q('.pl-time'), title = q('.pl-title'), box = q('.pl-box');
+      var audio = new Audio(), tx = null, bars = [], pending = null, cur = null;
+      audio.preload = 'none';
+      function fmt(s) { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+      function len() { return isFinite(audio.duration) && audio.duration > 0 ? audio.duration : Number(tx.dataset.seconds); }
+      function paint(t) {
+        var d = len(), on = Math.floor(t / d * bars.length);
+        bars.forEach(function (b, i) { b.classList.toggle('on', i < on); });
+        seek.value = Math.round(t / d * 1000);
+        seek.setAttribute('aria-valuetext', fmt(t) + ' of ' + fmt(d));
+        time.textContent = fmt(t) + ' / ' + fmt(d);
+        var now = null;
+        if (t > 0 || !audio.paused) all('.tn', tx).forEach(function (p) { if (Number(p.dataset.t0) <= t + 0.05) now = p; });
+        if (now !== cur) {
+          if (cur) cur.classList.remove('cur');
+          cur = now;
+          if (cur) { cur.classList.add('cur'); if (!pl.classList.contains('open')) box.scrollTop = Math.max(0, cur.offsetTop - box.clientHeight * 0.3); }
+        }
+      }
+      function select(key) {
+        if (tx && tx.dataset.call === key) return;
+        tx = txs.filter(function (t) { return t.dataset.call === key; })[0] || txs[0];
+        txs.forEach(function (t) { t.hidden = t !== tx; });
+        tabs.forEach(function (b) { var on = b.dataset.call === key; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+        title.textContent = tx.dataset.title;
+        audio.pause();
+        audio.src = tx.dataset.src;
+        pending = null;
+        if (cur) cur.classList.remove('cur');
+        cur = null;
+        barsEl.textContent = '';
+        bars = tx.dataset.peaks.split(',').map(function (p) { var i = document.createElement('i'); i.style.height = Math.round(12 + Math.pow(Number(p) || 0, 1.4) * 88) + '%'; barsEl.appendChild(i); return i; });
+        box.scrollTop = 0;
+        paint(0);
+      }
+      function start() {
+        var go = audio.play();
+        if (go && go.catch) go.catch(function () {});
+        if (window.tesTrack) window.tesTrack('sample_call_play', { call: tx.dataset.call });
+      }
+      function to(t) { if (audio.readyState >= 1) audio.currentTime = t; else pending = t; paint(t); }
+      btn.addEventListener('click', function () { if (audio.paused) start(); else audio.pause(); });
+      audio.addEventListener('play', function () { pl.classList.add('playing'); btn.setAttribute('aria-label', 'Pause the call'); });
+      audio.addEventListener('pause', function () { pl.classList.remove('playing'); btn.setAttribute('aria-label', 'Play the call'); });
+      audio.addEventListener('timeupdate', function () { if (pending == null) paint(audio.currentTime); });
+      audio.addEventListener('loadedmetadata', function () { if (pending != null) { audio.currentTime = pending; pending = null; } });
+      seek.addEventListener('input', function () { to(seek.value / 1000 * len()); });
+      tabs.forEach(function (b) { b.addEventListener('click', function () { select(b.dataset.call); start(); }); });
+      box.addEventListener('click', function (e) { var p = e.target.closest('.tn'); if (!p) return; to(Number(p.dataset.t0)); if (audio.paused) start(); });
+      document.querySelectorAll('[data-jump]').forEach(function (b) {
+        b.addEventListener('click', function () { var a = b.dataset.jump.split(':'); select(a[0]); to(Number(a[1])); if (audio.paused) start(); });
+      });
+      select(txs[0].dataset.call);
+    })();
+  </script>
+
+  <!-- NEWSLETTER SIGNUP -->
+  <section class="newsletter-section" aria-label="Email newsletter signup">
+    <div class="newsletter-inner">
+      <div class="newsletter-text">
+        <h2 class="newsletter-heading">Tools &amp; Tips from TES</h2>
+        <p class="newsletter-sub">Occasional updates on new software, features, and practical business technology. No spam. Unsubscribe anytime.</p>
+      </div>
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/tevisengineering"
+        method="post"
+        target="popupwindow"
+        class="newsletter-form"
+        id="newsletterForm"
+      >
+        <input type="hidden" value="1" name="embed">
+        <label for="newsletterEmail" class="sr-only">Email address</label>
+        <input type="email" id="newsletterEmail" name="email" placeholder="your@email.com" required autocomplete="email" class="newsletter-input">
+        <button type="submit" class="newsletter-btn">Subscribe</button>
+        <noscript><p style="margin-top:0.75rem;font-size:0.85rem;">To subscribe, visit <a href="https://buttondown.com/tevisengineering" target="_blank" rel="noopener noreferrer">buttondown.email</a> directly.</p></noscript>
+      </form>
+      <p class="newsletter-fine">
+        Powered by <a href="https://buttondown.com/refer/tevisengineering" target="_blank" rel="noopener noreferrer">Buttondown</a>.
+        Read our <a href="privacy_policy.html" rel="noopener">privacy policy</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="tfoot">
+    <div class="tfoot-grid">
+      <div>
+        <a class="tfoot-brand" href="index.html"><img width="44" height="44" src="assets/logo-mark-88.webp" alt=""><b>Tevis Engineering</b></a>
+        <p class="tfoot-blurb">IT Support, Engineering, 3D Design/Printing and tangential services for small businesses and individuals in the Cleveland, Ohio area and beyond.</p>
+        <p class="tfoot-nap"><a href="tel:+12163028486">(216)&nbsp;302&#8209;8486</a> &middot; Cleveland,&nbsp;OH</p>
+      </div>
+      <div class="tfoot-col">
+        <p class="tfoot-h">Services</p>
+        <a href="service_catalog.html">Services Catalog</a>
+        <a href="ai-integration.html">AI Integration</a>
+        <a href="pricing_sheet.html">Managed IT Support</a>
+        <a href="web-design-cleveland.html">Web &amp; App Design</a>
+        <a href="software.html">Custom Software</a>
+        <a href="engineering-services-cleveland.html">Engineering Services</a>
+        <a href="pcb-design-cleveland.html">PCB Design</a>
+        <a href="3d-printing-cleveland.html">3D Printing</a>
+        <a href="data_destruction.html">Data Destruction</a>
+      </div>
+      <div class="tfoot-col">
+        <p class="tfoot-h">Company</p>
+        <a href="about.html">About</a>
+        <a href="service-areas.html">Service Areas</a>
+        <a href="how_support_works.html">How Support Works</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="blog/index.html">Blog</a>
+        <a href="pricing_sheet.html">Pricing</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="tfoot-col">
+        <p class="tfoot-h">Get Started</p>
+        <a href="make_ticket.html">Make a Ticket</a>
+        <a href="pay_invoice.html">Pay Invoice</a>
+        <a href="assessment.html">IT Assessment</a>
+        <a href="office-setup.html">Plan an Office Setup</a>
+        <a href="how_support_works.html">How Support Works</a>
+      </div>
+    </div>
+    <div class="tfoot-bar">
+      <span>&copy; 2026 Tevis Engineering Solutions, LLC &middot; Cleveland, OH 44121</span>
+      <div class="tfoot-social">
+        <a href="https://share.google/O4oor3ja1I48TL3LP" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Google"><i class="fa-brands fa-google"></i></a>
+        <a href="https://www.facebook.com/61595641256252/" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://www.instagram.com/tevis.engineering.solutions/" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.threads.com/@tevis.engineering.solutions" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Threads"><i class="fa-brands fa-threads"></i></a>
+        <a href="https://linkedin.com/in/tylertevis/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/tevis-engineering-solutions" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="contact.html" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    var form = document.getElementById('newsletterForm');
+    if (form) {
+      form.addEventListener('submit', function() {
+        window.open('https://buttondown.com/tevisengineering', 'popupwindow', 'scrollbars=yes,width=800,height=600');
+      });
+    }
+  </script>
+
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+function tesLoadChat(){ if (tesLoadChat.done) return; tesLoadChat.done = true;
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6a2d769e0f46281c35cc68ee/1jr0pemhe';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+}
+['scroll','pointerdown','keydown','touchstart'].forEach(function(e){ window.addEventListener(e, tesLoadChat, { once: true, passive: true }); });
+window.addEventListener('load', function(){ setTimeout(tesLoadChat, 4000); });
+})();
+</script>
+<script src="assets/js/form-send.js" defer></script>
+<script src="assets/js/form-once.js" defer></script>
+<script src="assets/js/tes-analytics.js" defer></script>
+</body>
+</html>

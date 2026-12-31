@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Receptionist for Salons and Spas | Tevis Engineering</title>
+  <meta name="description" content="An AI receptionist for salons and spas that gives your starting prices, finds an open chair and books the client. Hear a call for highlights on a full Saturday.">
+  <meta name="author" content="Tyler Tevis, Tevis Engineering Solutions">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tevis Engineering Solutions">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://tevisengineering.com/ai-receptionist-salon.html">
+  <meta property="og:title" content="AI Receptionist for Salons and Spas | Tevis Engineering">
+  <meta property="og:description" content="Saturday morning is full and she wants highlights. Hear how the AI receptionist keeps the booking.">
+  <meta property="og:image" content="https://tevisengineering.com/assets/receptionist/ai-receptionist-film-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The AI Receptionist by Tevis Engineering Solutions: call the live demo at (216) 238-0505">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Receptionist for Salons and Spas | Tevis Engineering">
+  <meta name="twitter:description" content="Saturday morning is full and she wants highlights. Hear how the AI receptionist keeps the booking.">
+  <meta name="twitter:image" content="https://tevisengineering.com/assets/receptionist/ai-receptionist-film-og.jpg">
+  <meta name="twitter:image:alt" content="The AI Receptionist by Tevis Engineering Solutions: call the live demo at (216) 238-0505">
+  <link rel="canonical" href="https://tevisengineering.com/ai-receptionist-salon.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0d1710">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700;800&display=swap" media="print" data-async-css><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" media="print" data-async-css><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"></noscript>
+  <script>document.querySelectorAll('link[data-async-css]').forEach(function (l) { function on() { l.media = 'all'; } if (l.sheet) on(); else l.addEventListener('load', on); });</script>
+  <style>
+    :root {
+      --bg:#0d1710; --card:#142019; --card-2:#1c2e22; --line:#2c4232; --text:#e4ede5; --muted:#8aa48d;
+      --blue:#4aac65; --green:#4aac65; --gold:#c89830; --accent:#c89830; --gold3:#e0b840; --soft:#b9ccbc; --ink:#122117; --paper:#f4efdf;
+    }
+    /* the system font at Montserrat's width, so nothing re-wraps when the web font arrives */
+    @font-face { font-family:"Mont Arial"; src:local("Arial Bold"),local("Arial-BoldMT"); font-weight:500 800; size-adjust:112%; ascent-override:86.6%; descent-override:22.4%; line-gap-override:0%; }
+    @font-face { font-family:"Mont Roboto"; src:local("Roboto Bold"),local("Roboto-Bold"),local("Roboto"); font-weight:500 800; size-adjust:115%; ascent-override:84.3%; descent-override:21.8%; line-gap-override:0%; }
+    *, *::before, *::after { box-sizing:border-box; } * { margin:0; padding:0; }
+    html { scroll-behavior:smooth; scroll-padding-top:90px; }
+    body { font-family:"Inter","Segoe UI",system-ui,sans-serif; color:var(--text); background:#0d1710; line-height:1.65; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; }
+    [hidden] { display:none !important; }
+    .in { width:100%; max-width:1280px; margin:0 auto; padding-inline:min(5vw,72px); }
+    .big-h { font-family:"Montserrat","Mont Arial","Mont Roboto",sans-serif; font-weight:800; letter-spacing:-.03em; font-size:clamp(1.85rem,3.9vw,3.1rem); line-height:1.06; color:#fff; text-wrap:balance; }
+    .say { font-size:1.12rem; line-height:1.65; color:#d3e0d5; max-width:60ch; margin-top:1rem; }
+    .say a, .an a { color:var(--gold3); text-underline-offset:3px; }
+    .fine { font-size:.95rem; color:#a3b8a7; margin-top:1rem; max-width:62ch; }
+    .sect { padding-block:clamp(3.6rem,7vw,6.2rem); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; text-decoration:none; border-radius:999px; padding:.8rem 1.6rem; font:700 .92rem "Montserrat","Mont Arial","Mont Roboto",sans-serif; text-transform:uppercase; letter-spacing:.04em; border:0; cursor:pointer; color:#0d1710; background:linear-gradient(135deg,#c89830,#e0b840); transition:filter .2s; }
+    .btn:hover { filter:brightness(1.08); }
+    .btn.line { background:none; color:#fff; box-shadow:inset 0 0 0 2px #7b9682; } .btn.line:hover { box-shadow:inset 0 0 0 2px var(--gold3); }
+    .acts { display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1.8rem; }
+    main a:focus-visible, main button:focus-visible, main .pl-box:focus-visible { outline:3px solid var(--gold3); outline-offset:3px; }
+    .breadcrumbs { padding-top:1rem; font-size:.8rem; color:#a3b8a7; } .breadcrumbs a { color:inherit; text-decoration:none; } .breadcrumbs a:hover { color:var(--gold3); }
+    .hero { background:radial-gradient(70% 90% at 80% 20%,#24573a 0%,rgba(18,42,28,.7) 48%,rgba(11,20,14,0) 100%),#0a120c; padding-bottom:clamp(3rem,6vw,5rem); }
+    .hero h1 { font:800 clamp(2.2rem,4.5vw,3.9rem)/1.04 "Montserrat","Mont Arial","Mont Roboto",sans-serif; letter-spacing:-.04em; color:#fff; text-wrap:balance; }
+    .gold { background:var(--gold3); color:var(--ink); } .paper { background:var(--paper); color:var(--ink); } .leaf { background:#154028; } .dark { background:#0b130d; }
+    .gold .big-h, .paper .big-h { color:var(--ink); } .gold .say { color:#2b3312; } .paper .say { color:#33443a; } .paper .fine { color:#4b5c51; } .gold .fine { color:#3b3d12; }
+    .paper .say a, .gold .say a { color:inherit; font-weight:700; }
+    .gold a:focus-visible, .gold button:focus-visible, .paper a:focus-visible, .paper button:focus-visible, .paper input:focus-visible { outline-color:var(--ink) !important; }
+
+    /* ---- the call player ---- */
+    .pl { background:#0b160f; color:#e4ede5; border-radius:16px; box-shadow:0 0 0 1px rgba(143,214,163,.22),0 30px 70px rgba(0,0,0,.45); overflow:hidden; min-width:0; }
+    .pl-tabs { display:flex; background:#101f16; border-bottom:1px solid #26402f; }
+    .pl-tab { flex:1 1 0; min-width:0; min-height:58px; padding:.5rem .7rem; border:0; border-right:1px solid #26402f; background:none; color:#b9ccbc; font:700 .88rem/1.25 "Inter",sans-serif; cursor:pointer; } .pl-tab:last-child { border-right:0; }
+    .pl-tab small { display:block; font-weight:500; color:#8fa995; } .pl-tab:hover { color:#fff; } .pl-tab.on { background:#0b160f; color:var(--gold3); box-shadow:inset 0 3px 0 var(--gold3); }
+    .pl .pl-tab:focus-visible { outline-offset:-4px; outline-color:var(--gold3) !important; }
+    .pl-top { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.6rem 1rem; align-items:center; padding:1.1rem 1.2rem .8rem; }
+    .pl-btn { display:grid; place-items:center; width:56px; height:56px; border:0; border-radius:50%; background:linear-gradient(135deg,#c89830,#e0b840); color:#0d1710; cursor:pointer; } .pl-btn:hover { filter:brightness(1.08); }
+    .pl-btn svg { width:26px; height:26px; fill:currentColor; } .i-s { display:none; } .playing .pl-btn .i-s { display:block; } .playing .pl-btn .i-p { display:none; }
+    .pl .pl-btn:focus-visible { outline-color:#fff !important; }
+    .pl-meta b { display:block; font:700 1.1rem/1.25 "Montserrat","Mont Arial","Mont Roboto",sans-serif; color:#fff; } .pl-time { font-size:.88rem; color:#a3b8a7; font-variant-numeric:tabular-nums; }
+    .pl-wave { grid-column:1 / -1; position:relative; height:46px; } .pl-bars { position:absolute; inset:0; display:flex; align-items:center; gap:2px; overflow:hidden; } .pl-bars i { flex:1; min-width:0; border-radius:2px; background:#33513d; } .pl-bars i.on { background:var(--gold3); }
+    .pl-seek { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; } .pl-wave:focus-within { outline:2px solid var(--gold3); outline-offset:3px; border-radius:6px; }
+    .pl-box { position:relative; height:340px; overflow-y:auto; padding:.2rem .7rem 1rem; scrollbar-width:thin; scrollbar-color:#3d5a46 transparent; border-top:1px solid #1d3326; }
+    .open .pl-box { height:auto; overflow:visible; }
+    .tn { padding:.6rem .7rem; border-radius:8px; cursor:pointer; line-height:1.55; font-size:.98rem; } .tn b { display:block; font:600 .8rem/1.5 "Inter",sans-serif; color:#9db5a3; } .tn.ai b { color:var(--gold3); } .tn.cl { color:#bfd2c3; }
+    .tn:hover { background:#13231a; } .tn.cur { background:#1f3526; box-shadow:inset 3px 0 0 var(--gold3); }
+    .pl-no { padding:0 1.2rem 1.2rem; } .pl-no a { color:var(--gold3); }
+    .pl-cap { font-size:.92rem; color:#a3b8a7; margin-top:.8rem; } .paper .pl-cap { color:#4b5c51; } .gold .pl-cap { color:#3b3d12; }
+    .jp { display:inline-flex; align-items:center; gap:.4rem; min-height:44px; padding:.35rem .85rem .35rem .65rem; border:2px solid currentColor; border-radius:999px; background:none; color:inherit; font:700 .92rem "Inter",sans-serif; font-variant-numeric:tabular-nums; cursor:pointer; } .jp svg { width:16px; height:16px; fill:currentColor; }
+    .gold .jp:hover, .paper .jp:hover { background:var(--ink); color:#f6d873; } .leaf .jp:hover, .dark .jp:hover, .hero .jp:hover { background:var(--gold3); color:var(--ink); }
+
+    /* ---- plain answers ---- */
+    .an-g { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.2rem clamp(2rem,5vw,5rem); margin-top:clamp(1.8rem,3.5vw,3rem); }
+    .an h3 { font:800 1.2rem/1.25 "Montserrat","Mont Arial","Mont Roboto",sans-serif; letter-spacing:-.02em; color:#f3d679; } .an p { margin-top:.5rem; color:#e3efe6; }
+    .go { text-align:left; } .go .more { margin-top:1.6rem; color:#c4d5c8; max-width:62ch; } .go .more a { color:var(--gold3); text-underline-offset:3px; }
+    .go-num { white-space:nowrap; font-weight:700; }
+    main ~ .newsletter-section { margin-top:0; }
+    @media (max-width:760px) { .an-g { grid-template-columns:minmax(0,1fr); gap:1.7rem; } }
+    @media (max-width:560px) { .acts .btn { width:100%; } .pl-top { padding:.9rem .9rem .6rem; } .pl-box { padding-inline:.3rem; } .pl-tab { font-size:.8rem; padding:.45rem .4rem; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } main *, main *::before, main *::after { animation:none !important; transition:none !important; } }
+
+    /* ---- this page ---- */
+    .s-g { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:2.4rem clamp(2rem,4.5vw,4.5rem); align-items:center; padding-top:clamp(1.4rem,3.5vw,3rem); }
+    .bk { background:#fffdf4; color:var(--ink); border-radius:6px; box-shadow:0 34px 70px rgba(0,0,0,.5); padding:1.2rem 1.3rem 1.4rem; } .bk-h { display:grid; grid-template-columns:4.4rem 1fr 1fr; font:800 1.05rem/1.2 "Montserrat","Mont Arial","Mont Roboto",sans-serif; padding-bottom:.7rem; border-bottom:3px solid var(--ink); } .bk-h span { padding-left:.8rem; }
+    .bk-g { position:relative; display:grid; grid-template-columns:4.4rem 1fr 1fr; grid-template-rows:repeat(6,46px); } .bk-g > span { grid-column:1; font-size:.88rem; color:#4b5c51; border-top:1px solid #d9d2b8; padding-top:.2rem; font-variant-numeric:tabular-nums; } .bk-g > i { grid-column:2 / 4; border-top:1px solid #d9d2b8; }
+    .bk-n { grid-column:2; grid-row:1 / 5; margin:3px 5px 3px .8rem; padding:.7rem .8rem; background:var(--gold3); border-radius:4px; line-height:1.35; z-index:1; } .bk-n b { display:block; font-size:1.05rem; } .bk-n small { display:block; font-size:.9rem; margin-top:.25rem; }
+    .bk-f { grid-column:3; grid-row:1 / 7; margin:3px 0 3px .8rem; padding:.7rem .8rem; border-radius:4px; background:repeating-linear-gradient(135deg,#e6dec4 0 9px,#efe8d1 9px 18px); z-index:1; line-height:1.35; font-weight:600; }
+    .s-hear { display:grid; grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); gap:2.2rem clamp(2rem,4.5vw,4.5rem); align-items:center; } .s-hear .jp { margin:.3rem .4rem .3rem 0; } .bits { margin-top:1.4rem; } .bits p { padding:.75rem 0; border-top:2px solid var(--ink); display:flex; align-items:center; gap:1rem; line-height:1.4; } .bits .jp { flex:none; margin:0; }
+    .menu { max-width:58rem; margin:clamp(1.6rem,3vw,2.6rem) auto 0; background:#fffdf4; padding:clamp(1.4rem,3vw,2.6rem); box-shadow:0 20px 50px rgba(62,54,20,.22); border-radius:3px; } .menu > div { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.35fr); gap:.4rem 2.2rem; padding:1.2rem 0; border-bottom:1px dotted #8c8a70; } .menu > div:last-child { border:0; } .menu h3 { font:800 1.2rem/1.25 "Montserrat","Mont Arial","Mont Roboto",sans-serif; } .menu h3 + p { color:#4b5c51; margin-top:.25rem; } .menu .hearit { font-size:1.08rem; } .menu .hearit b { display:block; font-size:.88rem; color:#17573a; }
+    .wk { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); margin-top:clamp(1.6rem,3vw,2.6rem); border:1px solid #4a7a5f; border-radius:8px; overflow:hidden; } .wk div { padding:1rem .9rem 1.3rem; border-right:1px solid #4a7a5f; } .wk div:last-child { border:0; } .wk .x { background:#0f3020; } .wk h3 { font:800 1.05rem/1.2 "Montserrat","Mont Arial","Mont Roboto",sans-serif; color:#f3d679; } .wk p { margin-top:.6rem; font-size:.96rem; line-height:1.5; color:#e3efe6; }
+    .sea { margin-top:1.8rem; max-width:70ch; color:#e3efe6; }
+    .slipup { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); gap:2rem clamp(2rem,5vw,5rem); align-items:start; } .slipup ol { list-style:none; } .slipup li { padding:.95rem 0; border-top:1px solid #35503f; color:#d3e0d5; } .slipup li b { color:#fff; display:block; } .slipup .jp { color:var(--gold3); margin-top:1.3rem; }
+    .chk { list-style:none; margin-top:clamp(1.6rem,3vw,2.6rem); columns:2; column-gap:clamp(2rem,5vw,5rem); } .chk li { break-inside:avoid; display:flex; gap:.8rem; padding:.7rem 0; line-height:1.45; } .chk li::before { content:""; flex:none; width:20px; height:20px; margin-top:.15rem; border:2px solid var(--ink); border-radius:4px; }
+    @media (max-width:980px) { .s-g, .s-hear, .slipup { grid-template-columns:minmax(0,1fr); } .wk { grid-template-columns:minmax(0,1fr); } .wk div { border-right:0; border-bottom:1px solid #4a7a5f; display:grid; grid-template-columns:6.6rem minmax(0,1fr); gap:1rem; padding:.9rem 1rem; } .wk p { margin:0; } }
+    @media (max-width:640px) { .menu > div { grid-template-columns:minmax(0,1fr); } .chk { columns:1; } .bk { padding:1rem .8rem; } .bk-h, .bk-g { grid-template-columns:3.4rem 1fr 1fr; } .bk-n, .bk-f { margin-left:.4rem; padding:.6rem .55rem; font-size:.95rem; } .bk-h span { padding-left:.4rem; } }
+    .newsletter-section { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 3.5rem 5%; margin-top: 4rem; }
+    .newsletter-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+    .newsletter-heading { font-family: "Montserrat", sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--text); margin: 0 0 0.5rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .newsletter-sub { color: var(--muted); font-size: 0.95rem; margin: 0 0 1.75rem; }
+    .newsletter-form { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
+    .newsletter-input { flex: 1 1 220px; max-width: 320px; padding: 0.7rem 1rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font-size: 0.95rem; font-family: "Inter", sans-serif; outline: none; transition: border-color 0.2s; }
+    .newsletter-input:focus { border-color: var(--blue); }
+    .newsletter-btn { padding: 0.7rem 1.5rem; border-radius: 8px; border: none; background: var(--blue); color: #0d1710; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 0.9rem; cursor: pointer; text-transform: uppercase; letter-spacing: 0.05em; transition: opacity 0.2s; }
+    .newsletter-btn:hover { opacity: 0.85; }
+    .newsletter-fine { margin-top: 1rem; font-size: 0.78rem; color: var(--muted); }
+    .newsletter-fine a { color: var(--muted); text-decoration: underline; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+    /* ===== TES FOOTER ===== */
+    .tfoot { background:#050b07; border-top:1px solid #2c4232; padding:3rem 5% 2rem; }
+    .tfoot-grid { max-width:1280px; margin:0 auto; display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:2rem; }
+    .tfoot-brand { display:flex; align-items:center; gap:0.7rem; margin-bottom:1rem; cursor:pointer; text-decoration:none; }
+    .tfoot-brand img { width:40px; height:40px; border-radius:9px; }
+    .tfoot-brand b { font-family:'Montserrat','Segoe UI',system-ui,sans-serif; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#fff; font-size:0.95rem; }
+    .tfoot-blurb { color:#8aa48d; font-size:0.9rem; line-height:1.7; max-width:34ch; margin:0 0 1rem; }
+    .tfoot-nap { color:#8aa48d; font-size:0.85rem; line-height:1.7; margin:0 0 1rem; }
+    .tfoot-nap a { color:#8aa48d; text-decoration:none; }
+    .tfoot-nap a:hover { color:#4aac65; }
+    .tfoot-col .tfoot-h { line-height:inherit; font-family:'Montserrat','Segoe UI',system-ui,sans-serif; font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.1em; color:#c89830; margin-bottom:0.9rem; }
+    .tfoot-col a { display:block; color:#8aa48d; text-decoration:none; font-size:0.88rem; padding:0.3rem 0; transition:color 0.2s,transform 0.2s; }
+    .tfoot-col a:hover { color:#4aac65; transform:translateX(3px); }
+    .tfoot-bar { max-width:1280px; margin:2rem auto 0; padding-top:1.5rem; border-top:1px solid #2c4232; display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; align-items:center; }
+    .tfoot-bar span { color:#8aa48d; font-size:0.82rem; }
+    .tfoot-social { display:flex; gap:1.2rem; }
+    .tfoot-social a { color:#8aa48d; font-size:1.1rem; transition:color 0.2s; }
+    .tfoot-social a:hover { color:#4aac65; }
+    .tfoot-veteran { display:inline-flex; align-items:center; gap:0.45rem; font-family:'Montserrat','Segoe UI',system-ui,sans-serif; font-size:0.78rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; padding:6px 12px; border-radius:999px; line-height:1; background:linear-gradient(135deg,#2d6a3f,#3d8a55); border:1px solid rgba(255,255,255,0.18); color:#fff; }
+    @media (max-width:780px) { .tfoot-grid { grid-template-columns:1fr 1fr; } }
+    @media (max-width:480px) { .tfoot-grid { grid-template-columns:1fr; } }
+  </style>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "Service", "name": "AI Receptionist for Salons and Spas", "serviceType": "AI phone answering service", "description": "An AI phone receptionist set up for a hair salon or spa. It answers while staff are with clients and after hours, says only the prices the salon approves, asks about a favorite stylist, books services into open calendar times, and takes changes as messages. Quoted per salon.", "url": "https://tevisengineering.com/ai-receptionist-salon.html", "provider": {"@id": "https://tevisengineering.com/#business"}, "areaServed": {"@type": "Country", "name": "United States"}, "audience": {"@type": "BusinessAudience", "audienceType": "Hair salons and spas"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tevisengineering.com/"}, {"@type": "ListItem", "position": 2, "name": "AI Receptionist", "item": "https://tevisengineering.com/ai-receptionist.html"}, {"@type": "ListItem", "position": 3, "name": "Salons and Spas", "item": "https://tevisengineering.com/ai-receptionist-salon.html"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Can it book with a certain stylist?", "acceptedAnswer": {"@type": "Answer", "text": "It asks whether the caller has a favorite stylist and passes that along. Booking straight into one stylist’s column depends on your booking software, and we check that before we quote."}}, {"@type": "Question", "name": "Does it work with our booking app?", "acceptedAnswer": {"@type": "Answer", "text": "It can if the app has an API that allows it, and we build the connection during setup. Tell us which app you use and we will look before you commit to anything."}}, {"@type": "Question", "name": "Can a client cancel or move an appointment?", "acceptedAnswer": {"@type": "Answer", "text": "It can take the request as a message, so your salon confirms the change. If your booking software allows changes through its API, we can scope that too."}}, {"@type": "Question", "name": "Will it take a deposit or a card number?", "acceptedAnswer": {"@type": "Answer", "text": "No. It never takes card numbers over the phone. If you require a deposit, it can tell the caller how you collect it, such as on your booking page."}}, {"@type": "Question", "name": "Can it handle spa services as well as hair?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. It works from the service list you give it, so massages, facials, nails and lashes are set up the same way: a name, a length and a price you approve."}}, {"@type": "Question", "name": "Will it give a discount if someone asks?", "acceptedAnswer": {"@type": "Answer", "text": "No. It does not promise discounts, and it only says prices you have approved."}}, {"@type": "Question", "name": "What does it cost to run?", "acceptedAnswer": {"@type": "Answer", "text": "About 11 to 14 cents for a three-minute call on the standard model, phone line included. Setup and support are quoted for your salon. See the cost page for the table."}}]}
+  </script>
+<!-- MENU STYLES START -->
+<style>
+.nm { --nm-bar:70px; position:sticky; top:0; z-index:50; font-family:Inter,"Segoe UI",sans-serif; color:#e4ede5; line-height:1.5; } .nm *, .nm ::before, .nm ::after { box-sizing:border-box; }
+.nm-bar { position:relative; display:flex; align-items:center; height:var(--nm-bar); padding:0 max(5vw,calc((100vw - 1296px) / 2)); } .nm-bar::before { content:""; position:absolute; inset:0; z-index:-1; background:rgba(9,18,12,.94); border-bottom:1px solid rgba(74,172,101,.24); } .nm.is-open .nm-bar::before { background:#0a130d; }
+.nm .nm-brand { display:flex; align-items:center; gap:.8rem; margin-right:auto; text-decoration:none; } .nm-brand img { display:block; width:44px; height:44px; border-radius:10px; border:1px solid rgba(255,255,255,.15); }
+.nm-brand span { font:800 1rem/1.15 Montserrat,"Segoe UI",sans-serif; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; color:#fff; } .nm-brand small { display:block; font-weight:500; font-size:.7rem; color:#8aa48d; }
+.nm .nm-btn { position:absolute; left:50%; transform:translateX(-50%); display:inline-flex; align-items:center; gap:.55rem; min-height:44px; margin:0; padding:0 1.1rem; border:0; background:none; color:#fff; cursor:pointer; font:700 .95rem/1 Montserrat,"Segoe UI",sans-serif; letter-spacing:.04em; text-transform:uppercase; } .nm .nm-btn:hover, .nm.is-open .nm-btn { color:#e0b840; }
+.nm-btn i { position:relative; width:18px; height:10px; } .nm-btn i::before, .nm-btn i::after { content:""; position:absolute; left:0; top:1px; width:18px; height:2px; background:currentColor; transition:transform .35s; } .nm-btn i::after { top:7px; } .is-open .nm-btn i::before { transform:translateY(3px) rotate(45deg); } .is-open .nm-btn i::after { transform:translateY(-3px) rotate(-45deg); }
+.nm .nm-login { display:inline-flex; align-items:center; min-height:44px; padding:0 1.2rem; border:1.5px solid rgba(255,255,255,.42); border-radius:999px; font:700 .8rem/1 Montserrat,"Segoe UI",sans-serif; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; color:#fff; } .nm .nm-login:hover { border-color:#fff; }
+.nm-panel { visibility:hidden; position:absolute; }
+@media (max-width:999.98px) { .nm { --nm-bar:67px; } .nm-bar { padding:0 4%; } .nm .nm-btn { position:static; transform:none; padding:0 .7rem; } }
+@media (max-width:599.98px) { .nm .nm-brand { gap:.55rem; } .nm-brand span { font-size:.68rem; letter-spacing:.03em; } .nm-brand small { font-size:.58rem; } .nm .nm-btn { font-size:.82rem; } .nm .nm-login { padding:0 .8rem; font-size:.74rem; } }
+@media (max-width:379.98px) { .nm-brand span { display:none; } } @media (max-width:999.98px) and (max-height:500px) { .nm { --nm-bar:56px; } } @media print { .nm { display:none; } }
+</style>
+<noscript><style>.nm-btn, .nm-panel { display:none !important; }</style></noscript>
+<!-- MENU STYLES END -->
+</head>
+<body>
+<!-- ===== NAV ===== -->
+<!-- MENU START: generated from _ops/menu/menu.html by _ops/menu/apply.py, do not edit in the page -->
+<div class="nm" id="nm">
+  <div class="nm-dim"></div>
+  <div class="nm-bar">
+    <a class="nm-brand" href="index.html" aria-label="Tevis Engineering Solutions home"><img src="assets/logo-mark-88.webp" width="44" height="44" alt=""><span>Tevis Engineering<small>Solutions</small></span></a>
+    <button class="nm-btn" id="nmBtn" type="button" aria-expanded="false" aria-controls="nmPanel"><span>Menu</span><i aria-hidden="true"></i></button>
+    <nav class="nm-panel" id="nmPanel" aria-label="Main menu">
+      <div class="nm-scroll">
+        <ul class="nm-list">
+          <li class="nm-item nm-i-it">
+            <a class="nm-name" href="how_support_works.html">IT Support</a>
+            <div class="nm-scene" id="nm-s-it"><div class="nm-copy">
+              <p class="nm-say">Monitoring, updates, tested backups, on&#8209;site visits and help when something breaks.</p>
+              <ul class="nm-kids"><li><a href="service-areas.html">Service Areas</a></li><li><a href="data_destruction.html">Data Destruction</a></li><li><a href="assessment.html">Free IT Assessment</a></li></ul>
+              <a class="nm-all" href="how_support_works.html">How support works</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-sw">
+            <a class="nm-name" href="software.html">Software</a>
+            <div class="nm-scene" id="nm-s-sw"><div class="nm-copy">
+              <div class="nm-flag"><a href="ai-receptionist.html">AI Receptionist</a><p class="nm-say">Answers calls and books appointments.</p></div>
+              <ul class="nm-kids"><li><a href="ohio-crash-report-analysis-tool.html">Ohio Crash Reports</a></li><li><a href="shingleai-roof-estimate-tool.html">ShingleAI Roof Estimates</a></li><li><a href="3d-shed-builder-tool.html">3D Shed Builder</a></li><li><a href="website-watch.html">Website Watch</a></li></ul>
+              <a class="nm-all" href="software.html">All TES software</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-ai">
+            <a class="nm-name" href="ai-integration.html">AI Integration</a>
+            <div class="nm-scene" id="nm-s-ai"><div class="nm-copy">
+              <p class="nm-say">AI tools that take the busywork off your plate.</p>
+              <a class="nm-all" href="ai-integration.html">See what AI can take over</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-web">
+            <a class="nm-name" href="web-design-cleveland.html">Websites</a>
+            <div class="nm-scene" id="nm-s-web"><div class="nm-copy">
+              <p class="nm-say">A fast site that brings in work, with the logins, payments and support tickets working behind it.</p>
+              <ul class="nm-kids"><li><a href="free-website-analysis.html">Free Website Check</a></li></ul>
+              <a class="nm-all" href="web-design-cleveland.html">Web and app design</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-eng">
+            <a class="nm-name" href="engineering-services-cleveland.html">Engineering</a>
+            <div class="nm-scene" id="nm-s-eng"><div class="nm-copy">
+              <p class="nm-say">Circuit boards, 3D printing, software and mechanical design.</p>
+              <ul class="nm-kids"><li><a href="pcb-design-cleveland.html">PCB Design</a></li><li><a href="3d-printing-cleveland.html">3D Printing</a></li><li><a href="replacement-parts-cleveland.html">Replacement Parts</a></li></ul>
+              <a class="nm-all" href="engineering-services-cleveland.html">Engineering services</a>
+            </div></div>
+          </li>
+        </ul>
+        <div class="nm-quiet"><a href="pricing_sheet.html">Pricing</a><a href="service_catalog.html">Services Catalog</a><a href="blog/index.html">Blog</a><a href="contact.html">Contact</a><a href="privacy_policy.html">Privacy &amp; Terms</a></div>
+      </div>
+      <div class="nm-help"><p><b>Need help now?</b>Talk straight to the engineer. <span>One-business-day reply.</span></p><a class="nm-tel" href="tel:+12163028486">(216) 302-8486</a><a class="nm-book" href="book.html">Book a free call</a><a class="nm-go" href="make_ticket.html">Get Support Now</a></div>
+    </nav>
+    <a class="nm-login" href="login.html">Login</a>
+  </div>
+</div>
+<script src="assets/js/menu.js?v=1" defer></script>
+<!-- MENU END -->
+
+  <main>
+    <section class="hero">
+      <div class="in">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> &rsaquo; <a href="ai-receptionist.html">AI Receptionist</a> &rsaquo; <span>Salons and spas</span></nav>
+        <div class="s-g">
+          <div>
+            <h1>AI receptionist for salons and spas</h1>
+            <p class="say">You have foils in one hand and the phone is ringing across the room. The receptionist answers, gives your starting price, finds an open time and books it. You stay with the client in your chair.</p>
+            <div class="acts"><a class="btn" href="tel:+12162380505" data-demo-loc="hero">Call the demo: (216)&nbsp;238&#8209;0505</a><a class="btn line" href="book.html" data-track="cta_click" data-track-label="Salon: book a call" data-track-loc="hero">Book a free call</a></div>
+            <p class="fine">On the demo line, ask for the salon and try to get a Saturday.</p>
+          </div>
+          <div>
+            <div class="bk" role="img" aria-label="An appointment book. Friday at 9:00 has a new entry for Brittany K., highlights, first visit, no stylist preference. Saturday morning is full.">
+              <div class="bk-h"><span></span><span>Friday</span><span>Saturday</span></div>
+              <div class="bk-g"><span style="grid-row:1">9:00</span><i style="grid-row:1"></i><span style="grid-row:2">9:30</span><i style="grid-row:2"></i><span style="grid-row:3">10:00</span><i style="grid-row:3"></i><span style="grid-row:4">10:30</span><i style="grid-row:4"></i><span style="grid-row:5">11:00</span><i style="grid-row:5"></i><span style="grid-row:6">11:30</span><i style="grid-row:6"></i>
+                <div class="bk-n"><b>Brittany K.</b>Highlights<small>First visit. No stylist preference.</small><small>216-555-0137</small></div>
+                <div class="bk-f">Morning full</div>
+              </div>
+            </div>
+            <p class="pl-cap">The book after the demo call below.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="gold sect" aria-labelledby="hearH"><div class="in s-hear">
+      <div>
+        <h2 class="big-h" id="hearH">Brittany wants highlights on Saturday</h2>
+        <p class="say">Saturday morning is full, so the easy thing would be to lose her. Listen to how it goes instead.</p>
+        <div class="bits">
+          <p><button class="jp" type="button" data-jump="salon:14.8" aria-label="Play from 0:15"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-p" d="M7 4.5v15l12.5-7.5z"/><path class="i-s" d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg><span>0:15</span></button><span>Gives the starting price, and says length and stylist change it</span></p>
+          <p><button class="jp" type="button" data-jump="salon:37.7" aria-label="Play from 0:38"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-p" d="M7 4.5v15l12.5-7.5z"/><path class="i-s" d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg><span>0:38</span></button><span>Offers the next opening instead of ending the call</span></p>
+          <p><button class="jp" type="button" data-jump="salon:62.65" aria-label="Play from 1:03"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-p" d="M7 4.5v15l12.5-7.5z"/><path class="i-s" d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg><span>1:03</span></button><span>Asks about a favorite stylist and a first visit</span></p>
+          <p><button class="jp" type="button" data-jump="salon:76.65" aria-label="Play from 1:17"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-p" d="M7 4.5v15l12.5-7.5z"/><path class="i-s" d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg><span>1:17</span></button><span>Books it and repeats the day, time and number</span></p>
+        </div>
+      </div>
+      <div>
+        <div class="pl" id="player">
+        
+        <div class="pl-top">
+          <button class="pl-btn" type="button" aria-label="Play the call"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-p" d="M7 4.5v15l12.5-7.5z"/><path class="i-s" d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></button>
+          <div class="pl-meta"><b class="pl-title">Highlights on Saturday?</b><span class="pl-time">0:00 / 1:38</span></div>
+          <div class="pl-wave"><div class="pl-bars" aria-hidden="true"></div><input class="pl-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Position in the call"></div>
+        </div>
+        <div class="pl-box" tabindex="0" role="region" aria-label="Call transcript">
+          <div class="tx" data-call="salon" data-src="assets/receptionist/call-salon.mp3" data-seconds="98.0" data-title="Highlights on Saturday?" data-peaks="0.73,0.79,0.38,0.97,0.55,0.80,0.50,0.89,0.16,0.59,0.54,0.47,0.57,0.53,0.52,0.64,0.54,0.14,0.66,0.75,0.51,0.71,0.76,0.51,0.53,0.47,0.36,0.44,0.81,0.59,0.84,0.54,0.73,0.85,0.63,0.45,0.79,0.61,0.56,0.63,0.38,0.64,0.67,0.42,0.54,0.20,0.80,0.61,0.62,0.37,0.93,0.66,0.83,0.79,0.91,0.61,0.72,0.75,0.26,0.70,0.85,0.49,0.28,0.34,0.80,0.89,0.22,0.72,0.40,0.67,0.53,0.48,0.74,0.60,0.96,0.36,0.06,0.59,0.98,1.00,0.80,0.76,0.55,0.81,0.91,0.64,0.44,0.40,0.54,0.54,0.52,0.48,0.51,0.10,0.30,0.65,0.57,0.97,0.69,0.62,0.64,0.31,0.78,0.43,0.45,0.67,0.60,0.70,0.61,0.54,0.59,0.68,0.56,0.61,0.50,0.47,0.75,0.61,0.58,0.32">
+            <p class="tn ai" data-t0="0" data-t1="7.1"><b>Receptionist</b><span>Thank you for calling Willow and Ash Salon. I am the AI assistant, and the call is recorded and transcribed. How can I help you today?</span></p>
+            <p class="tn cl" data-t0="7.55" data-t1="14.3"><b>Brittany Kowalski</b><span>Hi, I'm Brittany Kowalski. I was wondering how much highlights cost and if you have any appointments available Saturday morning?</span></p>
+            <p class="tn ai" data-t0="14.8" data-t1="32"><b>Receptionist</b><span>Hi Brittany, nice to meet you. Thank you for calling. Highlights start at $120, and the final price depends on length and the stylist. Let's check Saturday morning availability. One moment, please. It looks like there aren’t any morning appointments available this Saturday. Would you like to consider another time or day?</span></p>
+            <p class="tn cl" data-t0="32.45" data-t1="37.2"><b>Brittany Kowalski</b><span>Oh, okay. What's the earliest available appointment you have after Saturday morning?</span></p>
+            <p class="tn ai" data-t0="37.7" data-t1="50.75"><b>Receptionist</b><span>One moment while I check for the next available time. The earliest available appointment after Saturday morning is tomorrow, Friday, at 9:00 AM. Do you want to book that time, or is there another time you prefer? Also, could I get your callback number, just to confirm?</span></p>
+            <p class="tn cl" data-t0="51.2" data-t1="62.11"><b>Brittany Kowalski</b><span>Thanks for checking. I can do tomorrow at 9:00 AM. Please book me for highlights then. My number is 216-555-0137.</span></p>
+            <p class="tn ai" data-t0="62.65" data-t1="70.9"><b>Receptionist</b><span>Thank you. The number you provided is 216-555-0137, is that correct? Do you have a favorite stylist, and is this your first visit?</span></p>
+            <p class="tn cl" data-t0="71.35" data-t1="76.15"><b>Brittany Kowalski</b><span>Yes, that's correct. I don't have a favorite stylist yet, and this is my first visit.</span></p>
+            <p class="tn ai" data-t0="76.65" data-t1="97.95"><b>Receptionist</b><span>Great, thank you for confirming. Now, I’ll go ahead and book the appointment for highlights tomorrow, Friday, at 9:00 AM. I’ll confirm everything once it’s done. One moment. Your appointment is confirmed for highlights tomorrow, Friday, at 9:00 AM. The team has your callback number as 216-555-0137. They’ll follow up if needed. Thank you for calling, and have a great day!</span></p>
+          </div>
+        </div>
+        <noscript><p class="pl-no">Listen: <a href="assets/receptionist/call-salon.mp3">Highlights on Saturday?</a></p></noscript>
+      </div>
+        <p class="pl-cap">This is a demo call. Willow and Ash Salon and Brittany are made up. The receptionist&rsquo;s side is unedited.</p>
+      </div>
+    </div></section>
+
+    <section class="paper sect" aria-labelledby="menuH"><div class="in">
+      <h2 class="big-h" id="menuH">Write your prices the way you would say them</h2>
+      <p class="say">The receptionist reads from your list and does not fill in gaps. Most salon menus have three kinds of price, and each one needs different words.</p>
+      <div class="menu">
+        <div><div><h3>One set price</h3><p>A blowout, a brow wax, a gift card</p></div><p class="hearit"><b>What the caller hears</b>The price, and the next open time.</p></div>
+        <div><div><h3>A starting price</h3><p>Highlights, color, long hair</p></div><p class="hearit"><b>What the caller hears</b>&ldquo;Highlights start at $120, and the final price depends on length and the stylist.&rdquo;</p></div>
+        <div><div><h3>Have to see it first</h3><p>Color correction, extensions, a wedding party</p></div><p class="hearit"><b>What the caller hears</b>That this one needs a consultation, and an offer to book it. No number.</p></div>
+      </div>
+      <p class="fine">The $120 is the made-up salon&rsquo;s price from the demo call. Yours will be whatever you give us.</p>
+    </div></section>
+
+    <section class="leaf sect" aria-labelledby="weekH"><div class="in">
+      <h2 class="big-h" id="weekH">A salon&rsquo;s week, as heard by the phone</h2>
+      <p class="say">A common pattern, not call data. Your week may run differently.</p>
+      <div class="wk">
+        <div class="x"><h3>Sunday</h3><p>Closed. People plan their week and find your number.</p></div>
+        <div class="x"><h3>Monday</h3><p>Closed for many salons. Weekend messages pile up.</p></div>
+        <div><h3>Tuesday</h3><p>Changes and cancellations from people who just looked at their calendar.</p></div>
+        <div><h3>Wednesday</h3><p>Price questions and first-time callers.</p></div>
+        <div><h3>Thursday</h3><p>&ldquo;Anything left for Saturday?&rdquo; starts.</p></div>
+        <div><h3>Friday</h3><p>Every chair is full and the dryers are on.</p></div>
+        <div><h3>Saturday</h3><p>The same, with walk-ins at the door.</p></div>
+      </div>
+      <p class="sea">The year has its own rushes: prom and graduation in spring, weddings from late spring into fall, back to school in August, and the weeks before the holidays. Tell us ahead of each one if hours, walk-ins or booking rules change, and we will update what it says.</p>
+    </div></section>
+
+    <section class="dark sect" aria-labelledby="slipH"><div class="in slipup">
+      <div>
+        <h2 class="big-h" id="slipH">Did you catch the slip?</h2>
+        <p class="say">Brittany asked for the first opening after Saturday. The receptionist offered Friday and called it &ldquo;after Saturday morning.&rdquo; Friday suited her, so the call ended well, but that is not what she asked for.</p>
+        <button class="jp" type="button" data-jump="salon:32.45" aria-label="Hear the slip at 0:32"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-p" d="M7 4.5v15l12.5-7.5z"/><path class="i-s" d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg><span>0:32</span></button>
+      </div>
+      <div>
+        <p class="say" style="margin:0 0 1.2rem">We left it in because this is what the weekly review is for. On a line we run, every call goes through it.</p>
+        <ol>
+          <li><b>The recorded calls are reviewed every week</b>Our Claude-powered review looks for anything a good front desk would have done differently.</li>
+          <li><b>We make the smallest fix that solves it</b>Here, that would be a rule about what &ldquo;after&rdquo; a date means.</li>
+          <li><b>We test it on more than 40 simulated callers</b>So one fix does not break something else.</li>
+          <li><b>A person signs off</b>Nothing changes on your line until then.</li>
+        </ol>
+      </div>
+    </div></section>
+
+    <section class="gold sect" aria-labelledby="listH"><div class="in">
+      <h2 class="big-h" id="listH">What to have ready for setup</h2>
+      <ul class="chk">
+        <li>Your services, with how long each one takes</li>
+        <li>Which prices are fixed, which are &ldquo;starting at&rdquo; and which need a consultation</li>
+        <li>Who does what: the stylists who take color, children or men&rsquo;s cuts</li>
+        <li>Whether walk-ins are welcome, and what to say when they are not</li>
+        <li>Your deposit and cancellation rules, in your own words</li>
+        <li>The booking app or calendar you use now</li>
+        <li>What to say when someone reports a reaction after a service, and who gets alerted. It gives no medical advice.</li>
+        <li>The voice you want. There are ten, or you can have a custom one made.</li>
+      </ul>
+    </div></section>
+
+    <section class="leaf sect an" aria-labelledby="faqH"><div class="in">
+      <h2 class="big-h" id="faqH">Questions from salon owners</h2>
+      <div class="an-g">
+      <div><h3>Can it book with a certain stylist?</h3><p>It asks whether the caller has a favorite stylist and passes that along. Booking straight into one stylist&rsquo;s column depends on your booking software, and we check that before we quote.</p></div>
+      <div><h3>Does it work with our booking app?</h3><p>It can if the app has an API that allows it, and we build the connection during setup. Tell us which app you use and we will look before you commit to anything.</p></div>
+      <div><h3>Can a client cancel or move an appointment?</h3><p>It can take the request as a message, so your salon confirms the change. If your booking software allows changes through its API, we can scope that too.</p></div>
+      <div><h3>Will it take a deposit or a card number?</h3><p>No. It never takes card numbers over the phone. If you require a deposit, it can tell the caller how you collect it, such as on your booking page.</p></div>
+      <div><h3>Can it handle spa services as well as hair?</h3><p>Yes. It works from the service list you give it, so massages, facials, nails and lashes are set up the same way: a name, a length and a price you approve.</p></div>
+      <div><h3>Will it give a discount if someone asks?</h3><p>No. It does not promise discounts, and it only says prices you have approved.</p></div>
+      <div><h3>What does it cost to run?</h3><p>About 11 to 14 cents for a three-minute call on the standard model, phone line included. Setup and support are quoted for your salon. See the <a href="ai-receptionist-cost.html">cost page</a> for the table.</p></div>
+    </div>
+    </div></section>
+
+    <section class="dark sect go" aria-labelledby="goH"><div class="in">
+      <h2 class="big-h" id="goH">Call between clients</h2>
+      <p class="say">A demo call takes a couple of minutes. If you like it, send us your service list and the booking app you use. We reply within one business day and quote the setup in writing.</p>
+      <div class="acts"><a class="btn" href="tel:+12162380505" data-demo-loc="footer">Call the demo: (216)&nbsp;238&#8209;0505</a><a class="btn line" href="contact.html" data-track="cta_click" data-track-label="Salon: ask for a quote" data-track-loc="footer">Ask for a quote</a></div>
+      <p class="more">Hear all ten voices on the <a href="ai-receptionist.html#voices">AI Receptionist page</a>. If your website also needs a booking page, see <a href="web-design-cleveland.html">web design</a>.</p>
+    </div></section>
+  </main>
+  <script>
+    // The call player: one call at a time, transcript lines light up as they are spoken,
+    // and any [data-jump="call:seconds"] button on the page plays that moment.
+    (function () {
+      var pl = document.getElementById('player');
+      if (!pl) return;
+      var q = function (s) { return pl.querySelector(s); }, all = function (s, r) { return [].slice.call((r || pl).querySelectorAll(s)); };
+      var tabs = all('.pl-tab'), txs = all('.tx'), btn = q('.pl-btn'), seek = q('.pl-seek'), barsEl = q('.pl-bars'), time = q('.pl-time'), title = q('.pl-title'), box = q('.pl-box');
+      var audio = new Audio(), tx = null, bars = [], pending = null, cur = null;
+      audio.preload = 'none';
+      function fmt(s) { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+      function len() { return isFinite(audio.duration) && audio.duration > 0 ? audio.duration : Number(tx.dataset.seconds); }
+      function paint(t) {
+        var d = len(), on = Math.floor(t / d * bars.length);
+        bars.forEach(function (b, i) { b.classList.toggle('on', i < on); });
+        seek.value = Math.round(t / d * 1000);
+        seek.setAttribute('aria-valuetext', fmt(t) + ' of ' + fmt(d));
+        time.textContent = fmt(t) + ' / ' + fmt(d);
+        var now = null;
+        if (t > 0 || !audio.paused) all('.tn', tx).forEach(function (p) { if (Number(p.dataset.t0) <= t + 0.05) now = p; });
+        if (now !== cur) {
+          if (cur) cur.classList.remove('cur');
+          cur = now;
+          if (cur) { cur.classList.add('cur'); if (!pl.classList.contains('open')) box.scrollTop = Math.max(0, cur.offsetTop - box.clientHeight * 0.3); }
+        }
+      }
+      function select(key) {
+        if (tx && tx.dataset.call === key) return;
+        tx = txs.filter(function (t) { return t.dataset.call === key; })[0] || txs[0];
+        txs.forEach(function (t) { t.hidden = t !== tx; });
+        tabs.forEach(function (b) { var on = b.dataset.call === key; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+        title.textContent = tx.dataset.title;
+        audio.pause();
+        audio.src = tx.dataset.src;
+        pending = null;
+        if (cur) cur.classList.remove('cur');
+        cur = null;
+        barsEl.textContent = '';
+        bars = tx.dataset.peaks.split(',').map(function (p) { var i = document.createElement('i'); i.style.height = Math.round(12 + Math.pow(Number(p) || 0, 1.4) * 88) + '%'; barsEl.appendChild(i); return i; });
+        box.scrollTop = 0;
+        paint(0);
+      }
+      function start() {
+        var go = audio.play();
+        if (go && go.catch) go.catch(function () {});
+        if (window.tesTrack) window.tesTrack('sample_call_play', { call: tx.dataset.call });
+      }
+      function to(t) { if (audio.readyState >= 1) audio.currentTime = t; else pending = t; paint(t); }
+      btn.addEventListener('click', function () { if (audio.paused) start(); else audio.pause(); });
+      audio.addEventListener('play', function () { pl.classList.add('playing'); btn.setAttribute('aria-label', 'Pause the call'); });
+      audio.addEventListener('pause', function () { pl.classList.remove('playing'); btn.setAttribute('aria-label', 'Play the call'); });
+      audio.addEventListener('timeupdate', function () { if (pending == null) paint(audio.currentTime); });
+      audio.addEventListener('loadedmetadata', function () { if (pending != null) { audio.currentTime = pending; pending = null; } });
+      seek.addEventListener('input', function () { to(seek.value / 1000 * len()); });
+      tabs.forEach(function (b) { b.addEventListener('click', function () { select(b.dataset.call); start(); }); });
+      box.addEventListener('click', function (e) { var p = e.target.closest('.tn'); if (!p) return; to(Number(p.dataset.t0)); if (audio.paused) start(); });
+      document.querySelectorAll('[data-jump]').forEach(function (b) {
+        b.addEventListener('click', function () { var a = b.dataset.jump.split(':'); select(a[0]); to(Number(a[1])); if (audio.paused) start(); });
+      });
+      select(txs[0].dataset.call);
+    })();
+  </script>
+
+  <!-- NEWSLETTER SIGNUP -->
+  <section class="newsletter-section" aria-label="Email newsletter signup">
+    <div class="newsletter-inner">
+      <div class="newsletter-text">
+        <h2 class="newsletter-heading">Tools &amp; Tips from TES</h2>
+        <p class="newsletter-sub">Occasional updates on new software, features, and practical business technology. No spam. Unsubscribe anytime.</p>
+      </div>
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/tevisengineering"
+        method="post"
+        target="popupwindow"
+        class="newsletter-form"
+        id="newsletterForm"
+      >
+        <input type="hidden" value="1" name="embed">
+        <label for="newsletterEmail" class="sr-only">Email address</label>
+        <input type="email" id="newsletterEmail" name="email" placeholder="your@email.com" required autocomplete="email" class="newsletter-input">
+        <button type="submit" class="newsletter-btn">Subscribe</button>
+        <noscript><p style="margin-top:0.75rem;font-size:0.85rem;">To subscribe, visit <a href="https://buttondown.com/tevisengineering" target="_blank" rel="noopener noreferrer">buttondown.email</a> directly.</p></noscript>
+      </form>
+      <p class="newsletter-fine">
+        Powered by <a href="https://buttondown.com/refer/tevisengineering" target="_blank" rel="noopener noreferrer">Buttondown</a>.
+        Read our <a href="privacy_policy.html" rel="noopener">privacy policy</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="tfoot">
+    <div class="tfoot-grid">
+      <div>
+        <a class="tfoot-brand" href="index.html"><img width="44" height="44" src="assets/logo-mark-88.webp" alt=""><b>Tevis Engineering</b></a>
+        <p class="tfoot-blurb">IT Support, Engineering, 3D Design/Printing and tangential services for small businesses and individuals in the Cleveland, Ohio area and beyond.</p>
+        <p class="tfoot-nap"><a href="tel:+12163028486">(216)&nbsp;302&#8209;8486</a> &middot; Cleveland,&nbsp;OH</p>
+      </div>
+      <div class="tfoot-col">
+        <p class="tfoot-h">Services</p>
+        <a href="service_catalog.html">Services Catalog</a>
+        <a href="ai-integration.html">AI Integration</a>
+        <a href="pricing_sheet.html">Managed IT Support</a>
+        <a href="web-design-cleveland.html">Web &amp; App Design</a>
+        <a href="software.html">Custom Software</a>
+        <a href="engineering-services-cleveland.html">Engineering Services</a>
+        <a href="pcb-design-cleveland.html">PCB Design</a>
+        <a href="3d-printing-cleveland.html">3D Printing</a>
+        <a href="data_destruction.html">Data Destruction</a>
+      </div>
+      <div class="tfoot-col">
+        <p class="tfoot-h">Company</p>
+        <a href="about.html">About</a>
+        <a href="service-areas.html">Service Areas</a>
+        <a href="how_support_works.html">How Support Works</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="blog/index.html">Blog</a>
+        <a href="pricing_sheet.html">Pricing</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="tfoot-col">
+        <p class="tfoot-h">Get Started</p>
+        <a href="make_ticket.html">Make a Ticket</a>
+        <a href="pay_invoice.html">Pay Invoice</a>
+        <a href="assessment.html">IT Assessment</a>
+        <a href="office-setup.html">Plan an Office Setup</a>
+        <a href="how_support_works.html">How Support Works</a>
+      </div>
+    </div>
+    <div class="tfoot-bar">
+      <span>&copy; 2026 Tevis Engineering Solutions, LLC &middot; Cleveland, OH 44121</span>
+      <div class="tfoot-social">
+        <a href="https://share.google/O4oor3ja1I48TL3LP" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Google"><i class="fa-brands fa-google"></i></a>
+        <a href="https://www.facebook.com/61595641256252/" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://www.instagram.com/tevis.engineering.solutions/" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.threads.com/@tevis.engineering.solutions" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Threads"><i class="fa-brands fa-threads"></i></a>
+        <a href="https://linkedin.com/in/tylertevis/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/tevis-engineering-solutions" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="contact.html" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    var form = document.getElementById('newsletterForm');
+    if (form) {
+      form.addEventListener('submit', function() {
+        window.open('https://buttondown.com/tevisengineering', 'popupwindow', 'scrollbars=yes,width=800,height=600');
+      });
+    }
+  </script>
+
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+function tesLoadChat(){ if (tesLoadChat.done) return; tesLoadChat.done = true;
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6a2d769e0f46281c35cc68ee/1jr0pemhe';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+}
+['scroll','pointerdown','keydown','touchstart'].forEach(function(e){ window.addEventListener(e, tesLoadChat, { once: true, passive: true }); });
+window.addEventListener('load', function(){ setTimeout(tesLoadChat, 4000); });
+})();
+</script>
+<script src="assets/js/form-send.js" defer></script>
+<script src="assets/js/form-once.js" defer></script>
+<script src="assets/js/tes-analytics.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quote Calculators for Contractor Websites | Tevis Engineering</title>
+  <meta name="description" content="Put a quote calculator on your contractor website. Try two that already work, test one with your own prices, and see what the lead looks like.">
+  <meta name="author" content="Tyler Tevis, Tevis Engineering Solutions">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tevis Engineering Solutions">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://tevisengineering.com/quote-calculators-for-contractors.html">
+  <meta property="og:title" content="Quote Calculators for Contractor Websites | Tevis Engineering">
+  <meta property="og:description" content="Give customers a price from your own numbers, and get their name, phone and the job. Try two that already work.">
+  <meta property="og:image" content="https://tevisengineering.com/assets/software/share-software.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="From what if to it works: software built by Tevis Engineering in Cleveland, Ohio">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Quote Calculators for Contractor Websites | Tevis Engineering">
+  <meta name="twitter:description" content="Give customers a price from your own numbers, and get their name, phone and the job. Try two that already work.">
+  <meta name="twitter:image" content="https://tevisengineering.com/assets/software/share-software.jpg">
+  <link rel="canonical" href="https://tevisengineering.com/quote-calculators-for-contractors.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0d1710">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700;800&display=swap" media="print" data-async-css><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" media="print" data-async-css><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"></noscript>
+  <script>document.querySelectorAll('link[data-async-css]').forEach(function (l) { function on() { l.media = 'all'; } if (l.sheet) on(); else l.addEventListener('load', on); });</script>
+  <style>
+    :root {
+      --bg:#0d1710; --card:#142019; --card-2:#1c2e22; --line:#2c4232; --text:#e4ede5; --muted:#8aa48d;
+      --blue:#4aac65; --green:#4aac65; --gold:#c89830; --accent:#c89830; --gold3:#e0b840; --soft:#b9ccbc; --ink:#122117;
+    }
+    /* the system font at Montserrat's width, so nothing re-wraps when the web font arrives */
+    @font-face { font-family:"Mont Arial"; src:local("Arial Bold"),local("Arial-BoldMT"); font-weight:500 800; size-adjust:112%; ascent-override:86.6%; descent-override:22.4%; line-gap-override:0%; }
+    @font-face { font-family:"Mont Roboto"; src:local("Roboto Bold"),local("Roboto-Bold"),local("Roboto"); font-weight:500 800; size-adjust:115%; ascent-override:84.3%; descent-override:21.8%; line-gap-override:0%; }
+    *, *::before, *::after { box-sizing:border-box; } * { margin:0; padding:0; }
+    html { scroll-behavior:smooth; scroll-padding-top:110px; }
+    body { font-family:"Inter","Segoe UI",system-ui,sans-serif; color:var(--text); background:#0d1710; line-height:1.65; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; }
+    [hidden] { display:none !important; }
+    .in { width:100%; max-width:1280px; margin:0 auto; padding-inline:min(5vw,72px); }
+    .big-h { font-family:"Montserrat","Mont Arial","Mont Roboto",sans-serif; font-weight:800; letter-spacing:-.03em; font-size:clamp(2rem,4.6vw,3.7rem); line-height:1.04; color:#fff; text-wrap:balance; }
+    .say { font-size:1.12rem; line-height:1.65; color:#d3e0d5; max-width:60ch; }
+    .say a { color:var(--gold3); text-underline-offset:3px; }
+    main > section[id] { scroll-margin-top:-38px; }
+    .sect { padding-block:clamp(4.2rem,8.5vw,7.5rem); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; text-decoration:none; border-radius:999px; padding:.8rem 1.6rem; font:700 .92rem "Montserrat","Mont Arial","Mont Roboto",sans-serif; text-transform:uppercase; letter-spacing:.04em; border:0; cursor:pointer; color:#0d1710; background:linear-gradient(135deg,#c89830,#e0b840); transition:filter .2s; }
+    .btn:hover { filter:brightness(1.08); } .btn[disabled] { opacity:.6; cursor:default; }
+    .more-link { display:inline-flex; align-items:center; gap:.6rem; min-height:44px; font:700 1rem "Montserrat","Mont Arial","Mont Roboto",sans-serif; color:var(--gold3); text-decoration:none; }
+    .more-link::after { content:"\2192"; transition:transform .25s; }
+    .more-link:hover { text-decoration:underline; text-underline-offset:5px; } .more-link:hover::after { transform:translateX(5px); }
+    main :is(a,button,input,select,summary):focus-visible { outline:3px solid var(--gold3); outline-offset:3px; }
+    .breadcrumbs { padding-top:1rem; font-size:.8rem; color:#a3b8a7; }
+    .breadcrumbs a { color:inherit; text-decoration:none; } .breadcrumbs a:hover { color:var(--gold3); }
+    .hero { background:radial-gradient(60% 80% at 74% 40%,#1d4a30 0%,rgba(13,23,16,0) 74%),#0a120c; }
+    .hero h1 { font:800 clamp(2.2rem,4.7vw,4.1rem)/1.03 "Montserrat","Mont Arial","Mont Roboto",sans-serif; letter-spacing:-.04em; color:#fff; text-wrap:balance; }
+    .act { display:flex; flex-wrap:wrap; align-items:center; gap:.7rem 1.6rem; margin-top:1.6rem; }
+    .cream { background:#f4efdf; color:var(--ink); } .cream .big-h { color:var(--ink); } .cream .say { color:#33443a; } .cream .say a { color:#17573a; }
+    .green { background:#154028; } .goldb { background:var(--gold3); color:var(--ink); } .goldb .big-h { color:var(--ink); } .goldb .say { color:#2b3312; } .goldb .say a { color:var(--ink); }
+    .cream :focus-visible, .goldb :focus-visible { outline-color:var(--ink) !important; }
+    .goldb .btn { background:var(--ink); color:#f6d873; }
+    .big-h + .say { margin-top:1rem; }
+    .faq details { border-top:1px solid rgba(143,214,163,.24); } .faq details:last-of-type { border-bottom:1px solid rgba(143,214,163,.24); }
+    .faq summary { cursor:pointer; padding:1.15rem 0; font:700 1.08rem/1.4 "Montserrat","Mont Arial","Mont Roboto",sans-serif; color:#fff; list-style:none; display:flex; justify-content:space-between; gap:1.4rem; }
+    .faq summary::-webkit-details-marker { display:none; }
+    .faq summary::after { content:"+"; flex:none; font-size:1.5rem; line-height:1; color:var(--gold3); } .faq details[open] summary::after { content:"\2212"; }
+    .faq-a { padding:0 0 1.4rem; color:#c9d8cc; line-height:1.7; max-width:72ch; } .faq-a a { color:var(--gold3); text-underline-offset:3px; }
+    .faq-g { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr); gap:2rem clamp(2rem,6vw,6rem); align-items:start; }
+    .go { background:#0b130d; border-top:1px solid rgba(44,66,50,.6); } .go .say { margin-top:1.2rem; }
+    .guides { margin-top:1.4rem; } .guides a { display:block; padding:.6rem 0; color:#d3e0d5; font-weight:500; text-decoration:underline; text-decoration-color:rgba(224,184,64,.5); text-underline-offset:4px; } .guides a:hover { color:var(--gold3); }
+    main ~ .newsletter-section { margin-top:0; }
+    .f label, .f legend { display:block; font-weight:600; margin-bottom:.35rem; } .f input, .f select { width:100%; min-height:48px; padding:.6rem .8rem; border-radius:6px; border:2px solid var(--ink); background:#fffdf4; color:var(--ink); font:500 1rem "Inter",sans-serif; }
+    .f fieldset { border:0; }
+
+    .hero { padding-bottom:clamp(3rem,6vw,5.5rem); overflow:clip; }
+    .hero-t { display:grid; grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr); gap:2rem clamp(2rem,4vw,4rem); align-items:center; padding-top:1.4rem; }
+    .hero .say { margin-top:1.1rem; }
+    .pic { position:relative; padding-bottom:15%; } .pic img { display:block; height:auto; }
+    .pic .a { width:100%; border-radius:10px; box-shadow:0 0 0 1px rgba(214,240,221,.22),0 34px 80px rgba(0,0,0,.6); }
+    .pic .b { position:absolute; left:-4%; bottom:0; width:50%; aspect-ratio:1200/640; object-fit:cover; object-position:top; border-radius:10px; box-shadow:0 0 0 1px rgba(0,0,0,.3),0 24px 60px rgba(0,0,0,.65); }
+    .job { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.2fr); gap:2rem clamp(2rem,5vw,5rem); align-items:center; } .job + .job { margin-top:clamp(3.5rem,7vw,6rem); }
+    .job h3 { font:800 clamp(1.5rem,2.7vw,2.2rem)/1.1 "Montserrat","Mont Arial","Mont Roboto",sans-serif; letter-spacing:-.03em; } .job p { margin-top:.9rem; color:#26382c; max-width:56ch; } .job .more-link { margin-top:1rem; color:#17573a; }
+    .job .q { font-weight:700; color:#17573a; }
+    .shots { display:grid; gap:1rem; align-items:start; } .shots img { display:block; width:100%; height:auto; border-radius:8px; box-shadow:0 0 0 1px rgba(18,33,23,.16),0 22px 50px rgba(60,50,20,.22); }
+    .sg { grid-template-columns:1fr 1fr; } .sg img { aspect-ratio:1200/1500; object-fit:cover; object-position:top; }
+    .sh { grid-template-columns:minmax(0,1.32fr) minmax(0,.75fr); } .sh .dr img { aspect-ratio:760/475; object-fit:cover; } .sh .dr { display:grid; gap:1rem; } .sh > img { border-radius:5%/3%; }
+    .cream .say { margin-bottom:clamp(2.2rem,4.5vw,3.6rem); }
+
+    .mk { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:2.2rem clamp(2rem,5vw,5rem); align-items:start; margin-top:2.4rem; }
+    .mk h3 { font:800 1.2rem/1.2 "Montserrat","Mont Arial","Mont Roboto",sans-serif; margin-bottom:1rem; }
+    .mk-g { display:grid; grid-template-columns:1fr 1fr; gap:1rem 1.1rem; } .mk-g .w { grid-column:1 / -1; }
+    .cust { padding:1.6rem clamp(1.2rem,2.4vw,2rem) 1.8rem; border-radius:12px; background:#fffdf4; box-shadow:0 30px 60px rgba(62,44,0,.35); } .cust h3 { font-size:1.45rem; letter-spacing:-.02em; margin-bottom:.2rem; } .cust .sm { color:#4a5a4f; font-size:.95rem; margin-bottom:1.1rem; }
+    .chk { display:flex !important; align-items:center; gap:.7rem; min-height:48px; margin-top:.6rem; cursor:pointer; } .chk input { width:22px; height:22px; min-height:0; accent-color:#17573a; flex:none; }
+    .band { margin-top:1rem; padding-top:1.1rem; border-top:2px solid var(--ink); } .band b { display:block; font:800 clamp(1.8rem,3.6vw,2.7rem)/1.1 "Montserrat","Mont Arial","Mont Roboto",sans-serif; letter-spacing:-.04em; color:#17573a; } .band span { display:block; margin-top:.5rem; color:#33443a; }
+
+    .need { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:0 clamp(2rem,6vw,6rem); margin-top:clamp(1.8rem,3.5vw,2.8rem); } .need li { padding:1.1rem 0; border-top:1px solid rgba(143,214,163,.24); color:#c9d8cc; } .need b { display:block; color:#fff; font:700 1.1rem/1.35 "Montserrat","Mont Arial","Mont Roboto",sans-serif; margin-bottom:.25rem; }
+
+    .inb { display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:2.2rem clamp(2rem,5vw,5rem); align-items:center; } .inb img { display:block; width:100%; height:auto; border-radius:10px; box-shadow:0 30px 70px rgba(0,0,0,.45); } .inb figcaption { margin-top:.8rem; font-size:.93rem; color:#bcd1c1; }
+    .cmp { width:100%; border-collapse:collapse; margin-top:clamp(2.4rem,4vw,3.4rem); } .cmp th, .cmp td { text-align:left; vertical-align:top; padding:.95rem 1.4rem .95rem 0; border-top:1px solid rgba(214,240,221,.26); line-height:1.5; } .cmp thead th { border:0; font:800 1.15rem/1.2 "Montserrat","Mont Arial","Mont Roboto",sans-serif; color:#f3d679; } .cmp tbody th { width:20%; color:#fff; font-weight:700; } .cmp td { width:40%; color:#dbe9df; }
+    @media (max-width:900px) { .hero-t, .job, .mk, .inb, .faq-g { grid-template-columns:minmax(0,1fr); } .pic .b { left:0; } .job .shots { order:-1; } }
+    @media (max-width:640px) {
+      .need, .mk-g { grid-template-columns:minmax(0,1fr); } .act .btn { width:100%; } .pic { padding-bottom:22%; } .pic .b { width:62%; } .sh { grid-template-columns:minmax(0,1fr); } .sh .dr { grid-template-columns:repeat(3,1fr); gap:.6rem; }
+      .cmp thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); } .cmp, .cmp tbody, .cmp tr { display:block; } .cmp tr { border-top:1px solid rgba(214,240,221,.26); padding:.9rem 0; } .cmp tbody th, .cmp td { display:block; width:auto; border:0; padding:.15rem 0; } .cmp td::before { content:attr(data-h) ": "; font-weight:700; color:#f3d679; }
+    }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } main *, main *::after { transition:none !important; } }
+
+    .newsletter-section { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 3.5rem 5%; margin-top: 4rem; }
+    .newsletter-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+    .newsletter-heading { font-family: "Montserrat", sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--text); margin: 0 0 0.5rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .newsletter-sub { color: var(--muted); font-size: 0.95rem; margin: 0 0 1.75rem; }
+    .newsletter-form { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
+    .newsletter-input { flex: 1 1 220px; max-width: 320px; padding: 0.7rem 1rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font-size: 0.95rem; font-family: "Inter", sans-serif; outline: none; transition: border-color 0.2s; }
+    .newsletter-input:focus { border-color: var(--blue); }
+    .newsletter-btn { padding: 0.7rem 1.5rem; border-radius: 8px; border: none; background: var(--blue); color: #0d1710; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 0.9rem; cursor: pointer; text-transform: uppercase; letter-spacing: 0.05em; transition: opacity 0.2s; }
+    .newsletter-btn:hover { opacity: 0.85; }
+    .newsletter-fine { margin-top: 1rem; font-size: 0.78rem; color: var(--muted); }
+    .newsletter-fine a { color: var(--muted); text-decoration: underline; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+    /* ===== TES FOOTER ===== */
+    .tfoot { background:#050b07; border-top:1px solid #2c4232; padding:3rem 5% 2rem; }
+    .tfoot-grid { max-width:1280px; margin:0 auto; display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:2rem; }
+    .tfoot-brand { display:flex; align-items:center; gap:0.7rem; margin-bottom:1rem; cursor:pointer; text-decoration:none; }
+    .tfoot-brand img { width:40px; height:40px; border-radius:9px; }
+    .tfoot-brand b { font-family:'Montserrat','Segoe UI',system-ui,sans-serif; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#fff; font-size:0.95rem; }
+    .tfoot-blurb { color:#8aa48d; font-size:0.9rem; line-height:1.7; max-width:34ch; margin:0 0 1rem; }
+    .tfoot-nap { color:#8aa48d; font-size:0.85rem; line-height:1.7; margin:0 0 1rem; }
+    .tfoot-nap a { color:#8aa48d; text-decoration:none; }
+    .tfoot-nap a:hover { color:#4aac65; }
+    .tfoot-col .tfoot-h { line-height:inherit; font-family:'Montserrat','Segoe UI',system-ui,sans-serif; font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.1em; color:#c89830; margin-bottom:0.9rem; }
+    .tfoot-col a { display:block; color:#8aa48d; text-decoration:none; font-size:0.88rem; padding:0.3rem 0; transition:color 0.2s,transform 0.2s; }
+    .tfoot-col a:hover { color:#4aac65; transform:translateX(3px); }
+    .tfoot-bar { max-width:1280px; margin:2rem auto 0; padding-top:1.5rem; border-top:1px solid #2c4232; display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; align-items:center; }
+    .tfoot-bar span { color:#8aa48d; font-size:0.82rem; }
+    .tfoot-social { display:flex; gap:1.2rem; }
+    .tfoot-social a { color:#8aa48d; font-size:1.1rem; transition:color 0.2s; }
+    .tfoot-social a:hover { color:#4aac65; }
+    .tfoot-veteran { display:inline-flex; align-items:center; gap:0.45rem; font-family:'Montserrat','Segoe UI',system-ui,sans-serif; font-size:0.78rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; padding:6px 12px; border-radius:999px; line-height:1; background:linear-gradient(135deg,#2d6a3f,#3d8a55); border:1px solid rgba(255,255,255,0.18); color:#fff; }
+    @media (max-width:780px) { .tfoot-grid { grid-template-columns:1fr 1fr; } }
+    @media (max-width:480px) { .tfoot-grid { grid-template-columns:1fr; } }
+  </style>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tevisengineering.com/"}, {"@type": "ListItem", "position": 2, "name": "TES Software", "item": "https://tevisengineering.com/software.html"}, {"@type": "ListItem", "position": 3, "name": "Quote Calculators", "item": "https://tevisengineering.com/quote-calculators-for-contractors.html"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "Service", "@id": "https://tevisengineering.com/quote-calculators-for-contractors.html#service", "name": "Quote Calculators for Contractor Websites", "serviceType": ["Quote Calculator Development", "Web Application Development"], "description": "Put a quote calculator on your contractor website. Try two that already work, test one with your own prices, and see what the lead looks like.", "url": "https://tevisengineering.com/quote-calculators-for-contractors.html", "provider": {"@id": "https://tevisengineering.com/#business"}, "areaServed": ["Cleveland, Ohio", "Northeast Ohio", "United States"]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does a quote calculator cost?", "acceptedAnswer": {"@type": "Answer", "text": "Each one is quoted for your business, and you see a fixed number before work starts. Two things move it most: how many rules your pricing has, and where your website is hosted. The first call is free."}}, {"@type": "Question", "name": "Will it work on the website I already have?", "acceptedAnswer": {"@type": "Answer", "text": "In most cases, yes. ShingleAI and the Shed Builder both run on WordPress, Squarespace, Wix and custom sites. We do the install."}}, {"@type": "Question", "name": "Will my competitors see my prices?", "acceptedAnswer": {"@type": "Answer", "text": "They can see what any customer sees, which is the price for the job they typed in. Your rate card can stay on the server, the way it does in ShingleAI, so nobody can read it from the page."}}, {"@type": "Question", "name": "Is the price a binding quote?", "acceptedAnswer": {"@type": "Answer", "text": "No. It is an estimate, and the calculator says so on screen. You confirm the price after you have seen the job."}}, {"@type": "Question", "name": "Can you build one for my trade?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if the price follows rules you can explain. Fences, decks, concrete, painting, flooring and cleaning are usually priced by a size and a few extras. If every job is a one-off, a good request form will serve you better, and we will tell you that."}}, {"@type": "Question", "name": "Can I change the prices myself?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if we build it that way. The Shed Builder works that way: the dealer edits a price, saves it, and the next customer sees the new number."}}]}
+  </script>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<!-- MENU STYLES START -->
+<style>
+.nm { --nm-bar:70px; position:sticky; top:0; z-index:50; font-family:Inter,"Segoe UI",sans-serif; color:#e4ede5; line-height:1.5; } .nm *, .nm ::before, .nm ::after { box-sizing:border-box; }
+.nm-bar { position:relative; display:flex; align-items:center; height:var(--nm-bar); padding:0 max(5vw,calc((100vw - 1296px) / 2)); } .nm-bar::before { content:""; position:absolute; inset:0; z-index:-1; background:rgba(9,18,12,.94); border-bottom:1px solid rgba(74,172,101,.24); } .nm.is-open .nm-bar::before { background:#0a130d; }
+.nm .nm-brand { display:flex; align-items:center; gap:.8rem; margin-right:auto; text-decoration:none; } .nm-brand img { display:block; width:44px; height:44px; border-radius:10px; border:1px solid rgba(255,255,255,.15); }
+.nm-brand span { font:800 1rem/1.15 Montserrat,"Segoe UI",sans-serif; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; color:#fff; } .nm-brand small { display:block; font-weight:500; font-size:.7rem; color:#8aa48d; }
+.nm .nm-btn { position:absolute; left:50%; transform:translateX(-50%); display:inline-flex; align-items:center; gap:.55rem; min-height:44px; margin:0; padding:0 1.1rem; border:0; background:none; color:#fff; cursor:pointer; font:700 .95rem/1 Montserrat,"Segoe UI",sans-serif; letter-spacing:.04em; text-transform:uppercase; } .nm .nm-btn:hover, .nm.is-open .nm-btn { color:#e0b840; }
+.nm-btn i { position:relative; width:18px; height:10px; } .nm-btn i::before, .nm-btn i::after { content:""; position:absolute; left:0; top:1px; width:18px; height:2px; background:currentColor; transition:transform .35s; } .nm-btn i::after { top:7px; } .is-open .nm-btn i::before { transform:translateY(3px) rotate(45deg); } .is-open .nm-btn i::after { transform:translateY(-3px) rotate(-45deg); }
+.nm .nm-login { display:inline-flex; align-items:center; min-height:44px; padding:0 1.2rem; border:1.5px solid rgba(255,255,255,.42); border-radius:999px; font:700 .8rem/1 Montserrat,"Segoe UI",sans-serif; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; color:#fff; } .nm .nm-login:hover { border-color:#fff; }
+.nm-panel { visibility:hidden; position:absolute; }
+@media (max-width:999.98px) { .nm { --nm-bar:67px; } .nm-bar { padding:0 4%; } .nm .nm-btn { position:static; transform:none; padding:0 .7rem; } }
+@media (max-width:599.98px) { .nm .nm-brand { gap:.55rem; } .nm-brand span { font-size:.68rem; letter-spacing:.03em; } .nm-brand small { font-size:.58rem; } .nm .nm-btn { font-size:.82rem; } .nm .nm-login { padding:0 .8rem; font-size:.74rem; } }
+@media (max-width:379.98px) { .nm-brand span { display:none; } } @media (max-width:999.98px) and (max-height:500px) { .nm { --nm-bar:56px; } } @media print { .nm { display:none; } }
+</style>
+<noscript><style>.nm-btn, .nm-panel { display:none !important; }</style></noscript>
+<!-- MENU STYLES END -->
+</head>
+<body>
+<!-- ===== NAV ===== -->
+<!-- MENU START: generated from _ops/menu/menu.html by _ops/menu/apply.py, do not edit in the page -->
+<div class="nm" id="nm">
+  <div class="nm-dim"></div>
+  <div class="nm-bar">
+    <a class="nm-brand" href="index.html" aria-label="Tevis Engineering Solutions home"><img src="assets/logo-mark-88.webp" width="44" height="44" alt=""><span>Tevis Engineering<small>Solutions</small></span></a>
+    <button class="nm-btn" id="nmBtn" type="button" aria-expanded="false" aria-controls="nmPanel"><span>Menu</span><i aria-hidden="true"></i></button>
+    <nav class="nm-panel" id="nmPanel" aria-label="Main menu">
+      <div class="nm-scroll">
+        <ul class="nm-list">
+          <li class="nm-item nm-i-it">
+            <a class="nm-name" href="how_support_works.html">IT Support</a>
+            <div class="nm-scene" id="nm-s-it"><div class="nm-copy">
+              <p class="nm-say">Monitoring, updates, tested backups, on&#8209;site visits and help when something breaks.</p>
+              <ul class="nm-kids"><li><a href="service-areas.html">Service Areas</a></li><li><a href="data_destruction.html">Data Destruction</a></li><li><a href="assessment.html">Free IT Assessment</a></li></ul>
+              <a class="nm-all" href="how_support_works.html">How support works</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-sw">
+            <a class="nm-name" href="software.html">Software</a>
+            <div class="nm-scene" id="nm-s-sw"><div class="nm-copy">
+              <div class="nm-flag"><a href="ai-receptionist.html">AI Receptionist</a><p class="nm-say">Answers calls and books appointments.</p></div>
+              <ul class="nm-kids"><li><a href="ohio-crash-report-analysis-tool.html">Ohio Crash Reports</a></li><li><a href="shingleai-roof-estimate-tool.html">ShingleAI Roof Estimates</a></li><li><a href="3d-shed-builder-tool.html">3D Shed Builder</a></li><li><a href="website-watch.html">Website Watch</a></li></ul>
+              <a class="nm-all" href="software.html">All TES software</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-ai">
+            <a class="nm-name" href="ai-integration.html">AI Integration</a>
+            <div class="nm-scene" id="nm-s-ai"><div class="nm-copy">
+              <p class="nm-say">AI tools that take the busywork off your plate.</p>
+              <a class="nm-all" href="ai-integration.html">See what AI can take over</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-web">
+            <a class="nm-name" href="web-design-cleveland.html">Websites</a>
+            <div class="nm-scene" id="nm-s-web"><div class="nm-copy">
+              <p class="nm-say">A fast site that brings in work, with the logins, payments and support tickets working behind it.</p>
+              <ul class="nm-kids"><li><a href="free-website-analysis.html">Free Website Check</a></li></ul>
+              <a class="nm-all" href="web-design-cleveland.html">Web and app design</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-eng">
+            <a class="nm-name" href="engineering-services-cleveland.html">Engineering</a>
+            <div class="nm-scene" id="nm-s-eng"><div class="nm-copy">
+              <p class="nm-say">Circuit boards, 3D printing, software and mechanical design.</p>
+              <ul class="nm-kids"><li><a href="pcb-design-cleveland.html">PCB Design</a></li><li><a href="3d-printing-cleveland.html">3D Printing</a></li><li><a href="replacement-parts-cleveland.html">Replacement Parts</a></li></ul>
+              <a class="nm-all" href="engineering-services-cleveland.html">Engineering services</a>
+            </div></div>
+          </li>
+        </ul>
+        <div class="nm-quiet"><a href="pricing_sheet.html">Pricing</a><a href="service_catalog.html">Services Catalog</a><a href="blog/index.html">Blog</a><a href="contact.html">Contact</a><a href="privacy_policy.html">Privacy &amp; Terms</a></div>
+      </div>
+      <div class="nm-help"><p><b>Need help now?</b>Talk straight to the engineer. <span>One-business-day reply.</span></p><a class="nm-tel" href="tel:+12163028486">(216) 302-8486</a><a class="nm-book" href="book.html">Book a free call</a><a class="nm-go" href="make_ticket.html">Get Support Now</a></div>
+    </nav>
+    <a class="nm-login" href="login.html">Login</a>
+  </div>
+</div>
+<script src="assets/js/menu.js?v=1" defer></script>
+<!-- MENU END -->
+
+  <main>
+  <section class="hero" aria-labelledby="h1"><div class="in">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> &rsaquo; <a href="software.html">TES Software</a> &rsaquo; <span aria-current="page">Quote Calculators</span></nav>
+    <div class="hero-t">
+      <div><h1 id="h1">Quote calculators for contractor websites</h1>
+      <p class="say">&ldquo;What would that run me?&rdquo; People ask it at ten at night, when nobody is around to answer. A quote calculator on your site gives them a price from your own numbers and sends you their name, their phone number and the job.</p>
+      <div class="act"><a class="btn" href="contact.html" data-track="cta_click" data-track-label="ask_for_a_quote" data-track-loc="hero">Ask for a quote</a><a class="more-link" href="#yours" data-track="cta_click" data-track-label="try_your_prices" data-track-loc="hero">Try it with your prices</a></div></div>
+      <div class="pic"><img class="a" src="assets/shed/configurator-v2.webp" width="1400" height="875" fetchpriority="high" alt="The 3D Shed Builder on a dealer's website, with a building drawn in 3D and its price beside it"><img class="b" src="assets/shingleai/estimate-and-lead.webp" width="1200" height="2186" alt="The ShingleAI roof estimator showing an estimated range of $9,000 to $12,500"></div>
+    </div>
+  </div></section>
+
+  <section class="cream sect" id="examples" aria-labelledby="exH"><div class="in">
+    <h2 class="big-h" id="exH">Two that already work</h2>
+    <p class="say">We built both of these, and both run live on this site. Use them the way your customer would, then picture your own prices inside.</p>
+    <div class="job">
+      <div><h3>ShingleAI, for roofers</h3>
+        <p>A homeowner types an address. The roof is measured from aerial survey data: its area, its pitch and how many planes it has. They answer three questions about material, stories and old layers, and see a price range worked out from the roofer&rsquo;s own rate card.</p>
+        <p>Your rates never reach the visitor&rsquo;s browser, so a competitor can&rsquo;t read them off the page.</p>
+        <p class="q">Quoted per contractor</p>
+        <a class="more-link" href="shingleai-roof-estimate-tool.html#try" data-track="cta_click" data-track-label="try_shingleai" data-track-loc="body">Measure a roof</a></div>
+      <div class="shots sg"><img src="assets/shingleai/measured-roof.webp" width="1200" height="1842" loading="lazy" alt="ShingleAI after measuring a house: 1,250 square feet, steep pitch, 4 roof planes, with the roof outlined on an aerial photo"><img src="assets/shingleai/details-step.webp" width="1200" height="1560" loading="lazy" alt="ShingleAI asking for the roofing material, the number of stories and the layers to tear off"></div>
+    </div>
+    <div class="job">
+      <div><h3>3D Shed Builder, for building dealers</h3>
+        <p>A buyer picks a style and a size, chooses siding and roof colors, and places the doors and windows. The building is drawn in 3D as they go, and every line of the price is there to read, as cash, as a monthly payment or both.</p>
+        <p>It only offers what the dealer sells. The dealer can change prices, sizes and colors later without calling us.</p>
+        <p class="q">Quoted per dealer</p>
+        <a class="more-link" href="3d-shed-builder-tool.html#try" data-track="cta_click" data-track-label="try_shed_builder" data-track-loc="body">Build a shed</a></div>
+      <div class="shots sh"><img src="assets/shed/price-breakdown-v2.webp" width="686" height="1192" loading="lazy" alt="Shed Builder price panel for a 12 by 20 lofted barn, with eight priced lines and a total of $9,524.10"><div class="dr"><img src="assets/shed/style-barn-v2.webp" width="760" height="475" loading="lazy" alt="A red lofted barn drawn in 3D"><img src="assets/shed/style-garage.webp" width="760" height="475" loading="lazy" alt="A white two-car garage drawn in 3D"><img src="assets/shed/style-utility-v2.webp" width="760" height="475" loading="lazy" alt="A green utility shed drawn in 3D"></div></div>
+    </div>
+  </div></section>
+
+  <section class="goldb sect" id="yours" aria-labelledby="yH"><div class="in">
+    <h2 class="big-h" id="yH">Try it with your prices</h2>
+    <p class="say">A small version you can set up in a minute. The starting numbers are made up, so type over them. Nothing you enter leaves this page.</p>
+    <div class="mk f" id="mk">
+      <div><h3>What you set</h3>
+        <div class="mk-g">
+          <div class="w"><label for="qJob">The job</label><input id="qJob" type="text" maxlength="40" autocomplete="off" value="Paver patio"></div>
+          <div><label for="qUnit">You price it by the</label><select id="qUnit"><option value="square feet">square foot</option><option value="linear feet">linear foot</option><option value="hours">hour</option><option value="items">item</option></select></div>
+          <div><label for="qRate">Your price for each, $</label><input id="qRate" type="number" min="0" max="100000" step="any" inputmode="decimal" value="18"></div>
+          <div><label for="qExtra">An extra some jobs need</label><input id="qExtra" type="text" maxlength="40" autocomplete="off" value="Remove old concrete"></div>
+          <div><label for="qAdd">Added to each, $</label><input id="qAdd" type="number" min="0" max="100000" step="any" inputmode="decimal" value="4"></div>
+          <div><label for="qMin">Smallest job you take, $</label><input id="qMin" type="number" min="0" max="1000000" step="any" inputmode="decimal" value="1500"></div>
+          <div><label for="qPct">How wide a range to show</label><select id="qPct"><option value="0">One price</option><option value="5">5% either way</option><option value="10" selected>10% either way</option><option value="20">20% either way</option></select></div>
+        </div>
+      </div>
+      <div class="cust"><h3 id="cJob">Paver patio</h3><p class="sm">What your customer sees</p>
+        <label for="cSize">How many <span id="cUnit">square feet</span>?</label><input id="cSize" type="number" min="0" max="1000000" step="any" inputmode="decimal" value="240">
+        <label class="chk"><input id="cX" type="checkbox"><span id="cExtra">Remove old concrete</span></label>
+        <div class="band" aria-live="polite"><b id="cOut">$3,890 to $4,750</b><span id="cNote">An estimate from what you entered. We confirm the price after a look at the job.</span></div>
+      </div>
+    </div>
+  </div></section>
+
+  <section class="sect" id="need" aria-labelledby="nH"><div class="in">
+    <h2 class="big-h" id="nH">What we need from you</h2>
+    <p class="say">Rough is fine for the first call. A photo of the price sheet on your clipboard will do.</p>
+    <ul class="need">
+      <li><b>The prices you quote from now</b>Per square foot, per foot, per hour, per item. If they live in your head, we write them down together.</li>
+      <li><b>What makes a job cost more</b>Steep, tall, far away, hard to reach, something old to haul off first. Each one becomes a question or a line in the price.</li>
+      <li><b>The smallest job you&rsquo;ll drive to</b>The calculator can say so kindly, before either of you spends time on it.</li>
+      <li><b>What you won&rsquo;t sell</b>Sizes you don&rsquo;t build, colors that don&rsquo;t come in that material, a door that won&rsquo;t fit under that roof.</li>
+      <li><b>How exact you want to be</b>One price, a range, or a range with a visit to confirm. ShingleAI always shows a range, because a photo from above can&rsquo;t see rotten decking.</li>
+      <li><b>Where a lead should go</b>An inbox is the simplest. It can also land in a spreadsheet or your CRM.</li>
+      <li><b>Your website address</b>Who hosts it decides how long the install takes. No site yet? We <a href="web-design-cleveland.html" style="color:var(--gold3)">build those too</a>.</li>
+      <li><b>Your logo, colors and phone number</b>Customers should see your name on it, start to finish.</li>
+    </ul>
+  </div></section>
+
+  <section class="green sect" id="leads" aria-labelledby="lH"><div class="in">
+    <div class="inb">
+      <div><h2 class="big-h" id="lH">How the lead reaches you</h2>
+        <p class="say">The customer gets a price, then a short form. When they send it, you get the job along with the name, so the first call starts with details.</p>
+        <p class="say" style="margin-top:1rem">The leads are yours. They come from your own website, and they aren&rsquo;t sold, shared or resold to anybody.</p></div>
+      <figure><img src="assets/shed/quote-form-v2.webp" width="1400" height="1133" loading="lazy" alt="The Shed Builder's quote form: the finished barn and its itemized price on the left, a short form with name, email, phone and delivery ZIP on the right"><figcaption>The form from our Shed Builder demo. The customer is fictional.</figcaption></figure>
+    </div>
+    <table class="cmp"><thead><tr><th scope="col"><span class="sr-only">Detail</span></th><th scope="col">ShingleAI</th><th scope="col">3D Shed Builder</th></tr></thead><tbody>
+      <tr><th scope="row">Who they are</th><td data-h="ShingleAI">Name, phone, email and a good time to visit</td><td data-h="Shed Builder">Name, email, phone, delivery ZIP and notes</td></tr>
+      <tr><th scope="row">What they want</th><td data-h="ShingleAI">The roof&rsquo;s measurements, the aerial photo and their answers</td><td data-h="Shed Builder">Style, size, colors, every door, window and add-on</td></tr>
+      <tr><th scope="row">The price</th><td data-h="ShingleAI">The range they saw, plus your own cost breakdown on that roof</td><td data-h="Shed Builder">The itemized price and monthly payment they were shown</td></tr>
+      <tr><th scope="row">To help you reply</th><td data-h="ShingleAI">A suggested answer you can send from the truck</td><td data-h="Shed Builder">A link that reopens their exact building</td></tr>
+      <tr><th scope="row">Where it arrives</th><td data-h="ShingleAI">Your email</td><td data-h="Shed Builder">Your email, a CRM or a spreadsheet</td></tr>
+    </tbody></table>
+  </div></section>
+
+  <section class="go sect" id="faq" aria-labelledby="faqH"><div class="in faq-g">
+    <div>
+      <h2 class="big-h" id="faqH">What do you quote all day?</h2>
+      <p class="say">Tell us the trade and how you price it. The engineer who would build your calculator answers within one business day.</p>
+      <div class="act"><a class="btn" href="contact.html" data-track="cta_click" data-track-label="ask_for_a_quote" data-track-loc="footer">Ask for a quote</a><a class="more-link" href="book.html" data-track="cta_click" data-track-label="book_free_call" data-track-loc="footer">Book a free call</a></div>
+      <div class="guides"><a href="blog/what-custom-software-costs-a-small-business.html">What custom software costs a small business</a><a href="workflow-automation-cleveland.html">Send new leads into the programs you already use</a><a href="ai-receptionist-hvac.html">Answer the calls you miss on the job</a></div>
+    </div>
+    <div class="faq">
+        <details open>
+          <summary>How much does a quote calculator cost?</summary>
+          <div class="faq-a">Each one is quoted for your business, and you see a fixed number before work starts. Two things move it most: how many rules your pricing has, and where your website is hosted. The first call is free.</div>
+        </details>
+        <details>
+          <summary>Will it work on the website I already have?</summary>
+          <div class="faq-a">In most cases, yes. ShingleAI and the Shed Builder both run on WordPress, Squarespace, Wix and custom sites. We do the install.</div>
+        </details>
+        <details>
+          <summary>Will my competitors see my prices?</summary>
+          <div class="faq-a">They can see what any customer sees, which is the price for the job they typed in. Your rate card can stay on the server, the way it does in ShingleAI, so nobody can read it from the page.</div>
+        </details>
+        <details>
+          <summary>Is the price a binding quote?</summary>
+          <div class="faq-a">No. It is an estimate, and the calculator says so on screen. You confirm the price after you have seen the job.</div>
+        </details>
+        <details>
+          <summary>Can you build one for my trade?</summary>
+          <div class="faq-a">Yes, if the price follows rules you can explain. Fences, decks, concrete, painting, flooring and cleaning are usually priced by a size and a few extras. If every job is a one-off, a good request form will serve you better, and we will tell you that.</div>
+        </details>
+        <details>
+          <summary>Can I change the prices myself?</summary>
+          <div class="faq-a">Yes, if we build it that way. The Shed Builder works that way: the dealer edits a price, saves it, and the next customer sees the new number.</div>
+        </details>
+    </div>
+  </div></section>
+  </main>
+
+  <script>
+    (function () {
+      // The page adds up what is typed here and shows it. Only the fact that it was used is counted.
+      var $ = function (id) { return document.getElementById(id); }, mk = $('mk'), used = {}, wait;
+      function hit(action) { if (used[action]) return; used[action] = 1; if (window.tesTrack) window.tesTrack('tool_use', { tool: 'quote_calculator_demo', action: action }); }
+      function num(id) { var v = parseFloat($(id).value); return isFinite(v) && v > 0 ? v : 0; }
+      function usd(v) { var step = v >= 1000 ? 10 : v >= 100 ? 5 : 1; return '$' + (Math.round(v / step) * step).toLocaleString('en-US'); }
+      function run() {
+        var extra = $('qExtra').value.trim(), size = num('cSize'), rate = num('qRate'), min = num('qMin'), pct = +$('qPct').value / 100;
+        $('cJob').textContent = $('qJob').value.trim() || 'Your job'; $('cUnit').textContent = $('qUnit').value; $('cExtra').textContent = extra;
+        $('cX').parentNode.hidden = !extra;
+        var big = ['qRate', 'cSize', 'qMin'].concat(extra && $('cX').checked ? 'qAdd' : []).filter(function (id) { return num(id) > +$(id).max; })[0];
+        if (big) { $('cOut').textContent = 'Try a smaller number'; $('cNote').textContent = { qRate: 'Your price for each', cSize: 'The size', qMin: 'Your smallest job', qAdd: 'The extra' }[big] + ' can go up to ' + (+$(big).max).toLocaleString('en-US') + ' here.'; return false; }
+        if (!rate) { $('cOut').textContent = 'Set your price'; $('cNote').textContent = 'Fill in your price for each, and the total shows up here.'; return false; }
+        if (!size) { $('cOut').textContent = 'Enter a size'; $('cNote').textContent = 'The price shows up here.'; return false; }
+        var total = size * (rate + (extra && $('cX').checked ? num('qAdd') : 0));
+        if (total < min) { $('cOut').textContent = 'From ' + usd(min); $('cNote').textContent = 'That is our smallest job. Call us and we will see what else we can do while we are there.'; return true; }
+        $('cOut').textContent = pct ? usd(Math.max(min, total * (1 - pct))) + ' to ' + usd(total * (1 + pct)) : usd(total);
+        $('cNote').textContent = 'An estimate from what you entered. We confirm the price after a look at the job.';
+        return true;
+      }
+      mk.addEventListener('input', function () { hit('start'); var ok = run(); clearTimeout(wait); if (ok) wait = setTimeout(function () { hit('result'); }, 600); });
+      run();
+    })();
+  </script>
+
+  <!-- NEWSLETTER SIGNUP -->
+  <section class="newsletter-section" aria-label="Email newsletter signup">
+    <div class="newsletter-inner">
+      <div class="newsletter-text">
+        <h2 class="newsletter-heading">Tools &amp; Tips from TES</h2>
+        <p class="newsletter-sub">Occasional updates on new software, features, and practical business technology. No spam. Unsubscribe anytime.</p>
+      </div>
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/tevisengineering"
+        method="post"
+        target="popupwindow"
+        class="newsletter-form"
+        id="newsletterForm"
+      >
+        <input type="hidden" value="1" name="embed">
+        <label for="newsletterEmail" class="sr-only">Email address</label>
+        <input type="email" id="newsletterEmail" name="email" placeholder="your@email.com" required autocomplete="email" class="newsletter-input">
+        <button type="submit" class="newsletter-btn">Subscribe</button>
+        <noscript><p style="margin-top:0.75rem;font-size:0.85rem;">To subscribe, visit <a href="https://buttondown.com/tevisengineering" target="_blank" rel="noopener noreferrer">buttondown.email</a> directly.</p></noscript>
+      </form>
+      <p class="newsletter-fine">
+        Powered by <a href="https://buttondown.com/refer/tevisengineering" target="_blank" rel="noopener noreferrer">Buttondown</a>.
+        Read our <a href="privacy_policy.html" rel="noopener">privacy policy</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="tfoot">
+    <div class="tfoot-grid">
+      <div>
+        <a class="tfoot-brand" href="index.html"><img width="44" height="44" src="assets/logo-mark-88.webp" alt=""><b>Tevis Engineering</b></a>
+        <p class="tfoot-blurb">IT Support, Engineering, 3D Design/Printing and tangential services for small businesses and individuals in the Cleveland, Ohio area and beyond.</p>
+        <p class="tfoot-nap"><a href="tel:+12163028486">(216)&nbsp;302&#8209;8486</a> &middot; Cleveland,&nbsp;OH</p>
+      </div>
+      <div class="tfoot-col">
+        <p class="tfoot-h">Services</p>
+        <a href="service_catalog.html">Services Catalog</a>
+        <a href="ai-integration.html">AI Integration</a>
+        <a href="pricing_sheet.html">Managed IT Support</a>
+        <a href="web-design-cleveland.html">Web &amp; App Design</a>
+        <a href="software.html">Custom Software</a>
+        <a href="engineering-services-cleveland.html">Engineering Services</a>
+        <a href="pcb-design-cleveland.html">PCB Design</a>
+        <a href="3d-printing-cleveland.html">3D Printing</a>
+        <a href="data_destruction.html">Data Destruction</a>
+      </div>
+      <div class="tfoot-col">
+        <p class="tfoot-h">Company</p>
+        <a href="about.html">About</a>
+        <a href="service-areas.html">Service Areas</a>
+        <a href="how_support_works.html">How Support Works</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="blog/index.html">Blog</a>
+        <a href="pricing_sheet.html">Pricing</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="tfoot-col">
+        <p class="tfoot-h">Get Started</p>
+        <a href="make_ticket.html">Make a Ticket</a>
+        <a href="pay_invoice.html">Pay Invoice</a>
+        <a href="assessment.html">IT Assessment</a>
+        <a href="office-setup.html">Plan an Office Setup</a>
+        <a href="how_support_works.html">How Support Works</a>
+      </div>
+    </div>
+    <div class="tfoot-bar">
+      <span>&copy; 2026 Tevis Engineering Solutions, LLC &middot; Cleveland, OH 44121</span>
+      <div class="tfoot-social">
+        <a href="https://share.google/O4oor3ja1I48TL3LP" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Google"><i class="fa-brands fa-google"></i></a>
+        <a href="https://www.facebook.com/61595641256252/" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://www.instagram.com/tevis.engineering.solutions/" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.threads.com/@tevis.engineering.solutions" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Threads"><i class="fa-brands fa-threads"></i></a>
+        <a href="https://linkedin.com/in/tylertevis/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/tevis-engineering-solutions" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="contact.html" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    var form = document.getElementById('newsletterForm');
+    if (form) {
+      form.addEventListener('submit', function() {
+        window.open('https://buttondown.com/tevisengineering', 'popupwindow', 'scrollbars=yes,width=800,height=600');
+      });
+    }
+  </script>
+
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+function tesLoadChat(){ if (tesLoadChat.done) return; tesLoadChat.done = true;
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6a2d769e0f46281c35cc68ee/1jr0pemhe';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+}
+['scroll','pointerdown','keydown','touchstart'].forEach(function(e){ window.addEventListener(e, tesLoadChat, { once: true, passive: true }); });
+window.addEventListener('load', function(){ setTimeout(tesLoadChat, 4000); });
+})();
+</script>
+<script src="assets/js/tes-analytics.js" defer></script>
+</body>
+</html>

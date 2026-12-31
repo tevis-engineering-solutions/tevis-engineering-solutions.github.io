@@ -18,7 +18,10 @@
   var busy = false, started = false, LABEL = send.textContent;
   var ELSE = ' You can also email your file to <a href="mailto:sales@tevisengineering.com">sales@tevisengineering.com</a> or call <a href="tel:+12163028486">(216)&nbsp;302&#8209;8486</a>.';
 
-  function track(name) { if (typeof window.tesTrack === 'function') window.tesTrack(name, { form_name: '3d_print' }); }
+  // Which step, how many files and what kind of problem. Never a file's name or anything typed.
+  function track(name, more) { if (typeof window.tesTrack === 'function') window.tesTrack(name, Object.assign({ form_name: '3d_print', service: '3d_printing' }, more)); }
+  var stepped = {};
+  function step(name, more) { var k = name + (more && more.error_type || ''); if (stepped[k]) return; stepped[k] = true; track('form_step', Object.assign({ step: name }, more)); }
   function size(n) { return n >= MB ? (n / MB).toFixed(1) + ' MB' : Math.max(1, Math.round(n / 1024)) + ' KB'; }
 
   // Phones that do not know these file types gray them out when "accept" is set.
@@ -79,19 +82,21 @@
   function count() { return items.length + (items.length === 1 ? ' file' : ' files') + ' to send.'; }
   function add(files) {
     if (busy || !files.length) return;
-    var why = '', was = items.length;
+    var why = '', kind = '', was = items.length;
     Array.prototype.forEach.call(files, function (f) {
       var total = items.reduce(function (a, it) { return a + it.file.size; }, 0);
       if (items.some(function (it) { return it.file.name === f.name && it.file.size === f.size && it.file.lastModified === f.lastModified; })) return;
-      if (!EXT.test(f.name)) why = f.name + ' is not a file we can take. Send an STL, 3MF, STEP or STP file.';
-      else if (!f.size) why = f.name + ' is empty.';
-      else if (f.size > MAX_FILE) why = f.name + ' is ' + size(f.size) + '. Each file can be up to 50 MB.';
-      else if (items.length >= MAX_N) why = 'You can send up to 5 files at a time.';
-      else if (total + f.size > MAX_ALL) why = 'Together the files can be up to 100 MB.';
+      if (!EXT.test(f.name)) why = f.name + ' is not a file we can take. Send an STL, 3MF, STEP or STP file.', kind = 'file_type';
+      else if (!f.size) why = f.name + ' is empty.', kind = 'file_empty';
+      else if (f.size > MAX_FILE) why = f.name + ' is ' + size(f.size) + '. Each file can be up to 50 MB.', kind = 'file_too_big';
+      else if (items.length >= MAX_N) why = 'You can send up to 5 files at a time.', kind = 'too_many_files';
+      else if (total + f.size > MAX_ALL) why = 'Together the files can be up to 100 MB.', kind = 'files_too_big';
       else { items.push({ file: f }); changed(); }
     });
     fieldError('files', why);
     draw(); start();
+    if (items.length > was) step('file_added', { file_count: items.length });
+    if (kind) step('file_refused', { error_type: kind });
     tell((items.length > was ? 'Added. ' : '') + (why ? why + ' ' : '') + count());
   }
   input.addEventListener('change', function () { add(input.files); input.value = ''; });
@@ -195,6 +200,7 @@
       resetCheck();                                   // each answer is good for one try
       if (!s.ok) return s;
       draft = { id: s.id, token: s.token, uploads: s.uploads };
+      step('upload_started', { file_count: items.length });
     }
     for (var i = 0; i < items.length; i++) {
       if (items[i].up) continue;
@@ -214,6 +220,7 @@
       items[i].up = true; items[i].state.textContent = 'Uploaded';
     }
     status.textContent = 'Sending your request\u2026';
+    step('upload_finished', { file_count: items.length });
     var body = Object.assign({}, v, { id: draft.id, token: draft.token });
     var r = await post('submit', body);
     if (r.error === 'network') { await wait(2000); r = await post('submit', body); }
@@ -234,13 +241,15 @@
     busy = false; lock(false); send.disabled = false; send.textContent = LABEL; status.textContent = '';
     form.removeAttribute('aria-busy');
     if (r.ok) {
-      track('generate_lead');
+      track('generate_lead', { form_id: form.id });
+      if (window.tesFormSent) window.tesFormSent(form);   // so leaving now is not counted as giving up
       form.reset(); items = []; draft = null; draw();
       form.hidden = true; $('pqIntro').hidden = true; $('pqOld').hidden = !r.changed;   // an earlier version is what arrived
       $('pqDone').hidden = false; $('pqDone').focus();
       return;
     }
     if (r.error === 'expired' || r.error === 'files_missing' || r.error === 'already_sent' || r.error === 'too_many_tries') { changed(); r.error = 'expired'; }
+    step('send_failed', { error_type: /^[a-z_]{1,40}$/.test(r.error || '') ? r.error : r.field ? 'field_' + r.field : 'unknown' });
     var c = serverSaid(r);
     draw();
     if (c) c.focus();

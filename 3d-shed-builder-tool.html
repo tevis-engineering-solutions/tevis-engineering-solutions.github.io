@@ -3,22 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>3D Shed Builder for Shed Dealers | Tevis Engineering</title>
-  <meta name="description" content="A 3D building configurator for your dealer website: sheds, garages, gazebos and more, tailored to your line. Customers design, see the price and send you the quote.">
+  <title>Shed Dealer Software and 3D Configurator | Tevis Engineering</title>
+  <meta name="description" content="Shed dealer software for your website: customers design a shed or garage in 3D, see your prices, and send you the quote. Built from your own price sheet.">
   <meta name="author" content="Tyler Tevis, Tevis Engineering Solutions">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Tevis Engineering Solutions">
   <meta property="og:locale" content="en_US">
   <meta property="og:url" content="https://tevisengineering.com/3d-shed-builder-tool.html">
-  <meta property="og:title" content="3D Shed Builder for Shed Dealers | Tevis Engineering">
-  <meta property="og:description" content="Try the builder free on the page, then get a quote for your own version &mdash; sheds, garages, gazebos or whatever you sell, with your materials, your prices, your leads. Buy it once and own it, instead of renting a configurator by the month.">
+  <meta property="og:title" content="Shed Dealer Software and 3D Configurator | Tevis Engineering">
+  <meta property="og:description" content="A 3D shed configurator for your dealer website. Customers design a building, see your prices and send you the quote request. Try the working builder on the page.">
   <meta property="og:image" content="https://tevisengineering.com/assets/shed/shed-builder-film-og.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="3D Shed Builder from Tevis Engineering: a barn-red lofted barn rendered in 3D beside the product name.">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="3D Shed Builder for Shed Dealers | Tevis Engineering">
-  <meta name="twitter:description" content="Try the builder free on the page, then get a quote for your own version &mdash; sheds, garages, gazebos or whatever you sell, with your materials, your prices, your leads. Buy it once and own it, instead of renting a configurator by the month.">
+  <meta name="twitter:title" content="Shed Dealer Software and 3D Configurator | Tevis Engineering">
+  <meta name="twitter:description" content="A 3D shed configurator for your dealer website. Customers design a building, see your prices and send you the quote request. Try the working builder on the page.">
   <meta name="twitter:image" content="https://tevisengineering.com/assets/shed/shed-builder-film-og.jpg">
   <link rel="canonical" href="https://tevisengineering.com/3d-shed-builder-tool.html">
   <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png?v=2">
@@ -149,6 +149,23 @@
     @media (max-width:860px) { .shots-3 { grid-template-columns:1fr 1fr; } }
     @media (max-width:760px) { .shots-2.even { grid-template-columns:1fr; } }
     @media (max-width:560px) { .shots-3 { grid-template-columns:1fr; } }
+
+    /* dealer comparison */
+    .dl-wrap { margin:1rem 0 1.1rem; }
+    .dl-table { width:100%; border-collapse:collapse; text-align:left; }
+    .dl-table th, .dl-table td { padding:0.8rem 1.2rem 0.8rem 0; vertical-align:top; border-bottom:1px solid var(--line); }
+    .dl-table thead th { color:var(--gold); }
+    .dl-table tbody th { width:22%; color:#f1f7f1; }
+    .dl-table td { width:39%; color:#a9bfae; }
+    .dl-table td:last-child { color:#e4ede5; }
+    @media (max-width:640px) {
+      .dl-table, .dl-table tbody, .dl-table tr, .dl-table td, .dl-table tbody th { display:block; width:auto; }
+      .dl-table thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+      .dl-table tr { padding:0.9rem 0; border-bottom:1px solid var(--line); }
+      .dl-table th, .dl-table td { border:0; padding:0.2rem 0; }
+      .dl-table td::before { content:attr(data-h); display:block; font-size:0.85rem; font-weight:700; color:var(--gold); }
+    }
+    h1 .h1-sub { display:block; margin-top:0.7rem; font-size:clamp(1.05rem,2.3vw,1.4rem); line-height:1.3; letter-spacing:0.01em; text-transform:none; color:#e0b840; }
 
     /* ---------- live builder demo ---------- */
     .hero-try { display:flex; gap:0.6rem; align-items:flex-start; margin-top:1rem; max-width:900px; padding:0.8rem 1rem; border:1px solid rgba(200,152,48,0.34); background:rgba(200,152,48,0.09); border-radius:12px; color:#ecd9b3 !important; font-size:0.97rem; }
@@ -375,11 +392,11 @@
             </div></div>
           </li>
           <li class="nm-item nm-i-web">
-            <a class="nm-name" href="website_creation.html">Websites</a>
+            <a class="nm-name" href="web-design-cleveland.html">Websites</a>
             <div class="nm-scene" id="nm-s-web"><div class="nm-copy">
               <p class="nm-say">A fast site that brings in work, with the logins, payments and support tickets working behind it.</p>
               <ul class="nm-kids"><li><a href="free-website-analysis.html">Free Website Check</a></li></ul>
-              <a class="nm-all" href="website_creation.html">Web and app design</a>
+              <a class="nm-all" href="web-design-cleveland.html">Web and app design</a>
             </div></div>
           </li>
           <li class="nm-item nm-i-eng">
@@ -407,19 +424,21 @@
     </nav>
 
     <section class="hero">
-      <span class="eyebrow"><i class="fa-solid fa-cube"></i> TES Software &middot; Now Booking Demos</span>
-      <h1>Let Them Build It <span class="grad">Before They Call You</span></h1>
+      <span class="eyebrow"><i class="fa-solid fa-cube"></i> For shed dealers and builders</span>
+      <h1>Let Them Build It <span class="grad">Before They Call You</span> <span class="h1-sub">Shed configurator and quoting software for dealers and builders</span></h1>
       <p>
-        The demo below runs a sample line of sheds and garages with sample prices. Yours is built around what you
-        sell &mdash; sheds, garages, gazebos and more &mdash; priced your way, shown as a cash price, a monthly payment or both.
+        This is software for people who sell sheds. Your customer designs a building on your website, sees your price for
+        it, and sends you the finished quote. The demo below runs a sample line of sheds and garages with sample prices.
+        Yours is built around what you sell and priced your way, as a cash price, a monthly payment or both.
       </p>
       <p>
-        We put it on your website, or <a href="website_creation.html" class="gold-link">build you a site around it</a>,
-        so every finished design reaches you as a lead.
+        We put it on your website, or <a href="web-design-cleveland.html" class="gold-link">build you a site around it</a>,
+        so every finished design reaches you as a lead. Selling something other than buildings? See our
+        <a href="quote-calculators-for-contractors.html" class="gold-link">quote calculators for contractors</a>.
       </p>
       <div class="cta-row">
-        <a class="btn btn-primary" href="#try">Build a Shed Right Now</a>
-        <a class="btn btn-secondary" href="#get-started">Get a Quote</a>
+        <a class="btn btn-primary" href="#get-started" data-track="cta_click" data-track-label="Shed: get a dealer quote" data-track-loc="hero">Get a Dealer Quote</a>
+        <a class="btn btn-secondary" href="#try" data-track="cta_click" data-track-label="Shed: try the builder" data-track-loc="hero">Try the Builder</a>
       </div>
       <p class="hero-try">
         <i class="fa-solid fa-cube" aria-hidden="true"></i>
@@ -460,6 +479,41 @@
         <a class="sb-open" href="shed-demo/index.html" target="_blank" rel="noopener noreferrer">
           <i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i> Open full screen
         </a>
+      </div>
+    </section>
+
+    <section class="section" id="dealers">
+      <h2>Shed dealer software that <span class="gold">does the quoting with your customer</span></h2>
+      <p class="lead-line">
+        A shed quote by phone takes a price sheet, a color chart and a few calls back. The configurator puts all of
+        that in front of the customer, and you pick up at the point where they know what they want.
+      </p>
+      <div class="dl-wrap">
+        <table class="dl-table">
+          <thead><tr><th scope="col">The job</th><th scope="col">Quoting by phone or on paper</th><th scope="col">With the shed configurator</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Choosing the building</th><td data-h="By phone or on paper">You describe styles, or they drive out to the lot</td><td data-h="With the configurator">They turn it around in 3D, on a phone or a computer</td></tr>
+            <tr><th scope="row">Checking what fits</th><td data-h="By phone or on paper">You catch the 8-foot door on the wall that is too short</td><td data-h="With the configurator">Your rules catch it, and tell the customer why</td></tr>
+            <tr><th scope="row">Adding it up</th><td data-h="By phone or on paper">Base price, wall height, doors, ramp, delivery, by hand</td><td data-h="With the configurator">Itemized from your own price sheet as they click</td></tr>
+            <tr><th scope="row">The monthly payment</th><td data-h="By phone or on paper">A second calculation for each rent-to-own term</td><td data-h="With the configurator">Shown beside the cash price, from the factors you enter</td></tr>
+            <tr><th scope="row">Making changes</th><td data-h="By phone or on paper">Start the quote again</td><td data-h="With the configurator">Open the saved link and change one thing</td></tr>
+            <tr><th scope="row">Handing it to the crew</th><td data-h="By phone or on paper">Notes and a sketch</td><td data-h="With the configurator">Dimensioned drawings of all four sides</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>
+        It runs in a web browser, so a salesperson can use the same page at the counter that a customer uses at home.
+        It covers the design, the price and the lead. If you also want inventory, contracts or delivery scheduling, that is
+        <a href="software.html" class="gold-link">custom software</a>, and we can quote it separately.
+      </p>
+      <p>
+        We quote this per dealer, because a yard with six styles and a yard with forty are different jobs.
+        <a href="#get-started" class="gold-link" data-track="cta_click" data-track-label="Shed: dealer quote" data-track-loc="body">Send us two buildings from your line</a> and
+        we will load them in and show you.
+      </p>
+      <div class="notice">
+        <b>Shopping for a shed of your own?</b> You are welcome to design one in the demo above. TES makes the software and does not sell sheds,
+        so the prices are samples. Copy your design link or print the drawings and take them to a dealer near you.
       </div>
     </section>
 
@@ -702,7 +756,7 @@
         <a href="service_catalog.html">Services Catalog</a>
         <a href="ai-integration.html">AI Integration</a>
         <a href="pricing_sheet.html">Managed IT Support</a>
-        <a href="website_creation.html">Web &amp; App Design</a>
+        <a href="web-design-cleveland.html">Web &amp; App Design</a>
         <a href="software.html">Custom Software</a>
         <a href="engineering-services-cleveland.html">Engineering Services</a>
         <a href="pcb-design-cleveland.html">PCB Design</a>
@@ -711,6 +765,7 @@
       </div>
       <div class="tfoot-col">
         <p class="tfoot-h">Company</p>
+        <a href="about.html">About</a>
         <a href="service-areas.html">Service Areas</a>
         <a href="how_support_works.html">How Support Works</a>
         <a href="portfolio.html">Portfolio</a>

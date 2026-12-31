@@ -1,4 +1,4 @@
-/* website_creation.html: the hero that builds itself, the feature list and the line
+/* web-design-cleveland.html: the hero that builds itself, the feature list and the line
  * down through the ground. The page reads in full without this file. */
 (function () {
   var $ = function (id) { return document.getElementById(id); };

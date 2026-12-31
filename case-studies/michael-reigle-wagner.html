@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artist Website: Michael Reigle Wagner | Tevis Engineering</title>
+  <meta name="description" content="How we built an online gallery for Cleveland-born painter Michael Reigle Wagner: one painting fills the screen, you scroll for the next and tap to step closer.">
+  <meta name="author" content="Tyler Tevis, Tevis Engineering Solutions">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tevis Engineering Solutions">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://tevisengineering.com/case-studies/michael-reigle-wagner.html">
+  <meta property="og:title" content="Artist Website: Michael Reigle Wagner | Tevis Engineering">
+  <meta property="og:description" content="How we built an online gallery for Cleveland-born painter Michael Reigle Wagner: one painting fills the screen, you scroll for the next and tap to step closer.">
+  <meta property="og:image" content="https://tevisengineering.com/case-studies/wagner-share.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The Michael Reigle Wagner website showing one painting, Arabian Knights">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Artist Website: Michael Reigle Wagner | Tevis Engineering">
+  <meta name="twitter:description" content="How we built an online gallery for Cleveland-born painter Michael Reigle Wagner: one painting fills the screen, you scroll for the next and tap to step closer.">
+  <meta name="twitter:image" content="https://tevisengineering.com/case-studies/wagner-share.jpg">
+  <link rel="canonical" href="https://tevisengineering.com/case-studies/michael-reigle-wagner.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0d1710">
+  <!-- S5: partial coverage via <meta> — full headers require Cloudflare/CDN (see /_headers) -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- S3/S4: CDN fonts/icons send visitor IPs to Google/Cloudflare. Self-host long-term. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700;800&display=swap" media="print" data-async-css><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" media="print" data-async-css><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"></noscript>
+  <script>document.querySelectorAll('link[data-async-css]').forEach(function (l) { function on() { l.media = 'all'; } if (l.sheet) on(); else l.addEventListener('load', on); });</script>
+  <style>
+    :root { --bg:#0d1710; --card:#142019; --card-2:#1c2e22; --line:#2c4232; --text:#e4ede5; --muted:#8aa48d; --blue:#4aac65; --green:#4aac65; --gold:#c89830; --accent:#c89830; --gold3:#e0b840; --soft:#b9ccbc; }
+    *, *::before, *::after { box-sizing:border-box; } * { margin:0; padding:0; }
+    html { scroll-behavior:smooth; scroll-padding-top:90px; }
+    body { font-family:"Inter","Segoe UI",system-ui,sans-serif; color:var(--text); background:#0d1710; line-height:1.65; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; } img { display:block; max-width:100%; height:auto; }
+    .in { width:100%; max-width:1280px; margin:0 auto; padding-inline:min(5vw,72px); }
+    .sect { padding-block:clamp(3.6rem,7.5vw,7rem); }
+    .big-h { font-family:"Montserrat",sans-serif; font-weight:800; letter-spacing:-.03em; font-size:clamp(1.9rem,4.2vw,3.3rem); line-height:1.06; color:#fff; text-wrap:balance; }
+    .say { font-size:1.12rem; line-height:1.65; color:#d3e0d5; max-width:60ch; } .say + .say { margin-top:1rem; }
+    .say a, .faq-a a, .note a { color:var(--gold3); text-underline-offset:3px; }
+    .note { font-size:.92rem; color:#a3b8a7; max-width:75ch; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; text-decoration:none; border-radius:999px; padding:.8rem 1.6rem; font:700 .92rem "Montserrat",sans-serif; text-transform:uppercase; letter-spacing:.04em; border:0; color:#0d1710; background:linear-gradient(135deg,#c89830,#e0b840); transition:filter .2s; } .btn:hover { filter:brightness(1.08); }
+    .more-link { display:inline-flex; align-items:center; gap:.6rem; min-height:44px; font:700 1rem "Montserrat",sans-serif; color:var(--gold3); text-decoration:none; }
+    .more-link::after { content:"\2192"; transition:transform .25s; } .more-link:hover { text-decoration:underline; text-underline-offset:5px; } .more-link:hover::after { transform:translateX(5px); }
+    .act { display:flex; flex-wrap:wrap; align-items:center; gap:.7rem 1.6rem; margin-top:1.8rem; }
+    main a:focus-visible, main summary:focus-visible { outline:3px solid var(--gold3); outline-offset:3px; }
+    .breadcrumbs { padding-top:1.25rem; font-size:.8rem; color:#a3b8a7; } .breadcrumbs a { color:inherit; text-decoration:none; } .breadcrumbs a:hover { color:var(--gold3); }
+    h1 { font-family:"Montserrat",sans-serif; font-weight:800; letter-spacing:-.04em; font-size:clamp(2.2rem,5vw,4.1rem); line-height:1.03; color:#fff; text-wrap:balance; }
+    .duo { position:relative; padding-bottom:5%; } .duo .d { width:100%; box-shadow:0 30px 70px rgba(0,0,0,.45); }
+    .duo .m { position:absolute; width:21%; right:-2%; bottom:0; border-radius:clamp(8px,1.5vw,20px); border:clamp(3px,.5vw,6px) solid #0c0c0c; box-shadow:0 20px 44px rgba(0,0,0,.5); }
+    .tbl { overflow-x:auto; } table { width:100%; border-collapse:collapse; font-size:1.05rem; text-align:left; } th, td { padding:1rem 1.2rem 1rem 0; vertical-align:top; border-top:1px solid rgba(143,214,163,.24); }
+    thead th { border-top:0; font:700 1rem "Montserrat",sans-serif; color:#fff; } tbody th { font-weight:600; color:#a3b8a7; } td { color:#e4ede5; }
+    .go { background:#101c14; border-top:1px solid rgba(44,66,50,.6); }
+    main ~ .newsletter-section { margin-top:0; }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } main *, main *::before, main *::after { animation:none !important; transition:none !important; } }
+    .cs-top { padding-block:clamp(2rem,4vw,3.4rem); } .cs-top .say { margin-top:1.2rem; }
+    .shots { padding-bottom:clamp(2.4rem,5vw,4.5rem); } .cs-body { overflow:clip; }
+    .two { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr); gap:1.6rem clamp(2rem,6vw,6rem); align-items:start; }
+    .pts { list-style:none; } .pts li { padding:1.2rem 0; border-top:1px solid var(--hair); color:var(--body); font-size:1.08rem; max-width:64ch; } .pts li:first-child { border-top:0; padding-top:0; } .pts b { display:block; font:700 1.15rem/1.3 "Montserrat",sans-serif; color:var(--strong); margin-bottom:.3rem; }
+    @media (max-width:900px) { .two { grid-template-columns:minmax(0,1fr); } }
+    .cs-body { background:#fff; --hair:#dcdcdc; --body:#444; --strong:#161616; } .cs-body h1, .cs-body .big-h { color:#161616; } .cs-body .say { color:#444; } .cs-body .breadcrumbs { color:#5a5a5a; } .cs-body .breadcrumbs a:hover { color:#1f5a35; } main .cs-body a:focus-visible { outline-color:#1f5a35; }
+    .cs-body .duo .d { box-shadow:0 24px 60px rgba(0,0,0,.22); } .cs-body .duo .m { right:auto; left:-2%; } .rule { border-top:1px solid #dcdcdc; }
+    .newsletter-section { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 3.5rem 5%; margin-top: 4rem; }
+    .newsletter-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+    .newsletter-heading { font-family: "Montserrat", sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--text); margin: 0 0 0.5rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .newsletter-sub { color: var(--muted); font-size: 0.95rem; margin: 0 0 1.75rem; }
+    .newsletter-form { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
+    .newsletter-input { flex: 1 1 220px; max-width: 320px; padding: 0.7rem 1rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font-size: 0.95rem; font-family: "Inter", sans-serif; outline: none; transition: border-color 0.2s; }
+    .newsletter-input:focus { border-color: var(--blue); }
+    .newsletter-btn { padding: 0.7rem 1.5rem; border-radius: 8px; border: none; background: var(--blue); color: #0d1710; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 0.9rem; cursor: pointer; text-transform: uppercase; letter-spacing: 0.05em; transition: opacity 0.2s; }
+    .newsletter-btn:hover { opacity: 0.85; }
+    .newsletter-fine { margin-top: 1rem; font-size: 0.78rem; color: var(--muted); }
+    .newsletter-fine a { color: var(--muted); text-decoration: underline; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+    /* ===== TES FOOTER ===== */
+    .tfoot { background:#050b07; border-top:1px solid #2c4232; padding:3rem 5% 2rem; }
+    .tfoot-grid { max-width:1280px; margin:0 auto; display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:2rem; }
+    .tfoot-brand { display:flex; align-items:center; gap:0.7rem; margin-bottom:1rem; cursor:pointer; text-decoration:none; }
+    .tfoot-brand img { width:40px; height:40px; border-radius:9px; }
+    .tfoot-brand b { font-family:'Montserrat','Segoe UI',system-ui,sans-serif; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#fff; font-size:0.95rem; }
+    .tfoot-blurb { color:#8aa48d; font-size:0.9rem; line-height:1.7; max-width:34ch; margin:0 0 1rem; }
+    .tfoot-nap { color:#8aa48d; font-size:0.85rem; line-height:1.7; margin:0 0 1rem; }
+    .tfoot-nap a { color:#8aa48d; text-decoration:none; }
+    .tfoot-nap a:hover { color:#4aac65; }
+    .tfoot-col .tfoot-h { line-height:inherit; font-family:'Montserrat','Segoe UI',system-ui,sans-serif; font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.1em; color:#c89830; margin-bottom:0.9rem; }
+    .tfoot-col a { display:block; color:#8aa48d; text-decoration:none; font-size:0.88rem; padding:0.3rem 0; transition:color 0.2s,transform 0.2s; }
+    .tfoot-col a:hover { color:#4aac65; transform:translateX(3px); }
+    .tfoot-bar { max-width:1280px; margin:2rem auto 0; padding-top:1.5rem; border-top:1px solid #2c4232; display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; align-items:center; }
+    .tfoot-bar span { color:#8aa48d; font-size:0.82rem; }
+    .tfoot-social { display:flex; gap:1.2rem; }
+    .tfoot-social a { color:#8aa48d; font-size:1.1rem; transition:color 0.2s; }
+    .tfoot-social a:hover { color:#4aac65; }
+    .tfoot-veteran { display:inline-flex; align-items:center; gap:0.45rem; font-family:'Montserrat','Segoe UI',system-ui,sans-serif; font-size:0.78rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; padding:6px 12px; border-radius:999px; line-height:1; background:linear-gradient(135deg,#2d6a3f,#3d8a55); border:1px solid rgba(255,255,255,0.18); color:#fff; }
+    @media (max-width:780px) { .tfoot-grid { grid-template-columns:1fr 1fr; } }
+    @media (max-width:480px) { .tfoot-grid { grid-template-columns:1fr; } }
+    .newsletter-btn[disabled] { opacity:.6; cursor:progress; }
+    .nl-done, .nl-msg { margin:0; color:#eaf3ec; font-size:1rem; } .nl-msg { margin-top:1rem; } .nl-msg button { font:inherit; color:var(--gold3); background:none; border:0; padding:.4rem 0; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+    .newsletter-section :focus-visible { outline:3px solid var(--gold3); outline-offset:3px; }
+  </style>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "Article", "headline": "An artist website that shows one painting at a time", "description": "How we built an online gallery for Cleveland-born painter Michael Reigle Wagner: one painting fills the screen, you scroll for the next and tap to step closer.", "url": "https://tevisengineering.com/case-studies/michael-reigle-wagner.html", "mainEntityOfPage": "https://tevisengineering.com/case-studies/michael-reigle-wagner.html", "image": ["https://tevisengineering.com/case-studies/wagner-share.jpg"], "datePublished": "2026-12-30", "dateModified": "2026-12-30", "inLanguage": "en-US", "author": {"@type": "Person", "@id": "https://tevisengineering.com/about.html#tyler", "name": "Tyler Tevis", "url": "https://tevisengineering.com/about.html"}, "publisher": {"@type": "Organization", "@id": "https://tevisengineering.com/#business", "name": "Tevis Engineering Solutions", "url": "https://tevisengineering.com/"}, "about": {"@type": "Person", "name": "Michael Reigle Wagner", "jobTitle": "Painter"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tevisengineering.com/"}, {"@type": "ListItem", "position": 2, "name": "Case Studies", "item": "https://tevisengineering.com/case-studies/"}, {"@type": "ListItem", "position": 3, "name": "Michael Reigle Wagner", "item": "https://tevisengineering.com/case-studies/michael-reigle-wagner.html"}]}
+  </script>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<!-- MENU STYLES START -->
+<style>
+.nm { --nm-bar:70px; position:sticky; top:0; z-index:50; font-family:Inter,"Segoe UI",sans-serif; color:#e4ede5; line-height:1.5; } .nm *, .nm ::before, .nm ::after { box-sizing:border-box; }
+.nm-bar { position:relative; display:flex; align-items:center; height:var(--nm-bar); padding:0 max(5vw,calc((100vw - 1296px) / 2)); } .nm-bar::before { content:""; position:absolute; inset:0; z-index:-1; background:rgba(9,18,12,.94); border-bottom:1px solid rgba(74,172,101,.24); } .nm.is-open .nm-bar::before { background:#0a130d; }
+.nm .nm-brand { display:flex; align-items:center; gap:.8rem; margin-right:auto; text-decoration:none; } .nm-brand img { display:block; width:44px; height:44px; border-radius:10px; border:1px solid rgba(255,255,255,.15); }
+.nm-brand span { font:800 1rem/1.15 Montserrat,"Segoe UI",sans-serif; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; color:#fff; } .nm-brand small { display:block; font-weight:500; font-size:.7rem; color:#8aa48d; }
+.nm .nm-btn { position:absolute; left:50%; transform:translateX(-50%); display:inline-flex; align-items:center; gap:.55rem; min-height:44px; margin:0; padding:0 1.1rem; border:0; background:none; color:#fff; cursor:pointer; font:700 .95rem/1 Montserrat,"Segoe UI",sans-serif; letter-spacing:.04em; text-transform:uppercase; } .nm .nm-btn:hover, .nm.is-open .nm-btn { color:#e0b840; }
+.nm-btn i { position:relative; width:18px; height:10px; } .nm-btn i::before, .nm-btn i::after { content:""; position:absolute; left:0; top:1px; width:18px; height:2px; background:currentColor; transition:transform .35s; } .nm-btn i::after { top:7px; } .is-open .nm-btn i::before { transform:translateY(3px) rotate(45deg); } .is-open .nm-btn i::after { transform:translateY(-3px) rotate(-45deg); }
+.nm .nm-login { display:inline-flex; align-items:center; min-height:44px; padding:0 1.2rem; border:1.5px solid rgba(255,255,255,.42); border-radius:999px; font:700 .8rem/1 Montserrat,"Segoe UI",sans-serif; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; color:#fff; } .nm .nm-login:hover { border-color:#fff; }
+.nm-panel { visibility:hidden; position:absolute; }
+@media (max-width:999.98px) { .nm { --nm-bar:67px; } .nm-bar { padding:0 4%; } .nm .nm-btn { position:static; transform:none; padding:0 .7rem; } }
+@media (max-width:599.98px) { .nm .nm-brand { gap:.55rem; } .nm-brand span { font-size:.68rem; letter-spacing:.03em; } .nm-brand small { font-size:.58rem; } .nm .nm-btn { font-size:.82rem; } .nm .nm-login { padding:0 .8rem; font-size:.74rem; } }
+@media (max-width:379.98px) { .nm-brand span { display:none; } } @media (max-width:999.98px) and (max-height:500px) { .nm { --nm-bar:56px; } } @media print { .nm { display:none; } }
+</style>
+<noscript><style>.nm-btn, .nm-panel { display:none !important; }</style></noscript>
+<!-- MENU STYLES END -->
+</head>
+<body>
+  <!-- MENU START: generated from _ops/menu/menu.html by _ops/menu/apply.py, do not edit in the page -->
+<div class="nm" id="nm">
+  <div class="nm-dim"></div>
+  <div class="nm-bar">
+    <a class="nm-brand" href="../index.html" aria-label="Tevis Engineering Solutions home"><img src="../assets/logo-mark-88.webp" width="44" height="44" alt=""><span>Tevis Engineering<small>Solutions</small></span></a>
+    <button class="nm-btn" id="nmBtn" type="button" aria-expanded="false" aria-controls="nmPanel"><span>Menu</span><i aria-hidden="true"></i></button>
+    <nav class="nm-panel" id="nmPanel" aria-label="Main menu">
+      <div class="nm-scroll">
+        <ul class="nm-list">
+          <li class="nm-item nm-i-it">
+            <a class="nm-name" href="../how_support_works.html">IT Support</a>
+            <div class="nm-scene" id="nm-s-it"><div class="nm-copy">
+              <p class="nm-say">Monitoring, updates, tested backups, on&#8209;site visits and help when something breaks.</p>
+              <ul class="nm-kids"><li><a href="../service-areas.html">Service Areas</a></li><li><a href="../data_destruction.html">Data Destruction</a></li><li><a href="../assessment.html">Free IT Assessment</a></li></ul>
+              <a class="nm-all" href="../how_support_works.html">How support works</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-sw">
+            <a class="nm-name" href="../software.html">Software</a>
+            <div class="nm-scene" id="nm-s-sw"><div class="nm-copy">
+              <div class="nm-flag"><a href="../ai-receptionist.html">AI Receptionist</a><p class="nm-say">Answers calls and books appointments.</p></div>
+              <ul class="nm-kids"><li><a href="../ohio-crash-report-analysis-tool.html">Ohio Crash Reports</a></li><li><a href="../shingleai-roof-estimate-tool.html">ShingleAI Roof Estimates</a></li><li><a href="../3d-shed-builder-tool.html">3D Shed Builder</a></li><li><a href="../website-watch.html">Website Watch</a></li></ul>
+              <a class="nm-all" href="../software.html">All TES software</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-ai">
+            <a class="nm-name" href="../ai-integration.html">AI Integration</a>
+            <div class="nm-scene" id="nm-s-ai"><div class="nm-copy">
+              <p class="nm-say">AI tools that take the busywork off your plate.</p>
+              <a class="nm-all" href="../ai-integration.html">See what AI can take over</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-web">
+            <a class="nm-name" href="../web-design-cleveland.html">Websites</a>
+            <div class="nm-scene" id="nm-s-web"><div class="nm-copy">
+              <p class="nm-say">A fast site that brings in work, with the logins, payments and support tickets working behind it.</p>
+              <ul class="nm-kids"><li><a href="../free-website-analysis.html">Free Website Check</a></li></ul>
+              <a class="nm-all" href="../web-design-cleveland.html">Web and app design</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-eng">
+            <a class="nm-name" href="../engineering-services-cleveland.html">Engineering</a>
+            <div class="nm-scene" id="nm-s-eng"><div class="nm-copy">
+              <p class="nm-say">Circuit boards, 3D printing, software and mechanical design.</p>
+              <ul class="nm-kids"><li><a href="../pcb-design-cleveland.html">PCB Design</a></li><li><a href="../3d-printing-cleveland.html">3D Printing</a></li><li><a href="../replacement-parts-cleveland.html">Replacement Parts</a></li></ul>
+              <a class="nm-all" href="../engineering-services-cleveland.html">Engineering services</a>
+            </div></div>
+          </li>
+        </ul>
+        <div class="nm-quiet"><a href="../pricing_sheet.html">Pricing</a><a href="../service_catalog.html">Services Catalog</a><a href="../blog/index.html">Blog</a><a href="../contact.html">Contact</a><a href="../privacy_policy.html">Privacy &amp; Terms</a></div>
+      </div>
+      <div class="nm-help"><p><b>Need help now?</b>Talk straight to the engineer. <span>One-business-day reply.</span></p><a class="nm-tel" href="tel:+12163028486">(216) 302-8486</a><a class="nm-book" href="../book.html">Book a free call</a><a class="nm-go" href="../make_ticket.html">Get Support Now</a></div>
+    </nav>
+    <a class="nm-login" href="../login.html">Login</a>
+  </div>
+</div>
+<script src="../assets/js/menu.js?v=1" defer></script>
+<!-- MENU END -->
+
+<main>
+  <div class="cs-body">
+  <section><div class="in">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../index.html">Home</a> &rsaquo; <a href="index.html">Case studies</a> &rsaquo; <span aria-current="page">Michael Reigle Wagner</span></nav>
+    <div class="cs-top"><h1>An artist website that shows one painting at a time</h1>
+    <p class="say">Michael Reigle Wagner is a Cleveland native who paints in vivid, dreamlike oils. His paintings are full of pattern and color, so the site around them has almost none. The pictures here show the site as we built it.</p></div>
+    <div class="shots"><div class="duo"><img class="d" src="../assets/web/work-wagner.webp" width="1440" height="900" fetchpriority="high" alt="Michael Reigle Wagner website on a computer: one painting, Arabian Knights, with its title below it and a 4 of 83 counter"><img class="m" src="../assets/web/work-wagner-phone.webp" width="390" height="844" fetchpriority="high" alt="The same gallery on a phone, showing one painted portrait"></div></div>
+  </div></section>
+
+  <section class="sect rule" aria-labelledby="neH"><div class="in two">
+    <h2 class="big-h" id="neH">Why one painting at a time</h2>
+    <div><p class="say">The usual portfolio page is a grid of small squares. That works against a painter whose detail is the point, because nobody can see brushwork in a thumbnail.</p>
+    <p class="say">So we cleared everything else out of the way and gave each painting a screen of its own.</p></div>
+  </div></section>
+
+  <section class="sect rule" aria-labelledby="buH"><div class="in two">
+    <h2 class="big-h" id="buH">What we built</h2>
+    <ul class="pts">
+      <li><b>Scroll for the next painting</b>There is nothing to learn. You move through the work the way you would walk along a wall.</li>
+      <li><b>Tap to step closer</b>A tap on the painting brings it nearer, so you can study a fold of cloth or an eye.</li>
+      <li><b>Always know where you are</b>Each piece has its title underneath. In the corner, a counter reads 4 / 83, with arrows to move and a button back to the top.</li>
+      <li><b>A room for each kind of work</b>Charcoal and pastel, acrylic and oil, sketches, and graphic design each have their own link in the menu, next to a contact page.</li>
+      <li><b>The same idea on a phone</b>The painting takes the full width of the screen and the links fold into one Menu button.</li>
+    </ul>
+  </div></section>
+  </div>
+
+  <section class="go sect" aria-labelledby="goH"><div class="in">
+    <h2 class="big-h" id="goH">Does your work get lost on your own site?</h2>
+    <p class="say" style="margin-top:1rem">Artists, builders, bakers and photographers have the same problem. Show us the site you have now. We can rebuild it around the work. Read about <a href="../website-redesign-cleveland.html">website redesign in Cleveland</a>, or see <a href="al-koran-korvettes.html">the parade club site</a> for a very different job.</p>
+    <div class="act"><a class="btn" href="../contact.html" data-track="cta_click" data-track-label="Show us your site" data-track-loc="footer">Show us your site</a><a class="more-link" href="../free-website-analysis.html" data-track="cta_click" data-track-label="Free website check" data-track-loc="footer">Check your site free</a></div>
+  </div></section>
+</main>
+
+  <section class="newsletter-section" aria-label="Email newsletter signup">
+    <div class="newsletter-inner">
+      <div class="newsletter-text">
+        <h2 class="newsletter-heading">Tips on AI, Websites, Software &amp; IT</h2>
+        <p class="newsletter-sub">Monthly practical advice. No spam, no upsells. Unsubscribe anytime.</p>
+      </div>
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/tevisengineering"
+        method="post"
+        target="_blank"
+        class="newsletter-form"
+        id="newsletterForm"
+      >
+        <input type="hidden" value="1" name="embed">
+        <label for="newsletterEmail" class="sr-only">Email address</label>
+        <input
+          type="email"
+          id="newsletterEmail"
+          name="email"
+          placeholder="your@email.com"
+          required
+          autocomplete="email"
+          class="newsletter-input"
+        >
+        <button type="submit" class="newsletter-btn">Subscribe</button>
+        <noscript><p style="margin-top:0.75rem;font-size:0.85rem;">To subscribe, visit <a href="https://buttondown.com/tevisengineering" target="_blank" rel="noopener noreferrer">buttondown.email</a> directly.</p></noscript>
+      </form>
+      <p class="nl-done" id="nlDone" role="status" tabindex="-1" hidden>Sent. Open the email from Buttondown and confirm, and you are on the list.</p>
+      <p class="nl-msg" id="nlMsg" role="alert" hidden>We could not finish that here. <button type="button" id="nlOpen">Finish signing up on Buttondown</button> (opens a new tab).</p>
+      <p class="newsletter-fine">
+        Powered by <a href="https://buttondown.com/refer/tevisengineering" target="_blank" rel="noopener noreferrer">Buttondown</a>.
+        Read our <a href="../privacy_policy.html" rel="noopener">privacy policy</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="tfoot">
+    <div class="tfoot-grid">
+      <div>
+        <a class="tfoot-brand" href="../index.html"><img width="44" height="44" src="../assets/logo-mark-88.webp" alt=""><b>Tevis Engineering</b></a>
+        <p class="tfoot-blurb">IT Support, Engineering, 3D Design/Printing and tangential services for small businesses and individuals in the Cleveland, Ohio area and beyond.</p>
+        <p class="tfoot-nap"><a href="tel:+12163028486">(216)&nbsp;302&#8209;8486</a> &middot; Cleveland,&nbsp;OH</p>
+      </div>
+      <div class="tfoot-col">
+        <p class="tfoot-h">Services</p>
+        <a href="../service_catalog.html">Services Catalog</a>
+        <a href="../ai-integration.html">AI Integration</a>
+        <a href="../pricing_sheet.html">Managed IT Support</a>
+        <a href="../web-design-cleveland.html">Web &amp; App Design</a>
+        <a href="../software.html">Custom Software</a>
+        <a href="../engineering-services-cleveland.html">Engineering Services</a>
+        <a href="../pcb-design-cleveland.html">PCB Design</a>
+        <a href="../3d-printing-cleveland.html">3D Printing</a>
+        <a href="../data_destruction.html">Data Destruction</a>
+      </div>
+      <div class="tfoot-col">
+        <p class="tfoot-h">Company</p>
+        <a href="../about.html">About</a>
+        <a href="../service-areas.html">Service Areas</a>
+        <a href="../how_support_works.html">How Support Works</a>
+        <a href="../portfolio.html">Portfolio</a>
+        <a href="../blog/index.html">Blog</a>
+        <a href="../pricing_sheet.html">Pricing</a>
+        <a href="../contact.html">Contact</a>
+      </div>
+      <div class="tfoot-col">
+        <p class="tfoot-h">Get Started</p>
+        <a href="../make_ticket.html">Make a Ticket</a>
+        <a href="../pay_invoice.html">Pay Invoice</a>
+        <a href="../assessment.html">IT Assessment</a>
+        <a href="../how_support_works.html">How Support Works</a>
+      </div>
+    </div>
+    <div class="tfoot-bar">
+      <span>&copy; 2026 Tevis Engineering Solutions, LLC &middot; Cleveland, OH 44121</span>
+      <div class="tfoot-social">
+        <a href="https://share.google/O4oor3ja1I48TL3LP" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Google"><i class="fa-brands fa-google"></i></a>
+        <a href="https://www.facebook.com/61595641256252/" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://www.instagram.com/tevis.engineering.solutions/" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.threads.com/@tevis.engineering.solutions" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Threads"><i class="fa-brands fa-threads"></i></a>
+        <a href="https://linkedin.com/in/tylertevis/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/tevis-engineering-solutions" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="../contact.html" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+<script>
+  (function () {
+    var form = document.getElementById('newsletterForm');
+    if (form && window.fetch && window.URLSearchParams && window.FormData) {
+      var btn = form.querySelector('button[type="submit"]'), done = document.getElementById('nlDone'), msg = document.getElementById('nlMsg');
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (btn.disabled) return;
+        btn.disabled = true; msg.hidden = true;
+        fetch(form.action, { method: 'POST', body: new URLSearchParams(new FormData(form)), credentials: 'omit' }).then(function (r) {
+          if (!r.ok) throw new Error(r.status);
+          return r.text();
+        }).then(function (t) {
+          if (/class="[^"]*(?:cf-turnstile|h-captcha)|"uses_captcha_frame":\s*true/i.test(t)) throw new Error('check needed');
+          form.hidden = true; form.style.display = 'none';
+          done.hidden = false; done.focus();
+        }).catch(function () { btn.disabled = false; msg.hidden = false; });
+      });
+      document.getElementById('nlOpen').addEventListener('click', function () { if (form.reportValidity()) form.submit(); });
+    }
+  })();
+</script>
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+function tesLoadChat(){ if (tesLoadChat.done) return; tesLoadChat.done = true;
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6a2d769e0f46281c35cc68ee/1jr0pemhe';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+}
+['scroll','pointerdown','keydown','touchstart'].forEach(function(e){ window.addEventListener(e, tesLoadChat, { once: true, passive: true }); });
+window.addEventListener('load', function(){ setTimeout(tesLoadChat, 4000); });
+})();
+</script>
+<script src="../assets/js/tes-analytics.js" defer></script>
+</body>
+</html>

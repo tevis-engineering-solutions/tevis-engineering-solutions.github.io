@@ -85,7 +85,7 @@ def new_nav(prefix=""):
           <a class="tnav-link" href="{prefix}pricing_sheet.html"><span class="tnav-ic"><i class="fa-solid fa-tag"></i></span><span><span class="tnav-tt">Pricing</span><span class="tnav-dd">Flat rates, hourly, and retainer plans</span></span></a>
           <a class="tnav-link" href="{prefix}blog/index.html"><span class="tnav-ic"><i class="fa-solid fa-newspaper"></i></span><span><span class="tnav-tt">Blog</span><span class="tnav-dd">Guides on IT, web, and engineering</span></span></a>
           <a class="tnav-link" href="{prefix}assessment.html"><span class="tnav-ic"><i class="fa-solid fa-chart-simple"></i></span><span><span class="tnav-tt">IT Assessment</span><span class="tnav-dd">Free 7-question readiness quiz</span></span></a>
-          <a class="tnav-link" href="{prefix}website_creation.html"><span class="tnav-ic"><i class="fa-solid fa-globe"></i></span><span><span class="tnav-tt">Web &amp; App Design</span><span class="tnav-dd">Sites, tools, and digital presence</span></span></a>
+          <a class="tnav-link" href="{prefix}web-design-cleveland.html"><span class="tnav-ic"><i class="fa-solid fa-globe"></i></span><span><span class="tnav-tt">Web &amp; App Design</span><span class="tnav-dd">Sites, tools, and digital presence</span></span></a>
           <a class="tnav-link" href="{prefix}data_destruction.html"><span class="tnav-ic"><i class="fa-solid fa-shield-halved"></i></span><span><span class="tnav-tt">Data Destruction</span><span class="tnav-dd">NIST-aligned secure media sanitization</span></span></a>
           <a class="tnav-link" href="{prefix}ai-integration.html"><span class="tnav-ic"><i class="fa-solid fa-wand-magic-sparkles"></i></span><span><span class="tnav-tt">AI Integration</span><span class="tnav-dd">Plug-and-play AI for your workflow</span></span></a>
         </div>
@@ -118,30 +118,38 @@ def new_footer(prefix=""):
   <footer class="tfoot">
     <div class="tfoot-grid">
       <div>
-        <a class="tfoot-brand" href="{prefix}index.html"><img src="{prefix}assets/logo-mark.png" alt="TES"><b>Tevis Engineering</b></a>
+        <a class="tfoot-brand" href="{prefix}index.html"><img width="44" height="44" src="{prefix}assets/logo-mark-88.webp" alt=""><b>Tevis Engineering</b></a>
         <p class="tfoot-blurb">IT Support, Engineering, 3D Design/Printing and tangential services for small businesses and individuals in the Cleveland, Ohio area and beyond.</p>
+        <p class="tfoot-nap"><a href="tel:+12163028486">(216)&nbsp;302&#8209;8486</a> &middot; Cleveland,&nbsp;OH</p>
       </div>
       <div class="tfoot-col">
-        <h5>Services</h5>
+        <p class="tfoot-h">Services</p>
+        <a href="{prefix}service_catalog.html">Services Catalog</a>
+        <a href="{prefix}ai-integration.html">AI Integration</a>
         <a href="{prefix}pricing_sheet.html">Managed IT Support</a>
-        <a href="{prefix}website_creation.html">Web &amp; App Design</a>
-        <a href="{prefix}portfolio.html">PCB &amp; CAD Design</a>
-        <a href="{prefix}portfolio.html">3D Printing</a>
+        <a href="{prefix}web-design-cleveland.html">Web &amp; App Design</a>
+        <a href="{prefix}software.html">Custom Software</a>
+        <a href="{prefix}engineering-services-cleveland.html">Engineering Services</a>
+        <a href="{prefix}pcb-design-cleveland.html">PCB Design</a>
+        <a href="{prefix}3d-printing-cleveland.html">3D Printing</a>
         <a href="{prefix}data_destruction.html">Data Destruction</a>
       </div>
       <div class="tfoot-col">
-        <h5>Company</h5>
+        <p class="tfoot-h">Company</p>
+        <a href="{prefix}about.html">About</a>
+        <a href="{prefix}service-areas.html">Service Areas</a>
         <a href="{prefix}how_support_works.html">How Support Works</a>
         <a href="{prefix}portfolio.html">Portfolio</a>
         <a href="{prefix}blog/index.html">Blog</a>
         <a href="{prefix}pricing_sheet.html">Pricing</a>
-        <a href="{prefix}make_ticket.html">Contact</a>
+        <a href="{prefix}contact.html">Contact</a>
       </div>
       <div class="tfoot-col">
-        <h5>Get Started</h5>
+        <p class="tfoot-h">Get Started</p>
         <a href="{prefix}make_ticket.html">Make a Ticket</a>
         <a href="{prefix}pay_invoice.html">Pay Invoice</a>
         <a href="{prefix}assessment.html">IT Assessment</a>
+        <a href="{prefix}office-setup.html">Plan an Office Setup</a>
         <a href="{prefix}how_support_works.html">How Support Works</a>
       </div>
     </div>
@@ -150,9 +158,11 @@ def new_footer(prefix=""):
       <div class="tfoot-social">
         <a href="https://share.google/O4oor3ja1I48TL3LP" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Google"><i class="fa-brands fa-google"></i></a>
         <a href="https://www.facebook.com/61595641256252/" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Facebook"><i class="fa-brands fa-facebook"></i></a>
-        <a href="https://www.linkedin.com/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://www.instagram.com/tevis.engineering.solutions/" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.threads.com/@tevis.engineering.solutions" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Threads"><i class="fa-brands fa-threads"></i></a>
+        <a href="https://linkedin.com/in/tylertevis/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
         <a href="https://github.com/tevis-engineering-solutions" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-        <a href="{prefix}make_ticket.html" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+        <a href="{prefix}contact.html" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
       </div>
     </div>
   </footer>"""
@@ -384,7 +394,7 @@ def process_file(filepath, prefix="", add_fa=True, has_newsletter=False, special
 files_to_process = [
     # (filepath, prefix, add_fa, has_newsletter, special)
     (os.path.join(BASE, "knowledge_transfer.html"), "", True, True, None),
-    (os.path.join(BASE, "website_creation.html"), "", True, True, None),
+    (os.path.join(BASE, "web-design-cleveland.html"), "", True, True, None),
     (os.path.join(BASE, "portfolio.html"), "", False, True, None),
     (os.path.join(BASE, "assessment.html"), "", False, True, None),
     (os.path.join(BASE, "404.html"), "", False, False, "404"),
@@ -397,7 +407,6 @@ files_to_process = [
     (os.path.join(BASE, "blog", "index.html"), "../", True, True, None),
     (os.path.join(BASE, "blog", "small-business-backup-strategy.html"), "../", True, True, None),
     (os.path.join(BASE, "blog", "managed-it-vs-break-fix.html"), "../", True, True, None),
-    (os.path.join(BASE, "blog", "website-for-small-business.html"), "../", True, True, None),
     (os.path.join(BASE, "blog", "pcb-design-for-first-time-hardware-founders.html"), "../", True, True, None),
     (os.path.join(BASE, "blog", "3d-printing-for-prototypes.html"), "../", True, True, None),
     (os.path.join(BASE, "blog", "when-does-your-pc-need-more-ram.html"), "../", True, True, None),

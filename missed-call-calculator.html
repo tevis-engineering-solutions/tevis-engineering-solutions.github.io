@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Missed Call Calculator for Small Businesses | Tevis Engineering</title>
+  <meta name="description" content="A free missed call calculator. Put in your calls, your average job and how many you miss, and see what they may cost you in a year. No sign-up needed.">
+  <meta name="author" content="Tyler Tevis, Tevis Engineering Solutions">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tevis Engineering Solutions">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://tevisengineering.com/missed-call-calculator.html">
+  <meta property="og:title" content="Missed Call Calculator for Small Businesses | Tevis Engineering">
+  <meta property="og:description" content="Six numbers, multiplied. Change any of them and watch the answer move. Nothing you type leaves your browser.">
+  <meta property="og:image" content="https://tevisengineering.com/assets/receptionist/ai-receptionist-film-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The AI Receptionist by Tevis Engineering Solutions: call the live demo at (216) 238-0505">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Missed Call Calculator for Small Businesses | Tevis Engineering">
+  <meta name="twitter:description" content="Six numbers, multiplied. Change any of them and watch the answer move. Nothing you type leaves your browser.">
+  <meta name="twitter:image" content="https://tevisengineering.com/assets/receptionist/ai-receptionist-film-og.jpg">
+  <meta name="twitter:image:alt" content="The AI Receptionist by Tevis Engineering Solutions: call the live demo at (216) 238-0505">
+  <link rel="canonical" href="https://tevisengineering.com/missed-call-calculator.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0d1710">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700;800&display=swap" media="print" data-async-css><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" media="print" data-async-css><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"></noscript>
+  <script>document.querySelectorAll('link[data-async-css]').forEach(function (l) { function on() { l.media = 'all'; } if (l.sheet) on(); else l.addEventListener('load', on); });</script>
+  <style>
+    :root {
+      --bg:#0d1710; --card:#142019; --card-2:#1c2e22; --line:#2c4232; --text:#e4ede5; --muted:#8aa48d;
+      --blue:#4aac65; --green:#4aac65; --gold:#c89830; --accent:#c89830; --gold3:#e0b840; --soft:#b9ccbc; --ink:#122117; --paper:#f4efdf;
+    }
+    /* the system font at Montserrat's width, so nothing re-wraps when the web font arrives */
+    @font-face { font-family:"Mont Arial"; src:local("Arial Bold"),local("Arial-BoldMT"); font-weight:500 800; size-adjust:112%; ascent-override:86.6%; descent-override:22.4%; line-gap-override:0%; }
+    @font-face { font-family:"Mont Roboto"; src:local("Roboto Bold"),local("Roboto-Bold"),local("Roboto"); font-weight:500 800; size-adjust:115%; ascent-override:84.3%; descent-override:21.8%; line-gap-override:0%; }
+    *, *::before, *::after { box-sizing:border-box; } * { margin:0; padding:0; }
+    html { scroll-behavior:smooth; scroll-padding-top:90px; }
+    body { font-family:"Inter","Segoe UI",system-ui,sans-serif; color:var(--text); background:#0d1710; line-height:1.65; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; }
+    [hidden] { display:none !important; }
+    .in { width:100%; max-width:1280px; margin:0 auto; padding-inline:min(5vw,72px); }
+    .big-h { font-family:"Montserrat","Mont Arial","Mont Roboto",sans-serif; font-weight:800; letter-spacing:-.03em; font-size:clamp(1.85rem,3.9vw,3.1rem); line-height:1.06; color:#fff; text-wrap:balance; }
+    .say { font-size:1.12rem; line-height:1.65; color:#d3e0d5; max-width:60ch; margin-top:1rem; }
+    .say a, .an a { color:var(--gold3); text-underline-offset:3px; }
+    .fine { font-size:.95rem; color:#a3b8a7; margin-top:1rem; max-width:62ch; }
+    .sect { padding-block:clamp(3.6rem,7vw,6.2rem); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; text-decoration:none; border-radius:999px; padding:.8rem 1.6rem; font:700 .92rem "Montserrat","Mont Arial","Mont Roboto",sans-serif; text-transform:uppercase; letter-spacing:.04em; border:0; cursor:pointer; color:#0d1710; background:linear-gradient(135deg,#c89830,#e0b840); transition:filter .2s; }
+    .btn:hover { filter:brightness(1.08); }
+    .btn.line { background:none; color:#fff; box-shadow:inset 0 0 0 2px #7b9682; } .btn.line:hover { box-shadow:inset 0 0 0 2px var(--gold3); }
+    .acts { display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1.8rem; }
+    main a:focus-visible, main button:focus-visible, main .pl-box:focus-visible { outline:3px solid var(--gold3); outline-offset:3px; }
+    .breadcrumbs { padding-top:1rem; font-size:.8rem; color:#a3b8a7; } .breadcrumbs a { color:inherit; text-decoration:none; } .breadcrumbs a:hover { color:var(--gold3); }
+    .hero { background:radial-gradient(70% 90% at 80% 20%,#24573a 0%,rgba(18,42,28,.7) 48%,rgba(11,20,14,0) 100%),#0a120c; padding-bottom:clamp(3rem,6vw,5rem); }
+    .hero h1 { font:800 clamp(2.2rem,4.5vw,3.9rem)/1.04 "Montserrat","Mont Arial","Mont Roboto",sans-serif; letter-spacing:-.04em; color:#fff; text-wrap:balance; }
+    .gold { background:var(--gold3); color:var(--ink); } .paper { background:var(--paper); color:var(--ink); } .leaf { background:#154028; } .dark { background:#0b130d; }
+    .gold .big-h, .paper .big-h { color:var(--ink); } .gold .say { color:#2b3312; } .paper .say { color:#33443a; } .paper .fine { color:#4b5c51; } .gold .fine { color:#3b3d12; }
+    .paper .say a, .gold .say a { color:inherit; font-weight:700; }
+    .gold a:focus-visible, .gold button:focus-visible, .paper a:focus-visible, .paper button:focus-visible, .paper input:focus-visible { outline-color:var(--ink) !important; }
+
+    /* ---- plain answers ---- */
+    .an-g { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.2rem clamp(2rem,5vw,5rem); margin-top:clamp(1.8rem,3.5vw,3rem); }
+    .an h3 { font:800 1.2rem/1.25 "Montserrat","Mont Arial","Mont Roboto",sans-serif; letter-spacing:-.02em; color:#f3d679; } .an p { margin-top:.5rem; color:#e3efe6; }
+    .go { text-align:left; } .go .more { margin-top:1.6rem; color:#c4d5c8; max-width:62ch; } .go .more a { color:var(--gold3); text-underline-offset:3px; }
+    .go-num { white-space:nowrap; font-weight:700; }
+    main ~ .newsletter-section { margin-top:0; }
+    @media (max-width:760px) { .an-g { grid-template-columns:minmax(0,1fr); gap:1.7rem; } }
+    @media (max-width:560px) { .acts .btn { width:100%; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } main *, main *::before, main *::after { animation:none !important; transition:none !important; } }
+
+    /* ---- this page ---- */
+    .hero.c { padding-bottom:clamp(1.6rem,3vw,2.4rem); } .hero.c .big { padding-top:clamp(1rem,2.4vw,2rem); max-width:56rem; }
+    .calc { background:var(--paper); color:var(--ink); padding-block:clamp(2rem,4vw,3.4rem) clamp(3rem,6vw,5rem); }
+    .calc a:focus-visible, .calc button:focus-visible, .calc input:focus-visible { outline:3px solid var(--ink) !important; outline-offset:2px; }
+    .cg { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.05fr); gap:2.4rem clamp(2rem,5vw,5rem); align-items:start; }
+    .pre { display:flex; flex-wrap:wrap; gap:.5rem; align-items:center; margin-bottom:1rem; } .pre span { width:100%; font-weight:600; }
+    .pre button, .res button { min-height:44px; padding:.4rem 1.05rem; border:2px solid var(--ink); border-radius:999px; background:none; color:var(--ink); font:700 .92rem "Inter",sans-serif; cursor:pointer; } .pre button:hover, .res button:hover { background:rgba(18,33,23,.1); } .pre button[aria-pressed="true"] { background:var(--ink); color:#f6d873; }
+    .f1 { display:grid; grid-template-columns:minmax(0,1fr) 8.6rem; gap:.1rem 1.2rem; align-items:center; padding:.95rem 0; border-top:1px solid #b9b295; } .f1 label { font-weight:700; line-height:1.35; } .f1 small { grid-column:1; font-size:.92rem; line-height:1.45; color:#46574c; }
+    .f1 .bx { grid-column:2; grid-row:1 / span 2; display:flex; align-items:center; border:2px solid var(--ink); border-radius:8px; background:#fffdf4; overflow:hidden; } .f1 .bx:focus-within { box-shadow:0 0 0 3px #c89830; } .f1 .bx span { padding:0 .6rem; font-weight:700; color:#46574c; } .f1 input { flex:1; min-width:0; width:100%; min-height:46px; padding:.3rem .6rem; border:0; background:none; color:var(--ink); font:700 1.1rem "Inter",sans-serif; font-variant-numeric:tabular-nums; text-align:right; } .calc .f1 input:focus-visible { outline:none !important; }
+    .f1 .bx.bad { border-color:#a02d1a; } .f1 .er { grid-column:1 / -1; color:#8f2413; font-weight:600; font-size:.92rem; }
+    .res { position:sticky; top:90px; background:var(--ink); color:#e4ede5; border-radius:14px; padding:clamp(1.3rem,2.6vw,2.1rem); } .res h2 { font:700 1.05rem/1.4 "Inter",sans-serif; color:#c4d5c8; }
+    .tot { font:800 clamp(2.6rem,5.4vw,4.2rem)/1.05 "Montserrat","Mont Arial","Mont Roboto",sans-serif; letter-spacing:-.04em; color:var(--gold3); font-variant-numeric:tabular-nums; overflow-wrap:anywhere; }
+    .res p { margin-top:.6rem; } .wk { margin-top:1.3rem; padding-top:1.2rem; border-top:1px solid #35503f; } .wk b { color:#fff; }
+    .dots { display:flex; flex-wrap:wrap; gap:5px; margin-top:.9rem; } .dots i { width:17px; height:17px; border-radius:4px; background:#35543f; } .dots .m { background:#a9e3b9; } .dots .n { background:#e0b840; } .dots .l { background:#e8694c; }
+    .key { list-style:none; display:grid; gap:.3rem; margin-top:1rem; } .key li { display:grid; grid-template-columns:17px minmax(0,1fr) auto; gap:.7rem; align-items:center; } .key i { width:17px; height:17px; border-radius:4px; } .key .t { background:#35543f; } .key .m { background:#a9e3b9; } .key .n { background:#e0b840; } .key .l { background:#e8694c; } .key b { font-variant-numeric:tabular-nums; }
+    .res button { border-color:#7b9682; color:#fff; margin-top:1.3rem; } .res button:hover { background:#23392b; }
+    .res .fine { color:#b4c8b8; }
+    .fm { font:700 clamp(1.05rem,1.9vw,1.4rem)/1.6 "Montserrat","Mont Arial","Mont Roboto",sans-serif; color:#fff; margin-top:1.4rem; max-width:60rem; } .fm.lv { color:var(--gold3); font-variant-numeric:tabular-nums; margin-top:.8rem; }
+    .st { width:100%; max-width:62rem; border-collapse:collapse; margin-top:1.8rem; text-align:left; font-variant-numeric:tabular-nums; } .st th, .st td { padding:.8rem 1.2rem .8rem 0; border-top:1px solid #35503f; vertical-align:top; } .st thead th { border-top:0; color:var(--gold3); } .st tbody th { font-weight:600; color:#fff; } .st td { color:#d3e0d5; }
+    .two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.2rem clamp(2rem,5vw,5rem); } .two .big-h { font-size:clamp(1.5rem,2.6vw,2.1rem); }
+    .calc form .fine { color:#46574c; } .f1 input { scroll-margin-block:140px 90px; } .mini { display:none; }
+    @media (max-width:980px) { .cg, .two { grid-template-columns:minmax(0,1fr); } .res { position:static; } .mini { display:flex; justify-content:space-between; align-items:baseline; gap:1rem; position:sticky; top:72px; z-index:3; margin-bottom:.8rem; padding:.55rem 1rem; border-radius:10px; background:var(--ink); color:#e4ede5; font-weight:600; } .mini b { font:800 1.35rem/1.2 "Montserrat","Mont Arial","Mont Roboto",sans-serif; color:var(--gold3); font-variant-numeric:tabular-nums; } }
+    @media (max-width:560px) { .f1 { grid-template-columns:minmax(0,1fr) 7.4rem; gap:.1rem .9rem; } .st th, .st td { padding-right:.6rem; font-size:.94rem; } .dots i { width:14px; height:14px; } }
+    .newsletter-section { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 3.5rem 5%; margin-top: 4rem; }
+    .newsletter-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+    .newsletter-heading { font-family: "Montserrat", sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--text); margin: 0 0 0.5rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .newsletter-sub { color: var(--muted); font-size: 0.95rem; margin: 0 0 1.75rem; }
+    .newsletter-form { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
+    .newsletter-input { flex: 1 1 220px; max-width: 320px; padding: 0.7rem 1rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font-size: 0.95rem; font-family: "Inter", sans-serif; outline: none; transition: border-color 0.2s; }
+    .newsletter-input:focus { border-color: var(--blue); }
+    .newsletter-btn { padding: 0.7rem 1.5rem; border-radius: 8px; border: none; background: var(--blue); color: #0d1710; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 0.9rem; cursor: pointer; text-transform: uppercase; letter-spacing: 0.05em; transition: opacity 0.2s; }
+    .newsletter-btn:hover { opacity: 0.85; }
+    .newsletter-fine { margin-top: 1rem; font-size: 0.78rem; color: var(--muted); }
+    .newsletter-fine a { color: var(--muted); text-decoration: underline; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+    /* ===== TES FOOTER ===== */
+    .tfoot { background:#050b07; border-top:1px solid #2c4232; padding:3rem 5% 2rem; }
+    .tfoot-grid { max-width:1280px; margin:0 auto; display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:2rem; }
+    .tfoot-brand { display:flex; align-items:center; gap:0.7rem; margin-bottom:1rem; cursor:pointer; text-decoration:none; }
+    .tfoot-brand img { width:40px; height:40px; border-radius:9px; }
+    .tfoot-brand b { font-family:'Montserrat','Segoe UI',system-ui,sans-serif; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#fff; font-size:0.95rem; }
+    .tfoot-blurb { color:#8aa48d; font-size:0.9rem; line-height:1.7; max-width:34ch; margin:0 0 1rem; }
+    .tfoot-nap { color:#8aa48d; font-size:0.85rem; line-height:1.7; margin:0 0 1rem; }
+    .tfoot-nap a { color:#8aa48d; text-decoration:none; }
+    .tfoot-nap a:hover { color:#4aac65; }
+    .tfoot-col .tfoot-h { line-height:inherit; font-family:'Montserrat','Segoe UI',system-ui,sans-serif; font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.1em; color:#c89830; margin-bottom:0.9rem; }
+    .tfoot-col a { display:block; color:#8aa48d; text-decoration:none; font-size:0.88rem; padding:0.3rem 0; transition:color 0.2s,transform 0.2s; }
+    .tfoot-col a:hover { color:#4aac65; transform:translateX(3px); }
+    .tfoot-bar { max-width:1280px; margin:2rem auto 0; padding-top:1.5rem; border-top:1px solid #2c4232; display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; align-items:center; }
+    .tfoot-bar span { color:#8aa48d; font-size:0.82rem; }
+    .tfoot-social { display:flex; gap:1.2rem; }
+    .tfoot-social a { color:#8aa48d; font-size:1.1rem; transition:color 0.2s; }
+    .tfoot-social a:hover { color:#4aac65; }
+    .tfoot-veteran { display:inline-flex; align-items:center; gap:0.45rem; font-family:'Montserrat','Segoe UI',system-ui,sans-serif; font-size:0.78rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; padding:6px 12px; border-radius:999px; line-height:1; background:linear-gradient(135deg,#2d6a3f,#3d8a55); border:1px solid rgba(255,255,255,0.18); color:#fff; }
+    @media (max-width:780px) { .tfoot-grid { grid-template-columns:1fr 1fr; } }
+    @media (max-width:480px) { .tfoot-grid { grid-template-columns:1fr; } }
+  </style>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "WebApplication", "name": "Missed Call Calculator", "description": "A free calculator that estimates the yearly revenue a small business loses to missed calls. Every assumption can be changed, and the math runs in the browser.", "applicationCategory": "BusinessApplication", "operatingSystem": "Any", "browserRequirements": "Requires JavaScript", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "provider": {"@id": "https://tevisengineering.com/#business"}, "url": "https://tevisengineering.com/missed-call-calculator.html"}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tevisengineering.com/"}, {"@type": "ListItem", "position": 2, "name": "AI Receptionist", "item": "https://tevisengineering.com/ai-receptionist.html"}, {"@type": "ListItem", "position": 3, "name": "Missed call calculator", "item": "https://tevisengineering.com/missed-call-calculator.html"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How do I work out what missed calls cost me?", "acceptedAnswer": {"@type": "Answer", "text": "Multiply six numbers: calls a week, the share you miss, the share of those that are new work, the share of those who book someone else, your average job, and the weeks you are open. The calculator does this as you type."}}, {"@type": "Question", "name": "Is the result profit or revenue?", "acceptedAnswer": {"@type": "Answer", "text": "Revenue. A lost $400 job costs you what you would have kept from it, which is less than $400. Fill in the percent you keep and the calculator shows that figure too."}}, {"@type": "Question", "name": "Where do the starting numbers come from?", "acceptedAnswer": {"@type": "Answer", "text": "They are an example, a made-up two-truck heating and plumbing shop from our post on missed calls. They are not averages for any trade. Replace every one with your own."}}, {"@type": "Question", "name": "Do you see what I type?", "acceptedAnswer": {"@type": "Answer", "text": "No. The math runs in your browser and the numbers are not sent or saved. They are gone when you close the page. We count that the calculator was used, without the numbers."}}, {"@type": "Question", "name": "What does the answer leave out?", "acceptedAnswer": {"@type": "Answer", "text": "Repeat work and referrals from the customer you lost, which would raise it. It also leaves out callers who try you again next week, which would lower it."}}]}
+  </script>
+<!-- MENU STYLES START -->
+<style>
+.nm { --nm-bar:70px; position:sticky; top:0; z-index:50; font-family:Inter,"Segoe UI",sans-serif; color:#e4ede5; line-height:1.5; } .nm *, .nm ::before, .nm ::after { box-sizing:border-box; }
+.nm-bar { position:relative; display:flex; align-items:center; height:var(--nm-bar); padding:0 max(5vw,calc((100vw - 1296px) / 2)); } .nm-bar::before { content:""; position:absolute; inset:0; z-index:-1; background:rgba(9,18,12,.94); border-bottom:1px solid rgba(74,172,101,.24); } .nm.is-open .nm-bar::before { background:#0a130d; }
+.nm .nm-brand { display:flex; align-items:center; gap:.8rem; margin-right:auto; text-decoration:none; } .nm-brand img { display:block; width:44px; height:44px; border-radius:10px; border:1px solid rgba(255,255,255,.15); }
+.nm-brand span { font:800 1rem/1.15 Montserrat,"Segoe UI",sans-serif; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; color:#fff; } .nm-brand small { display:block; font-weight:500; font-size:.7rem; color:#8aa48d; }
+.nm .nm-btn { position:absolute; left:50%; transform:translateX(-50%); display:inline-flex; align-items:center; gap:.55rem; min-height:44px; margin:0; padding:0 1.1rem; border:0; background:none; color:#fff; cursor:pointer; font:700 .95rem/1 Montserrat,"Segoe UI",sans-serif; letter-spacing:.04em; text-transform:uppercase; } .nm .nm-btn:hover, .nm.is-open .nm-btn { color:#e0b840; }
+.nm-btn i { position:relative; width:18px; height:10px; } .nm-btn i::before, .nm-btn i::after { content:""; position:absolute; left:0; top:1px; width:18px; height:2px; background:currentColor; transition:transform .35s; } .nm-btn i::after { top:7px; } .is-open .nm-btn i::before { transform:translateY(3px) rotate(45deg); } .is-open .nm-btn i::after { transform:translateY(-3px) rotate(-45deg); }
+.nm .nm-login { display:inline-flex; align-items:center; min-height:44px; padding:0 1.2rem; border:1.5px solid rgba(255,255,255,.42); border-radius:999px; font:700 .8rem/1 Montserrat,"Segoe UI",sans-serif; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; color:#fff; } .nm .nm-login:hover { border-color:#fff; }
+.nm-panel { visibility:hidden; position:absolute; }
+@media (max-width:999.98px) { .nm { --nm-bar:67px; } .nm-bar { padding:0 4%; } .nm .nm-btn { position:static; transform:none; padding:0 .7rem; } }
+@media (max-width:599.98px) { .nm .nm-brand { gap:.55rem; } .nm-brand span { font-size:.68rem; letter-spacing:.03em; } .nm-brand small { font-size:.58rem; } .nm .nm-btn { font-size:.82rem; } .nm .nm-login { padding:0 .8rem; font-size:.74rem; } }
+@media (max-width:379.98px) { .nm-brand span { display:none; } } @media (max-width:999.98px) and (max-height:500px) { .nm { --nm-bar:56px; } } @media print { .nm { display:none; } }
+</style>
+<noscript><style>.nm-btn, .nm-panel { display:none !important; }</style></noscript>
+<!-- MENU STYLES END -->
+</head>
+<body>
+<!-- ===== NAV ===== -->
+<!-- MENU START: generated from _ops/menu/menu.html by _ops/menu/apply.py, do not edit in the page -->
+<div class="nm" id="nm">
+  <div class="nm-dim"></div>
+  <div class="nm-bar">
+    <a class="nm-brand" href="index.html" aria-label="Tevis Engineering Solutions home"><img src="assets/logo-mark-88.webp" width="44" height="44" alt=""><span>Tevis Engineering<small>Solutions</small></span></a>
+    <button class="nm-btn" id="nmBtn" type="button" aria-expanded="false" aria-controls="nmPanel"><span>Menu</span><i aria-hidden="true"></i></button>
+    <nav class="nm-panel" id="nmPanel" aria-label="Main menu">
+      <div class="nm-scroll">
+        <ul class="nm-list">
+          <li class="nm-item nm-i-it">
+            <a class="nm-name" href="how_support_works.html">IT Support</a>
+            <div class="nm-scene" id="nm-s-it"><div class="nm-copy">
+              <p class="nm-say">Monitoring, updates, tested backups, on&#8209;site visits and help when something breaks.</p>
+              <ul class="nm-kids"><li><a href="service-areas.html">Service Areas</a></li><li><a href="data_destruction.html">Data Destruction</a></li><li><a href="assessment.html">Free IT Assessment</a></li></ul>
+              <a class="nm-all" href="how_support_works.html">How support works</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-sw">
+            <a class="nm-name" href="software.html">Software</a>
+            <div class="nm-scene" id="nm-s-sw"><div class="nm-copy">
+              <div class="nm-flag"><a href="ai-receptionist.html">AI Receptionist</a><p class="nm-say">Answers calls and books appointments.</p></div>
+              <ul class="nm-kids"><li><a href="ohio-crash-report-analysis-tool.html">Ohio Crash Reports</a></li><li><a href="shingleai-roof-estimate-tool.html">ShingleAI Roof Estimates</a></li><li><a href="3d-shed-builder-tool.html">3D Shed Builder</a></li><li><a href="website-watch.html">Website Watch</a></li></ul>
+              <a class="nm-all" href="software.html">All TES software</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-ai">
+            <a class="nm-name" href="ai-integration.html">AI Integration</a>
+            <div class="nm-scene" id="nm-s-ai"><div class="nm-copy">
+              <p class="nm-say">AI tools that take the busywork off your plate.</p>
+              <a class="nm-all" href="ai-integration.html">See what AI can take over</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-web">
+            <a class="nm-name" href="web-design-cleveland.html">Websites</a>
+            <div class="nm-scene" id="nm-s-web"><div class="nm-copy">
+              <p class="nm-say">A fast site that brings in work, with the logins, payments and support tickets working behind it.</p>
+              <ul class="nm-kids"><li><a href="free-website-analysis.html">Free Website Check</a></li></ul>
+              <a class="nm-all" href="web-design-cleveland.html">Web and app design</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-eng">
+            <a class="nm-name" href="engineering-services-cleveland.html">Engineering</a>
+            <div class="nm-scene" id="nm-s-eng"><div class="nm-copy">
+              <p class="nm-say">Circuit boards, 3D printing, software and mechanical design.</p>
+              <ul class="nm-kids"><li><a href="pcb-design-cleveland.html">PCB Design</a></li><li><a href="3d-printing-cleveland.html">3D Printing</a></li><li><a href="replacement-parts-cleveland.html">Replacement Parts</a></li></ul>
+              <a class="nm-all" href="engineering-services-cleveland.html">Engineering services</a>
+            </div></div>
+          </li>
+        </ul>
+        <div class="nm-quiet"><a href="pricing_sheet.html">Pricing</a><a href="service_catalog.html">Services Catalog</a><a href="blog/index.html">Blog</a><a href="contact.html">Contact</a><a href="privacy_policy.html">Privacy &amp; Terms</a></div>
+      </div>
+      <div class="nm-help"><p><b>Need help now?</b>Talk straight to the engineer. <span>One-business-day reply.</span></p><a class="nm-tel" href="tel:+12163028486">(216) 302-8486</a><a class="nm-book" href="book.html">Book a free call</a><a class="nm-go" href="make_ticket.html">Get Support Now</a></div>
+    </nav>
+    <a class="nm-login" href="login.html">Login</a>
+  </div>
+</div>
+<script src="assets/js/menu.js?v=1" defer></script>
+<!-- MENU END -->
+
+  <main>
+    <section class="hero c"><div class="in">
+      <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> &rsaquo; <a href="ai-receptionist.html">AI Receptionist</a> &rsaquo; <span>Missed call calculator</span></nav>
+      <div class="big">
+        <h1>Missed call calculator</h1>
+        <p class="say">See what missed calls could be costing your business in a year. Every assumption is on the page and you can change all of them.</p>
+      </div>
+    </div></section>
+
+    <section class="calc" aria-label="Calculator"><div class="in cg">
+      <form id="mc" novalidate>
+        <div class="pre" role="group" aria-label="Start from an example"><span>Start from an example, then change it</span>
+          <button type="button" data-p="25,15,40,50,250" aria-pressed="false">Quieter</button><button type="button" data-p="50,20,40,50,400" aria-pressed="true">Two-truck shop</button><button type="button" data-p="100,25,40,50,500" aria-pressed="false">Busier</button>
+        </div>
+        <p class="mini" aria-hidden="true"><span>Yearly total</span><b id="mini">$40,000</b></p>
+          <div class="f1"><label for="cCalls">Calls a week</label><small id="cCallsN">Every call that rings your line, answered or not.</small><div class="bx"><input id="cCalls" type="number" inputmode="decimal" min="0" max="5000" step="1" value="50" aria-describedby="cCallsN"></div></div>
+          <div class="f1"><label for="cMiss">Percent you miss</label><small id="cMissN">Voicemail, rang out, or hung up on hold. Your call log has it.</small><div class="bx"><input id="cMiss" type="number" inputmode="decimal" min="0" max="100" step="1" value="20" aria-describedby="cMissN"><span aria-hidden="true">%</span></div></div>
+          <div class="f1"><label for="cNew">Percent of missed calls that are new work</label><small id="cNewN">Leave out regulars, vendors and spam.</small><div class="bx"><input id="cNew" type="number" inputmode="decimal" min="0" max="100" step="1" value="40" aria-describedby="cNewN"><span aria-hidden="true">%</span></div></div>
+          <div class="f1"><label for="cLost">Percent of those who book someone else</label><small id="cLostN">A guess until you call some back and ask.</small><div class="bx"><input id="cLost" type="number" inputmode="decimal" min="0" max="100" step="1" value="50" aria-describedby="cLostN"><span aria-hidden="true">%</span></div></div>
+          <div class="f1"><label for="cJob">Average job, in dollars</label><small id="cJobN">Your middle job. Leave your best one out.</small><div class="bx"><span aria-hidden="true">$</span><input id="cJob" type="number" inputmode="decimal" min="0" max="1000000" step="1" value="400" aria-describedby="cJobN"></div></div>
+          <div class="f1"><label for="cWeeks">Weeks open a year</label><small id="cWeeksN">50 leaves two weeks off.</small><div class="bx"><input id="cWeeks" type="number" inputmode="decimal" min="0" max="52" step="1" value="50" aria-describedby="cWeeksN"></div></div>
+          <div class="f1"><label for="cMar">Percent of a job you keep</label><small id="cMarN">Optional. What is left after labor and materials.</small><div class="bx"><input id="cMar" type="number" inputmode="decimal" min="0" max="100" step="1" value="" placeholder="e.g. 40" aria-describedby="cMarN"><span aria-hidden="true">%</span></div></div>
+          <div class="f1"><label for="cMin">Minutes a call</label><small id="cMinN">Used only to price the AI receptionist.</small><div class="bx"><input id="cMin" type="number" inputmode="decimal" min="0" max="60" step="0.5" value="3" aria-describedby="cMinN"></div></div>
+        <p class="fine">Your numbers stay in this browser tab. Nothing you type is sent to us or saved.</p>
+      </form>
+      <div class="res">
+        <h2>Work that may be going to someone else, in a year</h2>
+        <p class="tot" id="tot">$40,000</p>
+        <p id="keep" hidden></p>
+        <div class="wk">
+          <p style="margin-top:0"><b>One week of your calls</b></p>
+          <div class="dots" id="dots" aria-hidden="true"></div>
+          <ul class="key">
+            <li><i class="t"></i><span>Calls that ring</span><b id="kT">50</b></li>
+            <li><i class="m"></i><span>Missed</span><b id="kM">10</b></li>
+            <li><i class="n"></i><span>Missed, and new work</span><b id="kN">4</b></li>
+            <li><i class="l"></i><span>Booked someone else</span><b id="kL">2</b></li>
+          </ul>
+        </div>
+        <div class="wk" id="cover"><p style="margin-top:0">An AI receptionist answering those missed calls would cost about <b id="ai">$89</b> a year to run, at 5 cents a minute plus $1.15 a month for the line. Setup and support are <a href="ai-receptionist-cost.html" style="color:var(--gold3)">quoted separately</a>.</p></div>
+        <button type="button" id="copy">Copy these results</button>
+        <p class="sr-only" id="live" role="status"></p>
+      </div>
+    </div></section>
+
+    <section class="dark sect" aria-labelledby="fH"><div class="in">
+      <h2 class="big-h" id="fH">The formula</h2>
+      <p class="fm">calls a week &times; percent missed &times; percent new work &times; percent lost &times; average job &times; weeks open</p>
+      <p class="fm lv" id="lv">50 &times; 20% &times; 40% &times; 50% &times; $400 &times; 50 = $40,000</p>
+      <p class="say">All six numbers are multiplied, so each one matters as much as the next. Get one wrong by half and the answer is wrong by half. Here is what happens to your total if one number turns out lower than you thought.</p>
+      <table class="st">
+        <thead><tr><th scope="col">If this is off</th><th scope="col">You entered</th><th scope="col">Try half</th><th scope="col">Yearly total</th></tr></thead>
+        <tbody id="sens">
+          <tr><th scope="row">Percent you miss</th><td>20%</td><td>10%</td><td>$20,000</td></tr>
+          <tr><th scope="row">Percent who book someone else</th><td>50%</td><td>25%</td><td>$20,000</td></tr>
+          <tr><th scope="row">Both of them</th><td>20% and 50%</td><td>10% and 25%</td><td>$10,000</td></tr>
+        </tbody>
+      </table>
+    </div></section>
+
+    <section class="gold sect"><div class="in two">
+      <div>
+        <h2 class="big-h">Get numbers you trust</h2>
+        <p class="say">Two of the six come from your phone&rsquo;s call log: how many calls came in and how many you missed. Two weeks of it is enough to start.</p>
+        <p class="say">The hardest one is how many booked someone else. Call ten people back and ask, &ldquo;Did you already find someone?&rdquo; Count the yeses. Our post on <a href="blog/what-missed-calls-cost-a-small-business.html">what missed calls cost</a> goes through it step by step.</p>
+      </div>
+      <div>
+        <h2 class="big-h">Then decide</h2>
+        <p class="say">If the total is a few hundred dollars, leave things as they are. If it is large, compare what it costs to have a person, a service or an AI pick up. We priced <a href="blog/ai-receptionist-vs-answering-service.html">all three side by side</a>, including when the AI is the wrong pick.</p>
+      </div>
+    </div></section>
+
+    <section class="leaf sect an" aria-labelledby="faqH"><div class="in">
+      <h2 class="big-h" id="faqH">About this calculator</h2>
+      <div class="an-g">
+      <div><h3>How do I work out what missed calls cost me?</h3><p>Multiply six numbers: calls a week, the share you miss, the share of those that are new work, the share of those who book someone else, your average job, and the weeks you are open. The calculator does this as you type.</p></div>
+      <div><h3>Is the result profit or revenue?</h3><p>Revenue. A lost $400 job costs you what you would have kept from it, which is less than $400. Fill in the percent you keep and the calculator shows that figure too.</p></div>
+      <div><h3>Where do the starting numbers come from?</h3><p>They are an example, a made-up two-truck heating and plumbing shop from our post on missed calls. They are not averages for any trade. Replace every one with your own.</p></div>
+      <div><h3>Do you see what I type?</h3><p>No. The math runs in your browser and the numbers are not sent or saved. They are gone when you close the page. We count that the calculator was used, without the numbers.</p></div>
+      <div><h3>What does the answer leave out?</h3><p>Repeat work and referrals from the customer you lost, which would raise it. It also leaves out callers who try you again next week, which would lower it.</p></div>
+      </div>
+    </div></section>
+
+    <section class="dark sect go" aria-labelledby="goH"><div class="in">
+      <h2 class="big-h" id="goH">Hear one of those calls get answered</h2>
+      <p class="say">Call our demo line and pretend to be your own customer. If you want it on your phone, we will talk through your numbers and quote the setup.</p>
+      <div class="acts"><a class="btn" href="tel:+12162380505" data-demo-loc="footer">Call the demo: (216)&nbsp;238&#8209;0505</a><a class="btn line" href="book.html" data-track="cta_click" data-track-label="Calculator: book a free call" data-track-loc="footer">Book a free call</a></div>
+      <p class="more">More about <a href="ai-receptionist.html">the AI Receptionist</a>, or <a href="contact.html" data-track="cta_click" data-track-label="Calculator: send a message" data-track-loc="footer">send us a message</a>.</p>
+    </div></section>
+  </main>
+  <script>
+    // The missed-call math. It runs here, in the page: no number typed below is sent, stored or put in the address.
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var IDS = ['cCalls', 'cMiss', 'cNew', 'cLost', 'cJob', 'cWeeks', 'cMar', 'cMin'], last = {}, used = false, tSay = 0, tDone = 0, ready = false;
+      IDS.forEach(function (id) { last[id] = Number($(id).value) || 0; });
+      function usd(n) { return '$' + Math.round(n).toLocaleString('en-US'); }
+      function n1(n) { return (Math.round(n * 100) / 100).toLocaleString('en-US'); }
+      function pct(n) { return n1(n) + '%'; }
+      function track(action) { if (window.tesTrack) window.tesTrack('tool_use', { tool: 'missed_call_calculator', action: action }); }
+
+      // A box that is empty or out of range keeps its last good number and says so.
+      function read(id) {
+        var el = $(id), max = Number(el.max), v = el.value.trim() === '' ? NaN : Number(el.value), box = el.parentNode, row = box.parentNode, er = row.querySelector('.er');
+        if (id === 'cMar' && el.value.trim() === '' && !el.validity.badInput) { last[id] = 0; v = 0; }
+        var ok = isFinite(v) && v >= 0 && v <= max;
+        if (ok) last[id] = v;
+        box.classList.toggle('bad', !ok);
+        if (ok) { el.removeAttribute('aria-invalid'); el.setAttribute('aria-describedby', id + 'N'); if (er) er.remove(); }
+        else {
+          el.setAttribute('aria-invalid', 'true');
+          if (!er) { er = document.createElement('p'); er.className = 'er'; er.id = id + 'E'; er.textContent = 'Enter a number from 0 to ' + max.toLocaleString('en-US') + '. Using ' + n1(last[id]) + ' for now.'; row.appendChild(er); }
+          el.setAttribute('aria-describedby', id + 'N ' + id + 'E');
+        }
+        return last[id];
+      }
+      function dots(all, miss, fresh, lost) {
+        var box = $('dots'), scale = all > 200 ? all / 200 : 1, n = Math.round(all / scale), out = '';
+        for (var i = 0; i < n; i++) { var at = (i + 0.5) * scale; out += '<i' + (at < lost ? ' class="l"' : at < fresh ? ' class="n"' : at < miss ? ' class="m"' : '') + '></i>'; }
+        box.innerHTML = out;
+      }
+      function text(id, t) { $(id).textContent = t; }
+      function run() {
+        var v = {}; IDS.forEach(function (id) { v[id] = read(id); });
+        var miss = v.cCalls * v.cMiss / 100, fresh = miss * v.cNew / 100, lost = fresh * v.cLost / 100, year = lost * v.cJob * v.cWeeks;
+        text('tot', usd(year)); text('mini', usd(year)); text('kT', n1(v.cCalls)); text('kM', n1(miss)); text('kN', n1(fresh)); text('kL', n1(lost));
+        $('keep').hidden = !v.cMar;
+        text('keep', 'At ' + pct(v.cMar) + ' kept, that is about ' + usd(year * v.cMar / 100) + ' out of your pocket.');
+        text('ai', usd(miss * v.cWeeks * v.cMin * 0.05 + 1.15 * 12));
+        text('lv', n1(v.cCalls) + ' \u00d7 ' + pct(v.cMiss) + ' \u00d7 ' + pct(v.cNew) + ' \u00d7 ' + pct(v.cLost) + ' \u00d7 $' + n1(v.cJob) + ' \u00d7 ' + n1(v.cWeeks) + ' = ' + usd(year));
+        var r = $('sens').rows;
+        [[pct(v.cMiss), pct(v.cMiss / 2), usd(year / 2)], [pct(v.cLost), pct(v.cLost / 2), usd(year / 2)], [pct(v.cMiss) + ' and ' + pct(v.cLost), pct(v.cMiss / 2) + ' and ' + pct(v.cLost / 2), usd(year / 4)]]
+          .forEach(function (row, i) { row.forEach(function (t, j) { r[i].cells[j + 1].textContent = t; }); });
+        dots(v.cCalls, miss, fresh, lost);
+        var now = [v.cCalls, v.cMiss, v.cNew, v.cLost, v.cJob].join(',');
+        [].forEach.call(document.querySelectorAll('.pre button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-p') === now && v.cWeeks === 50 ? 'true' : 'false'); });
+        // Screen readers hear the answer once the typing stops.
+        clearTimeout(tSay);
+        if (ready) tSay = setTimeout(function () { text('live', 'About ' + usd(year) + ' a year. ' + n1(lost) + ' lost jobs a week.'); }, 900);
+      }
+      function touched() {
+        if (!used) { used = true; track('start'); }
+        clearTimeout(tDone); tDone = setTimeout(function () { track('result'); }, 3000);
+        run();
+      }
+      $('mc').addEventListener('submit', function (e) { e.preventDefault(); });
+      $('mc').addEventListener('input', touched);
+      [].forEach.call(document.querySelectorAll('.pre button'), function (b) {
+        b.addEventListener('click', function () {
+          var p = b.getAttribute('data-p').split(',');
+          IDS.slice(0, 5).forEach(function (id, i) { $(id).value = p[i]; });
+          $('cWeeks').value = 50;
+          touched();
+        });
+      });
+      $('copy').addEventListener('click', function () {
+        var b = this, t = 'Missed calls: ' + $('lv').textContent + ' a year in revenue.\nWorked out at https://tevisengineering.com/missed-call-calculator.html';
+        function said(m) { b.textContent = m; text('live', m); setTimeout(function () { b.textContent = 'Copy these results'; }, 2500); }
+        if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(function () { said('Copied'); }, function () { said('Copying was blocked'); });
+        else said('Copying is not available here');
+      });
+      run();
+      ready = true;
+    })();
+  </script>
+
+  <!-- NEWSLETTER SIGNUP -->
+  <section class="newsletter-section" aria-label="Email newsletter signup">
+    <div class="newsletter-inner">
+      <div class="newsletter-text">
+        <h2 class="newsletter-heading">Tips on AI, Websites, Software &amp; IT</h2>
+        <p class="newsletter-sub">Occasional updates on new software, features, and practical business technology. No spam. Unsubscribe anytime.</p>
+      </div>
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/tevisengineering"
+        method="post"
+        target="popupwindow"
+        class="newsletter-form"
+        id="newsletterForm"
+      >
+        <input type="hidden" value="1" name="embed">
+        <label for="newsletterEmail" class="sr-only">Email address</label>
+        <input type="email" id="newsletterEmail" name="email" placeholder="your@email.com" required autocomplete="email" class="newsletter-input">
+        <button type="submit" class="newsletter-btn">Subscribe</button>
+        <noscript><p style="margin-top:0.75rem;font-size:0.85rem;">To subscribe, visit <a href="https://buttondown.com/tevisengineering" target="_blank" rel="noopener noreferrer">buttondown.email</a> directly.</p></noscript>
+      </form>
+      <p class="newsletter-fine">
+        Powered by <a href="https://buttondown.com/refer/tevisengineering" target="_blank" rel="noopener noreferrer">Buttondown</a>.
+        Read our <a href="privacy_policy.html" rel="noopener">privacy policy</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="tfoot">
+    <div class="tfoot-grid">
+      <div>
+        <a class="tfoot-brand" href="index.html"><img width="44" height="44" src="assets/logo-mark-88.webp" alt=""><b>Tevis Engineering</b></a>
+        <p class="tfoot-blurb">IT Support, Engineering, 3D Design/Printing and tangential services for small businesses and individuals in the Cleveland, Ohio area and beyond.</p>
+        <p class="tfoot-nap"><a href="tel:+12163028486">(216)&nbsp;302&#8209;8486</a> &middot; Cleveland,&nbsp;OH</p>
+      </div>
+      <div class="tfoot-col">
+        <p class="tfoot-h">Services</p>
+        <a href="service_catalog.html">Services Catalog</a>
+        <a href="ai-integration.html">AI Integration</a>
+        <a href="pricing_sheet.html">Managed IT Support</a>
+        <a href="web-design-cleveland.html">Web &amp; App Design</a>
+        <a href="software.html">Custom Software</a>
+        <a href="engineering-services-cleveland.html">Engineering Services</a>
+        <a href="pcb-design-cleveland.html">PCB Design</a>
+        <a href="3d-printing-cleveland.html">3D Printing</a>
+        <a href="data_destruction.html">Data Destruction</a>
+      </div>
+      <div class="tfoot-col">
+        <p class="tfoot-h">Company</p>
+        <a href="about.html">About</a>
+        <a href="service-areas.html">Service Areas</a>
+        <a href="how_support_works.html">How Support Works</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="blog/index.html">Blog</a>
+        <a href="pricing_sheet.html">Pricing</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="tfoot-col">
+        <p class="tfoot-h">Get Started</p>
+        <a href="make_ticket.html">Make a Ticket</a>
+        <a href="pay_invoice.html">Pay Invoice</a>
+        <a href="assessment.html">IT Assessment</a>
+        <a href="office-setup.html">Plan an Office Setup</a>
+        <a href="how_support_works.html">How Support Works</a>
+      </div>
+    </div>
+    <div class="tfoot-bar">
+      <span>&copy; 2026 Tevis Engineering Solutions, LLC &middot; Cleveland, OH 44121</span>
+      <div class="tfoot-social">
+        <a href="https://share.google/O4oor3ja1I48TL3LP" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Google"><i class="fa-brands fa-google"></i></a>
+        <a href="https://www.facebook.com/61595641256252/" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://www.instagram.com/tevis.engineering.solutions/" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.threads.com/@tevis.engineering.solutions" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Threads"><i class="fa-brands fa-threads"></i></a>
+        <a href="https://linkedin.com/in/tylertevis/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/tevis-engineering-solutions" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="contact.html" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    var form = document.getElementById('newsletterForm');
+    if (form) {
+      form.addEventListener('submit', function() {
+        window.open('https://buttondown.com/tevisengineering', 'popupwindow', 'scrollbars=yes,width=800,height=600');
+      });
+    }
+  </script>
+
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+function tesLoadChat(){ if (tesLoadChat.done) return; tesLoadChat.done = true;
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6a2d769e0f46281c35cc68ee/1jr0pemhe';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+}
+['scroll','pointerdown','keydown','touchstart'].forEach(function(e){ window.addEventListener(e, tesLoadChat, { once: true, passive: true }); });
+window.addEventListener('load', function(){ setTimeout(tesLoadChat, 4000); });
+})();
+</script>
+<script src="assets/js/tes-analytics.js" defer></script>
+</body>
+</html>

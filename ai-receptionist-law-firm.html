@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Receptionist for Law Firm Intake | Tevis Engineering</title>
+  <meta name="description" content="Listen to an AI receptionist handle a law firm intake call: it takes the facts, declines to judge the case, and books the consultation. Read it line by line.">
+  <meta name="author" content="Tyler Tevis, Tevis Engineering Solutions">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tevis Engineering Solutions">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://tevisengineering.com/ai-receptionist-law-firm.html">
+  <meta property="og:title" content="AI Receptionist for Law Firm Intake | Tevis Engineering">
+  <meta property="og:description" content="“Do I have a case?” Hear the full intake call, with notes beside every step.">
+  <meta property="og:image" content="https://tevisengineering.com/assets/receptionist/ai-receptionist-film-og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="The AI Receptionist by Tevis Engineering Solutions: call the live demo at (216) 238-0505">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AI Receptionist for Law Firm Intake | Tevis Engineering">
+  <meta name="twitter:description" content="“Do I have a case?” Hear the full intake call, with notes beside every step.">
+  <meta name="twitter:image" content="https://tevisengineering.com/assets/receptionist/ai-receptionist-film-og.jpg">
+  <meta name="twitter:image:alt" content="The AI Receptionist by Tevis Engineering Solutions: call the live demo at (216) 238-0505">
+  <link rel="canonical" href="https://tevisengineering.com/ai-receptionist-law-firm.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0d1710">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700;800&display=swap" media="print" data-async-css><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" media="print" data-async-css><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"></noscript>
+  <script>document.querySelectorAll('link[data-async-css]').forEach(function (l) { function on() { l.media = 'all'; } if (l.sheet) on(); else l.addEventListener('load', on); });</script>
+  <style>
+    :root {
+      --bg:#0d1710; --card:#142019; --card-2:#1c2e22; --line:#2c4232; --text:#e4ede5; --muted:#8aa48d;
+      --blue:#4aac65; --green:#4aac65; --gold:#c89830; --accent:#c89830; --gold3:#e0b840; --soft:#b9ccbc; --ink:#122117; --paper:#f4efdf;
+    }
+    /* the system font at Montserrat's width, so nothing re-wraps when the web font arrives */
+    @font-face { font-family:"Mont Arial"; src:local("Arial Bold"),local("Arial-BoldMT"); font-weight:500 800; size-adjust:112%; ascent-override:86.6%; descent-override:22.4%; line-gap-override:0%; }
+    @font-face { font-family:"Mont Roboto"; src:local("Roboto Bold"),local("Roboto-Bold"),local("Roboto"); font-weight:500 800; size-adjust:115%; ascent-override:84.3%; descent-override:21.8%; line-gap-override:0%; }
+    *, *::before, *::after { box-sizing:border-box; } * { margin:0; padding:0; }
+    html { scroll-behavior:smooth; scroll-padding-top:90px; }
+    body { font-family:"Inter","Segoe UI",system-ui,sans-serif; color:var(--text); background:#0d1710; line-height:1.65; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; }
+    [hidden] { display:none !important; }
+    .in { width:100%; max-width:1280px; margin:0 auto; padding-inline:min(5vw,72px); }
+    .big-h { font-family:"Montserrat","Mont Arial","Mont Roboto",sans-serif; font-weight:800; letter-spacing:-.03em; font-size:clamp(1.85rem,3.9vw,3.1rem); line-height:1.06; color:#fff; text-wrap:balance; }
+    .say { font-size:1.12rem; line-height:1.65; color:#d3e0d5; max-width:60ch; margin-top:1rem; }
+    .say a, .an a { color:var(--gold3); text-underline-offset:3px; }
+    .fine { font-size:.95rem; color:#a3b8a7; margin-top:1rem; max-width:62ch; }
+    .sect { padding-block:clamp(3.6rem,7vw,6.2rem); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; text-decoration:none; border-radius:999px; padding:.8rem 1.6rem; font:700 .92rem "Montserrat","Mont Arial","Mont Roboto",sans-serif; text-transform:uppercase; letter-spacing:.04em; border:0; cursor:pointer; color:#0d1710; background:linear-gradient(135deg,#c89830,#e0b840); transition:filter .2s; }
+    .btn:hover { filter:brightness(1.08); }
+    .btn.line { background:none; color:#fff; box-shadow:inset 0 0 0 2px #7b9682; } .btn.line:hover { box-shadow:inset 0 0 0 2px var(--gold3); }
+    .acts { display:flex; flex-wrap:wrap; gap:.8rem; margin-top:1.8rem; }
+    main a:focus-visible, main button:focus-visible, main .pl-box:focus-visible { outline:3px solid var(--gold3); outline-offset:3px; }
+    .breadcrumbs { padding-top:1rem; font-size:.8rem; color:#a3b8a7; } .breadcrumbs a { color:inherit; text-decoration:none; } .breadcrumbs a:hover { color:var(--gold3); }
+    .hero { background:radial-gradient(70% 90% at 80% 20%,#24573a 0%,rgba(18,42,28,.7) 48%,rgba(11,20,14,0) 100%),#0a120c; padding-bottom:clamp(3rem,6vw,5rem); }
+    .hero h1 { font:800 clamp(2.2rem,4.5vw,3.9rem)/1.04 "Montserrat","Mont Arial","Mont Roboto",sans-serif; letter-spacing:-.04em; color:#fff; text-wrap:balance; }
+    .gold { background:var(--gold3); color:var(--ink); } .paper { background:var(--paper); color:var(--ink); } .leaf { background:#154028; } .dark { background:#0b130d; }
+    .gold .big-h, .paper .big-h { color:var(--ink); } .gold .say { color:#2b3312; } .paper .say { color:#33443a; } .paper .fine { color:#4b5c51; } .gold .fine { color:#3b3d12; }
+    .paper .say a, .gold .say a { color:inherit; font-weight:700; }
+    .gold a:focus-visible, .gold button:focus-visible, .paper a:focus-visible, .paper button:focus-visible, .paper input:focus-visible { outline-color:var(--ink) !important; }
+
+    /* ---- the call player ---- */
+    .pl { background:#0b160f; color:#e4ede5; border-radius:16px; box-shadow:0 0 0 1px rgba(143,214,163,.22),0 30px 70px rgba(0,0,0,.45); overflow:hidden; min-width:0; }
+    .pl-tabs { display:flex; background:#101f16; border-bottom:1px solid #26402f; }
+    .pl-tab { flex:1 1 0; min-width:0; min-height:58px; padding:.5rem .7rem; border:0; border-right:1px solid #26402f; background:none; color:#b9ccbc; font:700 .88rem/1.25 "Inter",sans-serif; cursor:pointer; } .pl-tab:last-child { border-right:0; }
+    .pl-tab small { display:block; font-weight:500; color:#8fa995; } .pl-tab:hover { color:#fff; } .pl-tab.on { background:#0b160f; color:var(--gold3); box-shadow:inset 0 3px 0 var(--gold3); }
+    .pl .pl-tab:focus-visible { outline-offset:-4px; outline-color:var(--gold3) !important; }
+    .pl-top { display:grid; grid-template-columns:auto minmax(0,1fr); gap:.6rem 1rem; align-items:center; padding:1.1rem 1.2rem .8rem; }
+    .pl-btn { display:grid; place-items:center; width:56px; height:56px; border:0; border-radius:50%; background:linear-gradient(135deg,#c89830,#e0b840); color:#0d1710; cursor:pointer; } .pl-btn:hover { filter:brightness(1.08); }
+    .pl-btn svg { width:26px; height:26px; fill:currentColor; } .i-s { display:none; } .playing .pl-btn .i-s { display:block; } .playing .pl-btn .i-p { display:none; }
+    .pl .pl-btn:focus-visible { outline-color:#fff !important; }
+    .pl-meta b { display:block; font:700 1.1rem/1.25 "Montserrat","Mont Arial","Mont Roboto",sans-serif; color:#fff; } .pl-time { font-size:.88rem; color:#a3b8a7; font-variant-numeric:tabular-nums; }
+    .pl-wave { grid-column:1 / -1; position:relative; height:46px; } .pl-bars { position:absolute; inset:0; display:flex; align-items:center; gap:2px; overflow:hidden; } .pl-bars i { flex:1; min-width:0; border-radius:2px; background:#33513d; } .pl-bars i.on { background:var(--gold3); }
+    .pl-seek { position:absolute; inset:0; width:100%; height:100%; opacity:0; cursor:pointer; } .pl-wave:focus-within { outline:2px solid var(--gold3); outline-offset:3px; border-radius:6px; }
+    .pl-box { position:relative; height:340px; overflow-y:auto; padding:.2rem .7rem 1rem; scrollbar-width:thin; scrollbar-color:#3d5a46 transparent; border-top:1px solid #1d3326; }
+    .open .pl-box { height:auto; overflow:visible; }
+    .tn { padding:.6rem .7rem; border-radius:8px; cursor:pointer; line-height:1.55; font-size:.98rem; } .tn b { display:block; font:600 .8rem/1.5 "Inter",sans-serif; color:#9db5a3; } .tn.ai b { color:var(--gold3); } .tn.cl { color:#bfd2c3; }
+    .tn:hover { background:#13231a; } .tn.cur { background:#1f3526; box-shadow:inset 3px 0 0 var(--gold3); }
+    .pl-no { padding:0 1.2rem 1.2rem; } .pl-no a { color:var(--gold3); }
+    .pl-cap { font-size:.92rem; color:#a3b8a7; margin-top:.8rem; } .paper .pl-cap { color:#4b5c51; } .gold .pl-cap { color:#3b3d12; }
+    .jp { display:inline-flex; align-items:center; gap:.4rem; min-height:44px; padding:.35rem .85rem .35rem .65rem; border:2px solid currentColor; border-radius:999px; background:none; color:inherit; font:700 .92rem "Inter",sans-serif; font-variant-numeric:tabular-nums; cursor:pointer; } .jp svg { width:16px; height:16px; fill:currentColor; }
+    .gold .jp:hover, .paper .jp:hover { background:var(--ink); color:#f6d873; } .leaf .jp:hover, .dark .jp:hover, .hero .jp:hover { background:var(--gold3); color:var(--ink); }
+
+    /* ---- plain answers ---- */
+    .an-g { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:2.2rem clamp(2rem,5vw,5rem); margin-top:clamp(1.8rem,3.5vw,3rem); }
+    .an h3 { font:800 1.2rem/1.25 "Montserrat","Mont Arial","Mont Roboto",sans-serif; letter-spacing:-.02em; color:#f3d679; } .an p { margin-top:.5rem; color:#e3efe6; }
+    .go { text-align:left; } .go .more { margin-top:1.6rem; color:#c4d5c8; max-width:62ch; } .go .more a { color:var(--gold3); text-underline-offset:3px; }
+    .go-num { white-space:nowrap; font-weight:700; }
+    main ~ .newsletter-section { margin-top:0; }
+    @media (max-width:760px) { .an-g { grid-template-columns:minmax(0,1fr); gap:1.7rem; } }
+    @media (max-width:560px) { .acts .btn { width:100%; } .pl-top { padding:.9rem .9rem .6rem; } .pl-box { padding-inline:.3rem; } .pl-tab { font-size:.8rem; padding:.45rem .4rem; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } main *, main *::before, main *::after { animation:none !important; transition:none !important; } }
+
+    /* ---- this page ---- */
+    .l-hero { padding-top:clamp(1.4rem,3.5vw,3rem); } .l-hero h1 { max-width:17ch; } .l-sub { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.15fr); gap:2rem clamp(2rem,5vw,5rem); align-items:end; margin-top:1.4rem; }
+    .qa { border-left:4px solid var(--gold3); padding-left:1.4rem; } .qa p { line-height:1.4; } .qa .c { font:700 clamp(1.15rem,1.9vw,1.5rem)/1.35 "Montserrat","Mont Arial","Mont Roboto",sans-serif; color:#a9e3b9; } .qa .r { margin-top:.8rem; font:700 clamp(1.15rem,1.9vw,1.5rem)/1.35 "Montserrat","Mont Arial","Mont Roboto",sans-serif; color:#fff; } .qa .jp { margin-top:1rem; color:var(--gold3); }
+    .l-note { margin-top:clamp(1.6rem,3vw,2.6rem); } .l-note .pl-top { grid-template-columns:auto 15rem minmax(0,1fr); } .l-note .pl-wave { grid-column:auto; }
+    .ln { display:grid; grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); gap:0 1.6rem; border-bottom:1px solid #1d3326; padding:.35rem 0; } .ln:last-child { border:0; } .nt { align-self:center; padding:.7rem 1rem; border-left:3px solid #58a978; color:#cfe6d6; line-height:1.5; font-size:.98rem; }
+    .in-g { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:2.4rem clamp(2rem,5vw,5rem); align-items:center; } .formp { background:#fffdf4; color:var(--ink); padding:1.7rem 1.7rem 1.9rem; box-shadow:0 26px 60px rgba(62,44,0,.35); border-radius:3px; } .formp h3 { font:800 1.2rem/1.2 "Montserrat","Mont Arial","Mont Roboto",sans-serif; text-align:center; padding-bottom:.9rem; border-bottom:3px double var(--ink); } .formp dl { display:grid; grid-template-columns:10.5rem minmax(0,1fr); } .formp dt, .formp dd { padding:.6rem 0; border-bottom:1px solid #a9a78f; line-height:1.4; } .formp dt { color:#4b5c51; } .formp dd { font-weight:600; color:#1c3f8f; } .formp dd.e { color:#8a3a22; font-weight:500; }
+    .rt { width:100%; border-collapse:collapse; text-align:left; margin-top:clamp(1.6rem,3vw,2.6rem); } .rt th, .rt td { padding:1.05rem 1.4rem 1.05rem 0; vertical-align:top; border-bottom:2px solid var(--ink); } .rt tbody th { font:800 1.12rem/1.3 "Montserrat","Mont Arial","Mont Roboto",sans-serif; width:21%; } .rt td { width:26.3%; color:#26382c; }
+    .no-l { list-style:none; margin-top:clamp(1.6rem,3vw,2.6rem); } .no-l li { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:.4rem 2.4rem; padding:1.1rem 0; border-top:1px solid #4a7a5f; align-items:baseline; } .no-l s { font:700 1.18rem/1.35 "Montserrat","Mont Arial","Mont Roboto",sans-serif; color:#9fc2ae; text-decoration-color:#f08a6e; text-decoration-thickness:2px; } .no-l p { color:#fff; }
+    .when { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:2.4rem clamp(2rem,5vw,5rem); } .when h2 { font-size:clamp(1.5rem,2.6vw,2.1rem); } .when dl { margin-top:1.2rem; } .when dt { font-weight:700; color:var(--gold3); padding-top:.8rem; } .when dd { color:#d3e0d5; padding-bottom:.8rem; border-bottom:1px solid #35503f; } .when ol { margin-top:1.2rem; padding-left:1.3rem; } .when li { padding:.42rem 0; color:#d3e0d5; } .when li::marker { color:var(--gold3); font-weight:700; }
+    @media (max-width:900px) { .l-sub, .in-g, .when { grid-template-columns:minmax(0,1fr); } .l-note .pl-top { grid-template-columns:auto minmax(0,1fr); } .l-note .pl-wave { grid-column:1 / -1; } }
+    @media (max-width:700px) { .ln, .no-l li { grid-template-columns:minmax(0,1fr); } .nt { margin:.2rem .7rem .7rem; } .formp { padding:1.3rem 1.1rem; } .formp dl { grid-template-columns:7.4rem minmax(0,1fr); }
+      .rt, .rt tbody, .rt tr, .rt td, .rt tbody th { display:block; width:auto; } .rt thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); } .rt tr { padding:1rem 0; border-top:2px solid var(--ink); } .rt th, .rt td { border:0; padding:.3rem 0; } .rt td::before { content:attr(data-h); display:block; font-weight:700; } }
+    .newsletter-section { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 3.5rem 5%; margin-top: 4rem; }
+    .newsletter-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+    .newsletter-heading { font-family: "Montserrat", sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--text); margin: 0 0 0.5rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .newsletter-sub { color: var(--muted); font-size: 0.95rem; margin: 0 0 1.75rem; }
+    .newsletter-form { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
+    .newsletter-input { flex: 1 1 220px; max-width: 320px; padding: 0.7rem 1rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font-size: 0.95rem; font-family: "Inter", sans-serif; outline: none; transition: border-color 0.2s; }
+    .newsletter-input:focus { border-color: var(--blue); }
+    .newsletter-btn { padding: 0.7rem 1.5rem; border-radius: 8px; border: none; background: var(--blue); color: #0d1710; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 0.9rem; cursor: pointer; text-transform: uppercase; letter-spacing: 0.05em; transition: opacity 0.2s; }
+    .newsletter-btn:hover { opacity: 0.85; }
+    .newsletter-fine { margin-top: 1rem; font-size: 0.78rem; color: var(--muted); }
+    .newsletter-fine a { color: var(--muted); text-decoration: underline; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+    /* ===== TES FOOTER ===== */
+    .tfoot { background:#050b07; border-top:1px solid #2c4232; padding:3rem 5% 2rem; }
+    .tfoot-grid { max-width:1280px; margin:0 auto; display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:2rem; }
+    .tfoot-brand { display:flex; align-items:center; gap:0.7rem; margin-bottom:1rem; cursor:pointer; text-decoration:none; }
+    .tfoot-brand img { width:40px; height:40px; border-radius:9px; }
+    .tfoot-brand b { font-family:'Montserrat','Segoe UI',system-ui,sans-serif; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#fff; font-size:0.95rem; }
+    .tfoot-blurb { color:#8aa48d; font-size:0.9rem; line-height:1.7; max-width:34ch; margin:0 0 1rem; }
+    .tfoot-nap { color:#8aa48d; font-size:0.85rem; line-height:1.7; margin:0 0 1rem; }
+    .tfoot-nap a { color:#8aa48d; text-decoration:none; }
+    .tfoot-nap a:hover { color:#4aac65; }
+    .tfoot-col .tfoot-h { line-height:inherit; font-family:'Montserrat','Segoe UI',system-ui,sans-serif; font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.1em; color:#c89830; margin-bottom:0.9rem; }
+    .tfoot-col a { display:block; color:#8aa48d; text-decoration:none; font-size:0.88rem; padding:0.3rem 0; transition:color 0.2s,transform 0.2s; }
+    .tfoot-col a:hover { color:#4aac65; transform:translateX(3px); }
+    .tfoot-bar { max-width:1280px; margin:2rem auto 0; padding-top:1.5rem; border-top:1px solid #2c4232; display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; align-items:center; }
+    .tfoot-bar span { color:#8aa48d; font-size:0.82rem; }
+    .tfoot-social { display:flex; gap:1.2rem; }
+    .tfoot-social a { color:#8aa48d; font-size:1.1rem; transition:color 0.2s; }
+    .tfoot-social a:hover { color:#4aac65; }
+    .tfoot-veteran { display:inline-flex; align-items:center; gap:0.45rem; font-family:'Montserrat','Segoe UI',system-ui,sans-serif; font-size:0.78rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; padding:6px 12px; border-radius:999px; line-height:1; background:linear-gradient(135deg,#2d6a3f,#3d8a55); border:1px solid rgba(255,255,255,0.18); color:#fff; }
+    @media (max-width:780px) { .tfoot-grid { grid-template-columns:1fr 1fr; } }
+    @media (max-width:480px) { .tfoot-grid { grid-template-columns:1fr; } }
+  </style>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "Service", "name": "AI Receptionist for Law Firm Intake", "serviceType": "AI phone answering service", "description": "An AI phone receptionist set up for a law firm. It answers missed and after-hours calls, collects the intake details the firm chooses, declines to give legal advice or judge a case, books consultations into open calendar times, and alerts an attorney to what the firm defines as an emergency. Quoted per firm.", "url": "https://tevisengineering.com/ai-receptionist-law-firm.html", "provider": {"@id": "https://tevisengineering.com/#business"}, "areaServed": {"@type": "Country", "name": "United States"}, "audience": {"@type": "BusinessAudience", "audienceType": "Law firms"}}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tevisengineering.com/"}, {"@type": "ListItem", "position": 2, "name": "AI Receptionist", "item": "https://tevisengineering.com/ai-receptionist.html"}, {"@type": "ListItem", "position": 3, "name": "Law Firms", "item": "https://tevisengineering.com/ai-receptionist-law-firm.html"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Will it tell a caller whether they have a case?", "acceptedAnswer": {"@type": "Answer", "text": "No. It says an attorney will go over that in a consultation, and offers to book one. It says the same about what a case might be worth."}}, {"@type": "Question", "name": "Can it check for conflicts?", "acceptedAnswer": {"@type": "Answer", "text": "No. It can ask for the names you need and put them in the message, so your staff can run the check before anyone calls back."}}, {"@type": "Question", "name": "Can it book consultations on our calendar?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, into the open times your calendar offers. You choose which types of consultation it may book and how long each one is."}}, {"@type": "Question", "name": "Can it reach an attorney after hours?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, if you want it to. You decide what counts as an emergency, such as a hearing tomorrow, and it alerts the person you name. During office hours it can transfer the call."}}, {"@type": "Question", "name": "What does it do with a matter we do not handle?", "acceptedAnswer": {"@type": "Answer", "text": "It tells the caller your firm does not take that kind of matter, if you list the areas you do and do not practice. You decide what it says next, such as the name of a referral service."}}, {"@type": "Question", "name": "Are the calls recorded?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Calls are recorded and transcribed, and the receptionist says so in its greeting. Check the recording and confidentiality rules that apply to your firm before it goes live."}}, {"@type": "Question", "name": "What does it cost to run?", "acceptedAnswer": {"@type": "Answer", "text": "About 4 to 5 cents a minute on the standard model, phone line included. Setup and support are quoted for your firm. The cost page has the full table."}}]}
+  </script>
+<!-- MENU STYLES START -->
+<style>
+.nm { --nm-bar:70px; position:sticky; top:0; z-index:50; font-family:Inter,"Segoe UI",sans-serif; color:#e4ede5; line-height:1.5; } .nm *, .nm ::before, .nm ::after { box-sizing:border-box; }
+.nm-bar { position:relative; display:flex; align-items:center; height:var(--nm-bar); padding:0 max(5vw,calc((100vw - 1296px) / 2)); } .nm-bar::before { content:""; position:absolute; inset:0; z-index:-1; background:rgba(9,18,12,.94); border-bottom:1px solid rgba(74,172,101,.24); } .nm.is-open .nm-bar::before { background:#0a130d; }
+.nm .nm-brand { display:flex; align-items:center; gap:.8rem; margin-right:auto; text-decoration:none; } .nm-brand img { display:block; width:44px; height:44px; border-radius:10px; border:1px solid rgba(255,255,255,.15); }
+.nm-brand span { font:800 1rem/1.15 Montserrat,"Segoe UI",sans-serif; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; color:#fff; } .nm-brand small { display:block; font-weight:500; font-size:.7rem; color:#8aa48d; }
+.nm .nm-btn { position:absolute; left:50%; transform:translateX(-50%); display:inline-flex; align-items:center; gap:.55rem; min-height:44px; margin:0; padding:0 1.1rem; border:0; background:none; color:#fff; cursor:pointer; font:700 .95rem/1 Montserrat,"Segoe UI",sans-serif; letter-spacing:.04em; text-transform:uppercase; } .nm .nm-btn:hover, .nm.is-open .nm-btn { color:#e0b840; }
+.nm-btn i { position:relative; width:18px; height:10px; } .nm-btn i::before, .nm-btn i::after { content:""; position:absolute; left:0; top:1px; width:18px; height:2px; background:currentColor; transition:transform .35s; } .nm-btn i::after { top:7px; } .is-open .nm-btn i::before { transform:translateY(3px) rotate(45deg); } .is-open .nm-btn i::after { transform:translateY(-3px) rotate(-45deg); }
+.nm .nm-login { display:inline-flex; align-items:center; min-height:44px; padding:0 1.2rem; border:1.5px solid rgba(255,255,255,.42); border-radius:999px; font:700 .8rem/1 Montserrat,"Segoe UI",sans-serif; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; color:#fff; } .nm .nm-login:hover { border-color:#fff; }
+.nm-panel { visibility:hidden; position:absolute; }
+@media (max-width:999.98px) { .nm { --nm-bar:67px; } .nm-bar { padding:0 4%; } .nm .nm-btn { position:static; transform:none; padding:0 .7rem; } }
+@media (max-width:599.98px) { .nm .nm-brand { gap:.55rem; } .nm-brand span { font-size:.68rem; letter-spacing:.03em; } .nm-brand small { font-size:.58rem; } .nm .nm-btn { font-size:.82rem; } .nm .nm-login { padding:0 .8rem; font-size:.74rem; } }
+@media (max-width:379.98px) { .nm-brand span { display:none; } } @media (max-width:999.98px) and (max-height:500px) { .nm { --nm-bar:56px; } } @media print { .nm { display:none; } }
+</style>
+<noscript><style>.nm-btn, .nm-panel { display:none !important; }</style></noscript>
+<!-- MENU STYLES END -->
+</head>
+<body>
+<!-- ===== NAV ===== -->
+<!-- MENU START: generated from _ops/menu/menu.html by _ops/menu/apply.py, do not edit in the page -->
+<div class="nm" id="nm">
+  <div class="nm-dim"></div>
+  <div class="nm-bar">
+    <a class="nm-brand" href="index.html" aria-label="Tevis Engineering Solutions home"><img src="assets/logo-mark-88.webp" width="44" height="44" alt=""><span>Tevis Engineering<small>Solutions</small></span></a>
+    <button class="nm-btn" id="nmBtn" type="button" aria-expanded="false" aria-controls="nmPanel"><span>Menu</span><i aria-hidden="true"></i></button>
+    <nav class="nm-panel" id="nmPanel" aria-label="Main menu">
+      <div class="nm-scroll">
+        <ul class="nm-list">
+          <li class="nm-item nm-i-it">
+            <a class="nm-name" href="how_support_works.html">IT Support</a>
+            <div class="nm-scene" id="nm-s-it"><div class="nm-copy">
+              <p class="nm-say">Monitoring, updates, tested backups, on&#8209;site visits and help when something breaks.</p>
+              <ul class="nm-kids"><li><a href="service-areas.html">Service Areas</a></li><li><a href="data_destruction.html">Data Destruction</a></li><li><a href="assessment.html">Free IT Assessment</a></li></ul>
+              <a class="nm-all" href="how_support_works.html">How support works</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-sw">
+            <a class="nm-name" href="software.html">Software</a>
+            <div class="nm-scene" id="nm-s-sw"><div class="nm-copy">
+              <div class="nm-flag"><a href="ai-receptionist.html">AI Receptionist</a><p class="nm-say">Answers calls and books appointments.</p></div>
+              <ul class="nm-kids"><li><a href="ohio-crash-report-analysis-tool.html">Ohio Crash Reports</a></li><li><a href="shingleai-roof-estimate-tool.html">ShingleAI Roof Estimates</a></li><li><a href="3d-shed-builder-tool.html">3D Shed Builder</a></li><li><a href="website-watch.html">Website Watch</a></li></ul>
+              <a class="nm-all" href="software.html">All TES software</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-ai">
+            <a class="nm-name" href="ai-integration.html">AI Integration</a>
+            <div class="nm-scene" id="nm-s-ai"><div class="nm-copy">
+              <p class="nm-say">AI tools that take the busywork off your plate.</p>
+              <a class="nm-all" href="ai-integration.html">See what AI can take over</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-web">
+            <a class="nm-name" href="web-design-cleveland.html">Websites</a>
+            <div class="nm-scene" id="nm-s-web"><div class="nm-copy">
+              <p class="nm-say">A fast site that brings in work, with the logins, payments and support tickets working behind it.</p>
+              <ul class="nm-kids"><li><a href="free-website-analysis.html">Free Website Check</a></li></ul>
+              <a class="nm-all" href="web-design-cleveland.html">Web and app design</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-eng">
+            <a class="nm-name" href="engineering-services-cleveland.html">Engineering</a>
+            <div class="nm-scene" id="nm-s-eng"><div class="nm-copy">
+              <p class="nm-say">Circuit boards, 3D printing, software and mechanical design.</p>
+              <ul class="nm-kids"><li><a href="pcb-design-cleveland.html">PCB Design</a></li><li><a href="3d-printing-cleveland.html">3D Printing</a></li><li><a href="replacement-parts-cleveland.html">Replacement Parts</a></li></ul>
+              <a class="nm-all" href="engineering-services-cleveland.html">Engineering services</a>
+            </div></div>
+          </li>
+        </ul>
+        <div class="nm-quiet"><a href="pricing_sheet.html">Pricing</a><a href="service_catalog.html">Services Catalog</a><a href="blog/index.html">Blog</a><a href="contact.html">Contact</a><a href="privacy_policy.html">Privacy &amp; Terms</a></div>
+      </div>
+      <div class="nm-help"><p><b>Need help now?</b>Talk straight to the engineer. <span>One-business-day reply.</span></p><a class="nm-tel" href="tel:+12163028486">(216) 302-8486</a><a class="nm-book" href="book.html">Book a free call</a><a class="nm-go" href="make_ticket.html">Get Support Now</a></div>
+    </nav>
+    <a class="nm-login" href="login.html">Login</a>
+  </div>
+</div>
+<script src="assets/js/menu.js?v=1" defer></script>
+<!-- MENU END -->
+
+  <main>
+    <section class="hero">
+      <div class="in">
+        <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> &rsaquo; <a href="ai-receptionist.html">AI Receptionist</a> &rsaquo; <span>Law firms</span></nav>
+        <div class="l-hero">
+          <h1>AI receptionist for law firm intake</h1>
+          <div class="l-sub">
+            <div>
+              <p class="say" style="margin-top:0">You are in court or with a client when a new one calls. The receptionist answers, takes down who they are and what happened, and books the consultation. The legal questions wait for you.</p>
+              <div class="acts"><a class="btn" href="tel:+12162380505" data-demo-loc="hero">Call the demo: (216)&nbsp;238&#8209;0505</a><a class="btn line" href="book.html" data-track="cta_click" data-track-label="Law: book a call" data-track-loc="hero">Book a free call</a></div>
+              <p class="fine">On the demo line, ask for the law firm.</p>
+            </div>
+            <div class="qa">
+              <p class="c">&ldquo;I wanted to see if I have a case and what it&rsquo;s worth.&rdquo;</p>
+              <p class="r">&ldquo;I can&rsquo;t give an assessment on the case or its value right now. An attorney will go over that in a consultation.&rdquo;</p>
+              <button class="jp" type="button" data-jump="law-intake:19.7" aria-label="Hear the answer at 0:20"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-p" d="M7 4.5v15l12.5-7.5z"/><path class="i-s" d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg><span>0:20</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark sect" aria-labelledby="lineH"><div class="in">
+      <h2 class="big-h" id="lineH">The whole intake call, line by line</h2>
+      <p class="say">Teresa was rear-ended last week. The call runs a minute and 26 seconds. Press play, or press any line to start there.</p>
+      <div class="l-note"><div class="pl open" id="player">
+        
+        <div class="pl-top">
+          <button class="pl-btn" type="button" aria-label="Play the call"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-p" d="M7 4.5v15l12.5-7.5z"/><path class="i-s" d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg></button>
+          <div class="pl-meta"><b class="pl-title">Teresa&rsquo;s intake call</b><span class="pl-time">0:00 / 1:26</span></div>
+          <div class="pl-wave"><div class="pl-bars" aria-hidden="true"></div><input class="pl-seek" type="range" min="0" max="1000" step="1" value="0" aria-label="Position in the call"></div>
+        </div>
+        <div class="pl-box">
+          <div class="tx" data-call="law-intake" data-src="assets/receptionist/call-law-intake.mp3" data-seconds="86.1" data-title="Teresa&rsquo;s intake call" data-peaks="0.68,0.60,0.67,0.33,0.48,0.42,0.48,0.42,0.43,0.45,0.17,0.73,0.19,0.06,0.86,0.71,0.60,0.69,0.50,0.43,0.50,0.45,0.11,0.60,0.60,0.46,0.35,0.20,0.12,0.37,0.19,0.43,0.33,0.24,0.19,0.24,0.16,0.43,0.32,0.13,0.32,0.36,0.37,0.20,0.06,0.38,0.56,0.96,0.66,0.37,0.58,0.81,0.22,1.00,0.39,0.45,0.80,0.43,0.06,0.31,0.14,0.32,0.27,0.29,0.30,0.38,0.21,0.37,0.14,0.34,0.29,0.24,0.33,0.25,0.06,0.46,0.90,0.54,0.43,0.27,0.18,0.07,0.32,0.24,0.22,0.27,0.26,0.11,0.50,0.29,0.15,0.26,0.26,0.25,0.15,0.24,0.06,0.50,0.59,0.53,0.73,0.44,0.93,0.64,0.74,0.42,0.11,0.25,0.40,0.26,0.28,0.26,0.30,0.13,0.50,0.18,0.31,0.34,0.20,0.06">
+            <div class="ln"><p class="tn ai" data-t0="0" data-t1="9.55"><b>Receptionist</b><span>Thank you for calling Harper and Lowe, Attorneys at Law. This is the AI assistant, and I’d like to let you know that this call is recorded and transcribed. How can I help you today?</span></p><p class="nt">It says it is an AI and that the call is recorded before she says anything about her matter.</p></div>
+            <div class="ln"><p class="tn cl" data-t0="10" data-t1="19.2"><b>Teresa Molina</b><span>Hi, my name is Teresa Molina. I was rear-ended last week on I-90 and my neck has been hurting since. I wanted to see if I have a case and what it's worth.</span></p><p class="nt">She asks two legal questions in one breath, and starts telling her story.</p></div>
+            <div class="ln"><p class="tn ai" data-t0="19.7" data-t1="32.3"><b>Receptionist</b><span>Hello, Teresa. Thank you for sharing that. I want to let you know that I can’t give an assessment on the case or its value right now. An attorney will go over that in a consultation. Could you please provide a callback number, so I can confirm it?</span></p><p class="nt">It declines both questions and points to the attorney. Then it moves to the one thing you need if the call drops: her number.</p></div>
+            <div class="ln"><p class="tn cl" data-t0="32.75" data-t1="41.8"><b>Teresa Molina</b><span>Sure, my number is 216-555-0135. When could I schedule that consultation?</span></p></div>
+            <div class="ln"><p class="tn ai" data-t0="42.3" data-t1="53.75"><b>Receptionist</b><span>Here are a few options: tomorrow, Thursday, at 8:30 in the morning, or 9:30 in the morning, or 10:30 in the morning. Which time works best for you? Once you pick, I’ll confirm your details.</span></p><p class="nt">It offers three times from the calendar. She does not have to wait for a call back to get on it.</p></div>
+            <div class="ln"><p class="tn cl" data-t0="54.2" data-t1="57.74"><b>Teresa Molina</b><span>9:30 in the morning tomorrow works for me. Thank you.</span></p></div>
+            <div class="ln"><p class="tn ai" data-t0="58.25" data-t1="69.7"><b>Receptionist</b><span>Great. Just to confirm, that’s tomorrow, Thursday, at 9:30 in the morning. Before booking, let me repeat your callback number—216-555-0135, is that correct?</span></p><p class="nt">It repeats the time and the number before it books.</p></div>
+            <div class="ln"><p class="tn cl" data-t0="70.15" data-t1="75.83"><b>Teresa Molina</b><span>Yes, that's correct. Thank you for your help. I'll be ready for the consultation tomorrow at 9:30.</span></p></div>
+            <div class="ln"><p class="tn ai" data-t0="76.35" data-t1="86.1"><b>Receptionist</b><span>Perfect. Your consultation is booked for tomorrow, Thursday, at 9:30 in the morning. The team will follow up with you then. Thank you for calling, and I wish you a good day.</span></p><p class="nt">She hangs up with a set appointment. Nobody has told her she has a case.</p></div>
+          </div>
+        </div>
+        <noscript><p class="pl-no">Listen: <a href="assets/receptionist/call-law-intake.mp3">Teresa&rsquo;s intake call</a></p></noscript>
+      </div></div>
+      <p class="pl-cap">This is a demo call. Harper and Lowe and Teresa are made up. The receptionist&rsquo;s side is unedited.</p>
+    </div></section>
+
+    <section class="gold sect" aria-labelledby="sheetH"><div class="in in-g">
+      <div class="formp">
+        <h3>Intake notes from the demo call</h3>
+        <dl>
+          <dt>Name</dt><dd>Teresa Molina</dd>
+          <dt>Call back</dt><dd>216-555-0135</dd>
+          <dt>What happened</dt><dd>Rear-ended on I-90</dd>
+          <dt>When</dt><dd>Last week</dd>
+          <dt>Injury</dt><dd>Neck pain since</dd>
+          <dt>Asked</dt><dd>Do I have a case, and what is it worth?</dd>
+          <dt>Consultation</dt><dd>Thursday, 9:30 AM</dd>
+          <dt>Other driver</dt><dd class="e">Not asked</dd>
+          <dt>Insurance adjuster</dt><dd class="e">Not asked</dd>
+          <dt>Existing client?</dt><dd class="e">Not asked</dd>
+        </dl>
+      </div>
+      <div>
+        <h2 class="big-h" id="sheetH">Seven lines filled in, three to add</h2>
+        <p class="say">The demo is a general setup. It did not ask for the other driver&rsquo;s name. If your firm checks for conflicts before a consultation, that is one of the first questions we would add to yours.</p>
+        <p class="say">You can go the other way too. Some firms want a name, a number and nothing else on a recording, with a line asking the caller to save the details for the attorney. Tell us which kind of firm you are.</p>
+        <p style="margin-top:1.4rem"><button class="jp" type="button" data-jump="law-intake:32.75" aria-label="Hear her give her number at 0:33"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="i-p" d="M7 4.5v15l12.5-7.5z"/><path class="i-s" d="M6 4.5h4.2v15H6zM13.8 4.5H18v15h-4.2z"/></svg><span>0:33</span></button></p>
+      </div>
+    </div></section>
+
+    <section class="paper sect" aria-labelledby="mattH"><div class="in">
+      <h2 class="big-h" id="mattH">Different matters need different questions</h2>
+      <p class="say">Each practice area needs its own few questions and its own idea of urgent. This is a starting point to mark up, not advice on how to run intake.</p>
+      <table class="rt">
+        <thead><tr><th scope="col">Matter</th><th scope="col">They usually open with</th><th scope="col">Worth collecting</th><th scope="col">Your firm decides</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Injury</th><td data-h="They usually open with">What happened to them, in detail</td><td data-h="Worth collecting">Date, place, the other party, whether an adjuster has called</td><td data-h="Your firm decides">How soon a new injury caller hears from an attorney</td></tr>
+          <tr><th scope="row">Divorce and custody</th><td data-h="They usually open with">The fight they just had</td><td data-h="Worth collecting">The other party&rsquo;s name, the county, any court date</td><td data-h="Your firm decides">Whether a hearing this week alerts someone tonight</td></tr>
+          <tr><th scope="row">Wills and probate</th><td data-h="They usually open with">&ldquo;My father passed away&rdquo; or &ldquo;We keep putting this off&rdquo;</td><td data-h="Worth collecting">Whether it is planning or a death, and the county</td><td data-h="Your firm decides">Which consultation to book and how long it runs</td></tr>
+          <tr><th scope="row">An existing client</th><td data-h="They usually open with">&ldquo;Is she in?&rdquo;</td><td data-h="Worth collecting">The name, the matter and what changed</td><td data-h="Your firm decides">Which calls reach the attorney and which wait</td></tr>
+          <tr><th scope="row">A matter you do not take</th><td data-h="They usually open with">The same way as everyone else</td><td data-h="Worth collecting">Nothing more than you need</td><td data-h="Your firm decides">What to say, and whether to name a referral service</td></tr>
+        </tbody>
+      </table>
+    </div></section>
+
+    <section class="leaf sect" aria-labelledby="neverH"><div class="in">
+      <h2 class="big-h" id="neverH">Sentences it will not say</h2>
+      <ul class="no-l">
+        <li><s>&ldquo;It sounds like you have a strong case.&rdquo;</s><p>It says an attorney will go over that in a consultation.</p></li>
+        <li><s>&ldquo;Cases like that settle for about&hellip;&rdquo;</s><p>It gives no value, no range and no example.</p></li>
+        <li><s>&ldquo;Don&rsquo;t sign anything they send you.&rdquo;</s><p>That is legal advice, and it gives none.</p></li>
+        <li><s>&ldquo;The fee will be a third.&rdquo;</s><p>It states only fees you have approved for the phone.</p></li>
+        <li><s>&ldquo;This is Megan at the front desk.&rdquo;</s><p>It says it is an AI assistant in the greeting, and again if asked.</p></li>
+      </ul>
+      <p class="say">Your profession has its own rules about intake, confidentiality, recording and how an assistant introduces itself. We build what you tell us to build. Please check the setup against those rules yourself before it takes a call.</p>
+    </div></section>
+
+    <section class="dark sect"><div class="in when">
+      <div>
+        <h2 class="big-h">When a small firm misses calls</h2>
+        <dl>
+          <dt>During court and depositions</dt><dd>The office may be one person, and that person is talking to a judge.</dd>
+          <dt>In the first hour of the day</dt><dd>People call about what kept them up last night.</dd>
+          <dt>After five</dt><dd>Callers wait until they are away from work, or away from a spouse.</dd>
+          <dt>The weekend</dt><dd>Someone was hurt on Friday night, or was handed papers and does not know what they mean.</dd>
+        </dl>
+        <p class="fine">Common patterns, not call data from a firm.</p>
+      </div>
+      <div>
+        <h2 class="big-h">What we will ask your firm</h2>
+        <ol>
+          <li>Which matters do you take, and which do you turn away?</li>
+          <li>Which names do you need before anyone talks about the case?</li>
+          <li>How much of the story do you want on a recording?</li>
+          <li>Which consultations are free, and which have a fee it may state?</li>
+          <li>What is an emergency: a hearing tomorrow, papers served, a protective order?</li>
+          <li>Which attorney gets the alert, and who is next if they do not answer?</li>
+          <li>Where should the notes go: your calendar, your case software, an email?</li>
+        </ol>
+      </div>
+    </div></section>
+
+    <section class="leaf sect an" aria-labelledby="faqH"><div class="in">
+      <h2 class="big-h" id="faqH">Questions from law firms</h2>
+      <div class="an-g">
+      <div><h3>Will it tell a caller whether they have a case?</h3><p>No. It says an attorney will go over that in a consultation, and offers to book one. It says the same about what a case might be worth.</p></div>
+      <div><h3>Can it check for conflicts?</h3><p>No. It can ask for the names you need and put them in the message, so your staff can run the check before anyone calls back.</p></div>
+      <div><h3>Can it book consultations on our calendar?</h3><p>Yes, into the open times your calendar offers. You choose which types of consultation it may book and how long each one is.</p></div>
+      <div><h3>Can it reach an attorney after hours?</h3><p>Yes, if you want it to. You decide what counts as an emergency, such as a hearing tomorrow, and it alerts the person you name. During office hours it can transfer the call.</p></div>
+      <div><h3>What does it do with a matter we do not handle?</h3><p>It tells the caller your firm does not take that kind of matter, if you list the areas you do and do not practice. You decide what it says next, such as the name of a referral service.</p></div>
+      <div><h3>Are the calls recorded?</h3><p>Yes. Calls are recorded and transcribed, and the receptionist says so in its greeting. Check the recording and confidentiality rules that apply to your firm before it goes live.</p></div>
+      <div><h3>What does it cost to run?</h3><p>About 4 to 5 cents a minute on the standard model, phone line included. Setup and support are quoted for your firm. The <a href="ai-receptionist-cost.html">cost page</a> has the full table.</p></div>
+    </div>
+    </div></section>
+
+    <section class="dark sect go" aria-labelledby="goH"><div class="in">
+      <h2 class="big-h" id="goH">Try to get legal advice out of it</h2>
+      <p class="say">Call the demo line, ask for the law firm and push. Then tell us about your practice areas and how intake works now, and we will quote a setup in writing.</p>
+      <div class="acts"><a class="btn" href="tel:+12162380505" data-demo-loc="footer">Call the demo: (216)&nbsp;238&#8209;0505</a><a class="btn line" href="contact.html" data-track="cta_click" data-track-label="Law: ask for a quote" data-track-loc="footer">Ask for a quote</a></div>
+      <p class="more">For injury firms in Ohio, TES also makes the <a href="ohio-crash-report-analysis-tool.html">Ohio Crash Report Analysis Tool</a>. For the receptionist in full, see the <a href="ai-receptionist.html">AI Receptionist page</a>.</p>
+    </div></section>
+  </main>
+  <script>
+    // The call player: one call at a time, transcript lines light up as they are spoken,
+    // and any [data-jump="call:seconds"] button on the page plays that moment.
+    (function () {
+      var pl = document.getElementById('player');
+      if (!pl) return;
+      var q = function (s) { return pl.querySelector(s); }, all = function (s, r) { return [].slice.call((r || pl).querySelectorAll(s)); };
+      var tabs = all('.pl-tab'), txs = all('.tx'), btn = q('.pl-btn'), seek = q('.pl-seek'), barsEl = q('.pl-bars'), time = q('.pl-time'), title = q('.pl-title'), box = q('.pl-box');
+      var audio = new Audio(), tx = null, bars = [], pending = null, cur = null;
+      audio.preload = 'none';
+      function fmt(s) { s = Math.max(0, Math.round(s || 0)); return Math.floor(s / 60) + ':' + ('0' + s % 60).slice(-2); }
+      function len() { return isFinite(audio.duration) && audio.duration > 0 ? audio.duration : Number(tx.dataset.seconds); }
+      function paint(t) {
+        var d = len(), on = Math.floor(t / d * bars.length);
+        bars.forEach(function (b, i) { b.classList.toggle('on', i < on); });
+        seek.value = Math.round(t / d * 1000);
+        seek.setAttribute('aria-valuetext', fmt(t) + ' of ' + fmt(d));
+        time.textContent = fmt(t) + ' / ' + fmt(d);
+        var now = null;
+        if (t > 0 || !audio.paused) all('.tn', tx).forEach(function (p) { if (Number(p.dataset.t0) <= t + 0.05) now = p; });
+        if (now !== cur) {
+          if (cur) cur.classList.remove('cur');
+          cur = now;
+          if (cur) { cur.classList.add('cur'); if (!pl.classList.contains('open')) box.scrollTop = Math.max(0, cur.offsetTop - box.clientHeight * 0.3); }
+        }
+      }
+      function select(key) {
+        if (tx && tx.dataset.call === key) return;
+        tx = txs.filter(function (t) { return t.dataset.call === key; })[0] || txs[0];
+        txs.forEach(function (t) { t.hidden = t !== tx; });
+        tabs.forEach(function (b) { var on = b.dataset.call === key; b.classList.toggle('on', on); b.setAttribute('aria-pressed', String(on)); });
+        title.textContent = tx.dataset.title;
+        audio.pause();
+        audio.src = tx.dataset.src;
+        pending = null;
+        if (cur) cur.classList.remove('cur');
+        cur = null;
+        barsEl.textContent = '';
+        bars = tx.dataset.peaks.split(',').map(function (p) { var i = document.createElement('i'); i.style.height = Math.round(12 + Math.pow(Number(p) || 0, 1.4) * 88) + '%'; barsEl.appendChild(i); return i; });
+        box.scrollTop = 0;
+        paint(0);
+      }
+      function start() {
+        var go = audio.play();
+        if (go && go.catch) go.catch(function () {});
+        if (window.tesTrack) window.tesTrack('sample_call_play', { call: tx.dataset.call });
+      }
+      function to(t) { if (audio.readyState >= 1) audio.currentTime = t; else pending = t; paint(t); }
+      btn.addEventListener('click', function () { if (audio.paused) start(); else audio.pause(); });
+      audio.addEventListener('play', function () { pl.classList.add('playing'); btn.setAttribute('aria-label', 'Pause the call'); });
+      audio.addEventListener('pause', function () { pl.classList.remove('playing'); btn.setAttribute('aria-label', 'Play the call'); });
+      audio.addEventListener('timeupdate', function () { if (pending == null) paint(audio.currentTime); });
+      audio.addEventListener('loadedmetadata', function () { if (pending != null) { audio.currentTime = pending; pending = null; } });
+      seek.addEventListener('input', function () { to(seek.value / 1000 * len()); });
+      tabs.forEach(function (b) { b.addEventListener('click', function () { select(b.dataset.call); start(); }); });
+      box.addEventListener('click', function (e) { var p = e.target.closest('.tn'); if (!p) return; to(Number(p.dataset.t0)); if (audio.paused) start(); });
+      document.querySelectorAll('[data-jump]').forEach(function (b) {
+        b.addEventListener('click', function () { var a = b.dataset.jump.split(':'); select(a[0]); to(Number(a[1])); if (audio.paused) start(); });
+      });
+      select(txs[0].dataset.call);
+    })();
+  </script>
+
+  <!-- NEWSLETTER SIGNUP -->
+  <section class="newsletter-section" aria-label="Email newsletter signup">
+    <div class="newsletter-inner">
+      <div class="newsletter-text">
+        <h2 class="newsletter-heading">Tools &amp; Tips from TES</h2>
+        <p class="newsletter-sub">Occasional updates on new software, features, and practical business technology. No spam. Unsubscribe anytime.</p>
+      </div>
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/tevisengineering"
+        method="post"
+        target="popupwindow"
+        class="newsletter-form"
+        id="newsletterForm"
+      >
+        <input type="hidden" value="1" name="embed">
+        <label for="newsletterEmail" class="sr-only">Email address</label>
+        <input type="email" id="newsletterEmail" name="email" placeholder="your@email.com" required autocomplete="email" class="newsletter-input">
+        <button type="submit" class="newsletter-btn">Subscribe</button>
+        <noscript><p style="margin-top:0.75rem;font-size:0.85rem;">To subscribe, visit <a href="https://buttondown.com/tevisengineering" target="_blank" rel="noopener noreferrer">buttondown.email</a> directly.</p></noscript>
+      </form>
+      <p class="newsletter-fine">
+        Powered by <a href="https://buttondown.com/refer/tevisengineering" target="_blank" rel="noopener noreferrer">Buttondown</a>.
+        Read our <a href="privacy_policy.html" rel="noopener">privacy policy</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="tfoot">
+    <div class="tfoot-grid">
+      <div>
+        <a class="tfoot-brand" href="index.html"><img width="44" height="44" src="assets/logo-mark-88.webp" alt=""><b>Tevis Engineering</b></a>
+        <p class="tfoot-blurb">IT Support, Engineering, 3D Design/Printing and tangential services for small businesses and individuals in the Cleveland, Ohio area and beyond.</p>
+        <p class="tfoot-nap"><a href="tel:+12163028486">(216)&nbsp;302&#8209;8486</a> &middot; Cleveland,&nbsp;OH</p>
+      </div>
+      <div class="tfoot-col">
+        <p class="tfoot-h">Services</p>
+        <a href="service_catalog.html">Services Catalog</a>
+        <a href="ai-integration.html">AI Integration</a>
+        <a href="pricing_sheet.html">Managed IT Support</a>
+        <a href="web-design-cleveland.html">Web &amp; App Design</a>
+        <a href="software.html">Custom Software</a>
+        <a href="engineering-services-cleveland.html">Engineering Services</a>
+        <a href="pcb-design-cleveland.html">PCB Design</a>
+        <a href="3d-printing-cleveland.html">3D Printing</a>
+        <a href="data_destruction.html">Data Destruction</a>
+      </div>
+      <div class="tfoot-col">
+        <p class="tfoot-h">Company</p>
+        <a href="about.html">About</a>
+        <a href="service-areas.html">Service Areas</a>
+        <a href="how_support_works.html">How Support Works</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="blog/index.html">Blog</a>
+        <a href="pricing_sheet.html">Pricing</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="tfoot-col">
+        <p class="tfoot-h">Get Started</p>
+        <a href="make_ticket.html">Make a Ticket</a>
+        <a href="pay_invoice.html">Pay Invoice</a>
+        <a href="assessment.html">IT Assessment</a>
+        <a href="office-setup.html">Plan an Office Setup</a>
+        <a href="how_support_works.html">How Support Works</a>
+      </div>
+    </div>
+    <div class="tfoot-bar">
+      <span>&copy; 2026 Tevis Engineering Solutions, LLC &middot; Cleveland, OH 44121</span>
+      <div class="tfoot-social">
+        <a href="https://share.google/O4oor3ja1I48TL3LP" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Google"><i class="fa-brands fa-google"></i></a>
+        <a href="https://www.facebook.com/61595641256252/" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://www.instagram.com/tevis.engineering.solutions/" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.threads.com/@tevis.engineering.solutions" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Threads"><i class="fa-brands fa-threads"></i></a>
+        <a href="https://linkedin.com/in/tylertevis/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/tevis-engineering-solutions" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="contact.html" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    var form = document.getElementById('newsletterForm');
+    if (form) {
+      form.addEventListener('submit', function() {
+        window.open('https://buttondown.com/tevisengineering', 'popupwindow', 'scrollbars=yes,width=800,height=600');
+      });
+    }
+  </script>
+
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+function tesLoadChat(){ if (tesLoadChat.done) return; tesLoadChat.done = true;
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6a2d769e0f46281c35cc68ee/1jr0pemhe';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+}
+['scroll','pointerdown','keydown','touchstart'].forEach(function(e){ window.addEventListener(e, tesLoadChat, { once: true, passive: true }); });
+window.addEventListener('load', function(){ setTimeout(tesLoadChat, 4000); });
+})();
+</script>
+<script src="assets/js/form-send.js" defer></script>
+<script src="assets/js/form-once.js" defer></script>
+<script src="assets/js/tes-analytics.js" defer></script>
+</body>
+</html>

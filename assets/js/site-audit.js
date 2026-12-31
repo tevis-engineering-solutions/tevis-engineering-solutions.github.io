@@ -1,7 +1,7 @@
 /* Free website analysis — shared client.
  *
  * Used by three pages:
- *   website_creation.html        the scanner section
+ *   web-design-cleveland.html        the scanner section
  *   free-website-analysis.html   the same scanner, as the whole page
  *   website-report.html          the report the scan opens in a new tab
  *
@@ -72,6 +72,9 @@
       throw err;
     });
   }
+
+  // For GA4: that a scan ran and how it ended. Never the address that was scanned.
+  function track(name, params) { if (window.tesTrack) window.tesTrack(name, params); }
 
   // Plain-English for every error the Worker can return. A raw code in front of a
   // business owner is the same as no message at all.
@@ -271,18 +274,21 @@
 
       var notes = notesInput ? (notesInput.value || '').trim() : '';
       var startedAt = Date.now();
+      track('scan_website', { form_name: 'free_website_analysis', service: 'website_check' });
 
       post('/audit', { url: url }, 45000).then(function (res) {
         if (!res.data || !res.data.ok) {
-          throw { handled: errorText(res.data && res.data.error) };
+          throw { handled: errorText(res.data && res.data.error), code: res.data && res.data.error };
         }
         // Hold the animation for its full run even when the scan comes back fast. The
         // rotating advice is the point of the wait, not decoration over an empty one.
         var wait = Math.max(0, MIN_SCAN_MS - (Date.now() - startedAt));
+        track('tool_use', { tool: 'website_scan', action: 'result' });
         timers.push(setTimeout(function () {
           finish({ v: 1, at: Date.now(), url: url, notes: notes, report: res.data });
         }, wait));
       }).catch(function (err) {
+        track('tool_use', { tool: 'website_scan', action: 'error', error_type: err && err.handled ? (/^[a-z0-9_]{1,40}$/.test(err.code || '') ? err.code : 'unknown') : 'no_answer' });
         clearTimers();
         running = false;
         button.disabled = false;

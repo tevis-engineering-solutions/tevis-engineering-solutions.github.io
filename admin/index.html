@@ -2818,10 +2818,10 @@
     /* Every select in Contracting and Projects: dark, with a gold chevron, never the
     browser default. In a row of pill buttons (a file's role, a milestone's status) it is
     a pill itself; in a form it keeps the form field's shape. */
-    #viewContracting select, #viewProjects select, #viewMarketing select { -webkit-appearance:none; appearance:none; background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23c89830' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 0.7rem center / 10px 6px; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:0.45rem 2rem 0.45rem 0.65rem; font-family:inherit; font-size:0.84rem; min-height:36px; cursor:pointer; max-width:100%; }
-    #viewContracting select:hover, #viewProjects select:hover, #viewMarketing select:hover { border-color:rgba(74,172,101,0.55); }
-    #viewContracting select:focus, #viewProjects select:focus, #viewMarketing select:focus { outline:none; border-color:var(--green); }
-    #viewContracting select option, #viewProjects select option, #viewMarketing select option { background:var(--card); color:var(--text); }
+    #viewContracting select, #viewProjects select, #viewSearch select, #viewMarketing select { -webkit-appearance:none; appearance:none; background:var(--bg) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23c89830' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right 0.7rem center / 10px 6px; color:var(--text); border:1px solid var(--line); border-radius:8px; padding:0.45rem 2rem 0.45rem 0.65rem; font-family:inherit; font-size:0.84rem; min-height:36px; cursor:pointer; max-width:100%; }
+    #viewContracting select:hover, #viewProjects select:hover, #viewSearch select:hover, #viewMarketing select:hover { border-color:rgba(74,172,101,0.55); }
+    #viewContracting select:focus, #viewProjects select:focus, #viewSearch select:focus, #viewMarketing select:focus { outline:none; border-color:var(--green); }
+    #viewContracting select option, #viewProjects select option, #viewSearch select option, #viewMarketing select option { background:var(--card); color:var(--text); }
     #viewContracting .reply-row select, #viewProjects .reply-row select { border-radius:999px; font-family:"Montserrat",sans-serif; font-size:0.72rem; font-weight:700; text-transform:uppercase; letter-spacing:0.03em; min-height:40px; padding:0.45rem 2.1rem 0.45rem 0.95rem; }
     #viewContracting .ct-lines select { border-radius:6px; font-size:0.78rem; min-height:32px; padding:0.3rem 1.6rem 0.3rem 0.45rem; background-position:right 0.45rem center; }
     .ct-upload { position:relative; overflow:hidden; display:inline-flex; align-items:center; }
@@ -2902,6 +2902,92 @@
     .ai-form { margin-top:0.6rem; }
     .ai-form .row-sub { margin-top:0.4rem; }
     @media (max-width:420px) { .ai-legend { grid-template-columns:1fr; } .ai-hero b { font-size:1.45rem; } }
+    /* Search: where the site ranks on Google. One table, grouped, that becomes cards on a phone. */
+    .sq-top { display:flex; align-items:flex-start; justify-content:space-between; gap:0.6rem 1.2rem; flex-wrap:wrap; margin:0.4rem 0 0.9rem; }
+    .sq-lead { flex:1 1 30rem; min-width:0; }
+    .sq-lead .say { font-size:1.12rem; margin:0 0 0.35rem; }
+    .sq-dates { font-size:0.8rem; color:var(--muted); line-height:1.55; }
+    .sq-dates .warn { color:#e6bd62; }
+    #sqSync { flex:0 0 auto; display:inline-flex; align-items:center; gap:0.4rem; }
+    .sq-alert { margin:0 0 0.9rem; }
+    .sq-alert .ct-btn { display:inline-flex; align-items:center; text-decoration:none; margin-top:0.5rem; }
+    .sq-alert small { display:block; color:var(--muted); font-size:0.76rem; margin-top:0.2rem; overflow-wrap:anywhere; }
+    #viewSearch .fin-bar { margin:0 0 0.9rem; } #viewSearch .fin-bar[hidden] { display:none; }
+    #viewSearch .state .ct-btn { margin-top:0.7rem; }
+    #viewSearch .sq-pick { order:1; margin-right:auto; }
+    #sqAdd { order:3; }
+    .sq-tbl { width:100%; border-collapse:collapse; font-size:0.86rem; }
+    .sq-tbl thead th { text-align:left; font-family:"Montserrat",sans-serif; font-size:0.66rem; text-transform:uppercase; letter-spacing:0.04em; color:var(--muted); padding:0.5rem 0.6rem; white-space:nowrap; }
+    .sq-tbl th.n, .sq-tbl td.n { text-align:right; }
+    .sq-tbl td.n { font-variant-numeric:tabular-nums; }
+    .sq-tbl td { padding:0.5rem 0.6rem; border-top:1px solid rgba(138,164,141,0.18); vertical-align:middle; }
+    .sq-tbl tbody tr:not(.sq-gh):hover { background:rgba(74,172,101,0.06); }
+    .sq-rank tr.unseen td { padding-top:0.15rem; padding-bottom:0.15rem; } .sq-rank tr.unseen .sq-check { min-height:32px; padding:0.1rem 0; }
+    .sq-key { font-size:0.76rem; color:var(--muted); margin:0.6rem 0 0; }
+    .sq-gh th { text-align:left; padding:1rem 0.6rem 0.4rem; font-weight:400; border-top:1px solid var(--line); }
+    .sq-gh b { font-family:"Montserrat",sans-serif; font-size:0.95rem; font-weight:700; margin-right:0.6rem; }
+    .sq-gh span { font-size:0.78rem; color:var(--muted); }
+    .sq-term { width:32%; }
+    .sq-link { all:unset; cursor:pointer; font-weight:600; color:var(--text); overflow-wrap:anywhere; border-bottom:1px solid transparent; }
+    .sq-link:hover { border-bottom-color:currentColor; }
+    .sq-link:focus-visible, .sq-check:focus-visible { outline:2px solid var(--gold); outline-offset:2px; border-radius:2px; }
+    .sq-page { display:block; font-size:0.75rem; color:var(--muted); overflow-wrap:anywhere; margin-top:0.1rem; }
+    .sq-page a { color:inherit; text-decoration:none; } .sq-page a:hover { text-decoration:underline; }
+    .sq-page.off { color:#e6bd62; } .sq-page.off i { margin-right:0.3rem; }
+    .sq-pos b { font-family:"Montserrat",sans-serif; font-size:1.15rem; font-weight:700; }
+    .sq-pos small, .sq-move small { display:block; font-size:0.72rem; color:var(--muted); white-space:nowrap; font-weight:400; }
+    .sq-none { color:var(--muted); font-size:0.82rem; white-space:nowrap; }
+    .sq-move { white-space:nowrap; }
+    .sq-move .delta i { margin-right:0.3rem; font-size:0.75rem; }
+    .sq-spark { display:block; width:116px; height:32px; overflow:visible; }
+    .sq-spark .ln { fill:none; stroke:#8aa48d; stroke-width:2; stroke-linejoin:round; stroke-linecap:round; }
+    .sq-spark .pt { fill:#8aa48d; } .sq-spark .pt.last { fill:#e4ede5; stroke:var(--bg); stroke-width:2; }
+    .sq-spark .p1 { stroke:var(--line); stroke-width:1; stroke-dasharray:3 3; }
+    .sq-spark .hit { fill:transparent; } .sq-spark .hit:hover { fill:rgba(255,255,255,0.07); }
+    .sq-spark text { fill:var(--muted); font-size:11px; font-family:"Inter",sans-serif; }
+    .sq-spark.big { width:100%; height:auto; margin:0.6rem 0 0.2rem; }
+    .sq-check { background:none; border:0; color:var(--text); font:inherit; font-size:0.82rem; text-align:left; cursor:pointer; padding:0.3rem 0; min-height:36px; }
+    .sq-check small { display:block; color:var(--muted); font-size:0.72rem; } .sq-check:hover { color:var(--gold); }
+    .sq-check.none { color:var(--muted); }
+    .sq-todos { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0.9rem; margin:1.6rem 0 0; }
+    .sq-sec { margin-top:1.6rem; }
+    .sq-sec > h3, .sq-todos h3 { font-family:"Montserrat",sans-serif; font-size:0.95rem; font-weight:700; margin:0 0 0.2rem; }
+    .sq-sec > .say { margin:0 0 0.7rem; }
+    .sq-todos .row-sub.help { margin-bottom:0.6rem; line-height:1.5; }
+    .sq-item { display:flex; align-items:center; gap:0.6rem; padding:0.5rem 0; border-top:1px solid rgba(138,164,141,0.18); }
+    .sq-item > div { flex:1 1 auto; min-width:0; } .sq-item b, .sq-item .sq-link { font-size:0.86rem; font-weight:600; overflow-wrap:anywhere; }
+    .sq-item .row-sub { overflow-wrap:anywhere; } .sq-item .ct-btn { flex:0 0 auto; min-height:36px; }
+    .sq-two { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:0 1.6rem; align-items:start; }
+    .sq-two .sq-tbl, .sq-pages { margin-bottom:0.8rem; }
+    .sq-tbl.sq-mini td:first-child { overflow-wrap:anywhere; } .sq-mini td a { color:var(--text); text-decoration-color:var(--muted); text-underline-offset:3px; } .sq-mini small { display:block; font-size:0.74rem; color:var(--muted); }
+    .sq-mini td.zero { color:var(--muted); }
+    .sq-more > summary { cursor:pointer; min-height:40px; display:flex; align-items:center; font-size:0.82rem; color:var(--muted); } .sq-more > summary::before { content:"\203a"; margin-right:0.5rem; transition:transform 0.15s; } .sq-more[open] > summary::before { transform:rotate(90deg); }
+    .sq-more > summary:hover { color:var(--text); }
+    .sq-checks { max-height:14rem; overflow:auto; }
+    .sq-both { display:flex; align-items:center; gap:0.5rem; font-size:0.85rem; } .adlg-form .sq-both { grid-column:1 / -1; }
+    .adlg-form .sq-both label { display:flex; align-items:center; gap:0.5rem; font:inherit; text-transform:none; letter-spacing:0; color:var(--text); margin:0; min-height:36px; cursor:pointer; }
+    .adlg-form .sq-both input { width:18px; height:18px; accent-color:var(--gold); }
+    .adlg h3.adlg-sub + p { margin-top:0; }
+    .lc-origin { margin-top:-0.4rem; margin-bottom:1.1rem; font-size:0.85rem; color:var(--muted); line-height:1.55; overflow-wrap:anywhere; }
+    .lc-origin b { color:var(--text); font-weight:600; } .lc-origin small { display:block; font-size:0.75rem; }
+    @media (max-width:860px) { .sq-todos, .sq-two { grid-template-columns:minmax(0,1fr); gap:1.4rem; } .sq-two { gap:0.6rem; } }
+    @media (max-width:720px) { #viewSearch .fin-bar > * { flex:1 1 100%; margin:0; } #viewSearch .sq-pick select { width:100%; } #sqAdd { min-height:40px; } }
+    /* The seven columns need about 860px. Below that each search is a card. */
+    @media (max-width:900px) {
+      .sq-rank, .sq-rank tbody { display:block; } .sq-rank thead { display:none; }
+      .sq-rank tr:not(.sq-gh) { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.5fr); grid-template-areas:"term term pos" "spark spark move" "shown clicks check"; gap:0.35rem 0.7rem; padding:0.7rem 0; border-top:1px solid rgba(138,164,141,0.24); }
+      .sq-rank tr.unseen { grid-template-areas:"term term pos" "move move check"; } .sq-rank tr.unseen .sq-t-spark, .sq-rank tr.unseen .sq-t-shown, .sq-rank tr.unseen .sq-t-clicks { display:none; }
+      .sq-rank tr.unseen.flat { grid-template-columns:minmax(0,1fr) auto auto; grid-template-areas:"term pos check"; align-items:center; padding:0.35rem 0; } .sq-rank tr.flat .sq-move { display:none; } .sq-rank tr.flat .sq-check { min-height:40px; }
+      .sq-rank tr.sq-gh, .sq-rank .sq-gh th { display:block; } .sq-rank .sq-gh th { padding:1.1rem 0 0.4rem; }
+      .sq-rank td { display:block; padding:0; border:0; width:auto; }
+      .sq-term { grid-area:term; } .sq-pos { grid-area:pos; text-align:right; } .sq-t-spark { grid-area:spark; align-self:center; } .sq-move { grid-area:move; }
+      .sq-t-shown { grid-area:shown; } .sq-t-clicks { grid-area:clicks; } .sq-t-check { grid-area:check; }
+      .sq-rank td.n { text-align:left; } .sq-rank .sq-pos.n, .sq-rank tr:not(.unseen) .sq-move, .sq-rank .sq-t-check, .sq-rank .sq-check { text-align:right; }
+      .sq-rank td[data-l]::before { content:attr(data-l); display:block; font-size:0.72rem; color:var(--muted); }
+      .sq-mini thead th, .sq-mini td { padding-left:0.3rem; padding-right:0.3rem; } .sq-mini th:first-child, .sq-mini td:first-child { padding-left:0; }
+      .sq-mini thead th { white-space:normal; vertical-align:bottom; font-size:0.62rem; letter-spacing:0; }
+    }
+    @media (prefers-reduced-motion:reduce) { .sq-more > summary::before { transition:none; } }
 </style>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
 </head>
@@ -2943,6 +3029,7 @@
       <button type="button" class="vbtn" id="navProjects" data-view="projects"><i class="fa-solid fa-diagram-project" aria-hidden="true"></i> Projects</button>
       <button type="button" class="vbtn" id="navContracting" data-view="contracting"><i class="fa-solid fa-landmark" aria-hidden="true"></i> Contracting</button>
       <button type="button" class="vbtn" id="navMarketing" data-view="marketing"><i class="fa-solid fa-bullhorn" aria-hidden="true"></i> Marketing</button>
+      <button type="button" class="vbtn" id="navSearch" data-view="search"><i class="fa-solid fa-magnifying-glass-chart" aria-hidden="true"></i> Search</button>
       <span class="vsep" aria-hidden="true"></span>
       <button type="button" class="vbtn" id="navInventory" data-view="inventory"><i class="fa-solid fa-laptop" aria-hidden="true"></i> Inventory</button>
       <button type="button" class="vbtn" id="navFinance" data-view="finance"><i class="fa-solid fa-chart-line" aria-hidden="true"></i> Finance<span class="nbadge" id="finBadge" hidden></span></button>
@@ -4219,6 +4306,22 @@
       <input type="file" id="mkImportFile" accept="application/json,.json">
       <div class="row-sub" id="mkImportOut"></div>
     </details>
+  </main>
+  <main class="wrap" id="viewSearch" aria-label="Search rankings" hidden>
+    <div class="sq-top">
+      <div class="sq-lead" id="sqLead"><p class="say">Loading&hellip;</p></div>
+      <button type="button" class="ct-btn" id="sqSync"><i class="fa-solid fa-rotate" aria-hidden="true"></i> <span>Sync now</span></button>
+    </div>
+    <div class="mks-blocked sq-alert" id="sqAlert" role="status" hidden></div>
+    <div class="fin-bar" id="sqBar" hidden>
+      <div class="sq-pick"><label for="sqCluster" class="sr-only">Which group of searches</label><select id="sqCluster"><option value="">All groups</option></select></div>
+      <div class="filters fin-periods" id="sqDays" role="group" aria-label="Compare">
+        <button type="button" class="fpill" data-w="d7">7 days</button>
+        <button type="button" class="fpill" data-w="d28">28 days</button>
+      </div>
+      <button type="button" class="ct-btn prim" id="sqAdd">+ Track a search</button>
+    </div>
+    <div id="sqBody"></div>
   </main>
   <main class="wrap" id="viewKeys" aria-label="Subscriptions and product keys" hidden>
     <section class="newinv" id="subPanel" aria-labelledby="subHead">
@@ -20028,11 +20131,11 @@
     // "g then a letter" to move, "/" to search, "r" to reply. Deliberately single
     // keys: the console is used one-handed on a phone dock as often as at a desk.
     var GO_TO = { h: 'home', i: 'inbox', t: 'tickets', c: 'customers', v: 'invoices',
-                  a: 'calendar', e: 'inventory', f: 'finance', r: 'reports', k: 'keys', b: 'contracting', p: 'projects', m: 'marketing' };
+                  a: 'calendar', e: 'inventory', f: 'finance', r: 'reports', k: 'keys', b: 'contracting', p: 'projects', m: 'marketing', s: 'search' };
     var SHORTCUTS = [
       ['g h', 'Home'], ['g i', 'Inbox'], ['g t', 'Tickets'], ['g c', 'Customers'],
       ['g v', 'Invoices'], ['g a', 'Calendar'], ['g e', 'Equipment'], ['g f', 'Finance'],
-      ['g r', 'Reports'], ['g k', 'Subscriptions and keys'], ['g b', 'Contracting (bids)'], ['g p', 'Projects'], ['g m', 'Marketing'],
+      ['g r', 'Reports'], ['g k', 'Subscriptions and keys'], ['g b', 'Contracting (bids)'], ['g p', 'Projects'], ['g m', 'Marketing'], ['g s', 'Search rankings'],
       ['/', 'Search'], ['r', 'Reply, on an open ticket or conversation'], ['Esc', 'Close search'],
     ];
     var goArmed = 0;
@@ -20117,6 +20220,7 @@
       else if ((m = /^#p=(\d+)/.exec(hash))) { pjId = Number(m[1]); suppressHashPush = true; showView('projects'); suppressHashPush = false; }
       else if (hash === '#projects') { pjId = null; showView('projects'); }
       else if ((m = /^#l=(\d+)/.exec(hash))) { mkId = Number(m[1]); if (mkMode !== 'leads') mkSetMode('leads', true); suppressHashPush = true; showView('marketing'); suppressHashPush = false; }
+      else if (hash === '#search') showView('search');
       else if (hash === '#marketing') { mkId = null; if (mkMode !== 'leads') mkSetMode('leads', true); showView('marketing'); }
       else if (hash === '#sos') { if (mkMode !== 'sos') mkSetMode('sos', true); suppressHashPush = true; showView('marketing'); suppressHashPush = false; }
       else if (hash === '#campaigns') { if (mkMode !== 'camp') mkSetMode('camp', true); suppressHashPush = true; showView('marketing'); suppressHashPush = false; }
@@ -27259,6 +27363,7 @@
       panel.appendChild(mkTrack(d));
       panel.appendChild(mkActions(d));
       panel.appendChild(mkFacts(d));
+      if (d.origin) panel.appendChild(mkOrigin(d.origin));
 
       var tabs = paneTabs(panel, ['Timeline', 'Details', 'Report card', 'Emails', 'Quotes', 'Appointments'].concat((d.prints || []).length ? ['Prints'] : []), 'lead');
       if ((d.prints || []).length) { tabs.count('Prints', d.prints.length); mkPrints(tabs.pane('Prints'), d); }
@@ -27332,6 +27437,25 @@
       id.appendChild(main);
       hero.appendChild(id);
       return hero;
+    }
+
+    // The website visit behind a lead's first form. Null for leads that did not come from one.
+    var SQ_CHANNEL = { google: 'Google', bing: 'Bing', ai_assistant: 'an AI assistant', facebook: 'Facebook', maps_profile: 'the Google Business Profile', other: 'another site' };
+    function mkOrigin(o) {
+      var p = el('div', 'lc-origin'), utm = o.utm || {};
+      var from = o.channel === 'direct' ? 'Came straight to the site' : SQ_CHANNEL[o.channel] ? 'Came from ' : 'Where they came from was not recorded';
+      var parts = [from];
+      if (SQ_CHANNEL[o.channel]) parts.push([o.channel === 'other' ? utm.source || o.referrer || SQ_CHANNEL.other : SQ_CHANNEL[o.channel]], o.paid ? ' through an ad' : '');
+      if (o.landing) parts.push(', landed on ', [o.landing]);
+      if (o.page) parts.push(o.landing === o.page ? ' and sent the form from the same page' : (o.landing ? ' and' : ',') + ' sent the form from ', o.landing === o.page ? '' : [o.page]);
+      parts.push('.');
+      sayInto(p, parts);
+      var more = [o.at ? 'Sent ' + fmtDate(o.at) : '', o.referrer ? 'Referrer ' + o.referrer : ''];
+      Object.keys(utm).forEach(function (k) { more.push((k === 'campaign' ? 'Campaign' : 'Campaign ' + k) + ': ' + utm[k]); });
+      if (o.gclid) more.push('Google ad click ID ' + o.gclid);
+      more = more.filter(Boolean);
+      if (more.length) p.appendChild(el('small', null, more.join(' \u00b7 ')));
+      return p;
     }
 
     // The pipeline as a track. A step moves the lead there. Won is reached through
@@ -30179,6 +30303,529 @@
       });
     });
 
+    // ---- search: where the site ranks on Google -------------------------------------
+    // GET /admin/seo is the whole board (tes-portal docs/SEO-BOARD.md). A position is
+    // Google's average for the times the site was shown; a lower number is better, and
+    // `change` is places gained, so positive is always better. No position means the site
+    // was not shown, and that is said in words, never as a number.
+    var sqData = null, sqCluster = '', sqTurn = 0, sqBusy = false;
+    var sqWin = 'd28';
+    try { if (localStorage.getItem('tes_sqwin') === 'd7') sqWin = 'd7'; } catch (e) { /* this browser only */ }
+    // What TES most wants to be found for comes first.
+    var SQ_ORDER = ['ai-receptionist', 'ai-integration', 'web-design', 'custom-software', 'niche-products', '3d-printing', 'it-support', 'brand', 'other'];
+    var SQ_SITE = 'https://tevisengineering.com';
+    var SQ_ERROR = {
+      duplicate: 'That search is already on the list.', bad_term: 'Type the search the way a customer would, 2 to 120 characters.',
+      bad_cluster: 'Pick a group.', bad_target_page: 'Use a page on tevisengineering.com, such as /software.html.', bad_priority: 'Pick a priority.',
+      too_many_terms: 'The list is full. Delete a search you stopped tracking first.', nothing_to_save: 'Nothing changed.', not_found: 'That search is not on the list anymore.',
+      organic_required: 'Give the place, or tick that you looked and it was not there.', bad_organic: 'The place in the results is a whole number from 1 to 100.',
+      bad_map_pack: 'The place on the map is a whole number from 1 to 20.', bad_checked_at: 'Pick a day up to today.',
+    };
+    function sqErr(r) { return r && r.error === 'sync_failed' ? sqPlain(r.message) : SQ_ERROR[r && r.error] || ctErr(r); }
+    // Google's own words are kept beside this, so a wrong guess here hides nothing.
+    function sqPlain(m) {
+      m = String(m || '');
+      if (/google_token|google_not_connected|invalid_grant|invalid_client|expired or revoked/i.test(m)) return 'Google signed us out. Connect Google again to bring the numbers back.';
+      if (/quota|rate limit|HTTP 429/i.test(m)) return 'Google is limiting how often we can ask. The sync tries again on its own.';
+      if (/permission|forbidden|HTTP 403/i.test(m)) return 'The Google account cannot read Search Console for this site anymore.';
+      if (/cut off/i.test(m)) return 'The last sync was cut off before it finished. It tries again on its own.';
+      if (/HTTP 5|backend|internal|unavailable|network|fetch failed|timed? ?out/i.test(m)) return 'Google had a problem on its side. The sync tries again on its own.';
+      return 'The last sync failed. It tries again on its own.';
+    }
+    function sqNum(n) { return Number(n || 0).toLocaleString('en-US'); }
+    function sqDay(d) {
+      var p = String(d || '').split('-'), o = { month: 'short', day: 'numeric' };
+      if (Number(p[0]) !== new Date().getFullYear()) o.year = 'numeric';
+      return new Date(Number(p[0]), Number(p[1]) - 1, Number(p[2])).toLocaleDateString('en-US', o);
+    }
+    function sqLabel(k) { return (sqData && sqData.vocab.clusters[k]) || k; }
+    function sqKeys() {
+      var all = Object.keys(sqData.vocab.clusters);
+      return SQ_ORDER.filter(function (k) { return all.indexOf(k) >= 0; }).concat(all.filter(function (k) { return SQ_ORDER.indexOf(k) < 0; }));
+    }
+    function sqTerm(id) { return sqData.terms.filter(function (t) { return t.id === id; })[0] || null; }
+    function sqIn(x) { return !sqCluster || x.cluster === sqCluster; }
+    function sqDaysOf(w) { return w === 'd7' ? '7' : '28'; }
+    function sqPath(p, cls) {
+      if (!/^\//.test(p || '')) return el('span', cls || null, p || '');
+      var a = el('a', cls || null, p === '/' ? 'Homepage' : p);
+      a.href = SQ_SITE + p; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      return a;
+    }
+    // Whether our copy of Google's data reaches a window at all. Without this, days nobody
+    // has read yet would look like "Not seen".
+    function sqHas(w) {
+      var s = sqData.sync, x = sqData.windows[w];
+      return { now: !!s.last_day && s.last_day >= x.now.start, before: !!s.first_day && s.first_day <= x.before.start };
+    }
+    // Which way a position went. Under half a place is noise in an average.
+    function sqDir(x, has) {
+      var n = x.now.position, b = x.before.position;
+      if (!has.now || (n == null && b == null)) return 'none';
+      if (!has.before) return 'nobase';
+      if (b == null) return 'new';
+      if (n == null) return 'gone';
+      return Math.abs(x.change) < 0.5 ? 'same' : x.change > 0 ? 'up' : 'down';
+    }
+    // An arrow, a color and a word, so none of the three has to be seen to read it.
+    function sqMove(x, has) {
+      var k = sqDir(x, has), w = el('span');
+      var put = function (cls, icon, text) {
+        var s = el('span', cls);
+        if (icon) s.appendChild(mkIcon(icon));
+        s.appendChild(document.createTextNode(text)); w.appendChild(s);
+      };
+      if (k === 'up') put('delta good', 'fa-arrow-up', 'Up ' + x.change);
+      else if (k === 'down') put('delta bad', 'fa-arrow-down', 'Down ' + Math.abs(x.change));
+      else if (k === 'new') put('delta good', 'fa-plus', 'New');
+      else if (k === 'gone') put('delta bad', 'fa-arrow-down', 'Dropped out');
+      else if (k === 'same') put('sq-none', null, 'Steady');
+      else if (k === 'nobase') put('sq-none', null, 'No earlier data');
+      if (['up', 'down', 'gone', 'same'].indexOf(k) >= 0) w.appendChild(el('small', null, 'was ' + x.before.position));
+      return w;
+    }
+    function sqPosInto(host, x, has, lastSeen) {
+      var n = x.now.position;
+      if (!has.now) return host.appendChild(el('span', 'sq-none', 'No data yet'));
+      if (n == null) {
+        host.appendChild(el('span', 'sq-none', 'Not seen'));
+        if (lastSeen) host.appendChild(el('small', null, 'last ' + sqDay(lastSeen)));
+        return;
+      }
+      host.appendChild(el('b', null, String(n)));
+      host.appendChild(el('small', null, 'page ' + Math.ceil(n / 10)));
+    }
+
+    // Twelve weeks of position. Up is better, so place 1 is at the top. The scale is by
+    // ratio (30 to 20 is as big a step as 3 to 2) and never zooms in past a threefold
+    // range, so a wobble stays small. A week the site was not shown is a gap in the line.
+    function sqSpark(series, big) {
+      var weeks = sqData.weeks, pts = [];
+      series.forEach(function (s, i) { if (s.position != null) pts.push({ i: i, p: Math.max(1, s.position) }); });
+      if (!pts.length) return null;
+      // Drawn narrower on a phone, so the labels are not shrunk with the picture.
+      var W = big ? (window.innerWidth < 560 ? 300 : 560) : 116, H = big ? 170 : 32, L = big ? 34 : 4, R = big ? 14 : 5, T = big ? 12 : 5, B = big ? 26 : 5;
+      var lo = Math.log(Math.min.apply(null, pts.map(function (x) { return x.p; }))), hi = Math.log(Math.max.apply(null, pts.map(function (x) { return x.p; })));
+      var pad = Math.max(0, Math.log(3) - (hi - lo)) / 2; lo -= pad; hi += pad;
+      if (lo < 0) { hi -= lo; lo = 0; }
+      var step = (W - L - R) / Math.max(1, series.length - 1);
+      var x = function (i) { return L + i * step; }, y = function (p) { return T + (Math.log(p) - lo) / (hi - lo) * (H - T - B); };
+      var svg = svgEl('svg', { viewBox: '0 0 ' + W + ' ' + H, 'class': 'sq-spark' + (big ? ' big' : ''), role: 'img' });
+      svg.setAttribute('aria-label', 'Position by week, oldest first: ' + series.map(function (s) { return s.position == null ? 'not seen' : s.position; }).join(', '));
+      var line = function (p) { svg.appendChild(svgEl('line', { x1: L, x2: W - R, y1: y(p), y2: y(p), 'class': 'p1' })); };
+      var text = function (at, t) { var n = svgEl('text', at); n.textContent = t; svg.appendChild(n); };
+      if (big) {
+        [1, 2, 3, 5, 10, 20, 30, 50, 100].forEach(function (p) {
+          if (Math.log(p) < lo || Math.log(p) > hi) return;
+          line(p); text({ x: L - 8, y: y(p) + 4, 'text-anchor': 'end' }, String(p));
+        });
+        text({ x: L, y: H - 6 }, sqDay(weeks[0].end));
+        text({ x: W - R, y: H - 6, 'text-anchor': 'end' }, sqDay(weeks[weeks.length - 1].end));
+      } else if (Math.log(10) > lo && Math.log(10) < hi) line(10);
+      var d = '', prev = -9;
+      pts.forEach(function (q) { d += (q.i === prev + 1 ? 'L' : 'M') + x(q.i).toFixed(1) + ' ' + y(q.p).toFixed(1); prev = q.i; });
+      svg.appendChild(svgEl('path', { d: d, 'class': 'ln' }));
+      pts.forEach(function (q, n) {
+        var last = q.i === series.length - 1;
+        var alone = !(pts[n - 1] && pts[n - 1].i === q.i - 1) && !(pts[n + 1] && pts[n + 1].i === q.i + 1);
+        if (big || last || alone) svg.appendChild(svgEl('circle', { cx: x(q.i), cy: y(q.p), r: last ? 4 : big ? 3 : 2, 'class': 'pt' + (last ? ' last' : '') }));
+      });
+      series.forEach(function (s, i) {
+        var h = svgEl('rect', { x: x(i) - step / 2, y: 0, width: step, height: H, 'class': 'hit' }), t = svgEl('title');
+        t.textContent = sqDay(weeks[i].start) + ' to ' + sqDay(weeks[i].end) + ': ' + (s.position == null ? 'not seen' : 'position ' + s.position + ', shown ' + nOf(s.impressions, 'time') + ', ' + nOf(s.clicks, 'click'));
+        h.appendChild(t); svg.appendChild(h);
+      });
+      return svg;
+    }
+
+    function sqLoad() {
+      var turn = ++sqTurn;
+      return api('/admin/seo').then(function (r) {
+        if (turn !== sqTurn) return;
+        if (!r.ok) {
+          if (sqData) return toast(sqErr(r));
+          var lead = document.getElementById('sqLead'), body = document.getElementById('sqBody');
+          lead.textContent = ''; body.textContent = '';
+          lead.appendChild(el('p', 'say', 'The search board could not be loaded.'));
+          var st = el('div', 'state'); st.appendChild(el('p', null, r.message || 'Try again in a moment.'));
+          st.appendChild(licAction('Try again', 'ct-btn', sqLoad));
+          body.appendChild(st);
+          return;
+        }
+        sqData = r;
+        var sel = document.getElementById('sqCluster');
+        sel.textContent = ''; sel.appendChild(new Option('All groups', ''));
+        sqKeys().forEach(function (k) { sel.appendChild(new Option(sqLabel(k), k)); });
+        if (!r.vocab.clusters[sqCluster]) sqCluster = '';
+        sel.value = sqCluster;
+        sqRender();
+      });
+    }
+
+    function sqRender() {
+      if (!sqData) return;
+      // The parts below are rebuilt, so put the keyboard back where it was.
+      var a = document.activeElement, key = a && a.getAttribute && a.getAttribute('data-fk');
+      Array.prototype.forEach.call(document.querySelectorAll('#sqDays .fpill'), function (b) {
+        var on = b.getAttribute('data-w') === sqWin; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+      document.getElementById('sqBar').hidden = false;
+      sqLead(); sqAlert(); sqSyncBtn();
+      var host = document.getElementById('sqBody'); host.textContent = '';
+      sqRanks(host); sqTodos(host); sqLeads(host); sqPages(host); sqStopped(host);
+      if (key) { var n = Array.prototype.filter.call(document.querySelectorAll('#viewSearch [data-fk]'), function (x) { return x.getAttribute('data-fk') === key; })[0]; if (n) n.focus(); }
+    }
+
+    // The answer in a sentence, then which days it covers.
+    function sqLead() {
+      var d = sqData, host = document.getElementById('sqLead'), w = sqWin, has = sqHas(w), s = d.sync, win = d.windows[w];
+      host.textContent = '';
+      if (!s.last_day) sayLine(host, ['There is no search data yet. ', s.connected ? 'It comes in once a day after 6 AM, or when you press Sync now.' : 'It starts once Google is connected.']);
+      else if (!has.now) sayLine(host, ['Google has sent nothing for the last ' + sqDaysOf(w) + ' days. The newest numbers are from ', [sqDay(s.last_day)], '.']);
+      else {
+        var c = sqCluster ? d.clusters.filter(function (x) { return x.key === sqCluster; })[0] : null, x = (c || d.site)[w];
+        var terms = d.terms.filter(function (t) { return t.active && sqIn(t); }), n = { up: 0, down: 0, 'new': 0, gone: 0 }, first = 0;
+        terms.forEach(function (t) {
+          var k = sqDir(t[w], has); if (k in n) n[k]++;
+          if (t[w].now.position != null && t[w].now.position <= 10) first++;
+        });
+        var versus = function (now, was) { return !has.before ? '' : now === was ? ' (the same as the ' + sqDaysOf(w) + ' days before)' : now > was ? ' (up from ' + sqNum(was) + ')' : ' (down from ' + sqNum(was) + ')'; };
+        var parts = ['In ' + sqDaysOf(w) + ' days Google showed the site ', [sqNum(x.now.impressions) + (x.now.impressions === 1 ? ' time' : ' times')], (c ? ' for ' + c.label + ' searches' : '') + versus(x.now.impressions, x.before.impressions) + ' and it got ',
+          [sqNum(x.now.clicks) + (x.now.clicks === 1 ? ' click' : ' clicks')], versus(x.now.clicks, x.before.clicks) + '. '];
+        if (terms.length) {
+          parts.push([first + ' of ' + nOf(terms.length, 'tracked search', 'tracked searches')], (first === 1 ? ' is' : ' are') + ' on page one');
+          if (has.before) {
+            var mv = [n.up ? n.up + ' moved up' : '', n['new'] ? n['new'] + ' newly showed up' : '', n.down ? n.down + ' moved down' : '', n.gone ? n.gone + ' dropped out' : ''].filter(Boolean);
+            parts.push(mv.length ? ': ' : ', and none moved', mv.length ? [mv.length > 1 ? mv.slice(0, -1).join(', ') + ' and ' + mv[mv.length - 1] : mv[0]] : '');
+          }
+          parts.push('. ');
+        }
+        var near = d.close.filter(sqIn).length;
+        if (near) parts.push({ t: near + (near === 1 ? ' search is' : ' searches are') + ' close to page one', go: function () { document.getElementById('sqClose').scrollIntoView({ block: 'start' }); } }, '.');
+        sayLine(host, parts);
+      }
+      var p = el('p', 'sq-dates');
+      var say = function (t, warn) { p.appendChild(el('span', warn ? 'warn' : null, t + ' ')); };
+      if (s.last_day) {
+        say(sqDay(win.now.start) + ' to ' + sqDay(win.now.end) + (has.before ? ' against ' + sqDay(win.before.start) + ' to ' + sqDay(win.before.end) + '.' : '. Our data starts ' + sqDay(s.first_day) + ', so there is nothing earlier to compare with yet.'));
+        if (has.now && !d.windows.complete) say('Google has only sent data through ' + sqDay(s.last_day) + ', so the last days are missing from these numbers.', true);
+        else say('Google runs two to three days behind.');
+      }
+      say(s.last_ok_at ? 'Last synced ' + fmt(s.last_ok_at) + '.' : 'Never synced.');
+      if (s.last_ok_at && !s.history.done) say('Older months are still loading' + (s.history.read_back_to ? ', back to ' + sqDay(s.history.read_back_to) + ' so far.' : '.'));
+      host.appendChild(p);
+    }
+
+    function sqAlert() {
+      var s = sqData.sync, box = document.getElementById('sqAlert'), said = s.error || s.google_error;
+      box.textContent = '';
+      box.hidden = s.connected && !said;
+      if (box.hidden) return;
+      box.appendChild(el('b', null, s.connected ? 'Search data is not updating' : 'Google is not connected'));
+      box.appendChild(document.createTextNode((said ? sqPlain(said) : 'Nothing new comes in until TES\u2019s Google account is connected.') +
+        (s.last_ok_at ? ' Everything below is from the last good sync, ' + fmt(s.last_ok_at) + '.' : '')));
+      if (said) box.appendChild(el('small', null, 'Google\u2019s message: ' + said + (s.error && s.error_at ? ' (' + fmt(s.error_at) + (s.fails > 1 ? ', failed ' + s.fails + ' times in a row' : '') + ')' : '')));
+      if (!s.connected || s.google_error || /google_token|not_connected|invalid_grant/i.test(said || '')) {
+        var a = el('a', 'ct-btn sm', 'Connect Google'); a.href = API + '/admin/google/connect';
+        var line = el('div'); line.appendChild(a); box.appendChild(line);
+      }
+    }
+
+    function sqSyncBtn() {
+      var b = document.getElementById('sqSync'), on = sqBusy || (sqData && sqData.sync.running);
+      b.disabled = !!on || !!(sqData && !sqData.sync.connected);
+      b.title = sqData && !sqData.sync.connected ? 'Connect Google first' : '';
+      b.querySelector('span').textContent = on ? 'Syncing\u2026' : 'Sync now';
+    }
+    document.getElementById('sqSync').addEventListener('click', function () {
+      if (sqBusy) return;
+      sqBusy = true; sqSyncBtn();
+      api('/admin/seo/sync', { method: 'POST' }).then(function (r) {
+        sqBusy = false;
+        toast(r.ok ? 'Synced with Google' : sqErr(r));
+        return sqLoad().then(sqSyncBtn);
+      });
+    });
+    document.getElementById('sqDays').addEventListener('click', function (e) {
+      var b = e.target.closest('.fpill'); if (!b) return;
+      sqWin = b.getAttribute('data-w');
+      try { localStorage.setItem('tes_sqwin', sqWin); } catch (x) { /* this browser only */ }
+      sqRender();
+    });
+    document.getElementById('sqCluster').addEventListener('change', function () { sqCluster = this.value; sqRender(); });
+    document.getElementById('sqAdd').addEventListener('click', function () { sqEdit(null); });
+
+    // cols: [label, 'n' for a number]. The roles are spelled out because the phone layout
+    // turns the table into cards, and browsers drop the meaning of a table that is not laid out as one.
+    function sqTable(cls, label, cols) {
+      var t = el('table', 'sq-tbl ' + cls), hr = el('tr'), th = el('thead'), tb = el('tbody');
+      t.setAttribute('role', 'table'); t.setAttribute('aria-label', label);
+      cols.forEach(function (c) { var h = el('th', c[1] || null, c[0]); h.scope = 'col'; hr.appendChild(h); });
+      th.appendChild(hr); t.appendChild(th); t.appendChild(tb); t.body = tb;
+      return t;
+    }
+    function sqCell(tr, cls, text, label) {
+      var td = el('td', cls || null, text); td.setAttribute('role', 'cell');
+      if (label) td.setAttribute('data-l', label);
+      tr.appendChild(td); return td;
+    }
+    function sqRow(t) { var tr = el('tr'); tr.setAttribute('role', 'row'); t.body.appendChild(tr); return tr; }
+
+    function sqRanks(host) {
+      var d = sqData, w = sqWin, has = sqHas(w), any = false;
+      var t = sqTable('sq-rank', 'Rankings by group', [['Search and the page that ranks'], ['Position', 'n'], ['Change'], ['12 weeks, up is better'], ['Shown', 'n'], ['Clicks', 'n'], ['Hand check']]);
+      sqKeys().forEach(function (k) {
+        if (sqCluster && k !== sqCluster) return;
+        var terms = d.terms.filter(function (x) { return x.active && x.cluster === k; });
+        if (!terms.length) return;
+        any = true;
+        // Best place first; what is not seen keeps the server's order, by priority.
+        terms.sort(function (a, b) { var x = a[w].now.position, y = b[w].now.position; return (x == null) - (y == null) || (x || 0) - (y || 0); });
+        var seen = terms.filter(function (x) { return x[w].now.position != null; }).length, first = terms.filter(function (x) { return x[w].now.position != null && x[w].now.position <= 10; }).length;
+        var gr = sqRow(t), gh = el('th'); gr.className = 'sq-gh'; gh.colSpan = 7; gh.scope = 'colgroup'; gh.setAttribute('role', 'rowheader');
+        gh.appendChild(el('b', null, sqLabel(k)));
+        gh.appendChild(el('span', null, has.now ? first + ' of ' + terms.length + ' on page one' + (seen < terms.length ? ', ' + (terms.length - seen) + ' not seen' : '') : nOf(terms.length, 'search', 'searches')));
+        gr.appendChild(gh);
+        terms.forEach(function (x) { sqRankRow(t, x, has); });
+      });
+      if (!any) {
+        var st = el('div', 'state'); st.appendChild(el('p', null, sqCluster ? 'No searches are tracked under ' + sqLabel(sqCluster) + '.' : 'No searches are tracked yet.'));
+        st.appendChild(licAction('+ Track a search', 'ct-btn', function () { sqEdit(null); }));
+        host.appendChild(st); return;
+      }
+      host.appendChild(t);
+      host.appendChild(el('p', 'sq-key', 'The dashed line in a trend is place 10, the end of page one. Pick a search for its full history.'));
+    }
+    function sqRankRow(t, x, has) {
+      var c = x[sqWin], tr = sqRow(t), shown = c.now.impressions > 0;
+      // On a phone, one with nothing more to say than "Not seen" is a single line.
+      if (!shown) tr.className = 'unseen' + (!x.check && ['none', 'nobase'].indexOf(sqDir(c, has)) >= 0 ? ' flat' : '');
+      var a = sqCell(tr, 'sq-term'), b = licAction(x.term, 'sq-link', function () { sqOpen(x); });
+      b.setAttribute('data-fk', 'term' + x.id); a.appendChild(b);
+      if (x.best_page) {
+        var pg = el('span', 'sq-page' + (x.off_target ? ' off' : ''));
+        if (x.off_target) { pg.appendChild(mkIcon('fa-triangle-exclamation')); pg.appendChild(document.createTextNode('Google shows ')); }
+        pg.appendChild(sqPath(x.best_page));
+        if (x.off_target) pg.appendChild(document.createTextNode(', not ' + (x.target_page === '/' ? 'the homepage' : x.target_page)));
+        a.appendChild(pg);
+      }
+      sqPosInto(sqCell(tr, 'sq-pos n'), c, has, x.last_seen);
+      sqCell(tr, 'sq-move').appendChild(sqMove(c, has));
+      var sp = sqSpark(x.series), sc = sqCell(tr, 'sq-t-spark'); if (sp) sc.appendChild(sp);
+      sqCell(tr, 'sq-t-shown n', shown ? sqNum(c.now.impressions) : '', 'Shown');
+      sqCell(tr, 'sq-t-clicks n', shown ? sqNum(c.now.clicks) : '', 'Clicks');
+      var ck = licAction('', 'sq-check' + (x.check ? '' : ' none'), function () { sqCheck(x); });
+      ck.setAttribute('data-fk', 'check' + x.id);
+      if (x.check) { ck.appendChild(document.createTextNode(sqCheckOrg(x.check))); ck.appendChild(el('small', null, sqCheckMap(x.check) + ' \u00b7 ' + sqCheckDay(x.check))); }
+      else ck.textContent = '+ Record';
+      ck.setAttribute('aria-label', (x.check ? 'Hand check: ' + sqCheckOrg(x.check) + ', ' + sqCheckMap(x.check) + ', ' + sqCheckDay(x.check) + '. ' : '') + 'Record a hand check for ' + x.term);
+      sqCell(tr, 'sq-t-check').appendChild(ck);
+    }
+    function sqCheckOrg(c) { return c.organic == null ? 'Not in the results' : 'Place ' + c.organic; }
+    function sqCheckMap(c) { return c.map_pack == null ? 'not on the map' : 'map place ' + c.map_pack; }
+    function sqCheckDay(c) { var d = new Date(c.checked_at * 1000); return sqDay(d.getFullYear() + '-' + (d.getMonth() + 1) + '-' + d.getDate()); }
+
+    // Three lists to work from, each over 28 days whichever comparison is on.
+    function sqTodos(host) {
+      var d = sqData, box = el('div', 'sq-todos');
+      var list = function (id, title, help, rows, none) {
+        var s = el('section'); s.id = id; s.appendChild(el('h3', null, title)); s.appendChild(el('div', 'row-sub help', help));
+        rows = rows.filter(sqIn);
+        if (!rows.length) s.appendChild(el('div', 'row-sub', none));
+        var item = function (q, i) {
+          var it = el('div', 'sq-item'), l = el('div'), known = q.tracked && sqTerm(q.term_id);
+          if (known) l.appendChild(licAction(q.query, 'sq-link', function () { sqOpen(known); })); else l.appendChild(el('b', null, q.query));
+          var sub = el('div', 'row-sub', 'Position ' + q.position + ' \u00b7 shown ' + sqNum(q.impressions) + ' \u00b7 ' + nOf(q.clicks, 'click'));
+          l.appendChild(sub);
+          if (q.best_page) { var pg = el('span', 'sq-page'); pg.appendChild(sqPath(q.best_page)); l.appendChild(pg); }
+          it.appendChild(l);
+          if (!q.tracked) {
+            var b = licAction('Track', 'ct-btn sm', function () { b.disabled = true; sqTrack(q).then(function (ok) { if (!ok) b.disabled = false; }); });
+            b.setAttribute('aria-label', 'Track ' + q.query); b.setAttribute('data-fk', id + i); it.appendChild(b);
+          }
+          return it;
+        };
+        rows.slice(0, 5).forEach(function (q, i) { s.appendChild(item(q, i)); });
+        if (rows.length > 5) {
+          var m = licAction('Show ' + (rows.length - 5) + ' more', 'more-btn', function () { m.remove(); rows.slice(5).forEach(function (q, i) { s.appendChild(item(q, i + 5)); }); });
+          s.appendChild(m);
+        }
+        box.appendChild(s);
+      };
+      list('sqClose', 'Close to page one', 'On page two over the last 28 days. More on the page and links to it could move these up.', d.close, 'Nothing is on page two right now.');
+      list('sqUnclicked', 'Seen but not clicked', 'On page one, shown at least 50 times in 28 days, and almost nobody clicked. Rework the title and description.', d.seen_not_clicked, 'Nothing here right now.');
+      list('sqUntracked', 'Worth tracking', 'The site showed up for these in the last 28 days and they are not on your list.', d.untracked, 'Every search we know of is already on your list.');
+      host.appendChild(box);
+    }
+    function sqTrack(q) {
+      return api('/admin/seo/terms', { method: 'POST', body: { term: q.query, cluster: q.cluster, target_page: /^\//.test(q.best_page || '') ? q.best_page : null } }).then(function (r) {
+        if (!r.ok) { toast(sqErr(r)); return false; }
+        toast('Tracking under ' + sqLabel(r.term.cluster)); return sqLoad().then(function () { return true; });
+      });
+    }
+
+    function sqLeads(host) {
+      var L = sqData.leads, s = el('section', 'sq-sec');
+      s.appendChild(el('h3', null, 'Where website leads come from'));
+      if (!L.recording_since) { s.appendChild(el('div', 'row-sub', 'No website form has come in since we started recording where visitors come from.')); host.appendChild(s); return; }
+      sayLine(s, ['The website sent ', [nOf(L.total.d28, 'form')], ' in the last 28 days, against ' + L.total.before28 + ' in the 28 before.' + (L.total.paid90 ? ' Ads brought ' + L.total.paid90 + ' of the ' + L.total.d90 + ' in 90 days.' : ''),
+        ' Counting started ' + fmtDate(L.recording_since) + '. Phone calls and email are not in here.'], 'sm');
+      var two = el('div', 'sq-two');
+      var table = function (label, first, rows, name) {
+        var t = sqTable('sq-mini', label, [[first], ['28 days', 'n'], ['28 before', 'n'], ['90 days', 'n']]);
+        rows.forEach(function (r) {
+          var tr = sqRow(t), c = sqCell(tr); name(c, r);
+          [r.d28, r.before28, r.d90].forEach(function (v) { sqCell(tr, 'n' + (v ? '' : ' zero'), String(v)); });
+        });
+        two.appendChild(t);
+      };
+      var names = {}; L.by_channel.forEach(function (c) { names[c.channel] = c.label; });
+      table('Forms by source', 'Source', L.by_channel, function (c, r) {
+        c.textContent = r.label; if (r.paid90) c.appendChild(el('small', null, r.paid90 + ' from ads'));
+      });
+      table('Forms by landing page', 'First page they saw', L.by_landing, function (c, r) {
+        if (r.landing) c.appendChild(sqPath(r.landing)); else c.textContent = 'Not recorded';
+        c.appendChild(el('small', null, Object.keys(r.channels).map(function (k) { return (names[k] || k) + ' ' + r.channels[k]; }).join(', ')));
+      });
+      s.appendChild(two);
+      var det = el('details', 'sq-more'); det.appendChild(el('summary', null, 'The latest ' + nOf(L.recent.length, 'form')));
+      L.recent.forEach(function (r) {
+        det.appendChild(row(r.lead_name || r.form_label, [r.lead_name ? r.form_label : '', r.channel_label + (r.paid ? ' (ad)' : ''), r.landing ? 'landed on ' + r.landing : '', fmt(r.at)].filter(Boolean).join(' \u00b7 '), null,
+          r.lead_id ? function () { routeHash('#l=' + r.lead_id, true); } : null));
+      });
+      s.appendChild(det);
+      host.appendChild(s);
+    }
+
+    function sqPages(host) {
+      var P = sqData.pages, s = el('section', 'sq-sec'), has = sqHas('d28');
+      s.appendChild(el('h3', null, 'Top pages on Google'));
+      s.appendChild(el('div', 'row-sub', 'The last 28 days, by clicks. Position is the average over every search a page showed up for.'));
+      if (!P.length) { s.appendChild(el('div', 'row-sub', 'No page has been shown yet.')); host.appendChild(s); return; }
+      var t = sqTable('sq-mini sq-pages', 'Top pages on Google', [['Page'], ['Clicks', 'n'], ['Shown', 'n'], ['Position', 'n'], ['Change']]);
+      var add = function (p) {
+        var tr = sqRow(t); sqCell(tr).appendChild(sqPath(p.page));
+        sqCell(tr, 'n', sqNum(p.now.clicks)); sqCell(tr, 'n', sqNum(p.now.impressions));
+        sqCell(tr, 'n', p.now.position == null ? 'Not seen' : String(p.now.position)); sqCell(tr, 'sq-move').appendChild(sqMove(p, has));
+      };
+      P.slice(0, 10).forEach(add);
+      s.appendChild(t);
+      if (P.length > 10) { var m = licAction('Show ' + (P.length - 10) + ' more', 'more-btn', function () { m.remove(); P.slice(10).forEach(add); }); s.appendChild(m); }
+      host.appendChild(s);
+    }
+
+    function sqStopped(host) {
+      var off = sqData.terms.filter(function (t) { return !t.active && sqIn(t); });
+      if (!off.length) return;
+      var det = el('details', 'sq-more sq-sec'); det.appendChild(el('summary', null, nOf(off.length, 'search', 'searches') + ' you stopped tracking'));
+      off.forEach(function (t) {
+        var it = el('div', 'sq-item'), l = el('div'); l.appendChild(el('b', null, t.term)); l.appendChild(el('div', 'row-sub', sqLabel(t.cluster))); it.appendChild(l);
+        it.appendChild(licAction('Track again', 'ct-btn sm', function () { sqPatch(t, { active: true }, 'Tracking it again'); }));
+        it.appendChild(licAction('Delete', 'ct-btn sm danger', function () {
+          if (!window.confirm('Delete "' + t.term + '" from the list? Its search data and hand checks stay, and come back if you add it again.')) return;
+          api('/admin/seo/terms/' + t.id, { method: 'DELETE' }).then(function (r) { toast(r.ok ? 'Deleted' : sqErr(r)); sqLoad(); });
+        }));
+        det.appendChild(it);
+      });
+      host.appendChild(det);
+    }
+    function sqPatch(t, body, msg) {
+      return api('/admin/seo/terms/' + t.id, { method: 'PATCH', body: body }).then(function (r) { toast(r.ok ? msg : sqErr(r)); if (r.ok) return sqLoad(); });
+    }
+
+    // One search: both comparisons, the trend, every hand check.
+    function sqOpen(t) {
+      var box = el('div');
+      var p = el('p', 'row-sub', sqLabel(t.cluster) + ' \u00b7 ' + ({ 1: 'high', 2: 'normal', 3: 'low' }[t.priority] || 'normal') + ' priority' + (t.target_page ? ' \u00b7 meant for ' : ''));
+      if (t.target_page) p.appendChild(sqPath(t.target_page));
+      box.appendChild(p);
+      if (t.off_target) box.appendChild(el('p', 'adlg-warn', 'Google shows ' + t.best_page + ' for this search instead of the page meant for it. Link to the right page more, or change the page meant for it if this one is the better answer.'));
+      var tb = sqTable('sq-mini', 'Both comparisons', [['Window'], ['Position', 'n'], ['Change'], ['Shown', 'n'], ['Clicks', 'n']]);
+      ['d7', 'd28'].forEach(function (w) {
+        var tr = sqRow(tb), has = sqHas(w); sqCell(tr, null, sqDaysOf(w) + ' days'); sqPosInto(sqCell(tr, 'sq-pos n'), t[w], has, null);
+        sqCell(tr, 'sq-move').appendChild(sqMove(t[w], has)); sqCell(tr, 'n', sqNum(t[w].now.impressions)); sqCell(tr, 'n', sqNum(t[w].now.clicks));
+      });
+      box.appendChild(tb);
+      var ch = sqSpark(t.series, true);
+      if (ch) {
+        box.appendChild(el('h3', 'adlg-sub', 'Position by week, up is better')); box.appendChild(ch);
+        var det = el('details', 'sq-more'); det.appendChild(el('summary', null, 'The numbers by week'));
+        var wt = sqTable('sq-mini', 'Position by week', [['Week'], ['Position', 'n'], ['Shown', 'n'], ['Clicks', 'n']]);
+        t.series.map(function (s, i) { return [sqData.weeks[i], s]; }).reverse().forEach(function (x) {
+          var tr = sqRow(wt); sqCell(tr, null, sqDay(x[0].start) + ' to ' + sqDay(x[0].end));
+          sqCell(tr, 'n' + (x[1].position == null ? ' zero' : ''), x[1].position == null ? 'Not seen' : String(x[1].position)); sqCell(tr, 'n', sqNum(x[1].impressions)); sqCell(tr, 'n', sqNum(x[1].clicks));
+        });
+        det.appendChild(wt); box.appendChild(det);
+      }
+      box.appendChild(el('h3', 'adlg-sub', 'Hand checks'));
+      var ck = el('div', 'sq-checks', 'Loading\u2026'); box.appendChild(ck);
+      api('/admin/seo/terms/' + t.id + '/checks').then(function (r) {
+        ck.textContent = '';
+        if (!r.ok) return ck.appendChild(el('div', 'row-sub', sqErr(r)));
+        if (!r.checks.length) return ck.appendChild(el('div', 'row-sub', 'None yet. Google\u2019s positions are an average; a hand check is what one person saw on one day.'));
+        r.checks.forEach(function (c) { ck.appendChild(row(sqCheckOrg(c) + ', ' + sqCheckMap(c), [sqCheckDay(c), c.note].filter(Boolean).join(' \u00b7 '))); });
+      });
+      var btns = [{ label: 'Record a hand check', value: 'check', cls: 'prim' }, { label: 'Edit', value: 'edit' }];
+      if (t.active) btns.push({ label: 'Stop tracking', value: 'stop' });
+      askDialog({ title: t.term, body: box, buttons: btns.concat({ label: 'Close', value: null }) }).then(function (v) {
+        if (v === 'check') sqCheck(t);
+        else if (v === 'edit') sqEdit(t);
+        else if (v === 'stop') sqPatch(t, { active: false }, 'Stopped. It is at the bottom of the page if you want it back.');
+      });
+    }
+
+    // Add a search, or change where one belongs. The words cannot change: they are what
+    // its history is kept under.
+    function sqEdit(t) {
+      if (!sqData) return;
+      var g = el('div', 'adlg-form'), term;
+      if (!t) term = ctField(g, 'Search, as a customer would type it', ctInput('text', '', { maxlength: 120, placeholder: 'web design cleveland', autocomplete: 'off' }), 'wide');
+      var cluster = ctField(g, 'Group', ctSelect(sqKeys().map(function (k) { return [k, sqLabel(k)]; }), t ? t.cluster : sqCluster || SQ_ORDER[0]));
+      var pri = ctField(g, 'Priority', ctSelect([[1, 'High'], [2, 'Normal'], [3, 'Low']], t ? t.priority : 2));
+      var page = ctField(g, 'Page that should rank', ctInput('text', t ? t.target_page || '' : '', { maxlength: 300, placeholder: '/website_creation.html', autocomplete: 'off', list: 'sqPageList' }), 'wide');
+      var dl = el('datalist'); dl.id = 'sqPageList'; g.appendChild(dl);
+      var seen = {};
+      sqData.terms.map(function (x) { return x.target_page; }).concat(sqData.pages.map(function (x) { return x.page; })).forEach(function (x) { if (x && !seen[x]) { seen[x] = true; dl.appendChild(new Option(x)); } });
+      askDialog({ title: t ? 'Edit \u201c' + t.term + '\u201d' : 'Track a search', body: g, buttons: [{ label: 'Cancel', value: null }, { label: t ? 'Save' : 'Track it', value: 'ok', cls: 'prim', act: function () {
+        var body = { cluster: cluster.value, priority: Number(pri.value), target_page: page.value.trim() || null };
+        if (!t) { body.term = term.value.trim(); if (!body.term) return { error: SQ_ERROR.bad_term }; }
+        return api('/admin/seo/terms' + (t ? '/' + t.id : ''), { method: t ? 'PATCH' : 'POST', body: body }).then(function (r) {
+          if (r.ok) return;
+          var dup = r.error === 'duplicate' && sqTerm(r.id);
+          return { error: dup && !dup.active ? 'You stopped tracking that one. Turn it back on at the bottom of the page.' : sqErr(r) };
+        });
+      } }] }).then(function (v) {
+        if (!v) return;
+        toast(t ? 'Saved' : 'Added to the list');
+        if (sqCluster && sqCluster !== cluster.value) sqCluster = '';
+        sqLoad();
+      });
+    }
+
+    // What a person saw on a live results page.
+    function sqCheck(t) {
+      var box = el('div'), p = el('p', null, 'Search it in a private window so your own history does not change the order. ');
+      var a = el('a', null, 'Open this search on Google'); a.href = 'https://www.google.com/search?q=' + encodeURIComponent(t.term); a.target = '_blank'; a.rel = 'noopener noreferrer';
+      p.appendChild(a); box.appendChild(p);
+      var g = el('div', 'adlg-form');
+      var org = ctField(g, 'Place in the results', ctInput('number', '', { min: 1, max: 100, step: 1, inputmode: 'numeric' }));
+      var map = ctField(g, 'Place on the map (blank if not there)', ctInput('number', '', { min: 1, max: 20, step: 1, inputmode: 'numeric' }));
+      var no = ctCheck('I looked, and the site is not in the results', false), nw = el('div', 'sq-both'); nw.appendChild(no); g.appendChild(nw);
+      no.input.addEventListener('change', function () { org.disabled = no.input.checked; if (no.input.checked) org.value = ''; });
+      var day = ctField(g, 'Day', ctInput('date', todayDay(), { max: todayDay() }));
+      var note = ctField(g, 'Note (optional)', ctInput('text', '', { maxlength: 500 }));
+      box.appendChild(g);
+      askDialog({ title: 'Hand check: ' + t.term, body: box, buttons: [{ label: 'Cancel', value: null }, { label: 'Save check', value: 'ok', cls: 'prim', act: function () {
+        if (!no.input.checked && !org.value.trim()) return { error: org.validity.badInput ? SQ_ERROR.bad_organic : SQ_ERROR.organic_required };
+        if (map.validity.badInput) return { error: SQ_ERROR.bad_map_pack };
+        if (!day.value) return { error: SQ_ERROR.bad_checked_at };
+        var body = { organic: no.input.checked ? null : Number(org.value), map_pack: map.value.trim() ? Number(map.value) : null, note: note.value.trim() };
+        // Today is left to the server's clock; noon could still be ahead.
+        if (day.value !== todayDay()) body.checked_at = dayToTs(day.value);
+        return api('/admin/seo/terms/' + t.id + '/checks', { method: 'POST', body: body }).then(function (r) { if (!r.ok) return { error: sqErr(r) }; });
+      } }] }).then(function (v) { if (v) { toast('Hand check saved'); sqLoad(); } });
+    }
+
     // ---- view switching --------------------------------------------------
     var VIEWS = {
       home: { view: 'viewHome', nav: 'navHome', load: loadHome, always: true },
@@ -30197,6 +30844,7 @@
       contracting: { view: 'viewContracting', nav: 'navContracting', load: loadContracting, always: true },
       projects: { view: 'viewProjects', nav: 'navProjects', load: loadProjects, always: true },
       marketing: { view: 'viewMarketing', nav: 'navMarketing', load: function () { mkLoadMode(); }, always: true },
+      search: { view: 'viewSearch', nav: 'navSearch', load: sqLoad, always: true },
       keys: { view: 'viewKeys', nav: 'navKeys', load: function () { loadSubscriptions(); loadCampaigns(); loadWatches(); loadStoreMatches(); loadDeposits(); return loadKeys(); }, always: true }
     };
     var loaded = {};
@@ -30206,7 +30854,7 @@
     var HASH_OF = {
       home: /^(#home|#|)$/, inbox: /^#(inbox|m=)/, tickets: /^#(tickets|t=)/, customers: /^#(customers|c=|o=)/,
       invoices: /^#(invoices|quotes|inv=|q=)/, calendar: /^#(cal|a=|r=)/, inventory: /^#(inventory|filament|i=)/, finance: /^#finance/,
-      reports: /^#reports/, keys: /^#keys/, contracting: /^#(contracting|b=)/, projects: /^#(projects|p=)/, marketing: /^#(marketing|l=|sos|campaigns|trends)/,
+      reports: /^#reports/, keys: /^#keys/, contracting: /^#(contracting|b=)/, projects: /^#(projects|p=)/, marketing: /^#(marketing|l=|sos|campaigns|trends)/, search: /^#search$/,
     };
 
     function showView(which) {

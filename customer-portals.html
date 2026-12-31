@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Portals for Small Business | Tevis Engineering</title>
+  <meta name="description" content="Customer portal development in Cleveland, Ohio. Your customers sign in to pay invoices, follow tickets and find documents. See the portal we run ourselves.">
+  <meta name="author" content="Tyler Tevis, Tevis Engineering Solutions">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Tevis Engineering Solutions">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://tevisengineering.com/customer-portals.html">
+  <meta property="og:title" content="Customer Portals for Small Business | Tevis Engineering">
+  <meta property="og:description" content="Customer portal development in Cleveland, Ohio. Your customers sign in to pay invoices, follow tickets and find documents. See the portal we run ourselves.">
+  <meta property="og:image" content="https://tevisengineering.com/assets/web/share-web.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="A sample website lifted off its login, payment and database layers, beside the words Looks sharp. Works hard.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Customer Portals for Small Business | Tevis Engineering">
+  <meta name="twitter:description" content="Customer portal development in Cleveland, Ohio. Your customers sign in to pay invoices, follow tickets and find documents. See the portal we run ourselves.">
+  <meta name="twitter:image" content="https://tevisengineering.com/assets/web/share-web.jpg">
+  <link rel="canonical" href="https://tevisengineering.com/customer-portals.html">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png?v=2">
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <meta name="theme-color" content="#0d1710">
+  <!-- S5: partial coverage via <meta> — full headers require Cloudflare/CDN (see /_headers) -->
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <!-- S3/S4: CDN fonts/icons send visitor IPs to Google/Cloudflare. Self-host long-term. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700;800&display=swap" media="print" data-async-css><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;700;800&display=swap"></noscript>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css" media="print" data-async-css><noscript><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"></noscript>
+  <script>document.querySelectorAll('link[data-async-css]').forEach(function (l) { function on() { l.media = 'all'; } if (l.sheet) on(); else l.addEventListener('load', on); });</script>
+  <style>
+    :root {
+      --bg:#0d1710; --card:#142019; --card-2:#1c2e22; --line:#2c4232; --text:#e4ede5; --muted:#8aa48d;
+      --blue:#4aac65; --green:#4aac65; --gold:#c89830; --accent:#c89830; --gold3:#e0b840; --soft:#b9ccbc;
+    }
+    *, *::before, *::after { box-sizing:border-box; } * { margin:0; padding:0; }
+    html { scroll-behavior:smooth; scroll-padding-top:110px; }   /* a focused field clears the menu bar */
+    body { font-family:"Inter","Segoe UI",system-ui,sans-serif; color:var(--text); background:#0d1710; line-height:1.65; -webkit-font-smoothing:antialiased; }
+    a { color:inherit; }
+    .in { width:100%; max-width:1280px; margin:0 auto; padding-inline:min(5vw,72px); }
+    .big-h { font-family:"Montserrat",sans-serif; font-weight:800; letter-spacing:-.03em; font-size:clamp(2rem,4.6vw,3.7rem); line-height:1.04; color:#fff; text-wrap:balance; }
+    .say { font-size:1.12rem; line-height:1.65; color:#d3e0d5; max-width:60ch; }
+    .say a, .note a, .faq-a a { color:var(--gold3); text-underline-offset:3px; }
+    .note { font-size:.92rem; line-height:1.6; color:#a3b8a7; max-width:75ch; }
+    .sect { padding-block:clamp(4.2rem,8.5vw,8rem); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:48px; text-decoration:none; border-radius:999px; padding:.8rem 1.6rem; font:700 .92rem "Montserrat",sans-serif; text-transform:uppercase; letter-spacing:.04em; border:0; cursor:pointer; color:#0d1710; background:linear-gradient(135deg,#c89830,#e0b840); transition:filter .2s; }
+    .btn:hover { filter:brightness(1.08); }
+    .btn[disabled] { opacity:.6; cursor:default; }
+    .btn-secondary { background:none; color:#e4ede5; border:1px solid #58705f; }
+    .more-link { display:inline-flex; align-items:center; gap:.6rem; min-height:44px; font:700 1rem "Montserrat",sans-serif; color:var(--gold3); text-decoration:none; }
+    .more-link::after { content:"\2192"; transition:transform .25s; }
+    .more-link:hover { text-decoration:underline; text-underline-offset:5px; }
+    .more-link:hover::after { transform:translateX(5px); }
+    main a:focus-visible, main button:focus-visible, main summary:focus-visible { outline:3px solid var(--gold3); outline-offset:3px; }
+    .hero { background:radial-gradient(60% 80% at 74% 46%,#1d3f2a 0%,rgba(13,23,16,0) 72%),#0b140e; padding-bottom:clamp(3rem,6vw,5.5rem); overflow:clip; }
+    .breadcrumbs { padding-top:1.25rem; font-size:.8rem; color:#a3b8a7; }
+    .breadcrumbs a { color:inherit; text-decoration:none; } .breadcrumbs a:hover { color:var(--gold3); text-decoration:underline; }
+    .hero-g { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.08fr); gap:2rem clamp(2rem,5vw,5rem); align-items:center; padding-top:clamp(1.8rem,4vw,3.6rem); }
+    .hero h1 { font-family:"Montserrat",sans-serif; font-weight:800; letter-spacing:-.04em; font-size:clamp(2.2rem,4.2vw,3.7rem); line-height:1.03; color:#fff; }
+    .hero h1 span { display:block; text-wrap:balance; }
+    .hero h1 .geo { text-wrap:balance; margin-top:1.1rem; font-size:clamp(1.05rem,1.6vw,1.25rem); line-height:1.35; letter-spacing:-.01em; color:var(--gold3); }
+    .hero .say { margin:1.1rem 0 1.8rem; max-width:34rem; }
+    .hero-act { display:flex; flex-wrap:wrap; align-items:center; gap:.7rem 1.6rem; }
+    .sect > .in > .say { margin-top:1.1rem; }
+    .duo { position:relative; padding-bottom:5%; } .duo img { display:block; height:auto; }
+    .duo .d { width:100%; box-shadow:0 30px 70px rgba(0,0,0,.45); }
+    .duo .m { position:absolute; width:22%; bottom:0; right:-2%; border-radius:clamp(8px,1.5vw,20px); border:clamp(3px,.5vw,6px) solid #0c0c0c; box-shadow:0 20px 44px rgba(0,0,0,.5); }
+    .cap { margin-top:.9rem; font-size:.9rem; color:#a3b8a7; }
+    .two { display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.4fr); gap:2rem clamp(2rem,6vw,6rem); align-items:start; }
+    .two .say { margin-top:1.2rem; }
+    .rows dt { padding-top:1.15rem; border-top:1px solid rgba(143,214,163,.24); font:700 1.08rem/1.4 "Montserrat",sans-serif; color:#fff; }
+    .rows dd { padding:.35rem 0 1.25rem; color:#c9d8cc; max-width:72ch; } .rows dd a, .steps a, .cap a { color:var(--gold3); text-underline-offset:3px; }
+    .dim { background:#101c14; }
+    /* plain tables: rows stack on a phone */
+    .tb { width:100%; border-collapse:collapse; margin-top:clamp(2rem,4vw,3rem); font-size:1.03rem; line-height:1.5; color:#c9d8cc; }
+    .tb caption { text-align:left; padding-bottom:1rem; color:#a3b8a7; font-size:.95rem; }
+    .tb th, .tb td { text-align:left; vertical-align:top; padding:.95rem 1.6rem .95rem 0; border-top:1px solid rgba(143,214,163,.24); }
+    .tb thead th { font-size:.9rem; font-weight:600; color:#a3b8a7; border-top:3px solid var(--gold); }
+    .tb tbody th { font-weight:700; color:#fff; } .tb a { color:var(--gold3); text-underline-offset:3px; overflow-wrap:anywhere; }
+    .cream { background:#f4f1ea; } .cream .big-h { color:#121a15; } .cream .say, .cream .tb { color:#3a453d; } .cream .note { margin-top:1.8rem; color:#56615a; }
+    .cream .tb th, .cream .tb td { border-color:#cfcabd; } .cream .tb thead th { color:#56615a; border-top-color:#1f5a35; } .cream .tb tbody th { color:#121a15; }
+    .cream .say a, .cream .tb a, .cream .note a { color:#1f5a35; } main .cream a:focus-visible { outline-color:#1f5a35; }
+    .faq details { border-top:1px solid rgba(143,214,163,.24); } .faq details:last-of-type { border-bottom:1px solid rgba(143,214,163,.24); }
+    .faq summary { cursor:pointer; padding:1.15rem 0; font:700 1.08rem/1.4 "Montserrat",sans-serif; color:#fff; list-style:none; display:flex; justify-content:space-between; gap:1.4rem; }
+    .faq summary::-webkit-details-marker { display:none; }
+    .faq summary::after { content:"+"; flex:none; font-size:1.5rem; line-height:1; color:var(--gold3); } .faq details[open] summary::after { content:"\2212"; }
+    .faq-a { padding:0 0 1.4rem; color:#c9d8cc; line-height:1.7; max-width:72ch; }
+    .guides { margin-top:1.6rem; } .guides a { display:block; padding:.6rem 0; color:#d3e0d5; font-weight:500; text-decoration:underline; text-decoration-color:rgba(224,184,64,.5); text-underline-offset:4px; } .guides a:hover { color:var(--gold3); }
+    .go { background:#101c14; border-top:1px solid rgba(44,66,50,.6); } .go .say { margin:1.2rem 0 1.8rem; }
+    main ~ .newsletter-section { margin-top:0; }
+
+    .hero .duo { padding-bottom:9%; } .hero .duo .m { border-color:#2c4232; height:auto; aspect-ratio:780/1290; } .duo .d { border-radius:6px; }
+    .ask { font-style:normal; } .ask::before { content:"\201C"; } .ask::after { content:"\201D"; }
+    .scr { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.5fr); gap:2rem clamp(2rem,5vw,5rem); align-items:center; margin-top:clamp(2.6rem,5vw,4.5rem); } .scr.r { grid-template-columns:minmax(0,1.5fr) minmax(0,1fr); }
+    .scr h3 { font:800 clamp(1.4rem,2.4vw,2rem)/1.15 "Montserrat",sans-serif; letter-spacing:-.02em; color:#fff; } .scr p { margin-top:.8rem; font-size:1.06rem; color:#d3e0d5; max-width:46ch; }
+    .scr img { display:block; width:100%; height:auto; border-radius:6px; outline:1px solid rgba(190,230,200,.2); outline-offset:-1px; box-shadow:0 30px 70px rgba(0,0,0,.5); }
+    /* signing in, drawn as the three things the customer sees */
+    .sign { list-style:none; display:grid; gap:1.1rem; } .sign li { display:grid; grid-template-columns:minmax(0,15rem) minmax(0,1fr); gap:.6rem 1.8rem; align-items:center; color:#c9d8cc; }
+    .sign .see { display:block; padding:.95rem 1.1rem; border-radius:8px; background:#0a130d; border:1px solid #58705f; color:#e4ede5; font-weight:600; text-align:center; overflow-wrap:anywhere; } .sign .code { font:700 1.5rem/1.2 "Montserrat",sans-serif; letter-spacing:.22em; color:var(--gold3); } .sign .in-b { background:linear-gradient(135deg,#c89830,#e0b840); border-color:#e0b840; color:#0d1710; }
+    @media (max-width:900px) { .scr, .scr.r { grid-template-columns:minmax(0,1fr); } .scr.r > div { order:-1; } }
+    @media (max-width:560px) { .sign li { grid-template-columns:minmax(0,1fr); } }
+
+    @media (max-width:900px) { .hero-g, .two { grid-template-columns:minmax(0,1fr); } }
+    @media (max-width:640px) {
+      .tb, .tb caption, .tb tbody, .tb tr, .tb th, .tb td { display:block; } .tb thead { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+      .tb tbody th { padding:1rem 0 .2rem; } .tb td { padding:0 0 .35rem; border:0; } .tb td:last-child { padding-bottom:1rem; }
+      .tb td[data-l]::before { content:attr(data-l) ": "; font-size:.9rem; color:#a3b8a7; } .cream .tb td[data-l]::before { color:#56615a; }
+    }
+    @media (max-width:560px) { .hero-act .btn { width:100%; } .duo .m { width:25%; right:0; } }
+    @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } main *, main *::before, main *::after { animation:none !important; transition:none !important; } }
+
+    .newsletter-section { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 3.5rem 5%; margin-top: 4rem; }
+    .newsletter-inner { max-width: 640px; margin: 0 auto; text-align: center; }
+    .newsletter-heading { font-family: "Montserrat", sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--text); margin: 0 0 0.5rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .newsletter-sub { color: var(--muted); font-size: 0.95rem; margin: 0 0 1.75rem; }
+    .newsletter-form { display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap; }
+    .newsletter-input { flex: 1 1 220px; max-width: 320px; padding: 0.7rem 1rem; border-radius: 8px; border: 1px solid var(--line); background: var(--bg); color: var(--text); font-size: 0.95rem; font-family: "Inter", sans-serif; outline: none; transition: border-color 0.2s; }
+    .newsletter-input:focus { border-color: var(--blue); }
+    .newsletter-btn { padding: 0.7rem 1.5rem; border-radius: 8px; border: none; background: var(--blue); color: #0d1710; font-family: "Montserrat", sans-serif; font-weight: 700; font-size: 0.9rem; cursor: pointer; text-transform: uppercase; letter-spacing: 0.05em; transition: opacity 0.2s; }
+    .newsletter-btn:hover { opacity: 0.85; }
+    .newsletter-fine { margin-top: 1rem; font-size: 0.78rem; color: var(--muted); }
+    .newsletter-fine a { color: var(--muted); text-decoration: underline; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); border: 0; }
+    /* ===== TES FOOTER ===== */
+    .tfoot { background:#050b07; border-top:1px solid #2c4232; padding:3rem 5% 2rem; }
+    .tfoot-grid { max-width:1280px; margin:0 auto; display:grid; grid-template-columns:1.5fr 1fr 1fr 1fr; gap:2rem; }
+    .tfoot-brand { display:flex; align-items:center; gap:0.7rem; margin-bottom:1rem; cursor:pointer; text-decoration:none; }
+    .tfoot-brand img { width:40px; height:40px; border-radius:9px; }
+    .tfoot-brand b { font-family:'Montserrat','Segoe UI',system-ui,sans-serif; font-weight:800; text-transform:uppercase; letter-spacing:0.06em; color:#fff; font-size:0.95rem; }
+    .tfoot-blurb { color:#8aa48d; font-size:0.9rem; line-height:1.7; max-width:34ch; margin:0 0 1rem; }
+    .tfoot-nap { color:#8aa48d; font-size:0.85rem; line-height:1.7; margin:0 0 1rem; }
+    .tfoot-nap a { color:#8aa48d; text-decoration:none; }
+    .tfoot-nap a:hover { color:#4aac65; }
+    .tfoot-col .tfoot-h { line-height:inherit; font-family:'Montserrat','Segoe UI',system-ui,sans-serif; font-size:0.7rem; font-weight:800; text-transform:uppercase; letter-spacing:0.1em; color:#c89830; margin-bottom:0.9rem; }
+    .tfoot-col a { display:block; color:#8aa48d; text-decoration:none; font-size:0.88rem; padding:0.3rem 0; transition:color 0.2s,transform 0.2s; }
+    .tfoot-col a:hover { color:#4aac65; transform:translateX(3px); }
+    .tfoot-bar { max-width:1280px; margin:2rem auto 0; padding-top:1.5rem; border-top:1px solid #2c4232; display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; align-items:center; }
+    .tfoot-bar span { color:#8aa48d; font-size:0.82rem; }
+    .tfoot-social { display:flex; gap:1.2rem; }
+    .tfoot-social a { color:#8aa48d; font-size:1.1rem; transition:color 0.2s; }
+    .tfoot-social a:hover { color:#4aac65; }
+    .tfoot-veteran { display:inline-flex; align-items:center; gap:0.45rem; font-family:'Montserrat','Segoe UI',system-ui,sans-serif; font-size:0.78rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; padding:6px 12px; border-radius:999px; line-height:1; background:linear-gradient(135deg,#2d6a3f,#3d8a55); border:1px solid rgba(255,255,255,0.18); color:#fff; }
+    @media (max-width:780px) { .tfoot-grid { grid-template-columns:1fr 1fr; } }
+    @media (max-width:480px) { .tfoot-grid { grid-template-columns:1fr; } }
+  </style>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "Service", "name": "Customer Portal Development", "serviceType": ["Customer Portal Development", "Web Application Development"], "description": "Customer portals for small businesses: sign-in by one-time code, invoices and online payment, support tickets, documents and bookings.", "provider": {"@id": "https://tevisengineering.com/#business"}, "areaServed": "Cleveland, Ohio", "url": "https://tevisengineering.com/customer-portals.html"}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://tevisengineering.com/"}, {"@type": "ListItem", "position": 2, "name": "Web Design in Cleveland", "item": "https://tevisengineering.com/web-design-cleveland.html"}, {"@type": "ListItem", "position": 3, "name": "Customer Portals", "item": "https://tevisengineering.com/customer-portals.html"}]}
+  </script>
+  <script type="application/ld+json">
+  {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How much does a customer portal cost?", "acceptedAnswer": {"@type": "Answer", "text": "A customer portal is quoted for each business, because the price depends on which pages you need and what they connect to. A technical consultation is $50 an hour, and that fee is credited to the project if you go ahead."}}, {"@type": "Question", "name": "Do my customers need to remember a password?", "acceptedAnswer": {"@type": "Answer", "text": "No. In our own portal a customer types an email address and gets a one-time code by email or text. The code works once and expires in 15 minutes."}}, {"@type": "Question", "name": "Where do card payments go?", "acceptedAnswer": {"@type": "Answer", "text": "PayPal handles the card. The card number never touches your website, and we do not store it."}}, {"@type": "Question", "name": "Can a portal be added to the website I already have?", "acceptedAnswer": {"@type": "Answer", "text": "Yes, in most cases. Your site gets a Login link, and the portal opens from there in your colors. If somebody else built the site, we look at how it was made first."}}, {"@type": "Question", "name": "Can we start small?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Most of the daily questions are about money and open requests, so billing and support are a good first pair. Documents, bookings and messages can be added later."}}]}
+  </script>
+  <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+<!-- MENU STYLES START -->
+<style>
+.nm { --nm-bar:70px; position:sticky; top:0; z-index:50; font-family:Inter,"Segoe UI",sans-serif; color:#e4ede5; line-height:1.5; } .nm *, .nm ::before, .nm ::after { box-sizing:border-box; }
+.nm-bar { position:relative; display:flex; align-items:center; height:var(--nm-bar); padding:0 max(5vw,calc((100vw - 1296px) / 2)); } .nm-bar::before { content:""; position:absolute; inset:0; z-index:-1; background:rgba(9,18,12,.94); border-bottom:1px solid rgba(74,172,101,.24); } .nm.is-open .nm-bar::before { background:#0a130d; }
+.nm .nm-brand { display:flex; align-items:center; gap:.8rem; margin-right:auto; text-decoration:none; } .nm-brand img { display:block; width:44px; height:44px; border-radius:10px; border:1px solid rgba(255,255,255,.15); }
+.nm-brand span { font:800 1rem/1.15 Montserrat,"Segoe UI",sans-serif; letter-spacing:.08em; text-transform:uppercase; white-space:nowrap; color:#fff; } .nm-brand small { display:block; font-weight:500; font-size:.7rem; color:#8aa48d; }
+.nm .nm-btn { position:absolute; left:50%; transform:translateX(-50%); display:inline-flex; align-items:center; gap:.55rem; min-height:44px; margin:0; padding:0 1.1rem; border:0; background:none; color:#fff; cursor:pointer; font:700 .95rem/1 Montserrat,"Segoe UI",sans-serif; letter-spacing:.04em; text-transform:uppercase; } .nm .nm-btn:hover, .nm.is-open .nm-btn { color:#e0b840; }
+.nm-btn i { position:relative; width:18px; height:10px; } .nm-btn i::before, .nm-btn i::after { content:""; position:absolute; left:0; top:1px; width:18px; height:2px; background:currentColor; transition:transform .35s; } .nm-btn i::after { top:7px; } .is-open .nm-btn i::before { transform:translateY(3px) rotate(45deg); } .is-open .nm-btn i::after { transform:translateY(-3px) rotate(-45deg); }
+.nm .nm-login { display:inline-flex; align-items:center; min-height:44px; padding:0 1.2rem; border:1.5px solid rgba(255,255,255,.42); border-radius:999px; font:700 .8rem/1 Montserrat,"Segoe UI",sans-serif; letter-spacing:.06em; text-transform:uppercase; text-decoration:none; color:#fff; } .nm .nm-login:hover { border-color:#fff; }
+.nm-panel { visibility:hidden; position:absolute; }
+@media (max-width:999.98px) { .nm { --nm-bar:67px; } .nm-bar { padding:0 4%; } .nm .nm-btn { position:static; transform:none; padding:0 .7rem; } }
+@media (max-width:599.98px) { .nm .nm-brand { gap:.55rem; } .nm-brand span { font-size:.68rem; letter-spacing:.03em; } .nm-brand small { font-size:.58rem; } .nm .nm-btn { font-size:.82rem; } .nm .nm-login { padding:0 .8rem; font-size:.74rem; } }
+@media (max-width:379.98px) { .nm-brand span { display:none; } } @media (max-width:999.98px) and (max-height:500px) { .nm { --nm-bar:56px; } } @media print { .nm { display:none; } }
+</style>
+<noscript><style>.nm-btn, .nm-panel { display:none !important; }</style></noscript>
+<!-- MENU STYLES END -->
+</head>
+<body>
+  <!-- ===== NAV ===== -->
+<!-- MENU START: generated from _ops/menu/menu.html by _ops/menu/apply.py, do not edit in the page -->
+<div class="nm" id="nm">
+  <div class="nm-dim"></div>
+  <div class="nm-bar">
+    <a class="nm-brand" href="index.html" aria-label="Tevis Engineering Solutions home"><img src="assets/logo-mark-88.webp" width="44" height="44" alt=""><span>Tevis Engineering<small>Solutions</small></span></a>
+    <button class="nm-btn" id="nmBtn" type="button" aria-expanded="false" aria-controls="nmPanel"><span>Menu</span><i aria-hidden="true"></i></button>
+    <nav class="nm-panel" id="nmPanel" aria-label="Main menu">
+      <div class="nm-scroll">
+        <ul class="nm-list">
+          <li class="nm-item nm-i-it">
+            <a class="nm-name" href="how_support_works.html">IT Support</a>
+            <div class="nm-scene" id="nm-s-it"><div class="nm-copy">
+              <p class="nm-say">Monitoring, updates, tested backups, on&#8209;site visits and help when something breaks.</p>
+              <ul class="nm-kids"><li><a href="service-areas.html">Service Areas</a></li><li><a href="data_destruction.html">Data Destruction</a></li><li><a href="assessment.html">Free IT Assessment</a></li></ul>
+              <a class="nm-all" href="how_support_works.html">How support works</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-sw">
+            <a class="nm-name" href="software.html">Software</a>
+            <div class="nm-scene" id="nm-s-sw"><div class="nm-copy">
+              <div class="nm-flag"><a href="ai-receptionist.html">AI Receptionist</a><p class="nm-say">Answers calls and books appointments.</p></div>
+              <ul class="nm-kids"><li><a href="ohio-crash-report-analysis-tool.html">Ohio Crash Reports</a></li><li><a href="shingleai-roof-estimate-tool.html">ShingleAI Roof Estimates</a></li><li><a href="3d-shed-builder-tool.html">3D Shed Builder</a></li><li><a href="website-watch.html">Website Watch</a></li></ul>
+              <a class="nm-all" href="software.html">All TES software</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-ai">
+            <a class="nm-name" href="ai-integration.html">AI Integration</a>
+            <div class="nm-scene" id="nm-s-ai"><div class="nm-copy">
+              <p class="nm-say">AI tools that take the busywork off your plate.</p>
+              <a class="nm-all" href="ai-integration.html">See what AI can take over</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-web">
+            <a class="nm-name" href="web-design-cleveland.html">Websites</a>
+            <div class="nm-scene" id="nm-s-web"><div class="nm-copy">
+              <p class="nm-say">A fast site that brings in work, with the logins, payments and support tickets working behind it.</p>
+              <ul class="nm-kids"><li><a href="free-website-analysis.html">Free Website Check</a></li></ul>
+              <a class="nm-all" href="web-design-cleveland.html">Web and app design</a>
+            </div></div>
+          </li>
+          <li class="nm-item nm-i-eng">
+            <a class="nm-name" href="engineering-services-cleveland.html">Engineering</a>
+            <div class="nm-scene" id="nm-s-eng"><div class="nm-copy">
+              <p class="nm-say">Circuit boards, 3D printing, software and mechanical design.</p>
+              <ul class="nm-kids"><li><a href="pcb-design-cleveland.html">PCB Design</a></li><li><a href="3d-printing-cleveland.html">3D Printing</a></li><li><a href="replacement-parts-cleveland.html">Replacement Parts</a></li></ul>
+              <a class="nm-all" href="engineering-services-cleveland.html">Engineering services</a>
+            </div></div>
+          </li>
+        </ul>
+        <div class="nm-quiet"><a href="pricing_sheet.html">Pricing</a><a href="service_catalog.html">Services Catalog</a><a href="blog/index.html">Blog</a><a href="contact.html">Contact</a><a href="privacy_policy.html">Privacy &amp; Terms</a></div>
+      </div>
+      <div class="nm-help"><p><b>Need help now?</b>Talk straight to the engineer. <span>One-business-day reply.</span></p><a class="nm-tel" href="tel:+12163028486">(216) 302-8486</a><a class="nm-book" href="book.html">Book a free call</a><a class="nm-go" href="make_ticket.html">Get Support Now</a></div>
+    </nav>
+    <a class="nm-login" href="login.html">Login</a>
+  </div>
+</div>
+<script src="assets/js/menu.js?v=1" defer></script>
+<!-- MENU END -->
+
+<main>
+  <section class="hero"><div class="in">
+    <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="index.html">Home</a> &rsaquo; <a href="web-design-cleveland.html">Web Design</a> &rsaquo; <span aria-current="page">Customer Portals</span></nav>
+    <div class="hero-g">
+      <div>
+        <h1><span>&ldquo;What do I owe?&rdquo;</span><span>They can look it up.</span><span class="geo">Customer portals for small business, built in Cleveland</span></h1>
+        <p class="say">A customer portal is a private page where your customers sign in to pay invoices, follow their requests and find their paperwork. We run our own business on one, and we can build one for yours.</p>
+        <div class="hero-act"><a class="btn" href="contact.html" data-track="cta_click" data-track-label="portal_contact" data-track-loc="hero">Ask About a Portal</a><a class="more-link" href="login.html" data-track="cta_click" data-track-label="portal_login" data-track-loc="hero">See ours</a></div>
+      </div>
+      <figure><div class="duo"><img class="d" src="assets/web/portal-billing.webp" width="1400" height="842" fetchpriority="high" alt="The billing page of the TES customer portal, with the balance due, one open invoice with a Pay button and the payment history"><img class="m" src="assets/web/m-billing.webp" width="780" height="1290" alt="The same billing page on a phone"></div>
+      <figcaption class="cap">Our own portal, on a computer and a phone. The customer and the amounts are samples.</figcaption></figure>
+    </div>
+  </div></section>
+
+  <section class="sect" aria-labelledby="qH"><div class="in">
+    <h2 class="big-h" id="qH">The questions it answers for you</h2>
+    <p class="say">Without a portal, each of these is a phone call or an email. This is where our own customers find the answer.</p>
+    <table class="tb">
+      <thead><tr><th scope="col">Your customer asks</th><th scope="col">Portal page</th><th scope="col">What they see</th></tr></thead>
+      <tbody>
+        <tr><th scope="row"><span class="ask">What do I owe you?</span></th><td data-l="Page">Billing</td><td>The balance and every open invoice, each with a Pay button.</td></tr>
+        <tr><th scope="row"><span class="ask">Can you send me that invoice again?</span></th><td data-l="Page">Billing</td><td>A PDF of each invoice, ready to download.</td></tr>
+        <tr><th scope="row"><span class="ask">Did my payment go through?</span></th><td data-l="Page">Billing</td><td>The payment history, with dates and amounts.</td></tr>
+        <tr><th scope="row"><span class="ask">Is anybody working on my problem?</span></th><td data-l="Page">Support</td><td>The ticket, its status and every reply, in one place.</td></tr>
+        <tr><th scope="row"><span class="ask">Where is the agreement we signed?</span></th><td data-l="Page">Documents</td><td>Agreements, quotes and reports we have shared with that customer.</td></tr>
+        <tr><th scope="row"><span class="ask">How is the project going?</span></th><td data-l="Page">Projects</td><td>Each milestone, and a button to sign off when work needs approval.</td></tr>
+        <tr><th scope="row"><span class="ask">When can you come out?</span></th><td data-l="Page">Book a Time</td><td>Open times for a call, a remote session or a visit, with a calendar invite.</td></tr>
+        <tr><th scope="row"><span class="ask">How many hours do I have left?</span></th><td data-l="Page">Plan</td><td>What the agreement covers and how much has been used.</td></tr>
+      </tbody>
+    </table>
+    <p class="note" style="margin-top:1.6rem">Yours would have the pages your customers ask about, under the names you use.</p>
+  </div></section>
+
+  <section class="sect dim" aria-labelledby="scH"><div class="in">
+    <h2 class="big-h" id="scH">From the invoice to the reply</h2>
+    <p class="say">These screens come from the portal we use every day. The names and amounts are samples.</p>
+    <div class="scr"><div><h3>The invoice arrives by email</h3><p>It has the amount, the due date, a PDF and a Pay button. The customer can pay by card or PayPal without an account.</p></div><img src="assets/web/email-invoice.webp?v=2" width="1200" height="1000" loading="lazy" alt="An invoice email with the invoice number, amount, due date and a gold Pay button"></div>
+    <div class="scr r"><picture><source media="(max-width:640px)" srcset="assets/web/m-tickets.webp" width="640" height="562"><img src="assets/web/portal-tickets.webp" width="1400" height="842" loading="lazy" alt="The support page of the portal, with a form to open a ticket beside a ticket in progress and its replies"></picture><div><h3>Requests become tickets</h3><p>The customer picks a type and a priority and describes the problem. Both sides see the same conversation, so nobody has to dig through old email.</p></div></div>
+  </div></section>
+
+  <section class="sect" aria-labelledby="siH"><div class="in two">
+    <div><h2 class="big-h" id="siH">No password to forget</h2><p class="say">This is how signing in works on ours. We never store a password for a customer, so there is none to steal or reset.</p></div>
+    <ol class="sign">
+      <li><span class="see">dana@example.com</span><span>The customer types an email address.</span></li>
+      <li><span class="see code">482 915</span><span>A six-digit code arrives by email, or by text if they turned that on. It works once and runs out in 15 minutes.</span></li>
+      <li><span class="see in-b">Sign in</span><span>They see their own invoices, tickets and files, and nobody else&rsquo;s.</span></li>
+    </ol>
+  </div></section>
+
+  <section class="cream sect" aria-labelledby="prH"><div class="in">
+    <h2 class="big-h" id="prH">How a portal gets built and priced</h2>
+    <p class="say">There is no standard price, because a page that shows invoices is a much smaller job than one that talks to your scheduling software. The free call is where we sort out which one you need.</p>
+    <table class="tb">
+      <thead><tr><th scope="col">Step</th><th scope="col">Price</th><th scope="col">What you get</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">First call</th><td>Free</td><td>We talk through what your customers ask for most.</td></tr>
+        <tr><th scope="row">Technical consultation</th><td>$50 an hour, credited to the project</td><td>Written options, a scope summary and a timeline.</td></tr>
+        <tr><th scope="row">The build</th><td>Quoted for your business</td><td>The full scope and price are set before any work begins.</td></tr>
+        <tr><th scope="row">Upkeep</th><td>From $150 a month</td><td>Updates, backups and monitoring on a <a href="website-maintenance-plans.html">website care plan</a>.</td></tr>
+      </tbody>
+    </table>
+    <p class="note">If you only need a way to take payments, say so. That is a smaller job than a full portal.</p>
+  </div></section>
+
+  <section class="sect" id="faq" aria-labelledby="faqH"><div class="in two">
+    <div><h2 class="big-h" id="faqH">Portal questions</h2><div class="guides"><a href="web-design-cleveland.html">Web design in Cleveland</a><a href="software.html">Custom software</a><a href="workflow-automation-cleveland.html">Workflow automation</a></div></div>
+    <div class="faq">
+      <details><summary>How much does a customer portal cost?</summary><div class="faq-a">A customer portal is quoted for each business, because the price depends on which pages you need and what they connect to. A technical consultation is $50 an hour, and that fee is credited to the project if you go ahead.</div></details>
+      <details><summary>Do my customers need to remember a password?</summary><div class="faq-a">No. In our own portal a customer types an email address and gets a one-time code by email or text. The code works once and expires in 15 minutes.</div></details>
+      <details><summary>Where do card payments go?</summary><div class="faq-a">PayPal handles the card. The card number never touches your website, and we do not store it.</div></details>
+      <details><summary>Can a portal be added to the website I already have?</summary><div class="faq-a">Yes, in most cases. Your site gets a Login link, and the portal opens from there in your colors. If somebody else built the site, we look at how it was made first.</div></details>
+      <details><summary>Can we start small?</summary><div class="faq-a">Yes. Most of the daily questions are about money and open requests, so billing and support are a good first pair. Documents, bookings and messages can be added later.</div></details>
+    </div>
+  </div></section>
+
+  <section class="go sect" aria-labelledby="goH"><div class="in">
+    <h2 class="big-h" id="goH">What do your customers keep asking?</h2>
+    <p class="say">Tell us the three questions you answer most often. You will hear back from the engineer who would build your portal, within one business day.</p>
+    <div class="hero-act"><a class="btn" href="contact.html" data-track="cta_click" data-track-label="portal_contact" data-track-loc="footer">Ask About a Portal</a><a class="more-link" href="book.html" data-track="cta_click" data-track-label="book_call" data-track-loc="footer">Book a free call</a></div>
+  </div></section>
+</main>
+
+  <!-- NEWSLETTER SIGNUP — BUTTONDOWN_USERNAME: replace tevisengineering in the form action below -->
+  <section class="newsletter-section" aria-label="Email newsletter signup">
+    <div class="newsletter-inner">
+      <div class="newsletter-text">
+        <h2 class="newsletter-heading">Tips on AI, Websites, Software &amp; IT</h2>
+        <p class="newsletter-sub">Monthly practical advice. No spam, no upsells. Unsubscribe anytime.</p>
+      </div>
+      <form
+        action="https://buttondown.com/api/emails/embed-subscribe/tevisengineering"
+        method="post"
+        target="popupwindow"
+        class="newsletter-form"
+        id="newsletterForm"
+      >
+        <!-- BUTTONDOWN_USERNAME: replace tevisengineering in the action URL above -->
+        <input type="hidden" value="1" name="embed">
+        <label for="newsletterEmail" class="sr-only">Email address</label>
+        <input
+          type="email"
+          id="newsletterEmail"
+          name="email"
+          placeholder="your@email.com"
+          required
+          autocomplete="email"
+          class="newsletter-input"
+        >
+        <button type="submit" class="newsletter-btn">Subscribe</button>
+        <noscript><p style="margin-top:0.75rem;font-size:0.85rem;">To subscribe, visit <a href="https://buttondown.com/tevisengineering" target="_blank" rel="noopener noreferrer">buttondown.email</a> directly.</p></noscript>
+      </form>
+      <p class="newsletter-fine">
+        Powered by <a href="https://buttondown.com/refer/tevisengineering" target="_blank" rel="noopener noreferrer">Buttondown</a>.
+        Read our <a href="privacy_policy.html" rel="noopener">privacy policy</a>.
+      </p>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="tfoot">
+    <div class="tfoot-grid">
+      <div>
+        <a class="tfoot-brand" href="index.html"><img width="44" height="44" src="assets/logo-mark-88.webp" alt=""><b>Tevis Engineering</b></a>
+        <p class="tfoot-blurb">IT Support, Engineering, 3D Design/Printing and tangential services for small businesses and individuals in the Cleveland, Ohio area and beyond.</p>
+        <p class="tfoot-nap"><a href="tel:+12163028486">(216)&nbsp;302&#8209;8486</a> &middot; Cleveland,&nbsp;OH</p>
+      </div>
+      <div class="tfoot-col">
+        <p class="tfoot-h">Services</p>
+        <a href="service_catalog.html">Services Catalog</a>
+        <a href="ai-integration.html">AI Integration</a>
+        <a href="pricing_sheet.html">Managed IT Support</a>
+        <a href="web-design-cleveland.html">Web &amp; App Design</a>
+        <a href="software.html">Custom Software</a>
+        <a href="engineering-services-cleveland.html">Engineering Services</a>
+        <a href="pcb-design-cleveland.html">PCB Design</a>
+        <a href="3d-printing-cleveland.html">3D Printing</a>
+        <a href="data_destruction.html">Data Destruction</a>
+      </div>
+      <div class="tfoot-col">
+        <p class="tfoot-h">Company</p>
+        <a href="about.html">About</a>
+        <a href="service-areas.html">Service Areas</a>
+        <a href="how_support_works.html">How Support Works</a>
+        <a href="portfolio.html">Portfolio</a>
+        <a href="blog/index.html">Blog</a>
+        <a href="pricing_sheet.html">Pricing</a>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="tfoot-col">
+        <p class="tfoot-h">Get Started</p>
+        <a href="make_ticket.html">Make a Ticket</a>
+        <a href="pay_invoice.html">Pay Invoice</a>
+        <a href="assessment.html">IT Assessment</a>
+        <a href="how_support_works.html">How Support Works</a>
+      </div>
+    </div>
+    <div class="tfoot-bar">
+      <span>&copy; 2026 Tevis Engineering Solutions, LLC &middot; Cleveland, OH 44121</span>
+      <div class="tfoot-social">
+        <a href="https://share.google/O4oor3ja1I48TL3LP" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Google"><i class="fa-brands fa-google"></i></a>
+        <a href="https://www.facebook.com/61595641256252/" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Facebook"><i class="fa-brands fa-facebook"></i></a>
+        <a href="https://www.instagram.com/tevis.engineering.solutions/" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Instagram"><i class="fa-brands fa-instagram"></i></a>
+        <a href="https://www.threads.com/@tevis.engineering.solutions" target="_blank" rel="noopener noreferrer" aria-label="Tevis Engineering Solutions on Threads"><i class="fa-brands fa-threads"></i></a>
+        <a href="https://linkedin.com/in/tylertevis/" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://github.com/tevis-engineering-solutions" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+        <a href="contact.html" aria-label="Email"><i class="fa-solid fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+<script>
+    var form = document.getElementById('newsletterForm');
+    if (form) {
+      form.addEventListener('submit', function() {
+        window.open('https://buttondown.com/tevisengineering', 'popupwindow', 'scrollbars=yes,width=800,height=600');
+      });
+    }
+</script>
+
+<script src="assets/js/tes-analytics.js" defer></script>
+</body>
+</html>

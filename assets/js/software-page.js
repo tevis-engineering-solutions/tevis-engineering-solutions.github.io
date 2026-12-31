@@ -122,15 +122,16 @@
     $('skSend').textContent = n ? 'Send this sketch' : 'Send an idea';
     if (sent) carry();
   }
-  var sent = false, field = $('skField'), mine = $('skMine');
+  var sent = false, field = $('skField'), mine = $('skMine'), told = {};
+  function tell(action) { if (told[action]) return; told[action] = true; if (window.tesTrack) window.tesTrack('tool_use', { tool: 'software_sketch', action: action }); }   // that it was used, never the name typed
   function carry() {
     var p = picked(), nm = name.value.trim(); sent = p.length > 0;
     field.value = sent ? (nm ? nm + ': ' : '') + p.map(function (b) { return b.textContent; }).join('; ') : '';
     $('skMineT').textContent = 'Your sketch' + (nm ? ', ' + nm : '') + ': ' + words(p); mine.hidden = !sent;
   }
-  btns.forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); draw(); }); });
+  btns.forEach(function (b) { b.addEventListener('click', function () { b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true'); draw(); tell('start'); }); });
   name.addEventListener('input', function () { if (sent) carry(); });
-  $('skSend').addEventListener('click', carry);
+  $('skSend').addEventListener('click', function () { carry(); tell('result'); });
   $('skDrop').addEventListener('click', function () { sent = false; field.value = ''; mine.hidden = true; $('sWant').focus(); });
   draw(true);
 
