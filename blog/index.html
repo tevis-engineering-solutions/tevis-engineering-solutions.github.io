@@ -867,6 +867,18 @@
       .signal .bars { display: none; }
       .readout { width: 100%; }
     }
+    /* A shelf with nine or more posts: thinner spines, so the open cover keeps room for its summary. It scrolls sideways when they still do not fit. */
+    @media (min-width: 761px) {
+      .shelf-row:has(> .spine:nth-child(9)) { gap: 7px; height: 426px; margin: -8px 0; padding: 8px 0; overflow-x: auto; scrollbar-width: thin; scrollbar-color: rgba(200, 152, 48, 0.6) transparent; }
+      .shelf-row:has(> .spine:nth-child(9)) .spine { flex-basis: 50px; }
+      .shelf-row:has(> .spine:nth-child(9)) .spine.is-open { min-width: 420px; }
+      .shelf-row:has(> .spine:nth-child(9)) .spine-ic { width: 34px; height: 34px; }
+    }
+    @media (min-width: 761px) and (max-width: 1080px) {
+      .shelf-row:has(> .spine:nth-child(9)) { gap: 5px; height: 396px; }
+      .shelf-row:has(> .spine:nth-child(9)) .spine { flex-basis: 44px; }
+      .shelf-row:has(> .spine:nth-child(9)) .spine.is-open { min-width: 340px; }
+    }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
       *, *::before, *::after { animation: none !important; }
@@ -969,10 +981,10 @@
           <h1><span class="h1-top">The Archive</span><span class="h1-sub">AI, websites, software &amp; IT for small businesses</span></h1>
           <p class="hero-lede">What a missed call costs, what a website should cost and how to keep the office running, written by the engineer who does the work. You will also find guides on hardware, public records and government bids.</p>
           <div class="hud" role="group" aria-label="Archive summary">
-            <div class="hud-cell"><span class="hud-k">Entries</span><span class="hud-v" id="hudEntries">26</span></div>
+            <div class="hud-cell"><span class="hud-k">Entries</span><span class="hud-v" id="hudEntries">34</span></div>
             <div class="hud-cell"><span class="hud-k">Decks</span><span class="hud-v" id="hudDecks">06</span></div>
-            <div class="hud-cell"><span class="hud-k">Reading</span><span class="hud-v"><span id="hudMinutes">173</span><small> min</small></span></div>
-            <div class="hud-cell hud-new"><span class="hud-k">Newest arrival</span><a href="ai-receptionist-vs-answering-service.html"><span>AI, a service or a hire?</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
+            <div class="hud-cell"><span class="hud-k">Reading</span><span class="hud-v"><span id="hudMinutes">221</span><small> min</small></span></div>
+            <div class="hud-cell hud-new"><span class="hud-k">Newest arrival</span><a href="do-ai-assistants-recommend-your-business.html"><span>Does ChatGPT recommend you?</span><i class="fa-solid fa-arrow-right" aria-hidden="true"></i></a></div>
           </div>
         </div>
         <div class="orbit" aria-hidden="true">
@@ -983,7 +995,7 @@
           <div class="orbit-track">
             <div class="node d-it a0"><div class="node-spin"><button class="node-btn" type="button" data-filter="it-tips" tabindex="-1" aria-pressed="false"><span class="node-orb"><i class="fa-solid fa-screwdriver-wrench"></i><b>5</b></span><span class="node-label">IT &middot; IT Tips</span></button></div></div>
             <div class="node d-smb a1"><div class="node-spin"><button class="node-btn" type="button" data-filter="cleveland-smb" tabindex="-1" aria-pressed="false"><span class="node-orb"><i class="fa-solid fa-city"></i><b>6</b></span><span class="node-label">SMB &middot; Cleveland SMB</span></button></div></div>
-            <div class="node d-web a2"><div class="node-spin"><button class="node-btn" type="button" data-filter="web-software" tabindex="-1" aria-pressed="false"><span class="node-orb"><i class="fa-solid fa-globe"></i><b>4</b></span><span class="node-label">WEB &middot; Web &amp; Software</span></button></div></div>
+            <div class="node d-web a2"><div class="node-spin"><button class="node-btn" type="button" data-filter="web-software" tabindex="-1" aria-pressed="false"><span class="node-orb"><i class="fa-solid fa-globe"></i><b>12</b></span><span class="node-label">WEB &middot; Web &amp; Software</span></button></div></div>
             <div class="node d-hw a3"><div class="node-spin"><button class="node-btn" type="button" data-filter="hardware" tabindex="-1" aria-pressed="false"><span class="node-orb"><i class="fa-solid fa-microchip"></i><b>3</b></span><span class="node-label">HW &middot; Hardware</span></button></div></div>
             <div class="node d-pr a4"><div class="node-spin"><button class="node-btn" type="button" data-filter="public-records" tabindex="-1" aria-pressed="false"><span class="node-orb"><i class="fa-solid fa-folder-open"></i><b>4</b></span><span class="node-label">PR &middot; Public Records</span></button></div></div>
             <div class="node d-gov a5"><div class="node-spin"><button class="node-btn" type="button" data-filter="gov-bids" tabindex="-1" aria-pressed="false"><span class="node-orb"><i class="fa-solid fa-landmark"></i><b>4</b></span><span class="node-label">GOV &middot; Government Bids</span></button></div></div>
@@ -1002,13 +1014,13 @@
             <input type="search" id="archiveSearch" placeholder="Search the archive: backups, OhioBuys, RAM..." autocomplete="off">
             <kbd aria-hidden="true">/</kbd>
           </div>
-          <p class="readout" id="readout" aria-live="polite">Showing <b>26</b> of 26 entries</p>
+          <p class="readout" id="readout" aria-live="polite">Showing <b>34</b> of 34 entries</p>
         </div>
         <div class="decks" role="group" aria-label="Filter articles by deck">
-          <button class="deck-chip" type="button" data-filter="all" aria-pressed="true"><span class="dc-top"><span class="dc-code">ALL</span><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span><span class="dc-name">Every deck</span><span class="dc-count">26 entries</span></button>
+          <button class="deck-chip" type="button" data-filter="all" aria-pressed="true"><span class="dc-top"><span class="dc-code">ALL</span><i class="fa-solid fa-layer-group" aria-hidden="true"></i></span><span class="dc-name">Every deck</span><span class="dc-count">34 entries</span></button>
           <button class="deck-chip d-it" type="button" data-filter="it-tips" aria-pressed="false"><span class="dc-top"><span class="dc-code">IT</span><i class="fa-solid fa-screwdriver-wrench" aria-hidden="true"></i></span><span class="dc-name">IT Tips</span><span class="dc-count">5 entries</span></button>
           <button class="deck-chip d-smb" type="button" data-filter="cleveland-smb" aria-pressed="false"><span class="dc-top"><span class="dc-code">SMB</span><i class="fa-solid fa-city" aria-hidden="true"></i></span><span class="dc-name">Cleveland SMB</span><span class="dc-count">6 entries</span></button>
-          <button class="deck-chip d-web" type="button" data-filter="web-software" aria-pressed="false"><span class="dc-top"><span class="dc-code">WEB</span><i class="fa-solid fa-globe" aria-hidden="true"></i></span><span class="dc-name">Web &amp; Software</span><span class="dc-count">4 entries</span></button>
+          <button class="deck-chip d-web" type="button" data-filter="web-software" aria-pressed="false"><span class="dc-top"><span class="dc-code">WEB</span><i class="fa-solid fa-globe" aria-hidden="true"></i></span><span class="dc-name">Web &amp; Software</span><span class="dc-count">12 entries</span></button>
           <button class="deck-chip d-hw" type="button" data-filter="hardware" aria-pressed="false"><span class="dc-top"><span class="dc-code">HW</span><i class="fa-solid fa-microchip" aria-hidden="true"></i></span><span class="dc-name">Hardware</span><span class="dc-count">3 entries</span></button>
           <button class="deck-chip d-pr" type="button" data-filter="public-records" aria-pressed="false"><span class="dc-top"><span class="dc-code">PR</span><i class="fa-solid fa-folder-open" aria-hidden="true"></i></span><span class="dc-name">Public Records</span><span class="dc-count">4 entries</span></button>
           <button class="deck-chip d-gov" type="button" data-filter="gov-bids" aria-pressed="false"><span class="dc-top"><span class="dc-code">GOV</span><i class="fa-solid fa-landmark" aria-hidden="true"></i></span><span class="dc-name">Government Bids</span><span class="dc-count">4 entries</span></button>
@@ -1143,10 +1155,9 @@
                 <span class="spine-ic"><i class="fa-solid fa-city"></i></span>
                 <span class="spine-title">AI, a service or a hire?</span>
                 <span class="spine-call">SMB<span>06</span></span>
-                <span class="beacon"></span>
               </span>
               <div class="spine-body">
-                <span class="call-tag"><span class="ct-code"><i class="fa-solid fa-city" aria-hidden="true"></i>SMB&middot;06</span><span class="ct-name">Cleveland SMB</span><span class="ct-new">New</span></span>
+                <span class="call-tag"><span class="ct-code"><i class="fa-solid fa-city" aria-hidden="true"></i>SMB&middot;06</span><span class="ct-name">Cleveland SMB</span></span>
                 <h3>AI Receptionist, Answering Service or a Hire: How to Choose</h3>
                 <p>What each one costs for 200 minutes of calls a month, what each does well, and when an AI is the wrong choice.</p>
                 <div class="spine-meta">
@@ -1261,10 +1272,163 @@
               <h2 id="deck-web-software-h"><i class="fa-solid fa-globe" aria-hidden="true"></i>Web &amp; Software</h2>
               <p class="shelf-desc">What websites, custom software and AI cost, and how to choose.</p>
             </div>
-            <p class="shelf-stats"><b class="shelf-n">4</b> entries<br>22 min of reading</p>
+            <p class="shelf-stats"><b class="shelf-n">12</b> entries<br>70 min of reading</p>
           </div>
           <div class="shelf-row">
-            <a href="what-ai-integration-costs-a-small-business.html" class="spine is-open" data-min="5">
+            <a href="do-ai-assistants-recommend-your-business.html" class="spine is-open" data-min="6">
+              <img class="spine-img" src="../assets/blog/do-ai-assistants-recommend-your-business-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+              <span class="spine-shade"></span>
+              <span class="spine-scan"></span>
+              <span class="spine-edge" aria-hidden="true">
+                <span class="spine-ic"><i class="fa-solid fa-globe"></i></span>
+                <span class="spine-title">Does ChatGPT recommend you?</span>
+                <span class="spine-call">WEB<span>13</span></span>
+                <span class="beacon"></span>
+              </span>
+              <div class="spine-body">
+                <span class="call-tag"><span class="ct-code"><i class="fa-solid fa-globe" aria-hidden="true"></i>WEB&middot;13</span><span class="ct-name">Web &amp; Software</span><span class="ct-new">New</span></span>
+                <h3>How Do I Get ChatGPT and Copilot to Recommend My Business?</h3>
+                <p>Where each assistant looks, how to check what it says about you, and which steps are worth your time.</p>
+                <div class="spine-meta">
+                  <span class="signal"><span class="bars" aria-hidden="true"></span>6 min read</span>
+                  <span class="open-link">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </div>
+              </div>
+            </a>
+            <a href="what-to-put-on-a-five-page-business-website.html" class="spine" data-min="6">
+              <img class="spine-img" src="../assets/blog/what-to-put-on-a-five-page-business-website-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+              <span class="spine-shade"></span>
+              <span class="spine-scan"></span>
+              <span class="spine-edge" aria-hidden="true">
+                <span class="spine-ic"><i class="fa-solid fa-globe"></i></span>
+                <span class="spine-title">What pages a website needs</span>
+                <span class="spine-call">WEB<span>12</span></span>
+              </span>
+              <div class="spine-body">
+                <span class="call-tag"><span class="ct-code"><i class="fa-solid fa-globe" aria-hidden="true"></i>WEB&middot;12</span><span class="ct-name">Web &amp; Software</span></span>
+                <h3>What Pages Does a Small Business Website Need?</h3>
+                <p>Home, Services, Photos, About and Contact: what goes on each, with example lines and a worksheet to fill in.</p>
+                <div class="spine-meta">
+                  <span class="signal"><span class="bars" aria-hidden="true"></span>6 min read</span>
+                  <span class="open-link">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </div>
+              </div>
+            </a>
+            <a href="who-owns-your-domain-name-and-website.html" class="spine" data-min="6">
+              <img class="spine-img" src="../assets/blog/who-owns-your-domain-name-and-website-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+              <span class="spine-shade"></span>
+              <span class="spine-scan"></span>
+              <span class="spine-edge" aria-hidden="true">
+                <span class="spine-ic"><i class="fa-solid fa-globe"></i></span>
+                <span class="spine-title">Who owns my domain name?</span>
+                <span class="spine-call">WEB<span>11</span></span>
+              </span>
+              <div class="spine-body">
+                <span class="call-tag"><span class="ct-code"><i class="fa-solid fa-globe" aria-hidden="true"></i>WEB&middot;11</span><span class="ct-name">Web &amp; Software</span></span>
+                <h3>Who Owns My Domain Name and Website?</h3>
+                <p>How to look up the owner on record, move the name into your business, and what to say to your web person.</p>
+                <div class="spine-meta">
+                  <span class="signal"><span class="bars" aria-hidden="true"></span>6 min read</span>
+                  <span class="open-link">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </div>
+              </div>
+            </a>
+            <a href="website-or-google-business-profile-what-you-need.html" class="spine" data-min="6">
+              <img class="spine-img" src="../assets/blog/website-or-google-business-profile-what-you-need-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+              <span class="spine-shade"></span>
+              <span class="spine-scan"></span>
+              <span class="spine-edge" aria-hidden="true">
+                <span class="spine-ic"><i class="fa-solid fa-globe"></i></span>
+                <span class="spine-title">Website or Google profile?</span>
+                <span class="spine-call">WEB<span>10</span></span>
+              </span>
+              <div class="spine-body">
+                <span class="call-tag"><span class="ct-code"><i class="fa-solid fa-globe" aria-hidden="true"></i>WEB&middot;10</span><span class="ct-name">Web &amp; Software</span></span>
+                <h3>Do I Need a Website If I Have a Google Business Profile?</h3>
+                <p>Who can wait on a website, which one to set up first, and what has to match between the two.</p>
+                <div class="spine-meta">
+                  <span class="signal"><span class="bars" aria-hidden="true"></span>6 min read</span>
+                  <span class="open-link">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </div>
+              </div>
+            </a>
+            <a href="setting-up-an-ai-receptionist.html" class="spine" data-min="6">
+              <img class="spine-img" src="../assets/blog/setting-up-an-ai-receptionist-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+              <span class="spine-shade"></span>
+              <span class="spine-scan"></span>
+              <span class="spine-edge" aria-hidden="true">
+                <span class="spine-ic"><i class="fa-solid fa-globe"></i></span>
+                <span class="spine-title">AI receptionist setup</span>
+                <span class="spine-call">WEB<span>09</span></span>
+              </span>
+              <div class="spine-body">
+                <span class="call-tag"><span class="ct-code"><i class="fa-solid fa-globe" aria-hidden="true"></i>WEB&middot;09</span><span class="ct-name">Web &amp; Software</span></span>
+                <h3>Setting Up an AI Receptionist: What You Need First</h3>
+                <p>A worksheet for your hours, prices and emergencies, how call forwarding works, and seven test calls to make.</p>
+                <div class="spine-meta">
+                  <span class="signal"><span class="bars" aria-hidden="true"></span>6 min read</span>
+                  <span class="open-link">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </div>
+              </div>
+            </a>
+            <a href="how-to-use-ai-to-read-invoices-and-forms.html" class="spine" data-min="6">
+              <img class="spine-img" src="../assets/blog/how-to-use-ai-to-read-invoices-and-forms-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+              <span class="spine-shade"></span>
+              <span class="spine-scan"></span>
+              <span class="spine-edge" aria-hidden="true">
+                <span class="spine-ic"><i class="fa-solid fa-globe"></i></span>
+                <span class="spine-title">Can AI read my invoices?</span>
+                <span class="spine-call">WEB<span>08</span></span>
+              </span>
+              <div class="spine-body">
+                <span class="call-tag"><span class="ct-code"><i class="fa-solid fa-globe" aria-hidden="true"></i>WEB&middot;08</span><span class="ct-name">Web &amp; Software</span></span>
+                <h3>Can AI Read My Invoices and Paper Forms?</h3>
+                <p>How a page becomes a row, seven checks to run before anything reaches the books, and a 20-page test.</p>
+                <div class="spine-meta">
+                  <span class="signal"><span class="bars" aria-hidden="true"></span>6 min read</span>
+                  <span class="open-link">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </div>
+              </div>
+            </a>
+            <a href="using-ai-safely-with-business-data.html" class="spine" data-min="6">
+              <img class="spine-img" src="../assets/blog/using-ai-safely-with-business-data-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+              <span class="spine-shade"></span>
+              <span class="spine-scan"></span>
+              <span class="spine-edge" aria-hidden="true">
+                <span class="spine-ic"><i class="fa-solid fa-globe"></i></span>
+                <span class="spine-title">Is my data safe with AI?</span>
+                <span class="spine-call">WEB<span>07</span></span>
+              </span>
+              <div class="spine-body">
+                <span class="call-tag"><span class="ct-code"><i class="fa-solid fa-globe" aria-hidden="true"></i>WEB&middot;07</span><span class="ct-name">Web &amp; Software</span></span>
+                <h3>Is My Business Data Safe With AI?</h3>
+                <p>Where your information goes, how to turn training off in each assistant, and a staff rule you can copy.</p>
+                <div class="spine-meta">
+                  <span class="signal"><span class="bars" aria-hidden="true"></span>6 min read</span>
+                  <span class="open-link">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </div>
+              </div>
+            </a>
+            <a href="copilot-chatgpt-or-claude-for-a-small-office.html" class="spine" data-min="6">
+              <img class="spine-img" src="../assets/blog/copilot-chatgpt-or-claude-for-a-small-office-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
+              <span class="spine-shade"></span>
+              <span class="spine-scan"></span>
+              <span class="spine-edge" aria-hidden="true">
+                <span class="spine-ic"><i class="fa-solid fa-globe"></i></span>
+                <span class="spine-title">Which AI assistant to buy</span>
+                <span class="spine-call">WEB<span>06</span></span>
+              </span>
+              <div class="spine-body">
+                <span class="call-tag"><span class="ct-code"><i class="fa-solid fa-globe" aria-hidden="true"></i>WEB&middot;06</span><span class="ct-name">Web &amp; Software</span></span>
+                <h3>Copilot, ChatGPT or Claude for a Small Office?</h3>
+                <p>Prices side by side, how to choose by where your work already lives, and a one-hour test to run yourself.</p>
+                <div class="spine-meta">
+                  <span class="signal"><span class="bars" aria-hidden="true"></span>6 min read</span>
+                  <span class="open-link">Read article <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+                </div>
+              </div>
+            </a>
+            <a href="what-ai-integration-costs-a-small-business.html" class="spine" data-min="5">
               <img class="spine-img" src="../assets/ai-integration/ai-flow-640.webp" alt="" width="640" height="360" loading="lazy" decoding="async">
               <span class="spine-shade"></span>
               <span class="spine-scan"></span>
@@ -1272,10 +1436,9 @@
                 <span class="spine-ic"><i class="fa-solid fa-globe"></i></span>
                 <span class="spine-title">What AI integration costs</span>
                 <span class="spine-call">WEB<span>05</span></span>
-                <span class="beacon"></span>
               </span>
               <div class="spine-body">
-                <span class="call-tag"><span class="ct-code"><i class="fa-solid fa-globe" aria-hidden="true"></i>WEB&middot;05</span><span class="ct-name">Web &amp; Software</span><span class="ct-new">New</span></span>
+                <span class="call-tag"><span class="ct-code"><i class="fa-solid fa-globe" aria-hidden="true"></i>WEB&middot;05</span><span class="ct-name">Web &amp; Software</span></span>
                 <h3>What AI Integration Costs a Small Business</h3>
                 <p>Seat prices for ChatGPT, Claude and Copilot, setup work from $200, and how the running costs are worked out.</p>
                 <div class="spine-meta">
@@ -1292,10 +1455,9 @@
                 <span class="spine-ic"><i class="fa-solid fa-globe"></i></span>
                 <span class="spine-title">Software or a spreadsheet?</span>
                 <span class="spine-call">WEB<span>04</span></span>
-                <span class="beacon"></span>
               </span>
               <div class="spine-body">
-                <span class="call-tag"><span class="ct-code"><i class="fa-solid fa-globe" aria-hidden="true"></i>WEB&middot;04</span><span class="ct-name">Web &amp; Software</span><span class="ct-new">New</span></span>
+                <span class="call-tag"><span class="ct-code"><i class="fa-solid fa-globe" aria-hidden="true"></i>WEB&middot;04</span><span class="ct-name">Web &amp; Software</span></span>
                 <h3>Custom Software vs. a Spreadsheet vs. Off the Shelf</h3>
                 <p>When to keep the spreadsheet, when to buy an app, when to build your own, and the cheap step in between.</p>
                 <div class="spine-meta">
@@ -1312,10 +1474,9 @@
                 <span class="spine-ic"><i class="fa-solid fa-globe"></i></span>
                 <span class="spine-title">What custom software costs</span>
                 <span class="spine-call">WEB<span>03</span></span>
-                <span class="beacon"></span>
               </span>
               <div class="spine-body">
-                <span class="call-tag"><span class="ct-code"><i class="fa-solid fa-globe" aria-hidden="true"></i>WEB&middot;03</span><span class="ct-name">Web &amp; Software</span><span class="ct-new">New</span></span>
+                <span class="call-tag"><span class="ct-code"><i class="fa-solid fa-globe" aria-hidden="true"></i>WEB&middot;03</span><span class="ct-name">Web &amp; Software</span></span>
                 <h3>What Custom Software Costs a Small Business</h3>
                 <p>Published starting prices from $200, what makes a project cost more, and how to keep the first bill small.</p>
                 <div class="spine-meta">
