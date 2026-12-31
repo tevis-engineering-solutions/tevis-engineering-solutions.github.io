@@ -140,7 +140,6 @@ var TES_TAGS = {
   // One row per page: address, what a link to it is for, the service it sells, its content group.
   var PLACES = [
     [/^(contact|book)$/, 'request', '', 'company'],
-    [/^make_ticket$/, 'request', '', 'it'],
     [/^login$/, 'account', '', 'company'],
     [/^(pricing_sheet|service_catalog)$/, 'pricing', '', 'company'],
     [/^(portfolio|about|case-studies(\/.*)?)$/, 'proof', '', 'company'],

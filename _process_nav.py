@@ -93,22 +93,21 @@ def new_nav(prefix=""):
           <div class="tnav-col-head">Company &amp; Tools</div>
           <a class="tnav-link" href="{prefix}service_catalog.html"><span class="tnav-ic"><i class="fa-solid fa-rectangle-list"></i></span><span><span class="tnav-tt">Services Catalog</span><span class="tnav-dd">Full rate card &amp; line sheet</span></span></a>
           <a class="tnav-link" href="{prefix}blog/index.html"><span class="tnav-ic"><i class="fa-solid fa-newspaper"></i></span><span><span class="tnav-tt">Blog / Knowledge Base</span><span class="tnav-dd">IT tips and guides for small businesses</span></span></a>
-          <a class="tnav-link" href="{prefix}make_ticket.html"><span class="tnav-ic"><i class="fa-solid fa-headset"></i></span><span><span class="tnav-tt">Submit a Ticket</span><span class="tnav-dd">Get into the support queue now</span></span></a>
           <a class="tnav-link" href="{prefix}pay_invoice.html"><span class="tnav-ic"><i class="fa-solid fa-credit-card"></i></span><span><span class="tnav-tt">Pay an Invoice</span><span class="tnav-dd">Look up and pay your balance online</span></span></a>
-          <a class="tnav-link" href="{prefix}make_ticket.html"><span class="tnav-ic"><i class="fa-solid fa-envelope"></i></span><span><span class="tnav-tt">Contact</span><span class="tnav-dd">Send a message or request a quote</span></span></a>
+          <a class="tnav-link" href="{prefix}contact.html"><span class="tnav-ic"><i class="fa-solid fa-envelope"></i></span><span><span class="tnav-tt">Contact</span><span class="tnav-dd">Send a message or request a quote</span></span></a>
           <a class="tnav-link" href="{prefix}privacy_policy.html"><span class="tnav-ic"><i class="fa-solid fa-file-shield"></i></span><span><span class="tnav-tt">Privacy &amp; Terms</span><span class="tnav-dd">Payment terms and data policy</span></span></a>
         </div>
         <div class="tnav-cta">
           <span class="star">&#9733;</span>
           <h4>Need help now?</h4>
           <p>Talk straight to the engineer &mdash; no call center, one-business-day reply.</p>
-          <a class="tnav-cta-btn" href="{prefix}make_ticket.html"><i class="fa-solid fa-headset"></i> Get Support</a>
+          <a class="tnav-cta-btn" href="{prefix}contact.html"><i class="fa-solid fa-headset"></i> Get Support</a>
         </div>
       </div>
     </div>
     <div class="tnav-spacer"></div>
     <div class="tnav-right">
-      <a class="tnav-sup-btn" href="{prefix}make_ticket.html"><i class="fa-solid fa-headset"></i> <span class="lbl">Get Support</span></a>
+      <a class="tnav-sup-btn" href="{prefix}contact.html"><i class="fa-solid fa-headset"></i> <span class="lbl">Get Support</span></a>
     </div>
   </div>
 </div>"""
@@ -146,7 +145,6 @@ def new_footer(prefix=""):
       </div>
       <div class="tfoot-col">
         <p class="tfoot-h">Get Started</p>
-        <a href="{prefix}make_ticket.html">Make a Ticket</a>
         <a href="{prefix}pay_invoice.html">Pay Invoice</a>
         <a href="{prefix}assessment.html">IT Assessment</a>
         <a href="{prefix}office-setup.html">Plan an Office Setup</a>
@@ -398,7 +396,6 @@ files_to_process = [
     (os.path.join(BASE, "portfolio.html"), "", False, True, None),
     (os.path.join(BASE, "assessment.html"), "", False, True, None),
     (os.path.join(BASE, "404.html"), "", False, False, "404"),
-    (os.path.join(BASE, "make_ticket.html"), "", False, False, None),
     (os.path.join(BASE, "pay_invoice.html"), "", False, False, None),
     (os.path.join(BASE, "pricing_sheet.html"), "", True, False, "pricing"),
     (os.path.join(BASE, "privacy_policy.html"), "", True, False, None),
