@@ -421,7 +421,10 @@
     // --- Six-box code field ------------------------------------------------
     // No maxlength on the input: it would cut a pasted "123 456" short before the space
     // is taken out here.
-    function codeField(input) {
+    // The sixth digit presses the form's button. The button is disabled while a code is
+    // being checked, so one code is never sent twice.
+    function codeField(input, btn) {
+      var last = '';
       var boxes = input.parentNode.querySelectorAll('span');
       function draw() {
         var v = input.value.replace(/[^0-9]/g, '').slice(0, 6);
@@ -434,17 +437,22 @@
       }
       // The caret is invisible, so keep it after the last digit.
       function toEnd() { input.setSelectionRange(input.value.length, input.value.length); }
-      input.addEventListener('input', draw);
+      input.addEventListener('input', function () {
+        draw();
+        var full = input.value.length === 6 && input.value !== last;
+        last = input.value;
+        if (full) btn.click();
+      });
       input.addEventListener('focus', function () { draw(); toEnd(); });
       input.addEventListener('blur', draw);
       input.addEventListener('click', toEnd);
       input.addEventListener('keydown', function (ev) {
         if (/^(Arrow|Home$|End$)/.test(ev.key)) ev.preventDefault();
       });
-      return { clear: function () { input.value = ''; draw(); } };
+      return { clear: function () { input.value = last = ''; draw(); } };
     }
-    var loginCodeField = codeField(document.getElementById('loginCode'));
-    var smsCodeField = codeField(document.getElementById('smsCode'));
+    var loginCodeField = codeField(document.getElementById('loginCode'), codeBtn);
+    var smsCodeField = codeField(document.getElementById('smsCode'), document.getElementById('smsConfirmBtn'));
 
     // --- Resend countdown --------------------------------------------------
     // Tells people the send worked and the message may take a few seconds. Counts to a
@@ -571,7 +579,11 @@
       say('Checking…');
       api('/sms/enroll/confirm', { code: code }).then(function (r) {
         btn.disabled = false;
-        if (!r || !r.ok) { say((r && r.message) || 'That code did not work. Try again.', true); return; }
+        if (!r || !r.ok) {
+          say((r && r.message) || 'That code did not work. Try again.', true);
+          if (r && r.error) { smsCodeField.clear(); document.getElementById('smsCode').focus(); }
+          return;
+        }
         smsCodeForm.hidden = true;
         say('Texts are set up. Next time, choose “Text me a code instead.”');
         setTimeout(function () { location.replace(PORTAL); }, 1800);
@@ -658,7 +670,11 @@
       api('/auth/verify', { email: pendingEmail, otp: otp }).then(function (r) {
         codeBtn.disabled = false;
         if (r && r.ok) { signedIn(r); return; }
-        say('That code is not valid or has expired. Request a new one.', true);
+        // No answer from the server: keep the digits, so Sign in can try them again.
+        if (!r || !r.error) { say('Could not check the code. Check your connection and try again.', true); return; }
+        say('That code is not valid or has expired. Try again or send a new one.', true);
+        loginCodeField.clear();
+        document.getElementById('loginCode').focus();
       });
     });
 
