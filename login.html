@@ -80,6 +80,12 @@
     .auth-code { letter-spacing:0.4em; text-align:center; font-size:1.2rem; }
     .auth-back { background:none; border:none; color:var(--muted); font:inherit; font-size:0.8rem; cursor:pointer; text-decoration:underline; padding:0.2rem; }
     .auth-back:hover { color:var(--green); }
+    /* "Send a new code in 0:30" under each code box, with the way back under it. */
+    .auth-resend { display:flex; flex-direction:column; align-items:flex-start; gap:0.2rem; font-size:0.8rem; color:var(--muted); }
+    .auth-resend b { color:var(--text); font-variant-numeric:tabular-nums; }
+    .auth-resend .auth-back { padding:0.2rem 0; }
+    .auth-again { background:none; border:none; color:var(--green); font:inherit; font-weight:700; cursor:pointer; text-decoration:underline; padding:0.2rem 0; }
+    .auth-again:disabled { opacity:0.6; cursor:default; }
     .auth-status { min-height:1.2rem; font-size:0.85rem; color:var(--green); margin-bottom:0.3rem; }
     .auth-status.err { color:#f19a9a; }
     .auth-consent { font-size:0.74rem; color:var(--muted); line-height:1.45; }
@@ -228,7 +234,8 @@
           <label class="auth-label" for="loginCode">Enter the 6-digit code</label>
           <input class="auth-input auth-code" id="loginCode" name="otp" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="000000">
           <button class="btn btn-primary" type="submit" id="codeBtn"><i class="fa-solid fa-right-to-bracket"></i> Sign in</button>
-          <button class="auth-back" type="button" id="backBtn">Use a different email</button>
+          <div id="resendCheck"></div>
+          <div class="auth-resend"><span id="codeResend"></span><button class="auth-back" type="button" id="backBtn">Use a different email</button></div>
         </form>
 
         <!-- After signing in, when the account has no texting number yet (smsOffer from /auth/verify). -->
@@ -246,7 +253,7 @@
           <label class="auth-label" for="smsCode">Enter the 6-digit code we texted</label>
           <input class="auth-input auth-code" id="smsCode" name="code" type="text" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="one-time-code" placeholder="000000">
           <button class="btn btn-primary" type="submit" id="smsConfirmBtn"><i class="fa-solid fa-check"></i> Confirm</button>
-          <button class="auth-back" type="button" id="smsBackBtn">Use a different number</button>
+          <div class="auth-resend"><span id="smsResend"></span><button class="auth-back" type="button" id="smsBackBtn">Use a different number</button></div>
         </form>
 
         <p class="auth-status" id="authStatus" role="status"></p>
@@ -372,7 +379,82 @@
       return el ? el.value : '';
     }
     function resetTurnstile() {
-      try { if (window.turnstile) window.turnstile.reset(); } catch (e) {}
+      try { if (window.turnstile) window.turnstile.reset('.cf-turnstile'); } catch (e) {}
+    }
+
+    // A resend needs its own token, and the first widget is hidden with its form by then.
+    // This second one sits by the code box and shows only if Cloudflare wants a click.
+    var resendToken = '';
+    var resendWidget = null;
+    var resendWaiting = false;
+    function readyResendCheck() {
+      resendToken = '';
+      if (!window.turnstile) return;
+      try {
+        if (resendWidget !== null) { window.turnstile.reset(resendWidget); return; }
+        resendWidget = window.turnstile.render('#resendCheck', {
+          sitekey: document.querySelector('.cf-turnstile').getAttribute('data-sitekey'),
+          theme: 'dark',
+          size: 'flexible',
+          appearance: 'interaction-only',
+          'response-field': false,
+          callback: function (t) {
+            resendToken = t;
+            if (resendWaiting) { resendWaiting = false; resendCode(); }
+          },
+          'expired-callback': function () { resendToken = ''; }
+        });
+      } catch (e) {}
+    }
+
+    // --- Resend countdown --------------------------------------------------
+    // Tells people the send worked and the message may take a few seconds. Counts to a
+    // clock time, so a tab in the background does not fall behind.
+    var RESEND_WAIT = 30;
+    function resendTimer(el, onResend) {
+      var timer = null;
+      function stop() { clearInterval(timer); timer = null; }
+      function ready() {
+        stop();
+        el.textContent = 'Nothing yet? ';
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'auth-again';
+        b.textContent = 'Send a new code';
+        b.addEventListener('click', function () { b.disabled = true; onResend(); });
+        el.appendChild(b);
+      }
+      return {
+        start: function () {
+          stop();
+          var end = Date.now() + RESEND_WAIT * 1000;
+          el.textContent = 'Nothing yet? Send a new code in ';
+          var left = el.appendChild(document.createElement('b'));
+          function tick() {
+            var s = Math.ceil((end - Date.now()) / 1000);
+            if (s <= 0) { ready(); return; }
+            left.textContent = Math.floor(s / 60) + ':' + ('0' + (s % 60)).slice(-2);
+          }
+          timer = setInterval(tick, 250);
+          tick();
+        },
+        ready: ready,
+        end: function (msg) { stop(); el.textContent = msg; }
+      };
+    }
+    var codeTimer = resendTimer(document.getElementById('codeResend'), function () { resendCode(); });
+    var smsTimer = resendTimer(document.getElementById('smsResend'), function () { resendSms(); });
+
+    // The Worker sends at most 5 codes per email in 15 minutes and drops the rest without
+    // saying so (CONFIG.limits.login), so stop offering a resend once that is used up.
+    var sends = {};
+    function countSend(email) {
+      var key = email.toLowerCase();
+      var now = Date.now();
+      sends[key] = (sends[key] || []).filter(function (t) { return now - t < 900000; });
+      sends[key].push(now);
+      if (sends[key].length >= 5) codeTimer.end('Still nothing? Check your spam folder or call us.');
+      else codeTimer.start();
     }
 
     function api(path, body) {
@@ -381,7 +463,7 @@
         credentials: 'same-origin',
         headers: { 'content-type': 'application/json' },
         body: JSON.stringify(body)
-      }).then(function (r) { return r.json().catch(function () { return { ok: false }; }); });
+      }).then(function (r) { return r.json(); }).catch(function () { return { ok: false }; });
     }
 
     function say(msg, isErr) {
@@ -426,10 +508,20 @@
         say('Code sent to ' + r.phone + '.');
         smsForm.hidden = true;
         smsCodeForm.hidden = false;
+        smsTimer.start();
         document.getElementById('smsCode').value = '';
         document.getElementById('smsCode').focus();
       });
     });
+
+    function resendSms() {
+      say('Sending\u2026');
+      api('/sms/enroll', { phone: document.getElementById('smsPhone').value.trim() }).then(function (r) {
+        if (!r || !r.ok) { say((r && r.message) || 'Could not send the code. Try again.', true); smsTimer.ready(); return; }
+        say('New code sent to ' + r.phone + '. Only the newest one works.');
+        smsTimer.start();
+      });
+    }
 
     smsCodeForm.addEventListener('submit', function (ev) {
       ev.preventDefault();
@@ -457,6 +549,28 @@
       api('/sms/enroll/dismiss', {}).then(function () { location.replace(PORTAL); }, function () { location.replace(PORTAL); });
     });
 
+    var pendingChannel = 'email';
+    function resendCode() {
+      if (!resendToken) {
+        resendWaiting = true;
+        if (resendWidget === null) readyResendCheck();
+        say('One quick check that you are human\u2026');
+        return;
+      }
+      var token = resendToken;
+      var email = pendingEmail;
+      say('Sending\u2026');
+      api('/auth/request', { email: email, turnstileToken: token, channel: pendingChannel }).then(function (r) {
+        readyResendCheck();
+        if (codeForm.hidden || email !== pendingEmail) return; // they went back meanwhile
+        if (!r || !r.ok) { say('Could not send a new code. Try again.', true); codeTimer.ready(); return; }
+        say('If that address has an account, a new code is on the way. Only the newest one works.');
+        countSend(email);
+        document.getElementById('loginCode').value = '';
+        document.getElementById('loginCode').focus();
+      });
+    }
+
     emailForm.addEventListener('submit', function (ev) {
       ev.preventDefault();
       var email = document.getElementById('loginEmail').value.trim();
@@ -470,6 +584,7 @@
 
       pendingEmail = email;
       var byText = channel === 'sms';
+      pendingChannel = byText ? 'sms' : 'email';
       sendBtn.disabled = smsBtn.disabled = true;
       say('Sending\u2026');
       api('/auth/request', { email: email, turnstileToken: token, channel: byText ? 'sms' : 'email' }).then(function (r) {
@@ -479,6 +594,7 @@
           say('Verification failed. Reload the page and try again.', true);
           return;
         }
+        if (!r || !r.ok) { say('Could not send it. Check your connection and try again.', true); return; }
         // Always the same message whether or not the address is registered --
         // otherwise this page becomes a way to test which emails have accounts.
         // The text request falls back to email on the Worker, for the same reason.
@@ -487,6 +603,9 @@
           : 'If that address has an account, a sign-in link and code are on the way.');
         emailForm.hidden = true;
         codeForm.hidden = false;
+        document.getElementById('loginCode').value = '';
+        countSend(email);
+        readyResendCheck();
         document.getElementById('loginCode').focus();
       });
     });
@@ -505,6 +624,7 @@
     });
 
     document.getElementById('backBtn').addEventListener('click', function () {
+      resendWaiting = false;
       codeForm.hidden = true;
       emailForm.hidden = false;
       say('');
