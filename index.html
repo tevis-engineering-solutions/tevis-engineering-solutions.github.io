@@ -67,7 +67,7 @@
   ::-webkit-scrollbar-thumb { background:var(--border-default); border-radius:6px; }
   /* Starfield (assets/js/home-sky.js): fixed behind the page, so it shows only through transparent sections */
   .stars { position:fixed; inset:0; width:100%; height:100%; z-index:0; pointer-events:none; }
-  body > header, body > section, body > .band, body > footer { position:relative; z-index:1; }
+  main > header, main > section, main > .band, body > footer { position:relative; z-index:1; }
 
   /* ---------- Buttons ---------- */
   .btn { display:inline-flex; align-items:center; justify-content:center; gap:0.5rem; font-family:var(--font-display);
@@ -540,6 +540,7 @@
 <script src="assets/js/menu.js?v=1" defer></script>
 <!-- MENU END -->
 
+  <main>
   <!-- ============ HERO ============ -->
   <header class="hero">
     <div class="hero-bg"></div>
@@ -813,7 +814,7 @@
         <span class="tnl-wordmark"><b>Tevis Engineering</b><s>Solutions</s></span>
       </div>
       <p class="tnl-eyebrow">Free Monthly Newsletter</p>
-      <h2 class="tnl-h">IT Tips for Individuals &amp; Small Businesses</h2>
+      <h2 class="tnl-h">Tips on AI, Websites, Software &amp; IT</h2>
       <p class="tnl-sub">Monthly practical advice &mdash; no spam, no upsells. Unsubscribe anytime.</p>
       <form class="tnl-form" id="nlForm">
         <label for="nlEmail" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Email address</label>
@@ -824,6 +825,7 @@
       <p class="tnl-fine">Powered by Buttondown. Read our <a href="privacy_policy.html">privacy policy</a>.</p>
     </div>
   </section>
+  </main>
 
   <!-- ============ FOOTER ============ -->
   <footer class="tfoot">
@@ -836,8 +838,10 @@
       <div class="tfoot-col">
         <p class="tfoot-h">Services</p>
         <a href="service_catalog.html">Services Catalog</a>
+        <a href="ai-integration.html">AI Integration</a>
         <a href="pricing_sheet.html">Managed IT Support</a>
         <a href="website_creation.html">Web &amp; App Design</a>
+        <a href="software.html">Custom Software</a>
         <a href="engineering-services-cleveland.html">Engineering Services</a>
         <a href="pcb-design-cleveland.html">PCB Design</a>
         <a href="3d-printing-cleveland.html">3D Printing</a>
@@ -936,12 +940,14 @@
           "@type": "OfferCatalog",
           "name": "IT and Engineering Services",
           "itemListElement": [
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "AI Receptionist", "url": "https://tevisengineering.com/ai-receptionist.html" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "@id": "https://tevisengineering.com/ai-integration.html#service", "name": "AI Integration Services in Cleveland, Ohio", "url": "https://tevisengineering.com/ai-integration.html" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web Design and Development", "url": "https://tevisengineering.com/website_creation.html" } },
+            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Custom Software Development in Cleveland, Ohio", "url": "https://tevisengineering.com/software.html" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "@id": "https://tevisengineering.com/engineering-services-cleveland.html#service", "name": "Engineering Services in Cleveland, Ohio", "url": "https://tevisengineering.com/engineering-services-cleveland.html" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "@id": "https://tevisengineering.com/pcb-design-cleveland.html#service", "name": "PCB Design Services in Cleveland, Ohio", "url": "https://tevisengineering.com/pcb-design-cleveland.html" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "@id": "https://tevisengineering.com/3d-printing-cleveland.html#service", "name": "3D Printing Service in Cleveland, Ohio", "url": "https://tevisengineering.com/3d-printing-cleveland.html" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "@id": "https://tevisengineering.com/ai-integration.html#service", "name": "AI Integration Services in Cleveland, Ohio", "url": "https://tevisengineering.com/ai-integration.html" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Managed IT Support", "url": "https://tevisengineering.com/how_support_works.html" } },
-            { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Web Design and Development", "url": "https://tevisengineering.com/website_creation.html" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Data Destruction", "url": "https://tevisengineering.com/data_destruction.html" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "Knowledge Transfer and Documentation", "url": "https://tevisengineering.com/knowledge_transfer.html" } },
             { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "IT Readiness Assessment", "url": "https://tevisengineering.com/assessment.html" } }

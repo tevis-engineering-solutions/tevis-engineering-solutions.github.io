@@ -8,12 +8,16 @@ ci:
     # won't fail the gate; two bad runs will — which is the right bar.
     numberOfRuns: 3
     url:
-      # index.html is intentionally excluded: the animated SVG hero + carousel
-      # score ~0.45 on GitHub Actions' throttled CPU even though the real-world
-      # score is much higher. Test service pages instead — same CDN stack,
-      # no heavy hero animation, so regressions from added scripts or images
-      # will still be caught. Re-add index.html once the hero-bg.jpg asset is
-      # self-hosted and animations are wrapped in prefers-reduced-motion.
+      # The homepage and the four pages for the priority services (added 2026-12-30).
+      # The homepage was left out before because its old animated hero scored about 0.45
+      # on GitHub's slowed-down CPU. The hero has been rebuilt since, so it is tested again.
+      - http://localhost/index.html
+      - http://localhost/ai-receptionist.html
+      - http://localhost/ai-integration.html
+      - http://localhost/website_creation.html
+      - http://localhost/software.html
+      # Lighter pages on the same fonts and scripts. A regression in something every page
+      # loads shows up here without the priority pages' own scenes in the way.
       - http://localhost/how_support_works.html
       - http://localhost/data_destruction.html
       - http://localhost/make_ticket.html
