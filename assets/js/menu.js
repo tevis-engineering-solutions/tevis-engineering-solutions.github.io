@@ -3,7 +3,7 @@
   var nm = document.getElementById('nm'); if (!nm) return;
   var me = document.currentScript.src, ROOT = me.replace(/js\/menu\.js.*$/, ''), ART = ROOT + 'menu/', CSS = ROOT + 'css/menu.css' + (me.split('?')[1] ? '?' + me.split('?')[1] : '');
   var btn = document.getElementById('nmBtn'), panel = document.getElementById('nmPanel'), label = btn.querySelector('span'), root = document.documentElement;
-  var items = [].slice.call(nm.querySelectorAll('.nm-item')), KEYS = ['it', 'sw', 'ai', 'web', 'eng'], HOME = 1; /* HOME: AI Receptionist's section opens first */
+  var items = [].slice.call(nm.querySelectorAll('.nm-item')), KEYS = ['it', 'sw', 'ai', 'web', 'eng'], HOME = 1; /* HOME: Software, whose picture links to AI Receptionist */
   var wide = matchMedia('(min-width:1000px)'), open = false, byHover = false, openedAt = 0, fromY = 0, held = false, last = -2, tOpen, tClose, sheet, want = null;
 
   /* the shelf objects (desktop) and the list pictures (phones and tablets) */
@@ -48,10 +48,10 @@
     nm.querySelector('[data-nm-wave]').innerHTML = out;
   }
 
-  /* mark the page you are on; the phone list opens on its section */
+  /* mark the page you are on; the phone list always opens with every section folded */
   function page(p) { return p.replace(/\/index(\.html)?$/, '/').replace(/\.html$/, '').replace(/(.)\/$/, '$1'); }
-  var at = HOME, now = page(location.pathname);
-  panel.querySelectorAll('a:not([href^="tel:"]):not(.nm-all)').forEach(function (a) { if (page(a.pathname) === now) { a.setAttribute('aria-current', 'page'); var el = a.closest('.nm-item'); if (el) at = items.indexOf(el); } });
+  var now = page(location.pathname);
+  panel.querySelectorAll('a:not([href^="tel:"]):not(.nm-all)').forEach(function (a) { if (page(a.pathname) === now) a.setAttribute('aria-current', 'page'); });
 
   /* the panel's styles wait until the page itself has loaded, or until somebody reaches for the menu */
   function styles() { if (sheet) return; sheet = document.createElement('link'); sheet.rel = 'stylesheet'; sheet.href = CSS; sheet.onload = function () { sheet.ready = true; if (want) { var w = want; want = null; setOpen(true, w.hover); } }; document.head.appendChild(sheet); }
@@ -62,7 +62,7 @@
     clearTimeout(tOpen); clearTimeout(tClose);
     if (on && !(sheet && sheet.ready)) { want = { hover: hover }; styles(); return; }
     want = null; if (on === open) return; open = on; byHover = !!hover; openedAt = Date.now();
-    if (on) { draw(); show(at); fromY = scrollY; }
+    if (on) { draw(); show(-1); fromY = scrollY; }
     nm.classList.toggle('is-open', on); btn.setAttribute('aria-expanded', on); label.textContent = on ? 'Close' : 'Menu'; lock();
     if (!wide.matches && window.Tawk_API) { var f = on ? Tawk_API.hideWidget : Tawk_API.showWidget; if (typeof f === 'function') f.call(Tawk_API); }
   }
