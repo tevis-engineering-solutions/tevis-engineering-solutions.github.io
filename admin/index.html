@@ -974,6 +974,10 @@
       .so-line .wide-s { grid-column:1 / -1; }
       .st-rule { grid-template-columns:1fr 1fr; }
     }
+  </style>
+  <!-- The 3D print store's styles, sent by the Worker with its code (printsLoad). -->
+  <style id="printsCss"></style>
+  <style>
     .cat-pick input[type=search] { width:100%; box-sizing:border-box; height:40px; padding:0 0.7rem; border-radius:8px; border:1px solid var(--line); background:var(--bg); color:var(--text); font:inherit; margin-bottom:0.6rem; }
     .cat-pick-list { max-height:min(52vh, 420px); overflow:auto; display:grid; gap:0.35rem; }
     .cat-pick-row { display:grid; grid-template-columns:1fr auto 4.5rem; gap:0.7rem; align-items:center; padding:0.5rem 0.65rem; border:1px solid var(--line); border-radius:8px; background:var(--bg); cursor:pointer; }
@@ -3813,7 +3817,7 @@
   <main class="wrap" id="viewInventory" aria-label="Inventory" hidden>
     <div class="mk-modes" role="tablist" aria-label="Inventory">
       <button type="button" class="mk-mode on" data-smode="equipment" role="tab" aria-selected="true">Equipment</button>
-      <button type="button" class="mk-mode" data-smode="catalog" role="tab" aria-selected="false">Store catalog</button>
+      <button type="button" class="mk-mode" data-smode="prints" role="tab" aria-selected="false">3D print store</button>
       <button type="button" class="mk-mode" data-smode="orders" role="tab" aria-selected="false">Store orders</button>
       <button type="button" class="mk-mode" data-smode="filament" role="tab" aria-selected="false">3D printing</button>
     </div>
@@ -3979,7 +3983,10 @@
     </div>
     </div>
 
+    <section id="invtPrints" aria-label="3D print store" hidden></section>
+
     <section id="invtCatalog" hidden>
+      <p class="row-sub st-help">Equipment you buy and resell on quotes. <button type="button" class="fl-btn" id="stBack">Back to store orders</button></p>
       <div class="st-note" id="stStale" hidden></div>
       <div class="cu-top st-top">
         <div class="filters" id="stFilters">
@@ -4001,6 +4008,7 @@
     </section>
 
     <section id="invtOrders" hidden>
+      <p class="st-help"><button type="button" class="fl-btn" id="soEquip">Equipment for resale</button></p>
       <div class="cu-top">
         <div class="filters" id="soFilters">
           <button type="button" class="fpill on" data-view="open">Open</button>
@@ -7800,11 +7808,11 @@
       if (location.hash !== hash) history.replaceState(null, '', hash);
     }
     function openInvoiceDetail(v) {
-      docModalShow('inv', v.id, 'Invoice ' + v.number, invCard(v), '#inv=' + encodeURIComponent(v.number));
+      docModalShow('inv', v.id, 'Invoice ' + v.number, invCard(v), '#inv=' + encodeURIComponent(v.number)); printsOf(docDetailEl, 'invoice', v.id);
     }
     function openQuoteDetail(q) {
       docModalShow('quote', q.id, (q.doc_type === 'estimate' ? 'Estimate ' : q.doc_type === 'sow' ? 'Statement of Work ' : 'Quote ') + q.number,
-        quoteCard(q), '#q=' + q.id);
+        quoteCard(q), '#q=' + q.id); printsOf(docDetailEl, 'quote', q.id);
     }
     function docModalClose(quiet) {
       if (docModalEl.hidden) return;
@@ -14426,6 +14434,7 @@
         reload: function () { openCustomer(c.account.id); },
       }));
 
+      printsOf(pOverview, 'account', c.account.id);
       pOverview.appendChild(dangerZone(c));
       return wrap;
     }
@@ -15197,6 +15206,7 @@
         },
         reload: function () { openOrg(o.id); },
       }));
+      printsOf(otabs.pane('Overview'), 'org', o.id);
       return wrap;
     }
 
@@ -16000,23 +16010,29 @@
     }
 
     // ---- Store (Session 56, Phase 6): catalog, pricing rules, and orders ----------
-    var storeMode = (function () { try { return localStorage.getItem('tes_invt_mode') || 'equipment'; } catch (e) { return 'equipment'; } })();
+    var storeMode = (function () { try { var m = localStorage.getItem('tes_invt_mode'); return !m || m === 'catalog' ? 'equipment' : m; } catch (e) { return 'equipment'; } })();
     var stView = 'active', soView = 'open', stItems = [], stRulesCache = null, stCats = [];
     function storeSetMode(m) {
       storeMode = m;
       try { localStorage.setItem('tes_invt_mode', m); } catch (e) { /* private window */ }
-      document.querySelectorAll('[data-smode]').forEach(function (b) { var on = b.dataset.smode === m; b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+      document.querySelectorAll('[data-smode]').forEach(function (b) { var on = b.dataset.smode === (m === 'catalog' ? 'orders' : m); b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
         // On a phone the strip scrolls sideways; keep the open tab in sight, once its font is in.
         if (on) document.fonts.ready.then(function () { b.parentNode.scrollLeft = b.offsetLeft - b.parentNode.offsetLeft - (b.parentNode.clientWidth - b.offsetWidth) / 2; }); });
       document.getElementById('invtEquip').hidden = m !== 'equipment';
       document.getElementById('invtCatalog').hidden = m !== 'catalog';
       document.getElementById('invtOrders').hidden = m !== 'orders';
+      document.getElementById('invtPrints').hidden = m !== 'prints';
+      // Only the 3D print store has addresses of its own, so its hash goes when it does.
+      if (m === 'prints') { if (!/^#prints-store/.test(location.hash)) history.replaceState(null, '', printsHash()); printsShow(); } else if (/^#prints-store/.test(location.hash)) history.replaceState(null, '', '#inventory');
       if (m === 'catalog') loadCatalog();
       document.getElementById('invtFilament').hidden = m !== 'filament';
       if (m === 'orders') loadStoreOrders();
       if (m === 'filament') loadFilament();
     }
     document.querySelectorAll('[data-smode]').forEach(function (b) { b.addEventListener('click', function () { storeSetMode(b.dataset.smode); }); });
+
+    document.getElementById('soEquip').addEventListener('click', function () { storeSetMode('catalog'); });
+    document.getElementById('stBack').addEventListener('click', function () { storeSetMode('orders'); });
 
     // The same arithmetic as priceFor() in src/store.js, for the live preview in the form.
     function stPrice(it, rules) {
@@ -16291,6 +16307,66 @@
     }
     document.querySelectorAll('#soFilters .fpill').forEach(function (b) { b.addEventListener('click', function () { soView = b.dataset.view; document.querySelectorAll('#soFilters .fpill').forEach(function (x) { x.classList.toggle('on', x === b); }); loadStoreOrders(); }); });
 
+    // ---- 3D print store ------------------------------------------------------------
+    // Only the tab is in this file. The store's screens, and the result and Attach buttons on a
+    // finished print, come from the Worker behind the same sign-in as the data they show.
+    var prints = null, printsAsk = null, printsFail = null, printsAt = '', printsEl = document.getElementById('invtPrints');
+    function printsLoad() {
+      if (prints) return Promise.resolve(prints);
+      return (printsAsk = printsAsk || api('/admin/prints-store/console').then(function (r) {
+        printsAsk = null;
+        try {
+          if (r.ok && r.script) {
+            document.getElementById('printsCss').textContent = r.style || '';
+            var s = el('script'); s.textContent = r.script; document.head.appendChild(s); s.remove();
+            prints = window.tesPrints({
+              host: printsEl, mode: function (m) { if (m) storeMode = m; return storeMode; },
+              API: API, api: api, el: el, licAction: licAction, toast: toast, attSection: attSection, row: row, showView: showView, sayLine: sayLine,
+              sayInto: sayInto, ago: ago, fmt: fmt, askDialog: askDialog, money: money, fmtDate: fmtDate, fmtPhone: fmtPhone, fmtDayStr: fmtDayStr, stmtBox: stmtBox,
+              showInvoice: showInvoice, routeHash: routeHash, flRenderPrints: flRenderPrints, flSend: flSend, flSay: flSay, flG: flG,
+            });
+            if (printsAt) prints.take(printsAt);
+          }
+        } catch (e) { prints = null; console.error(e); }
+        printsFail = prints ? null : { expired: r.error === 'session_expired', message: (!r.ok && r.message) || 'The 3D print store did not load.' };
+        return prints;
+      }));
+    }
+    // What it says when that did not work. A sign-in that ran out has the page's own banner with Reload.
+    function printsSorry(host, again) {
+      var d = el('div', 'state', printsFail.message); host.appendChild(d); if (printsFail.expired) return;
+      var b = licAction('Try again', 'fl-btn', function () { b.disabled = true; again(); }), p = el('p'); p.style.marginTop = '0.8rem'; p.appendChild(b); d.appendChild(p);
+    }
+    function printsHash() { return prints ? prints.hash() : '#prints-store' + (printsAt ? '=' + printsAt : ''); }
+    function printsShow() {
+      if (prints) return prints.show();
+      printsEl.textContent = ''; printsEl.appendChild(el('div', 'state', 'Loading the 3D print store\u2026'));
+      printsLoad().then(function (p) {
+        if (!p) { printsEl.textContent = ''; return printsSorry(printsEl, printsShow); }
+        if (storeMode !== 'prints' || document.getElementById('viewInventory').hidden) return;
+        if (location.hash !== p.hash()) history.replaceState(null, '', p.hash());
+        p.show();
+      });
+    }
+    function printsOpen(to) {
+      if (prints) return prints.openAt(to);
+      printsAt = to || ''; storeMode = 'prints'; if (location.hash !== printsHash()) history.pushState(null, '', printsHash()); showView('inventory');
+    }
+    function printsReady() { return printsLoad().then(function (p) { return p && p.ready(); }); }
+    function printsHome(wrap, any) {
+      printsLoad().then(function (p) {
+        if (p) return p.home(wrap, any);
+        if (printsFail.expired || !document.contains(wrap)) return;
+        var s = attSection('3D print store', 1, true), calm = wrap.querySelector('.att-empty'); if (calm) calm.remove();
+        printsSorry(s, function () { s.remove(); printsHome(wrap, any); }); wrap.appendChild(s);
+      });
+    }
+    function printsResult(host, p) { if (prints) prints.result(host, p); }
+    // The prints made for a customer, invoice, estimate, project or lead. Staff only.
+    function printsOf(host, type, id) {
+      var spot = el('div'); host.appendChild(spot);
+      (function look() { printsLoad().then(function (p) { spot.textContent = ''; if (p) p.printsOf(spot, type, id); else if (!printsFail.expired) printsSorry(spot, look); }); })();
+    }
     // ---- 3D printing: filament on the shelf (src/filament.js) ----------------------
     // One card per filament, one meter per spool. Amounts are grams, the figure Bambu
     // Studio shows after slicing, with percent of a spool beside them.
@@ -16344,7 +16420,7 @@
       return api('/admin/filament').then(function (r) {
         var list = document.getElementById('flList');
         if (!r.ok) { list.textContent = ''; list.appendChild(el('div', 'state', r.message || 'Could not load the filament list.')); return; }
-        flPrints = r.prints || {}; flItems = r.items; flSum = r.summary; flFamilies = r.families; flSlots = r.slots;
+        flPrints = r.prints || {}; printsReady().then(function () { if ((flPrints.recent || []).some(function (p) { return 'result' in p; })) flRenderPrints(); }); flItems = r.items; flSum = r.summary; flFamilies = r.families; flSlots = r.slots;
         flRender();
       });
     }
@@ -16563,6 +16639,7 @@
     function flRenderPrints() {
       var box = document.getElementById('flPrints'), open = flPrints.open || [], at = box.scrollTop; box.textContent = '';
       document.getElementById('flPrintsH').textContent = 'Prints' + (open.length ? ' (' + open.length + ' to settle)' : '');
+      if (printsFail && !printsFail.expired) printsSorry(box, loadFilament);   // no result or Attach buttons without it
       open.forEach(function (p) {
         var d = el('div', 'fl-print'); d.appendChild(el('b', null, p.name));
         d.appendChild(el('small', null, [p.printer, p.ended === 'failed' ? 'stopped' + (p.percent != null ? ' at ' + p.percent + '%' : '') : 'finished', fmt(p.ended_at)].join(' \u00b7 ')));
@@ -16573,14 +16650,16 @@
           var r = el('div', 'fl-row'); r.appendChild(licAction('Take it off a spool', 'fl-btn', function () { flSettle(p, it, n); })); d.appendChild(r);
         });
         var r2 = el('div', 'fl-row'); r2.appendChild(licAction('Ignore this print', 'fl-btn', function (e) { e.target.disabled = true; flSend('/prints/' + p.id + '/ignore').then(function (r) { if (r) flSay('Ignored ' + p.name + '. Nothing more comes off for it.'); }); }));
-        d.appendChild(r2); box.appendChild(d);
+        d.appendChild(r2); printsResult(d, p); box.appendChild(d);
       });
-      var done = (flPrints.recent || []).filter(function (p) { return p.status !== 'review'; });
+      // The latest, and any older one still without a result.
+      var done = (flPrints.recent || []).filter(function (p) { return p.status !== 'review'; }), have = open.concat(done).map(function (p) { return p.id; });
+      done = done.concat((flPrints.unrated || []).filter(function (p) { return have.indexOf(p.id) === -1; }));
       done.forEach(function (p) {
         var d = el('div', 'fl-print', p.name), took = p.items.filter(function (it) { return it.taken_g != null; });
         d.appendChild(el('small', null, p.printer + ' \u00b7 ' + fmt(p.ended_at) + (p.status === 'ignored' ? ' \u00b7 ignored' : '')));
         (p.status === 'ignored' ? p.items : took).forEach(function (it) { flUses(d, p, it); });
-        box.appendChild(d);
+        printsResult(d, p); box.appendChild(d);
       });
       if (!open.length && !done.length) box.appendChild(el('div', 'row-sub', 'Prints from the X1E and P1S show here when they end.'));
       box.scrollTop = at; flEdges();
@@ -19875,6 +19954,8 @@
       else if (type === 'paypal') { showView('finance'); }
       else if (type === 'store_order') { showStoreOrder(Number(id)); }
       else if (type === 'catalog') { showView('inventory'); storeSetMode('catalog'); }
+      else if (type === 'prints_store') { printsOpen(String(id || '')); }
+      else if (type === 'prints_order') { printsOpen('order-' + id); }
       else if (type === 'filament') { storeMode = 'filament'; showView('inventory'); }
       else if (type === 'project') { routeHash('#p=' + id, true); }
       else if (type === 'lead') { routeHash('#l=' + id, true); }
@@ -20185,6 +20266,7 @@
         wrap.appendChild(e);
       }
       homeAttentionEl.appendChild(wrap);
+      printsHome(wrap, any);
       setNavBadge('home', a.counts.attention);
       setNavBadge('inbox', a.counts.inbox || 0);
       setNavBadge('finance', a.counts.paypal_review);
@@ -20476,7 +20558,7 @@
     var cmdkIn = document.getElementById('cmdkIn');
     var cmdkRes = document.getElementById('cmdkRes');
     var cmdkTimer = null, cmdkItems = [], cmdkIdx = -1;
-    function openSearch() { cmdk.hidden = false; cmdkIn.value = ''; cmdkRes.textContent = ''; cmdkRes.appendChild(el('div', 'cmdk-e', 'Tickets, customers, companies, invoices, equipment, keys.')); cmdkItems = []; cmdkIdx = -1; setTimeout(function () { cmdkIn.focus(); }, 0); }
+    function openSearch() { cmdk.hidden = false; cmdkIn.value = ''; cmdkRes.textContent = ''; cmdkRes.appendChild(el('div', 'cmdk-e', 'Tickets, customers, companies, invoices, equipment, keys, 3D prints.')); cmdkItems = []; cmdkIdx = -1; setTimeout(function () { cmdkIn.focus(); }, 0); }
     function closeSearch() { cmdk.hidden = true; }
     function cmdkPick(i) {
       cmdkIdx = i;
@@ -20488,11 +20570,13 @@
       routeHash(item.href, true);
     }
     function runSearch(q) {
-      api('/admin/search?q=' + encodeURIComponent(q)).then(function (r) {
+      Promise.all([api('/admin/search?q=' + encodeURIComponent(q)), printsReady()]).then(function (rs) {
+        var r = rs[0];
         if (cmdkIn.value.trim() !== q) return;
         cmdkRes.textContent = ''; cmdkItems = []; cmdkIdx = -1;
         if (!r.ok) { cmdkRes.appendChild(el('div', 'cmdk-e', 'Search is not available right now.')); return; }
-        var groups = [['tickets', 'Tickets'], ['customers', 'People'], ['orgs', 'Companies'], ['invoices', 'Invoices'], ['inventory', 'Equipment'], ['licenses', 'Product keys'], ['bids', 'Bids'], ['projects', 'Projects'], ['leads', 'Leads']];
+        var groups = [['tickets', 'Tickets'], ['customers', 'People'], ['orgs', 'Companies'], ['invoices', 'Invoices'], ['inventory', 'Equipment'], ['licenses', 'Product keys'], ['bids', 'Bids'], ['projects', 'Projects'], ['leads', 'Leads'], ['prints_store', '3D print store']];
+        r.prints_store = prints ? prints.find(q) : [];
         groups.forEach(function (g) {
           var list = r[g[0]] || [];
           if (!list.length) return;
@@ -20510,6 +20594,7 @@
         });
         if (!cmdkItems.length) cmdkRes.appendChild(el('div', 'cmdk-e', 'Nothing matches "' + q + '".'));
         else cmdkPick(0);
+        if (!prints) cmdkRes.appendChild(el('div', 'cmdk-e', 'The 3D print store did not load, so it is not in these results. Search again to try once more.'));
       });
     }
     cmdkIn.addEventListener('input', function () {
@@ -20641,6 +20726,7 @@
       else if (hash === '#keys') showView('keys');
       else if (hash === '#customers') showView('customers');
       else if (hash === '#inventory') showView('inventory');
+      else if ((m = /^#prints-store(?:=([\w-]+))?$/.exec(hash))) { printsOpen(m[1]); }
       else if (hash === '#filament') { storeMode = 'filament'; showView('inventory'); }
       else if (hash === '#invoices') showView('invoices');
       else if (hash === '#quotes') { showView('invoices'); setDocTab('quotes'); }
@@ -21123,6 +21209,7 @@
       ['marketing', 'Lead emails', '#6dc882'],
       ['crash', 'Crash tool', '#2d6a3f'],
       ['watch', 'Website Watch', '#a8741a'],
+      ['custom', 'Custom print files', '#7fa9c9'],
       ['other', 'Other apps', 'var(--muted)'],
     ];
     var AI_DASHBOARD = 'https://platform.claude.com/dashboard';
@@ -26658,7 +26745,7 @@
       pjOverview(tabs.pane('Overview'));
       pjMilestones(tabs.pane('Milestones'));
       pjProcurement(tabs.pane('Procurement'));
-      pjWork(tabs.pane('Work'));
+      pjWork(tabs.pane('Work')); printsOf(tabs.pane('Work'), 'project', p.id);
       pjMoney(tabs.pane('Money'));
       pjLinked(tabs.pane('Linked'));
       pjHistory(tabs.pane('History'));
@@ -27805,6 +27892,7 @@
       mkAudits(tabs.pane('Report card'), d);
       mkEmails(tabs.pane('Emails'), d);
       mkQuotes(tabs.pane('Quotes'), d);
+      printsOf(tabs.pane('Prints'), 'lead', l.id);
       host.appendChild(panel);
       // On a phone the stage track scrolls: start it at the stage they are in.
       var tr = panel.querySelector('.lc-track'), now = tr && tr.querySelector('.now');
@@ -32746,7 +32834,7 @@
     // second, redundant history entry.
     var HASH_OF = {
       home: /^(#home|#|)$/, inbox: /^#(inbox|m=)/, tickets: /^#(tickets|t=)/, customers: /^#(customers|c=|o=)/,
-      invoices: /^#(invoices|quotes|inv=|q=)/, calendar: /^#(cal|a=|r=)/, inventory: /^#(inventory|filament|i=)/, finance: /^#finance/,
+      invoices: /^#(invoices|quotes|inv=|q=)/, calendar: /^#(cal|a=|r=)/, inventory: /^#(inventory|filament|prints-store|i=)/, finance: /^#finance/,
       reports: /^#reports/, keys: /^#keys/, contracting: /^#(contracting|b=)/, projects: /^#(projects|p=)/, marketing: /^#(marketing|l=|sos|campaigns|trends|seo|search)/,
     };
 
